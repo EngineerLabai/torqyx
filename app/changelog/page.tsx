@@ -8,11 +8,11 @@ import { getMessages } from "@/utils/messages";
 import { buildPageMetadata } from "@/utils/metadata";
 import { getChangelogEntries, type ChangelogBadge } from "@/utils/changelog";
 import { buildLocalizedCanonical, buildBreadcrumbJsonLd } from "@/utils/seo";
+import { getLocaleFromCookies } from "@/utils/locale-server";
 import type { Locale } from "@/utils/locale";
 
 export const dynamic = "force-static";
 
-const CHANGELOG_LOCALE: Locale = "tr";
 const CHANGELOG_LIST_ID = "changelog-entry-list";
 
 const formatDate = (value: string, locale: Locale) =>
@@ -38,16 +38,18 @@ const getBadgeLabel = (
 };
 
 export async function generateMetadata() {
-  const brandContent = getBrandCopy(CHANGELOG_LOCALE);
-  const copy = getMessages(CHANGELOG_LOCALE).pages.changelog;
+  const locale = await getLocaleFromCookies();
+  const brandContent = getBrandCopy(locale);
+  const copy = getMessages(locale).pages.changelog;
 
   return buildPageMetadata({
     title: `${copy.badge} | ${brandContent.siteName}`,
     description: copy.description,
     path: "/changelog",
-    locale: CHANGELOG_LOCALE,
+    locale,
     alternatesLanguages: {
       tr: buildLocalizedCanonical("/changelog", "tr"),
+      en: buildLocalizedCanonical("/changelog", "en"),
       "x-default": buildLocalizedCanonical("/changelog", "tr"),
     },
     alternatesTypes: {
@@ -57,7 +59,7 @@ export async function generateMetadata() {
 }
 
 export default async function ChangelogPage() {
-  const locale = CHANGELOG_LOCALE;
+  const locale = await getLocaleFromCookies();
   const copy = getMessages(locale).pages.changelog;
   const entries = await getChangelogEntries(locale, { includeDrafts: false });
   const feedHref = "/changelog/feed.xml";

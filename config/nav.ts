@@ -137,6 +137,11 @@ export const navConfig = {
       labelKey: "linkSitemap",
       route: "sitemap" as RouteKey,
     },
+    {
+      id: "editorial-policy",
+      labelKey: "linkEditorialPolicy",
+      route: "editorialPolicy" as RouteKey,
+    },
   ],
 
   // Inner pages desktop sidebar

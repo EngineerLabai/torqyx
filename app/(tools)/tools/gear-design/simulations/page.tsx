@@ -5,6 +5,7 @@ import { getLocaleFromCookies } from "@/utils/locale-server";
 import type { Metadata } from "next";
 import ToolSeo from "@/components/tools/ToolSeo";
 import { buildToolMetadata } from "@/utils/tool-seo";
+import { NOINDEX_FOLLOW_ROBOTS } from "@/utils/metadata";
 
 const simulationsTr = [
   {
@@ -64,7 +65,8 @@ const simulationsEn = [
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocaleFromCookies();
-  return buildToolMetadata("gear-simulations", locale);
+  const base = buildToolMetadata("gear-simulations", locale);
+  return { ...base, robots: NOINDEX_FOLLOW_ROBOTS };
 }
 
 export default async function GearSimulationsPage() {

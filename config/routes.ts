@@ -33,6 +33,7 @@ export const ROUTES = {
   salesPolicy: "/satis-iade-teslimat",
   about: "/hakkinda",
   methodology: "/metodoloji",
+  editorialPolicy: "/editoryal-politika",
   disclaimer: "/sorumluluk-reddi",
   sitemap: "/sitemap.xml",
   blog: "/blog",

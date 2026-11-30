@@ -118,6 +118,40 @@ const PrivacyContentTr = () => (
       </p>
       <CookiePreferencesButton locale="tr" />
     </section>
+
+    <section className="space-y-2">
+      <h2 className="text-lg font-semibold text-slate-900">7. KVKK ve GDPR kapsamında haklarınız</h2>
+      <p>
+        Türkiye&apos;de ikamet eden kullanıcılar için 6698 sayılı KVKK (Kişisel Verilerin Korunması Kanunu),
+        Avrupa Ekonomik Alanı&apos;nda ikamet eden kullanıcılar için ise GDPR (AB 2016/679) kapsamındaki
+        haklarınız geçerlidir.{" "}
+        <strong>Veri sorumlusu: [DOLDUR: şirket adı ve adresi].</strong>{" "}
+        {/* [KONTROL: hukuki metni hukuk danışmanına onaylat] */}
+      </p>
+      <p>
+        Google reklam ayarlarınızı yönetmek için{" "}
+        <a
+          href="https://adssettings.google.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-emerald-700 underline underline-offset-2 hover:text-emerald-600"
+        >
+          adssettings.google.com
+        </a>{" "}
+        adresini, Google&apos;ın iş ortağı siteler politikası için{" "}
+        <a
+          href="https://policies.google.com/technologies/partner-sites"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-emerald-700 underline underline-offset-2 hover:text-emerald-600"
+        >
+          policies.google.com/technologies/partner-sites
+        </a>{" "}
+        adresini ziyaret edebilirsiniz.
+      </p>
+    </section>
+
+    <p className="text-xs text-slate-500">Son güncelleme: 2026-11-30 {/* [KONTROL: yayın tarihi] */}</p>
   </>
 );
 
@@ -205,6 +239,39 @@ const PrivacyContentEn = () => (
       </p>
       <CookiePreferencesButton locale="en" />
     </section>
+
+    <section className="space-y-2">
+      <h2 className="text-lg font-semibold text-slate-900">7. GDPR and applicable rights</h2>
+      <p>
+        Users in the European Economic Area have rights under GDPR (EU 2016/679). Users in Turkey have rights under
+        Law No. 6698 (KVKK).{" "}
+        <strong>Data controller: [DOLDUR: company name and address].</strong>{" "}
+        {/* [KONTROL: have this section reviewed by legal counsel] */}
+      </p>
+      <p>
+        To manage your Google ad preferences, visit{" "}
+        <a
+          href="https://adssettings.google.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-emerald-700 underline underline-offset-2 hover:text-emerald-600"
+        >
+          adssettings.google.com
+        </a>
+        . For information on how Google uses data on partner sites, see{" "}
+        <a
+          href="https://policies.google.com/technologies/partner-sites"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-emerald-700 underline underline-offset-2 hover:text-emerald-600"
+        >
+          policies.google.com/technologies/partner-sites
+        </a>
+        .
+      </p>
+    </section>
+
+    <p className="text-xs text-slate-500">Last updated: 2026-11-30 {/* [KONTROL: publication date] */}</p>
   </>
 );
 

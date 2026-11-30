@@ -1,4 +1,4 @@
-import type { Locale } from "@/utils/locale";
+﻿import type { Locale } from "@/utils/locale";
 import { DEFAULT_LOCALE } from "@/utils/locale";
 
 export type BrandConfig = {
@@ -23,7 +23,7 @@ export type BrandCopy = {
 
 export const brandConfig: BrandConfig = {
   siteName: "TORQYX",
-  supportEmail: "infotorqyx@gmail.com",
+  supportEmail: "[DOLDUR: info@torqyx.com]",
   taglineTR: "Deterministik mühendislik hesaplayıcıları, standartlar ve raporlama.",
   taglineEN: "Deterministic engineering calculators, standards, and reporting.",
   brandStoryTR:

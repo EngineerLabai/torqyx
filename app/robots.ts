@@ -12,14 +12,6 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
     };
   }
 
-  const host = (() => {
-    try {
-      return new URL(SITE_URL).host;
-    } catch {
-      return undefined;
-    }
-  })();
-
   return {
     rules: [
       {
@@ -45,7 +37,6 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
         allow: ["/", "/ads.txt"],
       },
     ],
-    ...(host ? { host } : {}),
     sitemap: buildCanonical("/sitemap.xml") ?? "/sitemap.xml",
   };
 }

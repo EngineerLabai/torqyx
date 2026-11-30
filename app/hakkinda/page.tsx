@@ -1,4 +1,4 @@
-import PageHero from "@/components/layout/PageHero";
+﻿import PageHero from "@/components/layout/PageHero";
 import PageShell from "@/components/layout/PageShell";
 import JsonLd from "@/components/seo/JsonLd";
 import { getBrandCopy } from "@/config/brand";
@@ -11,7 +11,7 @@ import { BookOpen, CheckCircle2, Cpu, FileText, Layers, ShieldCheck, Users } fro
 const pageCopy = {
   title: "TORQYX Hakkında — Mühendisler İçin Geliştirilen Deterministik Hesap Motoru",
   description:
-    "TORQYX'in makine mühendisliği hesaplama metodolojisi, 415 vitest test güvencesi, akademik kaynakları ve kurumsal vizyonu.",
+    "TORQYX'in makine mühendisliği hesaplama metodolojisi, 424 vitest test güvencesi, akademik kaynakları ve kurumsal vizyonu.",
   imageAlt: "TORQYX hakkında görsel",
   sections: {
     whyTitle: "Neden TORQYX? — Deterministik Mühendislik Vizyonu",
@@ -40,7 +40,7 @@ const pageCopy = {
       {
         title: "Algoritmik Doğrulama ve Test",
         description:
-          "Hesaplama motoru, 415'ten fazla otomatik birim test (Vitest) ile test edilmekte; birim dönüşümleri ve sınır şartları deterministik olarak kilitlenmektedir.",
+          "Hesaplama motoru, 424'ten fazla otomatik birim test (Vitest) ile test edilmekte; birim dönüşümleri ve sınır şartları deterministik olarak kilitlenmektedir.",
       },
     ],
 
@@ -51,12 +51,12 @@ const pageCopy = {
         text: "Hiçbir araçta formüller kapalı kutu değildir; uygulanan fiziksel eşitlikler ve ara adımlar matematiksel notasyonla açıkça gösterilir.",
       },
       {
-        title: "412+ Otomatik Birim Test",
+        title: "424+ Otomatik Birim Test",
         text: "Tüm hesaplayıcılar, akademik literatürdeki çözümlü örnek senaryolarla kod seviyesinde test edilerek sürüm güncellemelerinde geriye dönük tutarlılık korunur.",
       },
       {
         title: "Çift Yönlü Birim Tutarlılığı",
-        text: "SI (metrik) ve US Customary (inç, pound) birim sistemleri arasındaki dönüşümler ISO standart katsayılarıyla mutlak hassasiyette yürütülür.",
+        text: "SI (metrik) ve US Customary (inç, pound) birim sistemleri arasındaki dönüşümler ISO standart katsayılarıyla tutarlı ve tekrarlanabilir biçimde yürütülür.",
       },
       {
         title: "Sınır Şartları ve Güvenlik Limitleri",
@@ -94,7 +94,7 @@ const pageCopy = {
 const pageCopyEn = {
   title: "About TORQYX — A Deterministic Calculation Engine Built for Engineers",
   description:
-    "TORQYX's mechanical engineering calculation methodology, 415 vitest test assurance, academic references, and platform vision.",
+    "TORQYX's mechanical engineering calculation methodology, 424 vitest test assurance, academic references, and platform vision.",
   imageAlt: "About TORQYX visual",
   sections: {
     whyTitle: "Why TORQYX? — Deterministic Engineering Vision",
@@ -123,7 +123,7 @@ const pageCopyEn = {
       {
         title: "Algorithmic Verification & Testing",
         description:
-          "The calculation engine is continuously verified by more than 415 automated unit tests (Vitest), locking dimensional units and boundary condition integrity.",
+          "The calculation engine is continuously verified by more than 424 automated unit tests (Vitest), locking dimensional units and boundary condition integrity.",
       },
     ],
 
@@ -134,7 +134,7 @@ const pageCopyEn = {
         text: "Calculations are never black boxes; governing physical equations and intermediate variables are published with clear mathematical notation.",
       },
       {
-        title: "412+ Automated Unit Tests",
+        title: "424+ Automated Unit Tests",
         text: "Every calculator is continuously tested against textbook benchmark problems and boundary conditions to ensure zero regression across deployments.",
       },
       {

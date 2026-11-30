@@ -1,4 +1,4 @@
-# TORQYX (aiengineerslab) — Comprehensive System Overview & AI Engineering Blueprint
+﻿# TORQYX (aiengineerslab) — Comprehensive System Overview & AI Engineering Blueprint
 
 > **Purpose of this document:**  
 > This file is the single source of truth (SSOT) designed for **Claude Code** (and agentic AI development workflows). It contains the complete architectural map, tools inventory, content catalog, database models, technical debt analysis, and a structured implementation specification for the **Top 3 Killer Features** and **Product Quality Upgrades**.
@@ -30,7 +30,7 @@
 | **Authentication** | NextAuth.js (Auth.js) | `^5.0.0-beta.30` + Prisma Adapter |
 | **State Management**| Zustand & React Context | `zustand ^4.5.2` (global tool state, project state) |
 | **Charts & Graphics**| Chart.js & html2canvas | `chart.js ^4.5.1`, `html2canvas ^1.4.1`, `jspdf ^4.2.0` |
-| **Testing** | Vitest & Playwright | Vitest `^4.0.18` (259 unit/integration tests), Playwright `^1.51.1` |
+| **Testing** | Vitest & Playwright | Vitest `^4.0.18` (424 unit/integration tests), Playwright `^1.51.1` |
 | **Quality Gates** | Custom Node CI Scripts | Asset check, i18n check, secret check, encoding, tool docs check |
 
 ---
@@ -233,7 +233,7 @@ Current models in `prisma/schema.prisma`:
 1. **Speed & Reliability:** Static + SSR pages load in under 1 second; zero client hydration bloat on content pages.
 2. **Technical Depth:** Calculations use genuine mechanical engineering standards (DIN, ISO, Eurocode, VDI), not oversimplified high-school formulas.
 3. **High Content Quality:** 42 bilingual guides exceeding 1,200 words each with real industrial case studies.
-4. **Test Coverage:** 259/259 automated vitest tests ensuring zero regression across calculation engines.
+4. **Test Coverage:** 424/424 automated vitest tests ensuring zero regression across calculation engines.
 
 ### Identified Product Quality Gaps (Actionable for Claude Code):
 1. **Isolated Tool Silos (Lack of Workflow Continuity):**  

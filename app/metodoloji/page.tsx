@@ -1,4 +1,4 @@
-import PageHero from "@/components/layout/PageHero";
+﻿import PageHero from "@/components/layout/PageHero";
 import PageShell from "@/components/layout/PageShell";
 import JsonLd from "@/components/seo/JsonLd";
 import { buildBreadcrumbJsonLd } from "@/utils/seo";
@@ -10,14 +10,14 @@ import { buildPageMetadata } from "@/utils/metadata";
 const pageCopyTr = {
   title: "Hesaplama Metodolojisi ve Doğrulama",
   description:
-    "TORQYX'in deterministik mühendislik hesaplama yaklaşımı: formül kaynakları, standart referansları, 415 vitest otomatik test kapsamı ve doğrulama süreci.",
+    "TORQYX'in deterministik mühendislik hesaplama yaklaşımı: formül kaynakları, standart referansları, 424 vitest otomatik test kapsamı ve doğrulama süreci.",
   imageAlt: "Hesaplama metodolojisi görseli",
 };
 
 const pageCopyEn = {
   title: "Calculation Methodology & Validation",
   description:
-    "TORQYX's deterministic engineering calculation approach: formula sources, standard references, 415 vitest automated test coverage, and validation process.",
+    "TORQYX's deterministic engineering calculation approach: formula sources, standard references, 424 vitest automated test coverage, and validation process.",
   imageAlt: "Calculation methodology visual",
 };
 
@@ -69,11 +69,11 @@ const contentTr = {
     },
     {
       id: "testing",
-      title: "3. Test Kapsamı (415 Otomatik Vitest Birimi)",
+      title: "3. Test Kapsamı (424 Otomatik Vitest Birimi)",
       paragraphs: [
-        "Hesaplama doğruluğunu garanti altına almak için platform kod tabanında Vitest çerçevesiyle çalışan 415 adet otomatik birim testi bulunmaktadır. Bu testler üretim ortamına çıkan her sürümde sürekli olarak çalıştırılır.",
+        "Hesaplama doğruluğunu garanti altına almak için platform kod tabanında Vitest çerçevesiyle çalışan 424 adet otomatik birim testi bulunmaktadır. Bu testler üretim ortamına çıkan her sürümde sürekli olarak çalıştırılır.",
         "Test paketimizin kapsamı şu alanları içerir: (a) Yukarıda listelenen akademik ders kitaplarındaki çözümlü örnek problemlerin sayısal çıktılarıyla çapraz kontrol; (b) Sınır ve uç koşulları (sıfır çap, negatif yük, aşırı yüksek sıcaklık veya basınç gibi fiziksel sınır aşımları); (c) Giriş doğrulama ve kullanıcı hata yakalama mekanizmaları; (d) Çift yönlü birim dönüşüm matematiksel hassasiyeti; (e) Kod tabanında yapılan herhangi bir optimizasyonda geriye dönük tutarlılığın (regression) korunması.",
-        "GitHub Actions üzerinde çalışan sürekli entegrasyon (CI/CD) boru hattı sayesinde, test paketindeki 415 testin tamamı geçmeden hiçbir kod değişikliği ana üretim dalına (main) birleştirilemez.",
+        "GitHub Actions üzerinde çalışan sürekli entegrasyon (CI/CD) boru hattı sayesinde, test paketindeki 424 testin tamamı geçmeden hiçbir kod değişikliği ana üretim dalına (main) birleştirilemez.",
       ],
     },
     {
@@ -81,7 +81,7 @@ const contentTr = {
       title: "4. Doğrulama Süreci ve Sınır Koşulları",
       paragraphs: [
         "Platformdaki tüm hesaplayıcıların doğrulama süreci doğrudan sahada uygulanan somut adımlara dayanır: Her araç kodlanırken öncelikle yayınlanmış standart örneklerine ve üniversite ders kitaplarındaki problemlere karşı elle (manuel olarak) adım adım doğrulanır.",
-        "Elle doğrulanmış sayısal benchmark senaryoları Vitest test paketine otomatik birim test olarak işlenir; her yeni dağıtımda 415 otomatik test kesintisiz çalışarak matematiksel tutarlılığı kilitler.",
+        "Elle doğrulanmış sayısal benchmark senaryoları Vitest test paketine otomatik birim test olarak işlenir; her yeni dağıtımda 424 otomatik test kesintisiz çalışarak matematiksel tutarlılığı kilitler.",
         "Araçlarımız ön boyutlandırma ve mühendislik fizibilite hesapları içindir. Hooke yasasının elastik sınırları, akış rejimleri veya malzeme akma eşikleri gibi fiziksel geçerlilik limitleri arayüzde açık uyarı ve bilgi notlarıyla kullanıcıya açıkça iletilir.",
         "Girdiler fiziksel gerçekçilik sınırlarını aştığında veya kritik güvenlik sınırına yaklaşıldığında araçlar koruyucu hata/uyarı mesajları üretir.",
       ],
@@ -141,11 +141,11 @@ const contentEn = {
     },
     {
       id: "testing",
-      title: "3. Automated Test Coverage (415 Vitest Units)",
+      title: "3. Automated Test Coverage (424 Vitest Units)",
       paragraphs: [
-        "To guarantee numerical accuracy and prevent regressions, our codebase is safeguarded by 415 automated unit tests powered by the Vitest testing framework. These tests run continuously across all production deployments.",
+        "To guarantee numerical accuracy and prevent regressions, our codebase is safeguarded by 424 automated unit tests powered by the Vitest testing framework. These tests run continuously across all production deployments.",
         "Our test suite systematically exercises: (a) Cross-validation against solved benchmark problems published in standard textbooks; (b) Boundary and edge conditions (zero values, negative inputs, extreme pressure or load thresholds); (c) User input validation and defensive error handling; (d) Bidirectional unit conversion mathematical accuracy; (e) Regression prevention across formula enhancements.",
-        "Integrated within our GitHub Actions continuous integration (CI/CD) pipeline, every pull request must pass all 415 unit tests before any code can be merged into the production main branch.",
+        "Integrated within our GitHub Actions continuous integration (CI/CD) pipeline, every pull request must pass all 424 unit tests before any code can be merged into the production main branch.",
       ],
     },
     {
@@ -153,7 +153,7 @@ const contentEn = {
       title: "4. Validation Process and Application Limits",
       paragraphs: [
         "The numerical validation of all calculators on TORQYX is grounded strictly in concrete engineering practices: Every newly implemented tool is first manually verified step-by-step against published standard worked examples and university textbook benchmark problems.",
-        "Once verified by hand, these benchmark numerical cases are codified into automated Vitest test specifications; 415 automated unit tests execute continuously across every deployment to prevent regressions.",
+        "Once verified by hand, these benchmark numerical cases are codified into automated Vitest test specifications; 424 automated unit tests execute continuously across every deployment to prevent regressions.",
         "Our tools are intended for preliminary sizing, screening, and design feasibility verification. The physical limits of applicability (such as the linear elastic limit of Hooke's Law, transition zones in fluid flow, or yield stress thresholds in bolted joints) are explicitly communicated through interface tooltips, status badges, and contextual warnings.",
         "Whenever user inputs exceed recommended physical thresholds or yield safety factors below standard guidelines, protective warning notices are automatically generated.",
       ],
