@@ -1,28 +1,51 @@
 ---
 title: "Forging"
-description: "Forging is a core engineering term. Definition, usage notes, and a practical example."
+description: "Forging plastically deforms heated or cold metal under compressive force to produce parts with continuous grain flow, superior impact toughness, and fatigue resistance — used for crankshafts, connecting rods, shafts, and high-strength fasteners."
 date: "2026-05-09"
-tags: ["forging", "manufacturing", "strength"]
+tags: ["forging", "grain flow", "impact toughness", "fatigue", "manufacturing"]
 category: "Manufacturing"
 draft: false
-readingTime: 3
+readingTime: 4
 ---
 
-Forging plastically shapes solid metal under pressure.
+Forging is a compressive manufacturing process in which a heated (or cold) metal billet is plastically deformed between dies or under a press to produce the required shape. The process is used for crankshafts, connecting rods, gear blanks, landing gear components, bolts, and any part where superior mechanical integrity is required over cast or machined alternatives.
 
 ## Why it matters
 
-It is used for high-strength parts because of grain flow and dense structure.
+Unlike casting or machining from bar stock, forging forces the metal's internal crystal grains to flow parallel to the outer contour of the finished part. This uninterrupted **grain flow** (fibre structure) gives forged parts measurably higher impact toughness, fatigue life, and strength-to-weight ratio compared to equivalent-shaped cast or machined parts. High hydrostatic pressure during forging also closes micro-porosity and internal gas voids inherited from the original ingot.
 
-## How it is used
+## Formulas and Standards
 
-In a design check, first define the relevant load, dimension, material, or flow condition. Then interpret this term by its role in the formula and compare it with limits.
+**Closed-die forging (impression die forging):** The billet is completely enclosed by upper and lower dies. The forging force required is estimated by:
 
+```
+F = kf × A_projected
+```
 
-<Callout type="info" title="Example">
-Crankshafts and connecting rods can be forged parts.
+where kf is the flow stress of the material at forging temperature (MPa) and A_projected is the projected area of the part in the press direction (mm²).
+
+**Key process variants:**
+- **Hot forging (> 0.6 Tm):** Lower flow stress, full recrystallisation, no work hardening. Used for large and complex shapes.
+- **Cold forging (room temperature):** Induces work hardening — yield strength increases 20–40%. Used for precision bolts, gears, and small net-shape components.
+- **Thread rolling (cold forging variant):** Grade 10.9 and 12.9 high-strength bolt threads are formed by rolling rather than cutting, compressing surface fibres and introducing beneficial compressive residual stress that improves fatigue life by 30–50%.
+
+## Worked Example
+
+A gear blank is forged from 42CrMo4 steel versus machined from round bar. In the machined blank, cutting passes through and severs the original grain lines, exposing them at the tooth root surface. In the forged blank, dies are designed so grain flow wraps around the tooth root contour — the fibres are unbroken. Bending fatigue life at the tooth root increases by approximately 30% compared to the machined blank, allowing a smaller module or higher transmitted torque for the same gear size.
+
+<Callout type="info" title="Manufacturing Comparison">
+When a gear is milled from solid bar stock, grain fibres are severed at the tooth root — the highest stress location. A forged gear blank has fibres wrapping the root contour, boosting bending fatigue resistance by ~30% with no extra material cost.
 </Callout>
+
+## Common Design Mistakes
+
+- **Specifying casting where forging is required:** Parts subject to cyclic or impact loading (connecting rods, hooks, shackles) must be forged. Cast equivalents have insufficient toughness and lack grain flow.
+- **Ignoring flash and parting-line location:** Parting lines affect grain flow direction; a poorly placed parting line can create a weak cross-grain section at a stress concentration.
+- **Over-specifying surface finish on forgings:** Forged surfaces carry beneficial compressive skin stress. Unnecessary machining removes this layer and may lower fatigue life.
 
 ## Related calculators and resources
 
-- [Materials Library](/en/
+- [Materials Library and Strength Values](/en/materials)
+- [Bolt Strength and Torque Calculator](/en/tools/bolt-calculator)
+- [Simple Stress Calculator](/en/tools/simple-stress)
+- [Standards Reference Library](/en/standards)

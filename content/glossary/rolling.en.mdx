@@ -1,28 +1,64 @@
 ---
 title: "Rolling"
-description: "Rolling is a core engineering term. Definition, usage notes, and a practical example."
+description: "Rolling is the dominant metal-forming process in which billets or slabs pass between counter-rotating rolls to reduce thickness and shape profiles — covering hot rolling, cold rolling, work hardening, and grain-direction anisotropy effects on design."
 date: "2026-05-09"
-tags: ["rolling", "sheet", "profile"]
+tags: ["rolling", "sheet metal", "hot rolling", "cold rolling", "work hardening"]
 category: "Manufacturing"
 draft: false
-readingTime: 3
+readingTime: 4
 ---
 
-Rolling reduces thickness or forms material by passing it through rolls.
+Rolling is the most widely used plastic forming process in metalworking: a metal billet, slab, or coil is passed between two counter-rotating cylindrical rolls that squeeze the material, reducing its cross-section and elongating it in the rolling direction. More than 80% of all metal produced worldwide passes through at least one rolling stage before reaching its final product form.
 
 ## Why it matters
 
-It is a common base process for sheet, profile, and bar production.
+Steel sheets for automotive bodies, I-beams for construction, railway rails, seamless pipe hollows, and wire rod are all rolled products. Rolling is the most economical route to consistent cross-sections in large volumes. The microstructural effects of hot versus cold rolling — recrystallisation, grain refinement, work hardening, and texture — directly influence the mechanical properties available to the design engineer and must be understood when selecting and orienting rolled stock.
 
-## How it is used
+## Formulas and Standards
 
-In a design check, first define the relevant load, dimension, material, or flow condition. Then interpret this term by its role in the formula and compare it with limits.
+**Rolling reduction (draft):**
 
+```
+Δh = h0 - h1
+```
 
-<Callout type="info" title="Example">
-Hot rolling affects structure; cold rolling affects dimension and surface quality.
+where h0 = entry thickness, h1 = exit thickness. The reduction ratio r = Δh / h0.
+
+**Hot rolling (> recrystallisation temperature, typically > 900–1200 °C for steel):**
+- Lower roll forces required due to low flow stress.
+- Internal porosity from casting is closed by compressive stress.
+- Scale (iron oxide) forms on the surface — dimensional tolerance is coarser (± 0.5–1.5 mm).
+- Grain structure fully recrystallises → isotropic mechanical properties after rolling.
+
+**Cold rolling (room temperature):**
+- Work hardening (strain hardening) increases yield strength and tensile strength by 30–50%.
+- Excellent surface finish (Ra < 1.6 µm) and tight dimensional tolerances (± 0.05–0.1 mm).
+- Introduces anisotropy: strength and toughness in the rolling direction (L) are higher than in the transverse direction (T).
+
+**Anisotropy and bending design rule:**
+
+```
+Bend axis perpendicular (90°) to rolling direction → maximum formability
+Bend axis parallel to rolling direction → risk of outer-fibre cracking
+```
+
+## Worked Example
+
+A 3 mm cold-rolled S350GD steel sheet (yield strength 350 MPa) is bent into a channel bracket. The design specifies a 90° bend with inner radius R = 3 mm (R/t = 1). If the bend line is oriented parallel to the rolling direction (i.e., bending along the fibres), the outer surface experiences tensile strain in the same direction as the reduced ductility transverse fibres — cracking risk is high. Re-orienting the blank so the bend axis is perpendicular to rolling direction distributes strain along the high-ductility rolling direction and eliminates cracking.
+
+<Callout type="info" title="Design Tip">
+When bending sheet metal, always orient the bend axis perpendicular (90°) to the rolling direction. Bending parallel to the rolling fibres places tensile strain on the low-ductility transverse direction and significantly increases the risk of outer-radius cracking.
 </Callout>
+
+## Common Design Mistakes
+
+- **Ignoring rolling direction on flat blank layouts:** Bending perpendicular to the required bend axis doubles scrap rate and increases minimum bend radius. Mark rolling direction on all sheet-metal part drawings.
+- **Specifying hot-rolled tolerances for precision assemblies:** HR plate tolerances (EN 10051) are too coarse for precision fits. Specify CR (cold-rolled) or machined surfaces where close fits are required.
+- **Overlooking residual stresses in cold-rolled strip:** Cold-rolled material has residual longitudinal compressive stresses at the surface. Asymmetric machining can release these and cause distortion in thin parts.
 
 ## Related calculators and resources
 
-- [Materials Library](/en/
+- [Materials Library and Strength Values](/en/materials)
+- [Simple Stress Calculator](/en/tools/simple-stress)
+- [Tolerance Lab and GD&T](/en/tools/tolerance-lab)
+- [Standards Reference Library](/en/standards)

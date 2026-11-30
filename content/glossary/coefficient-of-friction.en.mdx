@@ -1,31 +1,71 @@
 ---
 title: "Coefficient of Friction"
-description: "Coefficient of Friction is a core engineering term. Definition, usage notes, and a practical example."
+description: "Static and kinetic friction coefficient (µ): Coulomb friction law, bolt torque-preload relationship, and tribological surface effects on clamped joints."
 date: "2026-05-09"
-tags: ["friction", "contact", "torque"]
+tags: ["friction", "coefficient of friction", "tribology", "Coulomb", "bolt torque"]
 category: "Mechanical"
 draft: false
-readingTime: 3
+readingTime: 4
 ---
 
-Coefficient of friction is the ratio describing resistance to sliding between two surfaces.
+The coefficient of friction (µ) is a dimensionless ratio between the tangential friction resistance force `F_s` acting at the contact interface of two solid bodies and the normal force `F_n` pressing them together. It characterizes the resistance to sliding motion between specific material pairs and surface conditions.
 
 ## Why it matters
 
-It strongly affects bolt torque, braking, wedge, and slide design.
+In bolted joints, up to 90% of the applied tightening torque is consumed overcoming friction — only 10% actually creates the clamping preload. Understanding and controlling the friction coefficient is therefore critical to achieving the correct bolt preload within a narrow scatter band. The same applies to press-fit joints, brake systems, power screws, and conveyor drives, where friction is the primary force transmission mechanism.
 
-## How it is used
+## Formulas and Standards
 
-In a design check, first define the relevant load, dimension, material, or flow condition. Then interpret this term by its role in the formula and compare it with limits.
+The Coulomb friction model relates sliding force to normal force:
 
+```text
+F_s = µ × F_n   [N]
+```
 
-<Callout type="info" title="Example">
-A change in lubrication can make the same bolt torque produce a different preload.
+Two friction states are distinguished:
+- **Static friction (µ_s):** Threshold friction force to initiate motion. Always higher than kinetic friction.
+- **Kinetic friction (µ_k):** Friction force during sustained sliding. Typically 10–30% lower than µ_s.
+
+For bolted joint torque calculation (VDI 2230), the nut factor K links applied torque to bolt preload:
+
+```text
+T = K × F_p × d   [Nm]
+```
+
+Where K depends on thread friction `µ_thread` and under-head friction `µ_bearing`. Typical values:
+- Uncoated steel on steel (dry): µ ≈ 0.14–0.18, K ≈ 0.20
+- Lubricated with machine oil: µ ≈ 0.10–0.12, K ≈ 0.15
+- PTFE/MoS₂ coated fastener: µ ≈ 0.07–0.10, K ≈ 0.11
+
+<Callout type="info" title="Critical Warning for Bolted Joints">
+If a torque wrench specification was calculated for dry uncoated bolts (µ ≈ 0.14) and the actual bolts are lubricant-coated (µ ≈ 0.07), applying the same torque will generate approximately 40% more preload than designed — potentially yielding or fracturing the bolt.
 </Callout>
+
+## Worked Example
+
+An M12 × 1.75 grade 10.9 bolt must be tightened to 90% of yield preload. With dry assembly (K = 0.20):
+
+```text
+F_p = 0.9 × A_stress × R_p0.2 = 0.9 × 84.3 mm² × 940 MPa = 71 300 N
+T = K × F_p × d = 0.20 × 71 300 × 0.012 = 171 Nm
+```
+
+If the same bolt is Dacromet-coated (K = 0.11), the same 171 Nm tightening torque would apply:
+
+```text
+F_p_actual = T / (K × d) = 171 / (0.11 × 0.012) = 129 500 N
+```
+
+This exceeds the bolt's proof load — risking yielding or thread stripping. The correct torque for a Dacromet-coated M12 10.9 bolt at 90% yield is approximately 94 Nm.
+
+## Common Design Mistakes
+
+- **Using a single generic µ for all surfaces:** Friction coefficient varies significantly with surface finish, lubrication state, coating, temperature, and sliding speed. Using µ = 0.15 for a PTFE-coated fastener is a gross error.
+- **Ignoring bolt lubrication during assembly:** Bolts stored in protective oil, or touched by oily hands, have significantly lower friction than the "dry" assumption. Always specify the lubrication condition in the torque specification.
+- **Applying static friction to dynamic sliding analysis:** Stick-slip behavior in mechanisms where static friction initiates motion and then drops to kinetic friction can cause control instability and chatter in precision feeds.
 
 ## Related calculators and resources
 
-- [Bolt Size and Torque Calculator](/en/tools/bolt-calculator)
-- [Quick Reference Center](/reference)
-- [Power - Torque - RPM Calculator](/en/tools/torque-power)
-- [Shaft Torsion Calculator](/en/tools/shaft-torsion)
+- [Bolt Tightening Torque Calculator](/en/tools/bolt-calculator)
+- [Simple Stress and Safety Factor Calculator](/en/tools/simple-stress)
+- [Unit Converter](/en/tools/unit-converter)

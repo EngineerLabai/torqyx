@@ -1,28 +1,73 @@
 ---
 title: "ISO"
-description: "ISO is a core engineering term. Definition, usage notes, and a practical example."
+description: "ISO (International Organization for Standardization) sets global technical rules for dimensions, tolerances, bearing life, and fastener grades — including the ISO 286 fit system and ISO 898-1 bolt classes."
 date: "2026-05-09"
-tags: ["ISO", "standard", "quality"]
+tags: ["ISO", "standard", "quality", "tolerances", "ISO 286"]
 category: "Standards"
 draft: false
-readingTime: 3
+readingTime: 5
 ---
 
-ISO is an organization that develops international standards.
+ISO (International Organization for Standardization) is an independent global body formed by the national standards institutes of more than 160 countries — including ANSI (USA), DIN (Germany), BSI (UK), and TSE (Turkey). Its Geneva-based secretariat publishes technical norms that ensure machine components from different manufacturers and countries can be dimensioned, tested, and assembled interchangeably.
 
 ## Why it matters
 
-It provides common language for dimensions, quality, materials, and management systems.
+Specifying an ISO standard on an engineering drawing is not bureaucratic formality — it encodes a legally verifiable commitment. A bolt marked 8.8 per ISO 898-1 tells every buyer exactly what tensile and yield strength to expect. A fit tolerance written as H7/h6 per ISO 286 locks in the allowable gap range before a single part is machined. Without these common references, global supply chains for machine elements, pressure equipment, and bearings would require expensive custom verification at every handoff.
 
-## How it is used
+## Formulas and Standards
 
-In a design check, first define the relevant load, dimension, material, or flow condition. Then interpret this term by its role in the formula and compare it with limits.
+### ISO 286-1/2 — Limits and Fits
 
+The fundamental tolerance unit `i` (in µm) is calculated from the geometric mean diameter `D` (in mm):
 
-<Callout type="info" title="Example">
-ISO 286 is a common reference for limits and fits.
+```
+i = 0.45 · ∛D + 0.001 · D    [µm]
+```
+
+This base value is multiplied by a grade factor to obtain the tolerance band: `IT7 = 16i`, `IT6 = 10i`, and so on from IT01 to IT18.
+
+### ISO 281 — Rolling Bearing Life
+
+The basic rating life in millions of revolutions:
+
+```
+L10 = (C / P)^p    [million revolutions]
+```
+
+Where `C` = dynamic load rating [N], `P` = equivalent dynamic load [N], and `p = 3` for ball bearings or `p = 10/3` for roller bearings.
+
+### ISO 898-1 — Bolt Property Classes
+
+The two-digit class code (e.g. 8.8, 10.9, 12.9) is decoded as:
+- First digit × 100 = minimum tensile strength `R_m` [MPa] → class 8 → 800 MPa
+- First digit × second digit × 10 = minimum yield strength `R_e` [MPa] → 8 × 8 × 10 = 640 MPa
+
+## Worked Example
+
+A steel shaft (50 h6) fits into a bronze bush bore (50 H7). From ISO 286-2 tables for D = 50 mm:
+- **Bore 50 H7:** lower deviation EI = 0 µm, upper deviation ES = +25 µm → 50.000–50.025 mm
+- **Shaft 50 h6:** upper deviation es = 0 µm, lower deviation ei = −16 µm → 49.984–50.000 mm
+
+```
+S_max = 50.025 − 49.984 = +0.041 mm = 41 µm   (maximum clearance)
+S_min = 50.000 − 50.000 =  0.000 mm =  0 µm   (minimum clearance)
+```
+
+No interference is possible; the assembly never jams, and the oil film clearance ranges from 0 to 41 µm — ideal for a precision rotating bush.
+
+<Callout type="info" title="ISO 898-1 Quick Decode">
+Class 10.9 bolt: tensile strength = 10 × 100 = 1000 MPa; yield strength = 10 × 9 × 10 = 900 MPa. Always cross-check the proof load stress against the stress area, not the nominal diameter area.
 </Callout>
+
+## Common Design Mistakes
+
+- **Mixing old DIN and current ISO fastener keys:** DIN 931/933 bolts were replaced by ISO 4014/4017. Wrench sizes changed for M10, M12, and M14 — a 17 mm DIN wrench will not seat properly on a 16 mm ISO hex, causing damage in confined assemblies.
+- **Applying IT6 tolerance to non-precision surfaces:** Specifying IT6 or IT7 where IT11 is functionally sufficient can multiply grinding and wire-EDM costs by 3–5×. Always choose the coarsest ISO grade the function allows.
+- **Omitting the lubrication correction factor in ISO 281:** The standard L₁₀ formula assumes clean, ideal lubrication. When the viscosity ratio κ < 1 (contaminated or under-lubricated), actual bearing life may fall to one-fifth of the theoretical value.
 
 ## Related calculators and resources
 
-- [Quick Reference Center](/reference)
+- [Bearing Life Calculator (ISO 281)](/en/tools/bearing-life) — Dynamic load rating, equivalent load, and L10h working-hours calculation.
+- [Bolt Strength and Torque Calculator (ISO 898-1)](/en/tools/bolt-calculator) — Stress area and tightening torque by bolt property class.
+- [Standards Library](/en/standards) — International ISO, DIN, and EN standards reference for mechanical engineering.
+- [Unit Converter](/en/tools/unit-converter) — Convert between metric and imperial dimensions used in ISO and ANSI drawings.

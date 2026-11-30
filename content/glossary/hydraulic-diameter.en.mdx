@@ -1,32 +1,77 @@
 ---
 title: "Hydraulic Diameter"
-description: "Hydraulic Diameter is a core engineering term. Definition, usage notes, and a practical example."
+description: "Hydraulic diameter (D_h = 4A/P_wetted) for non-circular ducts, rectangular channels, and annuli — HVAC duct worked example and Reynolds number equivalence."
 date: "2026-05-09"
-tags: ["hydraulic diameter", "duct", "flow"]
+tags: ["hydraulic diameter", "duct", "flow", "Reynolds", "pressure loss"]
 category: "Fluids"
 draft: false
-readingTime: 3
+readingTime: 5
 ---
 
-Hydraulic diameter represents non-circular sections with an equivalent diameter for flow calculations.
+Hydraulic diameter (D_h) is a characteristic length derived for non-circular flow cross-sections — rectangular HVAC ducts, concentric double-pipe heat exchangers, square profiles, and open channels — that allows the standard circular-pipe formulas for Reynolds number, Darcy-Weisbach pressure drop, and friction factor to be applied directly and consistently.
 
-## Why it matters
+## Why It Matters
 
-It is used for ducts, rectangular passages, and channel calculations.
+Rectangular and annular passages appear throughout engineering: ductwork in buildings, shell-and-tube heat exchangers, and bus-bar cooling channels. Without a correct hydraulic diameter, engineers cannot determine whether flow is laminar or turbulent (Re), cannot calculate friction losses (Darcy-Weisbach), and cannot apply convective heat-transfer correlations (Nusselt number). Using a simple side average instead of D_h can introduce errors exceeding 30 % for high aspect-ratio ducts.
 
-## How it is used
+## Formulas and Standards
 
-In a design check, first define the relevant load, dimension, material, or flow condition. Then interpret this term by its role in the formula and compare it with limits.
+The hydraulic diameter is defined as four times the net flow cross-sectional area divided by the wetted perimeter:
 
+```
+D_h = (4 · A) / P_wetted      [m]
+```
 
-<Formula label="Basic expression">
-Hydraulic diameter = 4 x area / wetted perimeter
-</Formula>
+**Rectangular duct** (width a, height b):
 
-<Callout type="info" title="Example">
-In a rectangular duct, hydraulic diameter uses area and wetted perimeter.
+```
+A = a · b
+P_wetted = 2(a + b)
+D_h = (2 · a · b) / (a + b)      [m]
+```
+
+**Concentric annulus** (outer pipe inner diameter D_o, inner pipe outer diameter d_i):
+
+```
+D_h = D_o − d_i      [m]
+```
+
+**Square duct** (side a):
+
+```
+D_h = a      (hydraulic diameter equals the side length)
+```
+
+<Callout type="info" title="Open-channel caution">
+In open channels (drainage troughs, gutters), the free liquid surface does NOT form a solid wall, so it is excluded from the wetted perimeter. Only solid-wall contact counts.
 </Callout>
 
-## Related calculators and resources
+## Worked Example
+
+An air-handling unit serves a factory building through a rectangular sheet-metal duct: width a = 600 mm, height b = 300 mm. Air flow rate Q = 1.08 m³/s at 20 °C (ν = 1.51 × 10⁻⁵ m²/s).
+
+```
+A        = 0.60 × 0.30            = 0.18 m²
+P_wetted = 2 × (0.60 + 0.30)      = 1.80 m
+D_h      = (2 × 0.60 × 0.30) / (0.60 + 0.30) = 0.36 / 0.90 = 0.40 m (400 mm)
+
+v        = Q / A = 1.08 / 0.18   = 6.0 m/s
+
+Re       = (v · D_h) / ν = (6.0 × 0.40) / (1.51 × 10⁻⁵) ≈ 158 940
+```
+
+Re = 158 940 >> 4 000 → fully turbulent flow in the duct. The Moody chart or Haaland equation is used with D_h = 400 mm for all subsequent pressure-loss and noise calculations.
+
+For comparison, naively using the arithmetic mean of sides: (600 + 300)/2 = 450 mm — 12.5 % higher than the correct 400 mm — which would underpredict friction loss by approximately the same margin.
+
+## Common Design Mistakes
+
+- **Using the arithmetic side average:** For a 600 × 300 mm duct, (600+300)/2 = 450 mm vs. the correct D_h = 400 mm — a 12.5 % error that grows beyond 30 % as the aspect ratio increases.
+- **Including the free surface in open channels:** Adding the air-exposed liquid surface to the wetted perimeter in drainage or gutter calculations inflates P_wetted and underestimates D_h, producing non-conservative friction loss results.
+- **Ignoring corner secondary flows in extreme aspect ratios:** When a/b > 4, corner vortices increase friction beyond what the standard D_h formula predicts; published correction factors from ASHRAE or ESDU should be applied.
+
+## Related Calculators and Resources
 
 - [Pipe Pressure Loss Calculator](/en/tools/pipe-pressure-loss)
+- [Fluid Dynamics Fundamentals Guide](/en/guides/fluid-dynamics-fundamentals-pipe-channel-flow)
+- [Unit Converter](/en/tools/unit-converter)

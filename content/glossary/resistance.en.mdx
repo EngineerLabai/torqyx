@@ -1,32 +1,83 @@
----
+﻿---
 title: "Resistance"
-description: "Resistance is a core engineering term. Definition, usage notes, and a practical example."
+description: "Electrical resistance (R, measured in Ohms) quantifies a conductor's opposition to current flow. It is calculated from resistivity, length, and cross-section (R = ÏL/A) and directly determines voltage drop and Joule heat loss in power cables."
 date: "2026-05-09"
-tags: ["resistance", "electrical", "ohm"]
-category: "Electrical"
+tags: ["resistance", "electrical", "ohm", "Ohm's law", "voltage drop", "cable sizing"]
+category: "Standards"
 draft: false
-readingTime: 3
+readingTime: 4
 ---
 
-Resistance is opposition to electrical current.
+Electrical resistance (`R`) is the property of a conductor or circuit element that opposes the flow of electric current. Quantified in Ohms [Î©], it is defined by Ohm's Law as the ratio of voltage across the element to the current through it. In practical engineering, resistance governs voltage drop in power cables, heat dissipation in conductors, and the sensitivity of measurement circuits â€” making correct conductor sizing one of the most consequential calculations in electrical installation design.
 
 ## Why it matters
 
-It matters for heating, voltage drop, and sensor circuits.
+An undersized cable has higher resistance than required. Under load, this excess resistance causes two compounding problems: a voltage drop (`Î”V = I Â· R`) that reduces terminal voltage at the load, and Joule heating (`P = IÂ² Â· R`) that wastes energy and can overheat insulation. Industrial standards (IEC 60364) limit voltage drop to 3% on motor circuits and 1.5% on lighting circuits precisely because motor torque is proportional to voltage squared â€” a 10% voltage drop reduces torque by approximately 19%, potentially stalling the motor under full load.
 
-## How it is used
+## Formulas and Standards
 
-In a design check, first define the relevant load, dimension, material, or flow condition. Then interpret this term by its role in the formula and compare it with limits.
+### Conductor Resistance from Geometry
 
+```
+R = Ï_e Â· (L / A)    [Î©]
+```
 
-<Formula label="Basic expression">
-Resistance = Voltage / Current
-</Formula>
+Where:
+- `Ï_e` = electrical resistivity of the conductor material [Î©Â·mmÂ²/m]
+  - Standard copper: `Ï_e â‰ˆ 0.0175 Î©Â·mmÂ²/m`
+  - Standard aluminium: `Ï_e â‰ˆ 0.0280 Î©Â·mmÂ²/m`
+- `L` = total conductor length (include return path: `L = 2 Ã— one-way distance`) [m]
+- `A` = conductor cross-sectional area [mmÂ²]
 
-<Callout type="info" title="Example">
-A long cable with higher resistance can create larger voltage drop.
+### Temperature Correction
+
+Resistance increases with temperature in metallic conductors:
+
+```
+R_T = R_0 Â· [1 + Î± Â· (T âˆ’ T_0)]
+```
+
+Where `Î±` is the temperature coefficient (copper: `Î± â‰ˆ 0.00393 /Â°C`).
+
+### Voltage Drop and Power Loss
+
+```
+Î”V = I Â· R    [V]
+P_loss = IÂ² Â· R    [W]
+```
+
+IEC 60364 voltage drop limits: **â‰¤ 3%** for motor/power circuits, **â‰¤ 1.5%** for lighting circuits.
+
+## Worked Example
+
+A motor located 50 m from the distribution panel draws `I = 16 A` and is supplied via a 2.5 mmÂ² copper cable. Calculate round-trip resistance, voltage drop, and heat loss:
+
+```
+L_total = 2 Ã— 50 = 100 m   (go + return)
+
+R = 0.0175 Ã— (100 / 2.5) = 0.0175 Ã— 40 = 0.70 Î©
+
+Î”V = 16 Ã— 0.70 = 11.2 V
+
+Î”V% = (11.2 / 230) Ã— 100 â‰ˆ 4.9%   â†’ EXCEEDS 3% limit
+
+P_loss = 16Â² Ã— 0.70 = 256 Ã— 0.70 = 179 W
+```
+
+The 2.5 mmÂ² cable is undersized. Upgrading to 4 mmÂ² reduces resistance to 0.4375 Î©, dropping voltage drop to `16 Ã— 0.4375 = 7.0 V` (3.0%) â€” just within the limit. For longer runs, 6 mmÂ² may be needed.
+
+<Callout type="info" title="Cable Cross-Section Rule of Thumb">
+Doubling the cable cross-section halves the resistance and halves the voltage drop. Because power loss scales with resistance (P = IÂ²R), doubling the cross-section also halves the cable heat loss â€” a significant energy efficiency gain over long cable runs.
 </Callout>
+
+## Common Design Mistakes
+
+- **Using one-way length instead of round-trip length:** The current flows through the live conductor and returns through the neutral or earth. Total cable length in the resistance formula is always `2 Ã— one-way distance` for single-phase circuits.
+- **Ignoring temperature derating:** A cable operating at 70Â°C has approximately 20% higher resistance than at 20Â°C. Neglecting the temperature correction (`R_T = R_0 Â· [1 + Î±Â·Î”T]`) underestimates voltage drop in hot environments such as engine rooms or outdoor summer installations.
+- **Calculating voltage drop for initial load only:** Systems are often extended after installation. A cable sized for 10 A that later carries 20 A will have four times the power loss and twice the voltage drop â€” always size cables for projected full-load conditions.
 
 ## Related calculators and resources
 
-- [Unit Converter](/en/tools/unit-converter)
+- [Unit Converter](/en/tools/unit-converter) â€” Convert between Î©, kÎ©, and mÎ©; also mmÂ² to AWG cross-section conversions.
+- [Power â€“ Torque â€“ RPM Calculator](/en/tools/torque-power) â€” Motor electrical power, current, and efficiency calculations.
+- [Basic Engineering Tools](/en/tools/basic-engineering) â€” Ohm's Law, power triangle, and cable resistance quick-reference.

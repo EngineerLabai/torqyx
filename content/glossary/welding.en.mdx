@@ -1,31 +1,76 @@
 ---
 title: "Welding"
-description: "Welding is a core engineering term. Definition, usage notes, and a practical example."
+description: "Welding permanently joins metal parts by fusion; fillet weld design uses throat thickness a = 0.707·z and Eurocode 3 (EN 1993-1-8) shear capacity formula to verify that τ_w ≤ f_vw,d across the effective weld length."
 date: "2026-05-09"
-tags: ["welding", "joining", "manufacturing"]
+tags: ["welding", "joining", "manufacturing", "fillet weld", "Eurocode 3", "HAZ"]
 category: "Manufacturing"
 draft: false
-readingTime: 3
+readingTime: 5
 ---
 
-Welding permanently joins parts using heat or pressure.
+Welding is a manufacturing process that permanently joins metal parts by melting their contact edges — usually with a filler metal (electrode or wire) — to form a continuous metallurgical bond. It is the dominant joining method in structural steelwork, pressure vessels, crane structures, and machine frames because it creates a monolithic load path without the stress concentrations introduced by bolt holes. The design and verification of weld joints is governed primarily by Eurocode 3 (EN 1993-1-8) in Europe and AWS D1.1 in North America.
 
 ## Why it matters
 
-It affects load path, distortion, inspection, and fatigue behavior.
+A weld joint is only as strong as its weakest cross-section — and that cross-section is the throat, not the leg. Undersized welds fail in shear under loads well below the base metal capacity. Oversized welds waste filler metal, introduce excessive heat input, distort the assembly, and can create brittle microstructures in the heat-affected zone (HAZ). Accurate weld sizing, combined with correct effective length calculation, is essential for both structural integrity and manufacturing economy.
 
-## How it is used
+## Formulas and Standards
 
-In a design check, first define the relevant load, dimension, material, or flow condition. Then interpret this term by its role in the formula and compare it with limits.
+The governing geometric parameter of a fillet weld is the throat thickness `a`, derived from the leg (side) length `z`:
 
-## Design note
+```
+a = z · sin(45°) ≈ 0.707 · z
+```
 
-For welded joints, the weld length alone is not enough; the load path through the joint must also be checked. Eccentric loading, heat input, distortion, and accessible inspection methods should be considered next to the strength calculation. On dynamically loaded parts, weld starts and stops can create stress concentrations, so fatigue review should be treated as a separate design step.
+The average shear stress across the weld throat must not exceed the design shear strength:
 
-<Callout type="info" title="Example">
-In fillet welds, effective throat size is a key strength input.
+```
+τ_w = F / (a · ΣL_eff)  ≤  f_vw,d
+```
+
+The design shear capacity of the weld metal per Eurocode 3 (EN 1993-1-8, simplified method):
+
+```
+f_vw,d = f_u / (√3 · β_w · γ_M2)
+```
+
+Where:
+- `f_u` = nominal ultimate tensile strength of the base plate [MPa]
+- `β_w` = correlation factor by steel grade: S235 → 0.80, S275 → 0.85, S355 → 0.90
+- `γ_M2` = partial safety factor for welded joints = 1.25
+- `L_eff` = effective weld length after deducting crater losses: `L_eff = L − 2a`
+
+## Worked Example
+
+Two S275 steel plates (`f_u = 430 MPa`, `β_w = 0.85`) are joined by a double-sided fillet weld with leg length `z = 7 mm` and total weld length `L = 160 mm` per side. Applied static tensile force `F = 180 kN`.
+
+```
+a = 0.707 × 7 = 4.95 mm  → use 5.0 mm
+
+L_eff per side = 160 − (2 × 5) = 150 mm
+ΣL_eff = 2 × 150 = 300 mm   (double-sided weld)
+
+f_vw,d = 430 / (√3 × 0.85 × 1.25)
+       = 430 / (1.732 × 1.0625)
+       = 430 / 1.840 ≈ 233.7 MPa
+
+τ_w = 180,000 / (5.0 × 300) = 180,000 / 1500 = 120.0 MPa
+
+Check: τ_w = 120.0 MPa ≤ f_vw,d = 233.7 MPa  ✓  (safety factor ≈ 1.95)
+```
+
+<Callout type="info" title="Throat vs. Leg — Do Not Confuse">
+Fillet weld capacity is based on the throat area `a × L_eff`, not the leg area `z × L`. Using leg length `z` instead of throat `a` overestimates the weld area by 1/0.707 = 41%. Always use `a ≈ 0.707z` in stress calculations.
 </Callout>
+
+## Common Design Mistakes
+
+- **Calculating weld capacity on the full geometric length without crater deductions:** Arc starts and stops produce incomplete fusion at the weld ends. Eurocode 3 requires subtracting `2a` from each weld run. Skipping this step overestimates weld capacity by 10–20% on short runs.
+- **Specifying an oversized fillet weld on thin plate:** A weld leg larger than the plate thickness (`a > t_plate`) does not increase load capacity but dramatically increases heat input, causing distortion, high residual stresses, and potential HAZ embrittlement in the thinner part.
+- **Selecting leg length based on thicker plate when joining two different thicknesses:** The throat must be sized to the thinner plate. The rule of thumb is `a ≈ 0.7 × t_min`, ensuring the weld does not over-stress the weaker fusion face.
 
 ## Related calculators and resources
 
-- [Fillet Weld Sizing Calculator](/en/tools/fillet-weld)
+- [Fillet Weld Sizing Calculator](/en/tools/fillet-weld) — Throat thickness and shear stress verification per Eurocode 3 and AWS D1.1.
+- [Simple Stress Calculator](/en/tools/simple-stress) — Tension, compression, and shear stress analysis for welded structural components.
+- [Materials Library](/en/materials) — Carbon equivalent (CEV) and preheat requirements for weldable steels.

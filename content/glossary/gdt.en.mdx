@@ -1,29 +1,53 @@
 ---
-title: "GD&T"
-description: "GD&T is a core engineering term. Definition, usage notes, and a practical example."
+title: "GD&T (Geometric Dimensioning and Tolerancing)"
+description: "ASME Y14.5 and ISO 1101 GD&T symbols, datum reference frames, feature control frames, and the advantage of circular vs rectangular tolerance zones."
 date: "2026-05-09"
-tags: ["GD&T", "tolerance", "datum"]
-category: "Design"
+tags: ["GD&T", "geometric tolerancing", "ASME Y14.5", "ISO 1101", "datum"]
+category: "Tolerance"
 draft: false
-readingTime: 3
+readingTime: 5
 ---
 
-GD&T is geometric dimensioning and tolerancing.
+GD&T (Geometric Dimensioning and Tolerancing) is the universal symbolic engineering language used on technical drawings to define not only the dimensional size of a feature, but also its allowable shape (form), orientation, location, and profile. Governed by ASME Y14.5-2018 in North America and ISO 1101 / GPS standards internationally, GD&T replaces ambiguous ± coordinate tolerances with precisely defined geometric control zones.
 
 ## Why it matters
 
-It defines form, orientation, location, and runout requirements by function.
+Conventional ± coordinate tolerances create square tolerance zones for hole locations. A circular tolerance zone — as GD&T position provides — contains 57% more area than the circumscribed square for the same functional requirement. This means GD&T can provide wider manufacturing tolerances while still guaranteeing assembly interchangeability. Material Modifiers (MMC, LMC) add bonus tolerance automatically when features depart from worst-case material condition, further reducing scrap rates.
 
-## How it is used
+## Formulas and Standards
 
-In a design check, first define the relevant load, dimension, material, or flow condition. Then interpret this term by its role in the formula and compare it with limits.
+ASME Y14.5 organizes GD&T into five control categories:
 
+- **Form controls** (no datum required): Flatness `□`, Straightness `—`, Circularity `○`, Cylindricity `◯`.
+- **Orientation controls**: Perpendicularity `⊥`, Parallelism `//`, Angularity `∠`.
+- **Location controls**: Position `⊕`, Concentricity `◎`, Symmetry.
+- **Runout controls**: Circular Runout `↗`, Total Runout.
+- **Profile controls**: Profile of a Surface, Profile of a Line.
 
-<Callout type="info" title="Example">
-Position tolerance controls hole location more clearly than simple plus-minus dimensions.
+A feature control frame reads left to right: geometric characteristic symbol | tolerance value (and shape modifier) | datum references.
+
+```text
+Example: [⊕ | ⌀0.2 Ⓜ | A | B | C]
+= Position, cylindrical tolerance zone ⌀0.2 mm at MMC,
+  referenced to datums A (primary), B (secondary), C (tertiary)
+```
+
+<Callout type="info" title="MMC Bonus Tolerance">
+At Maximum Material Condition (MMC), a hole is at its smallest diameter. As the hole grows larger (toward LMC), bonus tolerance equal to the departure from MMC is added to the stated position tolerance — rewarding good machining without rejecting parts that still assemble.
 </Callout>
+
+## Worked Example
+
+A flange has four M8 clearance holes on a 60 mm bolt circle. The mating bolts need a 0.4 mm diameter positional zone for guaranteed assembly. With conventional ±0.2 mm coordinates, the square zone has area = 0.16 mm². With GD&T position `⌀0.4`, the circular zone has area = π × 0.04 = 0.126 mm². However, if the holes are made at MMC (smallest), no bonus applies. At +0.5 mm oversize holes, bonus = 0.5 mm → total position tolerance = 0.9 mm — far more latitude for the machinist while still guaranteeing bolt insertion.
+
+## Common Design Mistakes
+
+- **Applying GD&T controls without datums:** Form controls (flatness, circularity) need no datum. All orientation and location controls require properly sequenced datum reference frames.
+- **Mistaking runout for concentricity:** Runout (measured at the surface with a dial indicator) is easier to measure and covers most functional needs. Concentricity (median-point controlled) requires CMM measurement and should be used only when mass balance — not surface contact — is the actual concern.
+- **Ignoring GPS vs ASME differences:** ISO GPS and ASME Y14.5 have different default interpretation rules (envelope principle vs. Rule #1). Mixed drawings can cause rejection of perfectly functional parts.
 
 ## Related calculators and resources
 
-- [Quick Reference Center](/reference)
-- [Fixture Tools](/fixture-tools)
+- [Tolerance Stack-up and GD&T Lab](/en/tools/tolerance-lab)
+- [Tolerance Chain Analysis Guide](/en/guides/tolerans-zinciri-ve-gdt-rehberi)
+- [Press Fit Tolerance Selection](/en/guides/press-fit-baglantilari-tolerans-secimi)

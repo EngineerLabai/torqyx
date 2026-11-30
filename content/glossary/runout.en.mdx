@@ -1,29 +1,65 @@
 ---
 title: "Runout"
-description: "Runout is a core engineering term. Definition, usage notes, and a practical example."
+description: "ASME Y14.5 and ISO 1101 circular and total runout: TIR measurement with a dial indicator, pump shaft worked example, and difference from concentricity."
 date: "2026-05-09"
-tags: ["runout", "shaft", "rotating equipment"]
-category: "Design"
+tags: ["runout", "GD&T", "ASME Y14.5", "TIR", "balancing"]
+category: "Tolerance"
 draft: false
-readingTime: 3
+readingTime: 5
 ---
 
-Runout is the wobble of a rotating surface relative to a reference axis.
+Runout is a GD&T composite control applied to rotating features that quantifies the cumulative deviation of a surface from its theoretically perfect position as the part is rotated 360° about a datum axis. The measured value is called the Total Indicator Reading (TIR) or Full Indicator Movement (FIM) and is read directly from a dial indicator contacting the surface during rotation.
 
 ## Why it matters
 
-It affects vibration and wear in shafts, bearing seats, gears, and pulleys.
+Runout combines the effects of surface irregularity (circularity error), axis offset (eccentricity), and taper into a single measurable value. In rotating machinery — pump impellers, gear bores, brake discs, bearing journals — excessive runout creates cyclic forces at the shaft rotation frequency that overload bearings, generate vibration, and cause premature seal wear. Runout is the most practical and widely used verification of rotational precision because it directly represents what the machine "feels" during operation.
 
-## How it is used
+## Formulas and Standards
 
-In a design check, first define the relevant load, dimension, material, or flow condition. Then interpret this term by its role in the formula and compare it with limits.
+ASME Y14.5-2018 and ISO 1101 define two distinct runout controls:
 
+**Circular Runout (`↗`)** — Measured at a single axial cross-section with the probe stationary:
+```text
+TIR_circular = R_max − R_min ≤ t_runout
+```
+Limits the combined effect of circularity error and eccentricity at that cross-section.
 
-<Callout type="info" title="Example">
-Total runout at a shaft end can be checked with a dial indicator after turning.
+**Total Runout** — Dial probe traverses the full surface length while part rotates continuously. Controls all surface deviations — circularity, eccentricity, cylindricity, and taper — simultaneously within one cylindrical tolerance zone.
+
+```text
+Feature control frame: [↗ | 0.015 | A-B]
+= Circular runout 0.015 mm, referenced to compound datum axis A-B
+```
+
+<Callout type="info" title="Measurement Setup">
+Mount the part between centers or in precision V-blocks aligned to the datum journals. Zero the dial indicator on the controlled surface, rotate the part one full turn, and record the difference between maximum and minimum indicator readings (TIR = max − min).
 </Callout>
+
+## Worked Example
+
+A centrifugal pump shaft running at 3 000 rpm has a circular runout tolerance of `[↗ | 0.015 | A-B]` on the impeller seat (datum A and B are the bearing journals).
+
+Inspection setup: shaft on V-blocks, dial indicator on impeller seat, 360° rotation:
+
+```text
+Maximum indicator reading:  +0.018 mm
+Minimum indicator reading:  −0.005 mm
+TIR = 0.018 − (−0.005) = 0.023 mm
+
+Requirement: ≤ 0.015 mm
+Result: FAIL — shaft requires regrinding
+```
+
+After cylindrical grinding between centers: TIR = 0.009 mm → **PASS**. At 3 000 rpm, the corrected eccentricity generates centrifugal force F = m × ω² × e ≈ 0.3 N (impeller mass 1.5 kg, e = 0.0045 mm), well below the ISO 1940 G2.5 balance limit.
+
+## Common Design Mistakes
+
+- **Substituting circular runout for total runout:** A tapered shaft can pass circular runout at every individual cross-section while failing total runout badly — the traversing probe reveals the taper.
+- **Measuring runout without a stable datum reference:** V-block positioning must reproduce the actual datum journals (bearings in service), not any convenient surface.
+- **Confusing runout with dynamic balance:** A shaft with zero runout can still be dynamically unbalanced due to mass non-uniformity along its length. Both must be verified independently.
 
 ## Related calculators and resources
 
+- [Tolerance Stack-up and GD&T Lab](/en/tools/tolerance-lab)
 - [Bearing Life Calculator](/en/tools/bearing-life)
-- [Gear Design](/en/tools/gear-design)
+- [Rotating Equipment Balancing Guide](/en/guides/doner-ekipman-dengeleme-titresim-kontrolu)

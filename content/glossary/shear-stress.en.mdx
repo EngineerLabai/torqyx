@@ -1,35 +1,74 @@
 ---
 title: "Shear Stress"
-description: "Shear Stress is a core engineering term. Definition, usage notes, and a practical example."
+description: "Shear stress (τ = F/A) is the internal stress component acting parallel to a cross-section — governing pin, bolt, and weld shear capacity, torsional shaft design, and ductile yield checks using the Tresca and von Mises criteria."
 date: "2026-05-09"
-tags: ["shear", "stress", "torque"]
+tags: ["shear stress", "shear force", "torsion", "Tresca", "von Mises", "pin", "bolt", "torque"]
 category: "Mechanical"
 draft: false
-readingTime: 3
+readingTime: 4
 ---
 
-Shear stress is stress created by internal force acting parallel to a surface.
+Shear stress (`τ`) is the internal stress component that acts parallel (tangential) to a cross-sectional plane, arising when external forces tend to slide one part of a material over an adjacent part. Measured in Megapascals (`MPa` = `N/mm²`), it governs the design of pins, bolts in shear, keys, welds, and all rotating shafts subjected to torque.
 
 ## Why it matters
 
-It is critical in pins, bolts, welds, and torsion checks.
+Many critical structural connections — clevis pins, lug joints, fillet welds, and bolted lap joints — transfer load entirely through shear. If shear stress exceeds the material's shear yield strength, the connector slides, deforms, or fractures catastrophically. In rotating shafts, every section carries torsional shear stress continuously throughout service life, making it the primary fatigue-loading mode in drivetrain components.
 
-## How it is used
+## Formulas and Standards
 
-In a design check, first define the relevant load, dimension, material, or flow condition. Then interpret this term by its role in the formula and compare it with limits.
+**Direct (transverse) shear stress:**
 
+```
+τ = F / A_shear   [MPa]
+```
 
-<Formula label="Basic expression">
-Shear stress = Shear force / Area
-</Formula>
+For double-shear connections (two shear planes), the area doubles:
 
-<Callout type="info" title="Example">
-If a pin load tends to slide across the section, shear stress is checked.
+```
+τ = F / (2 · A)
+```
+
+**Torsional shear stress in a solid circular shaft:**
+
+```
+τ_torsion = (T · r) / I_p = T / W_p = (16 · T) / (π · d³)
+```
+
+**Shear yield strength** — by the von Mises criterion for ductile metals:
+
+```
+τ_y ≈ 0.577 · R_e   (von Mises)
+τ_y = 0.5 · R_e      (Tresca — conservative)
+```
+
+The von Mises criterion is more accurate for most metals; Tresca is preferred in pressure vessel codes for its conservatism.
+
+## Worked Example
+
+A 10 mm diameter grade 8.8 pin (`R_e = 640 MPa`) carries a single-shear load of `F = 20 kN`.
+
+```
+A = π × 10² / 4 ≈ 78.5 mm²
+τ = 20,000 / 78.5 ≈ 254.8 MPa
+τ_y (von Mises) = 0.577 × 640 ≈ 369.3 MPa
+S_f = 369.3 / 254.8 ≈ 1.45
+```
+
+The pin is safe with a shear safety factor of 1.45. For dynamic or reversing loads, a minimum `S_f = 2.0` in shear is recommended — the section should be increased or a double-shear arrangement used.
+
+<Callout type="info" title="Von Mises vs Tresca">
+Von Mises shear yield (0.577 · R_e) predicts experimental results more accurately for ductile metals. Tresca (0.5 · R_e) is used in ASME pressure vessel codes because it is conservative and simple. For general machine elements, use von Mises.
 </Callout>
+
+## Common Design Mistakes
+
+- **Assuming single shear when double shear is possible:** A clevis joint with two cheeks provides two shear planes, halving the shear stress. Using a single-shear formula in this geometry doubles the conservatism and unnecessarily increases fastener size.
+- **Neglecting torsional shear in combined loading:** When a shaft carries both bending and torsion simultaneously, bending stress (normal) and torsional shear stress must be combined via von Mises — not added directly — to get the equivalent stress.
+- **Using tensile yield strength as the shear limit:** The shear yield strength is only 57.7 % of the tensile yield. Using `R_e` directly as the shear allowable produces a dangerously non-conservative design.
 
 ## Related calculators and resources
 
-- [Shaft Torsion Calculator](/en/tools/shaft-torsion)
+- [Shaft Torsion and Sizing Calculator](/en/tools/shaft-torsion)
+- [Simple Stress Calculator](/en/tools/simple-stress)
+- [Bolt Strength and Torque Calculator](/en/tools/bolt-calculator)
 - [Fillet Weld Sizing Calculator](/en/tools/fillet-weld)
-- [Bolt Size and Torque Calculator](/en/tools/bolt-calculator)
-- [Bending and Deflection Calculator](/en/tools/bending-stress)

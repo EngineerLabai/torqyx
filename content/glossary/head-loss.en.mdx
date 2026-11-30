@@ -1,33 +1,73 @@
 ---
 title: "Head Loss"
-description: "Head Loss is a core engineering term. Definition, usage notes, and a practical example."
+description: "Friction head loss (h_f) in pipes and hydraulic circuits — Darcy-Weisbach equation, minor losses with K-coefficients, and a complete worked pump-sizing example."
 date: "2026-05-09"
-tags: ["head loss", "pipe", "pump"]
+tags: ["head loss", "pressure loss", "Darcy-Weisbach", "fluids", "pipe"]
 category: "Fluids"
 draft: false
-readingTime: 3
+readingTime: 5
 ---
 
-Head loss is the energy lost to friction and local resistances during flow.
+Head loss (h_f or ΔH) is the irreversible conversion of mechanical energy into heat as a viscous fluid flows through a pipe, channel, or hydraulic control circuit due to wall friction and local flow disturbances. In fluid mechanics it is expressed as an equivalent height of liquid column in metres of fluid (m) or metres of water column (mWC), making it directly comparable to the pump head required to overcome it.
 
-## Why it matters
+## Why It Matters
 
-It is essential for pump selection, energy use, and process stability.
+Every pump must be sized to overcome the total head loss of the system — not just the static elevation difference. Underestimating head loss results in insufficient flow rate, process failure, and pump operating in an overloaded or cavitating condition. Overestimating leads to an oversized, energy-wasting pump running far from its best-efficiency point (BEP). Both are costly engineering errors.
 
-## How it is used
+## Formulas and Standards
 
-In a design check, first define the relevant load, dimension, material, or flow condition. Then interpret this term by its role in the formula and compare it with limits.
+**Major (friction) losses** along straight pipe sections — Darcy-Weisbach:
 
+```
+h_f = f · (L / D) · (v² / 2g)      [m]
+```
 
-<Formula label="Basic expression">
-Darcy loss = friction factor x length / diameter x velocity head
-</Formula>
+Where `f` is the Darcy friction factor (64/Re for laminar; Colebrook-Haaland for turbulent), `L` is pipe length [m], `D` is internal diameter [m], `v` is mean velocity [m/s], and `g` = 9.81 m/s².
 
-<Callout type="info" title="Example">
-Long pipe, small diameter, and many elbows increase head loss.
+**Minor (local) losses** from fittings, valves, and bends:
+
+```
+h_m = Σ K_L · (v² / 2g)      [m]
+```
+
+Typical K_L values: standard 90° elbow ≈ 0.75, gate valve (fully open) ≈ 0.2, swing check valve ≈ 2.0, sudden contraction ≈ 0.5.
+
+**Total system head loss:**
+
+```
+H_total = h_f + h_m      [m]
+```
+
+<Callout type="info" title="Fanning vs Darcy friction factor">
+American chemical engineering texts often tabulate the Fanning friction factor f_F = f_D / 4. Substituting f_F directly into the Darcy-Weisbach formula underestimates head loss by 75 %. Always confirm which convention is used.
 </Callout>
 
-## Related calculators and resources
+## Worked Example
+
+An industrial cooling system: D = 100 mm carbon-steel pipe (ε = 0.046 mm), L = 120 m, Q = 14.13 L/s, water at 20 °C (ρ = 1 000 kg/m³, ν = 1.0 × 10⁻⁶ m²/s). System contains 4 × 90° standard elbows (K = 0.75) and 1 × spring check valve (K = 2.0). Darcy f = 0.022 (pre-calculated from Colebrook).
+
+```
+v     = (4 × 0.01413) / (π × 0.10²) = 1.80 m/s
+v²/2g = (1.80)² / (2 × 9.81)         = 0.1651 m
+
+h_f   = 0.022 × (120 / 0.10) × 0.1651 = 4.36 m
+ΣK    = (4 × 0.75) + 2.0              = 5.0
+h_m   = 5.0 × 0.1651                  = 0.83 m
+
+H_total = 4.36 + 0.83 = 5.19 m  (≈ 50.9 kPa)
+```
+
+The pump must provide at least 5.19 m of head in addition to the static elevation difference between suction and discharge tanks.
+
+## Common Design Mistakes
+
+- **Mixing Fanning and Darcy coefficients:** Using the Fanning factor (f_F) in the Darcy formula gives a head loss that is four times too low, guaranteed pump underperformance.
+- **Neglecting minor losses in machine rooms:** In short, fitting-dense sections (pump suctions, manifolds), local losses can account for 40–60 % of the total head loss. Ignoring them pushes the pump operating point into cavitation territory.
+- **Using new-pipe roughness for aged systems:** Scale and corrosion over 5–10 years can reduce internal diameter and multiply roughness, increasing actual pressure loss well beyond the design calculation.
+
+## Related Calculators and Resources
 
 - [Pipe Pressure Loss Calculator](/en/tools/pipe-pressure-loss)
-- [Hydraulic Cylinder Force and Speed](/en/tools/hydraulic-cylinder)
+- [Fluid Dynamics Fundamentals Guide](/en/guides/fluid-dynamics-fundamentals-pipe-channel-flow)
+- [Pump Types and Selection Guide](/en/guides/pump-types-selection-guide)
+- [Unit Converter](/en/tools/unit-converter)

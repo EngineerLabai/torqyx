@@ -1,28 +1,61 @@
 ---
 title: "Ductility"
-description: "Ductility is a core engineering term. Definition, usage notes, and a practical example."
+description: "Ductility measures a metal's capacity for plastic deformation before fracture, quantified by elongation at break (A%) and reduction of area (Z%) in tensile testing per ASTM E8 and ISO 6892, and governs safe design against brittle failure."
 date: "2026-05-09"
-tags: ["ductility", "material", "forming"]
+tags: ["ductility", "elongation", "tensile test", "fracture", "brittle failure"]
 category: "Materials"
 draft: false
-readingTime: 3
+readingTime: 4
 ---
 
-Ductility is the ability to plastically deform before fracture.
+Ductility is the ability of a material to undergo significant permanent (plastic) deformation under tensile stress before fracturing. A ductile material can be drawn into wire, bent, or stamped without sudden cracking — it absorbs energy and warns of overload by visibly deforming rather than failing without notice.
 
 ## Why it matters
 
-It helps impact behavior, forming, and warning before failure.
+Ductile materials redistribute stress concentrations by local yielding, preventing catastrophic fracture under impact, earthquake, or accidental overload. By contrast, a brittle material (low ductility) shatters without warning — a critical safety hazard in structural connections, pressure vessels, and rotating machinery. This is why structural steel standards (EN 1993, AISC 360) mandate minimum elongation values and why low-temperature service (offshore, arctic) requires special impact-tested grades.
 
-## How it is used
+## Formulas and Standards
 
-In a design check, first define the relevant load, dimension, material, or flow condition. Then interpret this term by its role in the formula and compare it with limits.
+Ductility is measured in two ways during a tensile test per ASTM E8 (US) or ISO 6892-1 (international):
 
+**Elongation at fracture (A%):**
 
-<Callout type="info" title="Example">
-Low temperature can reduce ductility in some steels.
+```
+A% = (Lu - L0) / L0 × 100
+```
+
+where L0 = original gauge length, Lu = gauge length after fracture.
+
+**Reduction of area (Z%):**
+
+```
+Z% = (S0 - Su) / S0 × 100
+```
+
+where S0 = original cross-section area, Su = minimum area at the neck after fracture.
+
+Typical values:
+- Structural steel S235 / S355: A% ≥ 22–26 % (ductile)
+- Grey cast iron GG-25: A% < 1 % (brittle)
+- Aluminium alloy 6061-T6: A% ≈ 12 %
+
+## Worked Example
+
+A structural joint uses S355 steel plate. The material certificate shows A5 = 24% and Z = 60%. Minimum code requirement (EN 10025) is A5 ≥ 22%. Since 24% > 22%, the material passes. At low temperature (−40 °C), the same grade requires Charpy impact energy ≥ 27 J; this secondary check prevents brittle fracture under cold conditions even though room-temperature ductility is adequate.
+
+<Callout type="info" title="Design Safety Rule">
+For structures exposed to impact, blast, or seismic loading, specify steel with A% ≥ 15% minimum elongation. This ensures that stress concentrations at weld toes and bolt holes are relieved by local plastic flow before crack propagation.
 </Callout>
+
+## Common Design Mistakes
+
+- **Selecting a high-strength grade without checking ductility:** Very high-strength steels (Rm > 1200 MPa) often have A% < 10%, making them unsuitable for formed or welded structures.
+- **Ignoring temperature transition:** Many carbon steels transition from ductile to brittle behaviour below 0 °C. Always check the ductile-to-brittle transition temperature (DBTT) for cold-service designs.
+- **Confusing elongation gauge length:** A5 (5× diameter gauge) and A50 (50 mm gauge) give different values for the same material. Always state the gauge length when reporting ductility.
 
 ## Related calculators and resources
 
-- [Materials Library](/en/
+- [Materials Library and Strength Values](/en/materials)
+- [Simple Stress Calculator](/en/tools/simple-stress)
+- [Standards Reference Library](/en/standards)
+- [Tolerance Lab and GD&T](/en/tools/tolerance-lab)

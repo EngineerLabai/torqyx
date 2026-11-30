@@ -1,29 +1,61 @@
 ---
 title: "Yield Strength"
-description: "Yield Strength is a core engineering term. Definition, usage notes, and a practical example."
+description: "Yield strength (R_e or R_p0.2) is the critical stress threshold at which a material transitions from recoverable elastic deformation to permanent plastic deformation — the primary basis for allowable stress in static machine design per ISO 6892 and ASTM E8."
 date: "2026-05-09"
-tags: ["yield", "strength", "design"]
+tags: ["yield strength", "Rp0.2", "elastic limit", "plastic deformation", "yield stress", "design"]
 category: "Materials"
 draft: false
-readingTime: 3
+readingTime: 4
 ---
 
-Yield strength is the approximate stress where permanent deformation begins.
+Yield strength (`R_e` or `R_p0.2`) is the stress level at which a material transitions from fully reversible elastic deformation to irreversible plastic deformation. Below this threshold, a part springs back to its original shape; above it, permanent dimensional change occurs. It is the governing material property for static design of shafts, gears, flanges, and structural members.
 
 ## Why it matters
 
-Many mechanical allowable stresses are derived from this value.
+Machine elements must return to their original dimensions when load is removed. If working stresses exceed the yield strength, parts deform permanently — altering fits, clearances, and alignments that can cascade into system failure. For this reason, the allowable working stress in ductile-material static design is always based on yield strength rather than tensile strength, with a safety factor applied to cover uncertainty.
 
-## How it is used
+## Formulas and Standards
 
-In a design check, first define the relevant load, dimension, material, or flow condition. Then interpret this term by its role in the formula and compare it with limits.
+Yield strength is measured per **ISO 6892-1** (metals — tensile testing at room temperature) and **ASTM E8/E8M**:
 
+**For steels with a distinct yield point:** Upper yield point `R_eH` and lower yield point `R_eL` are reported directly from the load-extension curve.
 
-<Callout type="info" title="Example">
-For S235 steel, yield strength is a key design check input.
+**Offset yield strength `R_p0.2`:** For materials without a distinct yield point (stainless steels, aluminium alloys), the stress corresponding to 0.2 % (0.002) permanent plastic strain is used:
+
+```
+R_p0.2  →  stress at ε_plastic = 0.002
+```
+
+**Allowable design stress:**
+
+```
+σ_allowable = R_p0.2 / S_f       (S_f ≥ 1.3 to 2.0 for ductile materials)
+```
+
+<Callout type="info" title="Steel Grade Comparison">
+- Structural steel S235JR: R_e ≥ 235 MPa
+- Tempered steel C45:      R_e ≥ 360–430 MPa
+- Alloy steel 42CrMo4:    R_e ≥ 650–900 MPa (heat-treated)
 </Callout>
+
+## Worked Example
+
+A C45 tempered steel shaft (`R_p0.2 = 390 MPa`) must carry a combined equivalent stress of `σ_vm = 210 MPa` (von Mises). Check the static safety factor:
+
+```
+S_f = R_p0.2 / σ_vm = 390 / 210 = 1.86
+```
+
+A factor of 1.86 is acceptable for general rotating machinery (minimum 1.5–2.0 is typically required). If the application involves shock loads, `S_f` should be re-evaluated with a service factor applied to the load.
+
+## Common Design Mistakes
+
+- **Using tensile strength instead of yield strength:** For ductile metals, permanent deformation begins at `R_e`, not `R_m`. Basing allowable stress on UTS without a large safety factor is unsafe for precision parts.
+- **Applying a single yield value across temperatures:** Yield strength drops significantly at elevated temperatures (e.g., carbon steel loses ~30 % of its room-temperature `R_e` at 300 °C). High-temperature applications require temperature-corrected material data.
+- **Ignoring the distinction between `R_eH` and `R_p0.2`:** Using the wrong yield criterion for a material type leads to over- or under-estimated design margins.
 
 ## Related calculators and resources
 
-- [Materials Library](/en/
-- [Bending and Deflection Calculator](/en/tools/bending-stress)
+- [Simple Stress and Safety Factor Calculator](/en/tools/simple-stress)
+- [Bolt Strength and Torque Calculator](/en/tools/bolt-calculator)
+- [Materials Library and Strength Data](/en/materials)

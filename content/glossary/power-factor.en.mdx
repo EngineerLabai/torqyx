@@ -1,32 +1,78 @@
----
+﻿---
 title: "Power Factor"
-description: "Power Factor is a core engineering term. Definition, usage notes, and a practical example."
+description: "Power factor (cos Ï† = P/S) in AC electrical systems â€” active, reactive, and apparent power triangle, induction motor behaviour, capacitor bank correction, and a worked compensation example."
 date: "2026-05-09"
-tags: ["power factor", "motor", "AC"]
-category: "Electrical"
+tags: ["power factor", "motor", "AC", "reactive power", "cos phi"]
+category: "Standards"
 draft: false
-readingTime: 3
+readingTime: 4
 ---
 
-Power factor is the ratio of real power to apparent power.
+Power factor (PF or cos Ï†) is the dimensionless ratio of real (active) power P [kW] â€” the power that performs actual work â€” to apparent power S [kVA] drawn from the AC grid: PF = P / S. It measures how efficiently a facility converts the electrical energy drawn from the supply into useful mechanical, thermal, or chemical output. A power factor of 1.0 means every volt-ampere from the grid performs useful work; a power factor of 0.7 means 30 % of the drawn current generates no useful work but still heats cables and transformer windings.
 
-## Why it matters
+## Why It Matters
 
-It is used in AC motor and facility power quality calculations.
+Induction motors and welding machines draw inductive reactive power (Q [kVAr]) to establish their magnetic fields. This reactive current flows through cables, transformers, and switchgear, causing resistive heating losses (IÂ²R) and voltage drops â€” without contributing to real work. Utilities typically penalise industrial consumers whose site power factor falls below 0.90â€“0.95, adding a reactive energy tariff to electricity bills. Beyond billing, low power factor forces larger cable cross-sections and transformer ratings, increasing capital cost.
 
-## How it is used
+## Formulas and Standards
 
-In a design check, first define the relevant load, dimension, material, or flow condition. Then interpret this term by its role in the formula and compare it with limits.
+**Power triangle relationship:**
 
+```
+SÂ² = PÂ² + QÂ²
 
-<Formula label="Basic expression">
-Power factor = real power / apparent power
-</Formula>
+cos Ï† = P / S      (power factor)
+sin Ï† = Q / S      (reactive factor)
+tan Ï† = Q / P
+```
 
-<Callout type="info" title="Example">
-Low power factor can require higher current for the same real power.
+**Required capacitor bank reactive power to correct from cos Ï†â‚ to cos Ï†â‚‚:**
+
+```
+Q_C = P Â· (tan Ï†â‚ âˆ’ tan Ï†â‚‚)      [kVAr]
+```
+
+**Apparent power and line current in three-phase systems:**
+
+```
+S = âˆš3 Â· U_L Â· I_L      [VA]
+I_L = P / (âˆš3 Â· U_L Â· cos Ï†)      [A]
+```
+
+<Callout type="info" title="Part-load motor trap">
+An induction motor running at 25 % of rated load draws nearly the same magnetising (reactive) current as at full load, but far less active power. This collapses the power factor from a typical full-load value of 0.85 to below 0.50, dragging down the entire facility's PF. Right-sizing motors is as important as adding capacitor banks.
 </Callout>
 
-## Related calculators and resources
+## Worked Example
 
+A factory draws P = 500 kW at cos Ï†â‚ = 0.72. The utility requires a minimum power factor of cos Ï†â‚‚ = 0.95 or a reactive energy penalty applies.
+
+```
+tan Ï†â‚ = tan(arccos 0.72) = 0.9638
+tan Ï†â‚‚ = tan(arccos 0.95) = 0.3287
+
+Q_C = 500 Ã— (0.9638 âˆ’ 0.3287) = 500 Ã— 0.6351 = 317.6 kVAr
+```
+
+A 320 kVAr capacitor bank (next standard size) will correct the power factor to â‰¥ 0.95.
+
+The line current reduction at U_L = 400 V (three-phase):
+
+```
+I_before = 500 000 / (âˆš3 Ã— 400 Ã— 0.72) = 1 003 A
+I_after  = 500 000 / (âˆš3 Ã— 400 Ã— 0.95) =  761 A
+```
+
+A 24 % reduction in line current reduces cable heating losses by approximately 42 % (IÂ² relationship).
+
+## Common Design Mistakes
+
+- **Oversizing motors:** A motor selected 2Ã— larger than needed runs permanently at low load with PF < 0.50, penalising the entire facility's power quality.
+- **Neglecting harmonic distortion:** Variable-frequency drives and switched-mode power supplies inject harmonic currents that reduce the displacement power factor. Standard capacitor banks can resonate with harmonics â€” detuned (filtered) banks are required in VFD-heavy installations.
+- **Fixed capacitor banks in variable-load plants:** A fixed bank sized for full production overcorrects at night, causing leading power factor and potential voltage rise. Automatic power-factor correction (APFC) panels switch capacitor steps in response to real-time load.
+
+## Related Calculators and Resources
+
+- [Power â€“ Torque â€“ Speed Calculator](/en/tools/torque-power)
 - [Unit Converter](/en/tools/unit-converter)
+- [Electrical Engineering Calculators](/en/tools/basic-engineering)

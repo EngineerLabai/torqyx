@@ -1,33 +1,62 @@
 ---
 title: "Factor of Safety"
-description: "Factor of Safety is a core engineering term. Definition, usage notes, and a practical example."
+description: "The factor of safety (S_f) is the ratio of a component's failure capacity to its maximum working load — covering material scatter, manufacturing tolerances, load uncertainty, and dynamic effects in mechanical and structural design per ASME and Eurocode standards."
 date: "2026-05-09"
-tags: ["factor of safety", "design", "risk"]
+tags: ["factor of safety", "safety factor", "design margin", "yield", "strength", "risk"]
 category: "Design"
 draft: false
-readingTime: 3
+readingTime: 4
 ---
 
-Factor of safety is the ratio of capacity to expected load.
+The factor of safety (`S_f`, also written as `n` or `FoS`) is the dimensionless ratio of a component's limiting capacity — typically its yield or tensile strength — to the maximum stress or load it is expected to experience in service. It is the primary numerical expression of engineering design margin and reliability.
 
 ## Why it matters
 
-It covers uncertainty, tolerance, material scatter, and service conditions.
+No real engineering system is perfectly determined. Material strength varies batch to batch, manufacturing dimensions carry tolerances, applied loads are estimated rather than measured, and dynamic effects add transient peaks. The factor of safety quantifies the buffer that absorbs all of these uncertainties. A factor below 1.0 means certain failure; a factor that is unrealistically high means wasted material, weight, and cost. Selecting the right value demands understanding the failure mode, load character, and consequence of failure.
 
-## How it is used
+## Formulas and Standards
 
-In a design check, first define the relevant load, dimension, material, or flow condition. Then interpret this term by its role in the formula and compare it with limits.
+**For ductile materials (yield-based, static loading):**
 
+```
+S_f = R_p0.2 / σ_max   ≥ 1.3 to 2.0
+```
 
-<Formula label="Basic expression">
-FoS = Capacity / Demand
-</Formula>
+**For brittle materials (fracture-based, static loading):** Brittle materials do not yield, so tensile strength governs and higher factors are required:
 
-<Callout type="info" title="Example">
-If capacity is 3000 N and load is 1000 N, the factor of safety is 3.
+```
+S_f = R_m / σ_max   ≥ 3.0 to 5.0
+```
+
+**Aerospace vs. pressure vessel practice:**
+- Aerospace structures: `S_f = 1.2–1.5` (weight-critical; extensively tested and inspected)
+- General machinery: `S_f = 1.5–2.5`
+- Pressure vessels (ASME VIII): `S_f ≥ 3.5` on UTS for carbon steel
+- Lifting equipment and elevators: `S_f = 4–8`
+
+## Worked Example
+
+A C45 tempered steel shaft has a yield strength `R_e = 360 MPa`. Finite element analysis gives a von Mises equivalent stress of `σ_vm = 180 MPa` at the most loaded section.
+
+```
+S_f = R_e / σ_vm = 360 / 180 = 2.0
+```
+
+The design carries twice the load it needs to reach yield — satisfactory for general rotating machinery. If the loading included shock factors (service factor `K_A = 1.5`), the effective stress would be `180 × 1.5 = 270 MPa`, giving `S_f = 1.33` — marginal and requiring re-evaluation.
+
+<Callout type="info" title="Consequence Matters">
+The required factor of safety is not universal. A non-critical bracket on static machinery can use S_f = 1.5; a crane hook lifting personnel requires S_f ≥ 5. Always match the factor to the failure consequence, not to a default value.
 </Callout>
+
+## Common Design Mistakes
+
+- **Using a single default FoS for all situations:** Applying `S_f = 2.0` to a brittle cast-iron housing or a fatigue-loaded shaft without checking specific requirements of the failure mode and applicable standard leads to either unsafe or over-engineered designs.
+- **Forgetting dynamic amplification:** Static safety factors do not automatically cover impact or vibration. Dynamic loads require their own amplification factors before the static `S_f` is applied.
+- **Stacking safety factors:** Applying a material safety factor, a load factor, and a consequence factor simultaneously without coordination can produce absurdly conservative results that price a design out of viability.
 
 ## Related calculators and resources
 
-- [Bending and Deflection Calculator](/en/tools/bending-stress)
-- [Bolt Size and Torque Calculator](/en/tools/bolt-calculator)
+- [Simple Stress and Safety Factor Calculator](/en/tools/simple-stress)
+- [Bolt Strength and Torque Calculator](/en/tools/bolt-calculator)
+- [Shaft Torsion and Sizing Calculator](/en/tools/shaft-torsion)
+- [Bending Stress and Deflection Calculator](/en/tools/bending-stress)

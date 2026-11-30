@@ -1,29 +1,72 @@
 ---
-title: "Interference"
-description: "Interference is a core engineering term. Definition, usage notes, and a practical example."
+title: "Interference (press fit)"
+description: "ISO 286 interference fits: Lamé contact pressure formula, DIN 7190 torque capacity, and worked press-fit stress analysis for hub-on-shaft assemblies."
 date: "2026-05-09"
-tags: ["interference", "press fit", "tolerance"]
-category: "Design"
+tags: ["interference", "press fit", "ISO 286", "Lamé", "torque transmission"]
+category: "Tolerance"
 draft: false
-readingTime: 3
+readingTime: 5
 ---
 
-Interference is dimensional overlap before assembly.
+Interference is the negative difference between hole and shaft sizes when, before assembly, the shaft outer diameter exceeds the hub bore diameter (`Δ = d_shaft − D_hole > 0`). This elastic dimensional overlap creates very high radial contact pressure at the cylindrical interface, allowing large torques and axial forces to be transmitted by friction alone — without keys, splines, or fasteners.
 
 ## Why it matters
 
-It is used for torque and force transfer in press fits.
+Interference fits are the primary fastening method for press-fitted components: gear hubs on shafts, bearing inner rings, flywheel bosses, and shrink-fitted coupling sleeves. The joint is self-locking, adds no stress concentrations from keyways, and distributes load uniformly around the circumference.
 
-## How it is used
+## Formulas and Standards
 
-In a design check, first define the relevant load, dimension, material, or flow condition. Then interpret this term by its role in the formula and compare it with limits.
+DIN 7190 and ISO 286-1 govern the design of interference fit assemblies. The Lamé thick-cylinder contact pressure formula relates effective interference to interface pressure:
 
+```text
+p = (Δ_eff / d) × (E / 2) × [1 − (d / D_o)²]   [MPa]
+```
 
-<Callout type="info" title="Example">
-If the shaft is larger than the hole, pressing or thermal assembly is needed.
+Where:
+- `Δ_eff` = nominal interference minus surface roughness reduction: `Δ_eff = Δ − 1.2 × (Rz_shaft + Rz_bore)` [mm]
+- `d` = nominal contact diameter [mm]
+- `D_o` = outer diameter of hub [mm]
+- `E` = elastic modulus [MPa] (steel: 210 000 MPa)
+
+The resulting transmittable static torque:
+```text
+T = ½ × π × d² × L × p × µ   [Nm]
+```
+
+Where `L` = contact length [m] and `µ` = coefficient of friction (dry steel: 0.15–0.18; oil-press assembled: 0.10–0.12).
+
+<Callout type="info" title="Thermal Assembly Tip">
+For large interferences (H7/u6 and tighter), heat the hub to 150–200 °C or cool the shaft in liquid nitrogen to reduce assembly force by over 90% and prevent surface galling.
 </Callout>
+
+## Worked Example
+
+Solid steel shaft, `d = 50 mm`; gear hub outer diameter `D_o = 100 mm`; contact length `L = 60 mm`. ISO 286 fit: H7/s6. After surface roughness reduction, effective interference `Δ_eff = 0.030 mm`. Dry assembly, `µ = 0.15`.
+
+```text
+1. Diameter ratio: d/D_o = 50/100 = 0.50 → (d/D_o)² = 0.25
+
+2. Contact pressure (Lamé):
+   p = (0.030/50) × (210 000/2) × (1 − 0.25)
+   p = 0.0006 × 105 000 × 0.75 = 47.25 MPa
+
+3. Transmittable torque:
+   T = 0.5 × π × (0.050)² × 0.060 × 47 250 000 × 0.15
+   T ≈ 1670 Nm
+
+4. Hub inner hoop stress:
+   σ_t = p × (D_o² + d²)/(D_o² − d²) = 47.25 × 1.667 ≈ 78.8 MPa
+   Safety factor vs yield (S275 steel, R_e = 275 MPa): S = 275/78.8 ≈ 3.5 ✓
+```
+
+## Common Design Mistakes
+
+- **Ignoring surface roughness reduction:** On rough-turned surfaces, peak crushing during press-in can reduce effective interference by 20–35%, significantly cutting torque capacity.
+- **Not checking hub hoop stress:** Excessive interference can burst a cast-iron hub, which has low tensile strength. Always verify tangential stress against material limits.
+- **Dry pressing high-interference fits:** Without thermal assembly or lubrication, cold pressing at high interference causes adhesive galling that welds contact surfaces and makes disassembly destructive.
 
 ## Related calculators and resources
 
-- [Quick Reference Center](/reference)
-- [Fixture Tools](/fixture-tools)
+- [Press Fit and Tolerance Selection Guide](/en/guides/press-fit-baglantilari-tolerans-secimi)
+- [Tolerance Stack-up and GD&T Lab](/en/tools/tolerance-lab)
+- [Shaft Torsion Calculator](/en/tools/shaft-torsion)

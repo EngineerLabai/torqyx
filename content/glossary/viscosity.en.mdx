@@ -1,29 +1,71 @@
 ---
 title: "Viscosity"
-description: "Viscosity is a core engineering term. Definition, usage notes, and a practical example."
+description: "Dynamic (μ) and kinematic (ν) viscosity explained — units (cSt, cP, Pa·s), temperature dependence, and their direct impact on pump power and pipe pressure loss."
 date: "2026-05-09"
-tags: ["viscosity", "fluid", "pump"]
+tags: ["viscosity", "fluid", "dynamic viscosity", "kinematic viscosity", "cSt", "lubrication"]
 category: "Fluids"
 draft: false
-readingTime: 3
+readingTime: 4
 ---
 
-Viscosity is the internal resistance of a fluid to flow.
+Viscosity is a fluid's internal resistance to flow and shear stress — commonly described as the "thickness" or "stickiness" of a fluid. It governs how much energy is needed to move a fluid through pipes, bearings, and hydraulic circuits, making it one of the most critical thermophysical properties in mechanical and process engineering.
 
-## Why it matters
+## Why It Matters
 
-It affects pump power, pressure loss, lubrication film, and temperature behavior.
+Selecting a lubricating oil with the wrong viscosity for a bearing or gear system leads to metal-to-metal contact and accelerated wear. In pipeline and pump systems, viscosity directly determines friction pressure loss and the required motor power. At low temperatures, oil viscosity can increase fourfold, stalling hydraulic systems on cold starts and triggering filter bypass valves. At high temperatures, excessive viscosity drop breaks down the lubrication film in bearings.
 
-## How it is used
+## Formulas and Standards
 
-In a design check, first define the relevant load, dimension, material, or flow condition. Then interpret this term by its role in the formula and compare it with limits.
+Two viscosity definitions appear in every engineering standard:
 
+**Dynamic (Absolute) Viscosity (μ):** The ratio of shear stress to velocity gradient — Newtonian fluid law:
 
-<Callout type="info" title="Example">
-Cold oil has higher viscosity and can increase starting torque.
+```
+τ = μ · (dv/dy)      [Pa·s  or  cP]   (1 cP = 0.001 Pa·s)
+```
+
+**Kinematic Viscosity (ν):** Dynamic viscosity normalised by density:
+
+```
+ν = μ / ρ      [m²/s]      (1 cSt = 1 mm²/s)
+```
+
+ISO grades lubricants by kinematic viscosity at 40 °C (ISO VG system). For example, ISO VG 46 hydraulic oil has ν = 46 cSt at 40 °C and drops to approximately 6.8 cSt at 100 °C. The Viscosity Index (VI) quantifies this temperature sensitivity; high-VI oils change less with temperature.
+
+<Callout type="info" title="Reference Values at 20 °C">
+- Water: μ ≈ 1.0 cP, ν ≈ 1.0 cSt  
+- SAE 30 engine oil: μ ≈ 100–300 cP  
+- Glycerol: μ ≈ 1 400 cP  
+- Honey: μ ≈ 10 000 cP
 </Callout>
 
-## Related calculators and resources
+## Worked Example
+
+A centrifugal pump circulates ISO VG 46 hydraulic oil (ν = 46 cSt at 40 °C, ρ = 875 kg/m³) through a 25 mm internal-diameter steel pipe at a flow rate of Q = 0.5 L/s.
+
+```
+v = Q / A = 0.0005 / (π × 0.025² / 4) = 0.0005 / 0.000491 ≈ 1.02 m/s
+
+Re = (v · D) / ν = (1.02 × 0.025) / (46 × 10⁻⁶) ≈ 554
+```
+
+Re = 554 < 2 300 → laminar regime. The friction factor is f = 64/554 = 0.1156 and pressure loss per 10 m of pipe is:
+
+```
+ΔP = f · (L/D) · (ρ·v²/2) = 0.1156 × (10/0.025) × (875 × 1.02²/2) ≈ 21 200 Pa ≈ 0.21 bar
+```
+
+This confirms that high-viscosity fluids in narrow pipes produce substantial laminar friction losses even at modest velocities.
+
+## Common Design Mistakes
+
+- **Ignoring temperature effects:** Viscosity changes logarithmically with temperature. Calculating Re or pressure drop at the wrong temperature can undersize a pump or select the wrong motor.
+- **Confusing dynamic and kinematic viscosity:** Using cP values directly in formulas that expect m²/s (or vice versa) causes large calculation errors; always convert explicitly.
+- **Using room-temperature data for hot processes:** At 80 °C water viscosity is only 0.355 × 10⁻³ Pa·s, roughly one-third of its 20 °C value — Re nearly triples, shifting the flow regime from transition to fully turbulent.
+
+## Related Calculators and Resources
 
 - [Pipe Pressure Loss Calculator](/en/tools/pipe-pressure-loss)
+- [Pump Types and Selection Guide](/en/guides/pump-types-selection-guide)
+- [Unit Converter](/en/tools/unit-converter)
 - [Hydraulic Cylinder Force and Speed](/en/tools/hydraulic-cylinder)

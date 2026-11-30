@@ -1,29 +1,79 @@
 ---
 title: "CNC"
-description: "CNC is a core engineering term. Definition, usage notes, and a practical example."
+description: "CNC (Computer Numerical Control) automates machine tool motion via G-code and M-code programs, enabling micron-level dimensional repeatability (IT6–IT7) in 3- and 5-axis milling and multi-turret turning — with key formulas for cutting speed, feed rate, and material removal rate."
 date: "2026-05-09"
-tags: ["CNC", "machining", "automation"]
+tags: ["CNC", "machining", "G-code", "cutting speed", "milling"]
 category: "Manufacturing"
 draft: false
-readingTime: 3
+readingTime: 5
 ---
 
-CNC means computer numerical control of a machine tool.
+CNC (Computer Numerical Control) is the technology by which machine tool axes — spindle, table, and turret — are driven by a microprocessor executing a sequence of standardised G-code and M-code instructions generated from a CAM (computer-aided manufacturing) model. CNC machining centres (3-, 4-, and 5-axis mills) and multi-turret CNC lathes form the backbone of modern precision manufacturing, delivering micron-level repeatability that manual operation cannot match.
 
 ## Why it matters
 
-It enables repeatable dimensions, complex tool paths, and production runs.
+CNC eliminates operator-dependent dimensional variation: the same G-code program machines the first and the ten-thousandth part to the same tolerances (IT6–IT7). Complex free-form 3D surfaces — turbine blade airfoils, impeller passages, medical implant contours — that are impossible to produce manually can be programmed and cut automatically. CNC also enables lights-out manufacturing (unattended overnight runs) with automatic tool changers, probing, and in-process gauging, dramatically reducing labour cost per part.
 
-## How it is used
+## Formulas and Standards
 
-In a design check, first define the relevant load, dimension, material, or flow condition. Then interpret this term by its role in the formula and compare it with limits.
+**Spindle speed from cutting speed:**
 
+```
+n = (1000 × vc) / (π × Dc)   [rpm]
+```
 
-<Callout type="info" title="Example">
-In CNC milling, tool paths can be generated with CAM software.
+where vc = recommended cutting speed [m/min], Dc = cutter diameter [mm].
+
+**Table feed rate:**
+
+```
+vf = n × z × fz   [mm/min]
+```
+
+where z = number of cutting teeth, fz = feed per tooth [mm/tooth].
+
+**Material Removal Rate (MRR):**
+
+```
+MRR = (ap × ae × vf) / 1000   [cm³/min]
+```
+
+where ap = axial depth of cut [mm], ae = radial width of cut [mm].
+
+These three equations are the foundation of every CNC process sheet (machining parameter card). They connect cutting tool catalogue data to machine capability and cycle time.
+
+## Worked Example
+
+4-flute solid carbide end mill, Dc = 10 mm, milling 42CrMo4 steel (300 HBW):
+- Recommended cutting speed: vc = 120 m/min
+- Feed per tooth: fz = 0.05 mm/tooth
+
+```
+n = (1000 × 120) / (π × 10) ≈ 3,820 rpm
+vf = 3,820 × 4 × 0.05 ≈ 764 mm/min
+```
+
+With ap = 10 mm and ae = 2 mm (20% radial engagement):
+
+```
+MRR = (10 × 2 × 764) / 1000 ≈ 15.3 cm³/min
+```
+
+This confirms the cut is within the 7.5 kW spindle envelope and sets the baseline for cycle time estimation. Increasing vc by 20% to 144 m/min raises n to ~4,580 rpm and MRR to ~18.3 cm³/min — but per Taylor's equation, tool life may drop by over 50%, so the trade-off must be evaluated against insert cost.
+
+<Callout type="info" title="Manufacturing Example">
+A 10 mm 4-flute carbide mill cutting steel at vc = 120 m/min runs at n ≈ 3,820 rpm with vf ≈ 764 mm/min. These calculated parameters are the starting point for every CNC process card — always verify against machine power and tool manufacturer limits before production.
 </Callout>
+
+## Common Design Mistakes
+
+- **Specifying features smaller than standard tool diameters:** Internal corner radii smaller than the smallest available end mill force wire-EDM or lengthy pencil-milling passes, increasing cost significantly. Design internal corners ≥ Dc/2 of the largest tool that can enter the pocket.
+- **Neglecting fixturing in CAD:** A part with no flat or prismatic clamping reference wastes setup time and causes datum shift. Design at least one flat, bore, or shoulder to serve as a CNC datum.
+- **Using tight tolerances across long spans:** CNC positional accuracy degrades over long table travels due to ball-screw backlash and thermal growth. Tight tolerances on features far apart must be verified on a CMM after machining, not assumed from the program.
 
 ## Related calculators and resources
 
-- [Materials Library](/en/
-- [Quick Reference Center](/reference)
+- [Tolerance Lab and GD&T](/en/tools/tolerance-lab)
+- [Unit Converter](/en/tools/unit-converter)
+- [Materials Library and Machinability](/en/materials)
+- [Standards Reference Library](/en/standards)

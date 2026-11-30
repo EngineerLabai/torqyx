@@ -1,28 +1,56 @@
 ---
 title: "Grinding"
-description: "Grinding is a core engineering term. Definition, usage notes, and a practical example."
+description: "Grinding is an abrasive precision machining process that achieves IT4–IT6 tolerances and surface roughness Ra ≤ 0.4 µm on hardened steels (> 50 HRC) — covering cylindrical, surface, and centerless grinding operations and grinding burn prevention."
 date: "2026-05-09"
-tags: ["grinding", "surface", "precision"]
+tags: ["grinding", "precision machining", "surface roughness", "Ra", "bearing seat"]
 category: "Manufacturing"
 draft: false
-readingTime: 3
+readingTime: 4
 ---
 
-Grinding removes material with abrasive grains for precision finishing.
+Grinding is a precision material-removal process that uses a rotating abrasive wheel — composed of mineral grains such as aluminium oxide (Al₂O₃), silicon carbide (SiC), cubic boron nitride (CBN), or diamond — to take micron-level cuts from hardened metal surfaces. It is the final machining operation on most high-precision rotating components: shafts, bearing races, gauge blocks, and hydraulic cylinder rods.
 
 ## Why it matters
 
-It is used for hard parts, tight tolerances, and good surface finish.
+Heat-treated steels at hardness levels above 50 HRC cannot be turned or milled economically — excessive tool wear and deflection make it impossible to hold tight tolerances. Grinding solves this by using abrasive grains harder than the workpiece. The process delivers IT4–IT6 tolerance classes and mirror-quality surface finishes (Ra ≤ 0.2–0.4 µm) that are unachievable with cutting tools on hardened material. The surface finish and roundness of a bearing seat directly determine rolling-element life — a rough or out-of-round seat causes fretting wear and premature bearing failure.
 
-## How it is used
+## Formulas and Standards
 
-In a design check, first define the relevant load, dimension, material, or flow condition. Then interpret this term by its role in the formula and compare it with limits.
+**Surface roughness achieved by grinding:**
 
+```
+Ra = f² / (8 × r)   (theoretical, single-point analogy)
+```
 
-<Callout type="info" title="Example">
-Bearing seat surfaces can be precision ground.
+In practice, the wheel specification (grit size, bond, structure), wheel speed, workpiece speed, and dressing frequency determine the achieved Ra. Standard targets:
+- Rough grinding: Ra 1.6–3.2 µm
+- Finish grinding: Ra 0.4–0.8 µm
+- Precision grinding (bearing seats): Ra ≤ 0.2–0.4 µm
+
+**Grinding operations:**
+- **Cylindrical grinding (OD/ID):** Produces coaxial, round shafts and bores — mandatory for bearing journals and hydraulic piston rods.
+- **Surface grinding:** Produces flat reference planes — used for machine bases, parallels, and gauging surfaces.
+- **Centerless grinding:** Workpiece rests on a blade between grinding and regulating wheels; no centre holes needed. High throughput for pins, bushings, and needle-roller shafts.
+
+**Grinding burn threshold:** When wheel-workpiece contact temperature exceeds ~700–900 °C due to excessive material removal or insufficient coolant, the surface layer re-hardens (white layer) or tempers (over-tempered zone), creating residual tensile stresses that nucleate fatigue cracks.
+
+## Worked Example
+
+A 60 mm diameter shaft requires a bearing seat at 60 h5 (tolerance: −0.013 mm), Ra ≤ 0.4 µm, after case hardening to 60 HRC. Turning is impractical at this hardness; instead, cylindrical grinding with a CBN wheel is specified. Rough grind to 60.05 mm, then finish grind to 60 −0.009 mm. Coolant flow 20 L/min prevents thermal damage. Final inspection: measure diameter with air gauge, check Ra with contact profilometer.
+
+<Callout type="info" title="Manufacturing Advice">
+On bearing journal surfaces, Ra ≤ 0.4 µm is mandatory. A rougher surface means microscopic peaks are plastically crushed during press-fit assembly, reducing effective interference and causing the ring to spin on the shaft under load.
 </Callout>
+
+## Common Design Mistakes
+
+- **Specifying tight tolerances without grinding stock:** At least 0.1–0.3 mm of grinding allowance per surface must remain after heat treatment. Too little stock means the wheel cannot clean up distortion from quenching.
+- **Ignoring grinding burn:** Specifying hard wheels or dry grinding of hardened steel causes invisible surface damage. Always specify coolant type, flow rate, and Barkhausen noise or nital etch inspection for critical components.
+- **Wrong wheel selection for the material:** CBN wheels are essential for hard steels; using conventional Al₂O₃ causes rapid wheel loading and high temperatures on hardened workpieces.
 
 ## Related calculators and resources
 
-- [Quick Reference Center](/reference)
+- [Tolerance Lab and GD&T](/en/tools/tolerance-lab)
+- [Bearing Life Calculator](/en/tools/bearing-life)
+- [Surface Treatment and Finishing Guide](/en/guides/surface-treatment-methods)
+- [Materials Library](/en/materials)

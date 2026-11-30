@@ -1,28 +1,74 @@
 ---
 title: "Laminar Flow"
-description: "Laminar Flow is a core engineering term. Definition, usage notes, and a practical example."
+description: "Laminar flow regime (Re < 2 300) — parabolic velocity profile, Hagen-Poiseuille equation, friction factor f = 64/Re, and a worked hydraulic oil circuit example."
 date: "2026-05-09"
-tags: ["laminar flow", "Reynolds", "pipe"]
+tags: ["laminar flow", "Reynolds", "pipe", "viscosity", "Poiseuille"]
 category: "Fluids"
 draft: false
-readingTime: 3
+readingTime: 5
 ---
 
-Laminar flow is a regime where fluid moves in orderly layers.
+Laminar flow is a stable, ordered flow regime in which fluid particles move in smooth, parallel layers (laminae) without lateral mixing. It arises when viscous forces dominate inertial forces — in circular pipe systems this occurs when the Reynolds number is Re < 2 300. High-viscosity fluids like hydraulic oils and low-velocity flows in narrow passages are the most common engineering contexts where laminar conditions prevail.
 
-## Why it matters
+## Why It Matters
 
-It changes pressure loss estimates under low speed or high viscosity conditions.
+Under laminar conditions the pressure drop formula changes completely compared to turbulent flow, and pipe wall roughness becomes entirely irrelevant. Failing to identify the laminar regime leads to wildly incorrect pressure-loss estimates: turbulent friction correlations can underestimate laminar losses by 2–10× at the same velocity. Hydraulic circuits, lubrication systems, and viscous-fluid metering applications must always be checked for laminar conditions.
 
-## How it is used
+## Formulas and Standards
 
-In a design check, first define the relevant load, dimension, material, or flow condition. Then interpret this term by its role in the formula and compare it with limits.
+The laminar velocity profile across a circular pipe cross-section is a perfect parabola — the no-slip condition at the wall forces velocity to zero, while the centreline velocity reaches exactly twice the cross-sectional mean:
 
+```
+v(r) = v_max · [1 − (r/R)²]      where v_max = 2 · v_mean
+```
 
-<Callout type="info" title="Example">
-Laminar behavior can occur in narrow oil channels.
+The Darcy friction factor for laminar flow is independent of wall roughness:
+
+```
+f = 64 / Re
+```
+
+The **Hagen-Poiseuille** equation gives pressure drop directly in terms of flow rate and fluid properties:
+
+```
+ΔP = (128 · μ · L · Q) / (π · D⁴)      [Pa]
+```
+
+Note the fourth-power dependence on diameter: halving the pipe diameter increases pressure drop by a factor of 2⁴ = 16.
+
+<Callout type="info" title="Key laminar thresholds">
+Re &lt; 2 300 → laminar (use f = 64/Re and Hagen-Poiseuille)  
+2 300 ≤ Re ≤ 4 000 → transitional (avoid; unpredictable friction)  
+Re &gt; 4 000 → turbulent (use Colebrook-Haaland for f)
 </Callout>
 
-## Related calculators and resources
+## Worked Example
+
+A CNC machine's hydraulic lubrication circuit uses a D = 20 mm internal-diameter steel pipe, L = 15 m long. ISO VG 46 oil at 40 °C is pumped at Q = 18.85 L/min. Oil properties at 40 °C: ρ = 875 kg/m³, ν = 46 cSt = 46 × 10⁻⁶ m²/s, μ = ρ·ν = 0.040 25 Pa·s.
+
+```
+A     = π × 0.020² / 4 = 3.142 × 10⁻⁴ m²
+Q     = 18.85 / 60 000 = 3.142 × 10⁻⁴ m³/s
+v     = Q / A = 3.142 × 10⁻⁴ / 3.142 × 10⁻⁴ = 1.0 m/s
+
+Re    = (v · D) / ν = (1.0 × 0.020) / (46 × 10⁻⁶) ≈ 435   → laminar
+
+f     = 64 / 435 ≈ 0.147
+
+ΔP    = (32 × 0.04025 × 15 × 1.0) / (0.020²)
+      = 19.32 / 0.0004 = 48 300 Pa ≈ 0.48 bar
+```
+
+This 0.48 bar friction loss must be added to the hydraulic cylinder working pressure when selecting the pump.
+
+## Common Design Mistakes
+
+- **Forgetting the D⁴ effect:** A 20 % reduction in pipe bore (e.g., from 20 mm to 16 mm) multiplies laminar pressure loss by (20/16)⁴ ≈ 2.44 — a 144 % increase.
+- **Polishing the pipe to reduce friction:** In laminar flow, friction comes entirely from fluid layer shear, not from wall roughness. Smoother walls provide zero benefit.
+- **Cold-start viscosity surge:** At 10 °C, ISO VG 46 oil can reach ν ≈ 200 cSt — more than four times its 40 °C value — multiplying laminar pressure drop by the same factor and potentially opening filter bypass valves.
+
+## Related Calculators and Resources
 
 - [Pipe Pressure Loss Calculator](/en/tools/pipe-pressure-loss)
+- [Fluid Dynamics Fundamentals Guide](/en/guides/fluid-dynamics-fundamentals-pipe-channel-flow)
+- [Unit Converter](/en/tools/unit-converter)

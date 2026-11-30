@@ -1,29 +1,63 @@
 ---
 title: "Surface Finishing"
-description: "Surface Finishing is a core engineering term. Definition, usage notes, and a practical example."
+description: "Surface roughness parameters Ra and Rz per ISO 4287, achievable roughness by machining process, and fatigue and sealing implications of surface texture."
 date: "2026-05-09"
-tags: ["surface finishing", "coating", "corrosion"]
+tags: ["surface roughness", "Ra", "Rz", "machining", "ISO 4287", "coating"]
 category: "Manufacturing"
 draft: false
-readingTime: 3
+readingTime: 4
 ---
 
-Surface finishing is the family of final processes that change surface properties.
+Surface finishing describes the texture left on a machined surface — the microscopic peaks and valleys produced by cutting tool marks, abrasive scratches, or grinding tracks. ISO 4287 standardizes surface roughness measurement, with the arithmetic mean roughness `Ra` (µm) as the most commonly specified parameter.
 
 ## Why it matters
 
-It affects corrosion, friction, appearance, and cleanability.
+Surface texture governs fatigue strength, hydrodynamic friction, seal wear, corrosion initiation, and coating adhesion simultaneously. A rough turning finish (`Ra = 3.2 µm`) on a rotating shaft can reduce fatigue life by up to 30% compared to a ground finish (`Ra = 0.4 µm`) due to stress concentration at the surface peaks. For rotary shaft seals, an overly smooth surface (`Ra < 0.2 µm`) prevents adequate oil film formation, while an overly rough one (`Ra > 1.0 µm`) causes premature lip wear.
 
-## How it is used
+## Formulas and Standards
 
-In a design check, first define the relevant load, dimension, material, or flow condition. Then interpret this term by its role in the formula and compare it with limits.
+ISO 4287 defines the primary roughness parameters:
 
+**Arithmetic mean roughness (Ra):**
+```text
+Ra = (1/L) × ∫|y(x)| dx   [µm]
+```
 
-<Callout type="info" title="Example">
-Anodizing, galvanizing, paint, and passivation are common examples.
+**Ten-point mean height (Rz):** Average height from the five highest peaks to the five deepest valleys within the evaluation length. Rz ≈ 4 to 7 × Ra for most machined surfaces.
+
+Achievable roughness by machining process:
+
+| Process | Typical Ra (µm) |
+|---|---|
+| Rough turning / milling | 3.2 – 6.3 |
+| Finish turning / milling | 0.8 – 1.6 |
+| Cylindrical grinding | 0.2 – 0.4 |
+| Honing | 0.05 – 0.2 |
+| Superfinishing / lapping | ≤ 0.05 |
+
+<Callout type="info" title="Rotary Seal Surface Rule">
+Rotating shaft sealing surfaces (radial oil seals) require Ra = 0.2–0.5 µm and Rz = 1.0–3.0 µm, with no machining lead (spiral tool mark) that could pump oil past the seal lip.
 </Callout>
+
+## Worked Example
+
+A hydraulic cylinder rod requires a chromium plating with hard chrome for corrosion and wear resistance. The substrate machining specification: `Ra ≤ 0.4 µm` before plating, `Ra ≤ 0.1 µm` after final superfinishing. The U-cup piston seal will ride on this surface at 25 MPa system pressure.
+
+```text
+Before plating (cylindrical ground): Ra = 0.35 µm → Acceptable
+After chrome plate + superfinish:    Ra = 0.08 µm → Acceptable for seal contact
+```
+
+If the substrate Ra before plating is 1.6 µm, the chrome plate replicates the roughness peaks; final Ra after plating would be ~0.6 µm — exceeding seal requirements and causing leakage.
+
+## Common Design Mistakes
+
+- **Specifying the same roughness for all surfaces:** Each functional surface has a different requirement. A bearing bore needs Ra ≤ 0.8 µm; a non-contact internal surface can be Ra = 6.3 µm. Universal tight tolerances inflate cost.
+- **Ignoring the machining direction (lay):** A ground surface with parallel lay in the axial direction of a shaft can hydraulically pump oil past a seal if the spiral angle exceeds zero. Surface lay must be perpendicular to the axis.
+- **Ordering chrome plate on overly rough substrates:** Chrome plating thickness (10–50 µm typical) cannot bridge roughness peaks; substrate finishing governs final surface quality.
 
 ## Related calculators and resources
 
-- [Materials Library](/en/
-- [Quick Reference Center](/reference)
+- [Surface Treatment and Finishing Guide](/en/guides/yuzey-isleme-yontemleri-rehberi)
+- [Tolerance Stack-up and GD&T Lab](/en/tools/tolerance-lab)
+- [Bearing Life Calculator](/en/tools/bearing-life)

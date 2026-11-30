@@ -1,29 +1,60 @@
 ---
 title: "Tolerance"
-description: "Tolerance is a core engineering term. Definition, usage notes, and a practical example."
+description: "ISO 286 dimensional tolerance system: IT grades, fundamental deviations, fit designations, and cost implications for machined parts."
 date: "2026-05-09"
-tags: ["tolerance", "dimension", "manufacturing"]
-category: "Design"
+tags: ["tolerance", "ISO 286", "deviation", "manufacturing", "quality"]
+category: "Tolerance"
 draft: false
-readingTime: 3
+readingTime: 4
 ---
 
-Tolerance is the acceptable variation range of a dimension.
+Tolerance (`T`) is the total permissible variation in a dimension — the absolute difference between the upper limit size and the lower limit size for a manufactured feature: `T = Upper Limit − Lower Limit`. No real part can be machined to an exact nominal value, so tolerance assigns a controlled band within which the finished dimension must fall.
 
 ## Why it matters
 
-It directly affects manufacturability, assembly clearance, and cost.
+Without stated tolerances, a manufacturer has no basis for deciding when a part is acceptable. Tolerances that are unnecessarily tight drive exponential cost increases: tighter grades require slower cutting passes, more frequent tool changes, and additional inspection steps. Tolerance selection directly determines whether a part can be produced economically and whether mating features will assemble correctly and function reliably.
 
-## How it is used
+## Formulas and Standards
 
-In a design check, first define the relevant load, dimension, material, or flow condition. Then interpret this term by its role in the formula and compare it with limits.
+ISO 286-1 defines the fundamental tolerance system for linear dimensions:
 
+- **IT grades (International Tolerance qualities):** IT01 through IT18, from ultra-precision gauge blocks to rough castings.
+  - `IT4–IT5`: Precision grinding, gauges, bearing bores.
+  - `IT6–IT7`: Precision turning and boring, general fits.
+  - `IT8–IT9`: Standard turning and milling.
+  - `IT11–IT13`: Rough casting, forging, sheet metal.
 
-<Callout type="info" title="Example">
-A 25.00 plus minus 0.02 mm dimension has a total tolerance range of 0.04 mm.
+- **Tolerance zone designation:** Uppercase letters for holes (`H`), lowercase for shafts (`h`, `g`, `s`). The letter sets the fundamental deviation (position of zone relative to zero line); the number sets the tolerance grade (zone width).
+
+```text
+Tolerance band = Upper Limit − Lower Limit
+e.g. 50H7: Lower = 50.000 mm, Upper = 50.025 mm → T = 25 µm (IT7 at ø50)
+```
+
+<Callout type="info" title="Cost Rule of Thumb">
+Halving the tolerance (e.g. from ±0.1 mm to ±0.05 mm) typically increases machining and inspection cost by a factor of 2–3. Specify only the tolerance the function actually requires.
 </Callout>
+
+## Worked Example
+
+A sleeve bearing bore is designated `Ø40 H8`. From ISO 286-1 tables, IT8 at Ø40 mm = 39 µm. The `H` fundamental deviation starts at zero (lower deviation = 0).
+
+```text
+Lower Limit = 40.000 mm
+Upper Limit = 40.000 + 0.039 = 40.039 mm
+Tolerance band T = 39 µm
+```
+
+The mating shaft is `Ø40 f7` (IT7 = 25 µm, upper deviation = −25 µm, lower deviation = −50 µm). Maximum clearance = 40.039 − 39.950 = 0.089 mm; minimum clearance = 40.000 − 39.975 = 0.025 mm. The fit is a clearance fit suitable for free rotation with oil lubrication.
+
+## Common Design Mistakes
+
+- **Tolerancing without function in mind:** Applying IT6 uniformly to all bores when only one bore is a bearing seat wastes cost elsewhere.
+- **Mixing first- and third-angle projection conventions:** Tolerance callouts placed on the wrong view create ambiguous interpretation in international supply chains.
+- **Ignoring surface finish interaction:** A wide IT tolerance on a press-fit bore is undermined if the surface roughness peaks consume much of the interference.
 
 ## Related calculators and resources
 
-- [Quick Reference Center](/reference)
-- [Fixture Tools](/fixture-tools)
+- [Tolerance Stack-up and GD&T Lab](/en/tools/tolerance-lab)
+- [Press Fit and Tolerance Selection Guide](/en/guides/press-fit-baglantilari-tolerans-secimi)
+- [Tolerance Chain Analysis Guide](/en/guides/tolerans-zinciri-analizi-kotu-durum-ve-rss)

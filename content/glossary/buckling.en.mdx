@@ -1,32 +1,71 @@
 ---
 title: "Buckling"
-description: "Buckling is a core engineering term. Definition, usage notes, and a practical example."
+description: "Buckling is the sudden lateral instability of a slender structural member under axial compression — governed by Euler's critical load formula, effective length factor K, and the slenderness ratio λ = KL/r."
 date: "2026-05-09"
-tags: ["buckling", "column", "stability"]
+tags: ["buckling", "column", "Euler", "critical load", "stability"]
 category: "Mechanical"
 draft: false
-readingTime: 3
+readingTime: 4
 ---
 
-Buckling is lateral instability of a slender member under compression.
+Buckling is the sudden, catastrophic loss of geometric stability that occurs when a slender structural member under axial compression deflects laterally before the material reaches its yield strength. Unlike a simple overload failure, buckling is a bifurcation phenomenon — the member is in stable equilibrium up to a critical load, then transitions instantly to a bent configuration that may be many times beyond the elastic recovery limit.
 
 ## Why it matters
 
-Even when strength is adequate, geometric instability can limit the part.
+A hydraulic cylinder rod or structural column may appear perfectly safe from a simple stress calculation, yet collapse at a fraction of the material's yield load because of its slenderness. Buckling is especially insidious because it is load-path sensitive: even a tiny lateral eccentricity or initial bow can dramatically reduce the actual critical load relative to the theoretical value. Buckling failures are sudden and provide little warning — which is why design codes mandate an explicit buckling check separate from the stress check.
 
-## How it is used
+## Formulas and Standards
 
-In a design check, first define the relevant load, dimension, material, or flow condition. Then interpret this term by its role in the formula and compare it with limits.
+Euler's formula gives the elastic critical buckling load `P_cr` for a slender column:
 
-## Design note
+```
+P_cr = (π² · E · I) / (K · L)²
+```
 
-In buckling checks, unsupported length, end restraint, and section moment of inertia can govern before material strength does. Columns, shafts, screws, and thin sheet parts under compression are sensitive to small eccentricities and initial curvature. For that reason, yield stress alone is not a sufficient check; effective length factor and connection stiffness should be recorded as design assumptions.
+Where:
+- `E` = modulus of elasticity [MPa]
+- `I` = minimum second moment of area of the cross-section [mm⁴]
+- `L` = unsupported (free) length [mm]
+- `K` = effective length factor:
+  - Both ends pinned: K = 1.0
+  - One end fixed, one end free (flagpole): K = 2.0
+  - Both ends fixed: K = 0.5
+  - One end fixed, one end pinned: K = 0.7
 
-<Callout type="info" title="Example">
-A long slender column can buckle before reaching yield stress.
+The slenderness ratio:
+
+```
+λ = K · L / r_gyr
+```
+
+Where `r_gyr = √(I / A)` is the radius of gyration. For steel columns, Euler's formula is valid above the critical slenderness of approximately λ_c = 89–105. Below this limit, Johnson or Tetmajer inelastic buckling formulas apply.
+
+## Worked Example
+
+A solid circular steel rod, `d = 20 mm`, `L = 1000 mm`, both ends pinned (`K = 1.0`), `E = 210,000 MPa`:
+
+```
+I = π · d⁴ / 64 = π × 20⁴ / 64 ≈ 7,854 mm⁴
+
+P_cr = (π² × 210,000 × 7,854) / (1.0 × 1000)²
+P_cr = (9.8696 × 1,649,400,000) / 1,000,000
+P_cr ≈ 16,277 N ≈ 16.3 kN
+```
+
+The rod buckles elastically at just 16.3 kN — far below the axial yield load of `F_y = A × σ_y = 314 mm² × 355 MPa ≈ 111.5 kN` for S355 steel. The slenderness, not the material, governs.
+
+<Callout type="info" title="Effective Length is Critical">
+Changing end conditions from pinned–pinned (K = 1.0) to fixed–fixed (K = 0.5) quadruples the critical load. In hydraulic cylinder rod design, ensuring a guided (effectively pinned) rod end rather than a truly free end is one of the most cost-effective ways to increase buckling resistance.
 </Callout>
+
+## Common Design Mistakes
+
+- **Checking yield stress but skipping the buckling check:** For slender members (λ > 60), buckling will govern design before yield is reached. Both checks are mandatory — yield stress alone is never sufficient for compression members.
+- **Using the full geometric length instead of the effective length:** Partial fixity at connections is often assumed but rarely verified. If the actual end restraint is less than assumed, the effective length `KL` increases and `P_cr` drops proportionally to `(KL)²`.
+- **Ignoring initial bow and load eccentricity:** The ideal Euler load assumes a perfectly straight member with central loading. Real members have manufacturing tolerances and eccentric loads. Design codes (e.g., Eurocode 3) apply imperfection factors to reduce the theoretical Euler load to a practical buckling resistance.
 
 ## Related calculators and resources
 
-- [Materials Library](/en/
-- [Quick Reference Center](/reference)
+- [Hydraulic Cylinder Force and Speed](/en/tools/hydraulic-cylinder) — Rod buckling check integrated with cylinder sizing for stroke and load.
+- [Simple Stress and Safety Factor](/en/tools/simple-stress) — Axial stress calculation to compare with material yield and buckling limits.
+- [Materials Library](/en/materials) — Modulus of elasticity and yield strength data for buckling calculations.

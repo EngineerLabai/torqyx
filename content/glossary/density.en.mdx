@@ -1,36 +1,74 @@
 ---
 title: "Density"
-description: "Density is a core engineering term. Definition, usage notes, and a practical example."
+description: "Density (ρ = m/V) for engineering materials and fluids — typical values for metals and plastics, mass calculation worked example, and impact on inertia in moving systems."
 date: "2026-05-09"
-tags: ["density", "weight", "material"]
+tags: ["density", "weight", "material", "mass", "inertia"]
 category: "Materials"
 draft: false
-readingTime: 3
+readingTime: 4
 ---
 
-Density is mass per unit volume.
+Density (ρ) is the mass per unit volume of a substance, defined as ρ = m / V, expressed in kg/m³ or g/cm³. It is one of the first material properties checked in mechanical design because it directly determines part mass, structural self-weight, rotational inertia, buoyancy behaviour, and — for fluids — the pressure-loss and pump-power calculations that underpin every hydraulic system.
 
-## Why it matters
+## Why It Matters
 
-It affects weight, inertia, buoyancy, and logistics cost.
+In rotating and reciprocating machinery, inertial forces (F = m·a) and mass moments of inertia (I = m·r²) scale directly with material density. Switching from steel to aluminium for the same geometry reduces mass — and therefore inertia loads, bearing forces, and motor power — by a factor of approximately three. For fluid systems, density appears in every Reynolds number, Bernoulli equation, and head-to-pressure conversion: forgetting that hot water at 80 °C has ρ ≈ 972 kg/m³ instead of 1 000 kg/m³ introduces errors in pump head calculations and flow metering.
 
-## How it is used
+## Formulas and Standards
 
-In a design check, first define the relevant load, dimension, material, or flow condition. Then interpret this term by its role in the formula and compare it with limits.
+**Basic definition:**
 
-## Design note
+```
+ρ = m / V      [kg/m³]
+```
 
-Density directly affects part mass, center of gravity, and inertia loads in moving systems. A lower density material can reduce total weight for the same geometry, but stiffness, manufacturability, cost, and availability must be checked at the same time. For fluids, density may change with temperature, so pressure-loss or buoyancy calculations should state the operating temperature.
+**Pressure to head conversion for a fluid column:**
 
-<Formula label="Basic expression">
-Density = Mass / Volume
-</Formula>
+```
+ΔP = ρ · g · h      [Pa]
+```
 
-<Callout type="info" title="Example">
-For the same volume, a steel part can be about three times heavier than aluminum.
+**Typical densities of common engineering materials at 20 °C:**
+
+| Material | ρ [kg/m³] |
+|---|---|
+| Carbon / alloy steel | 7 850 |
+| Cast iron (grey/ductile) | 7 100–7 300 |
+| Stainless steel 316 | 7 950 |
+| Titanium Ti-6Al-4V | 4 430 |
+| Aluminium alloys (6082, 7075) | 2 700–2 800 |
+| Magnesium alloys | 1 780 |
+| POM / PA6 / PEEK plastics | 1 140–1 420 |
+| Water at 20 °C | 998 |
+| Water at 80 °C | 972 |
+
+<Callout type="info" title="Strength-to-weight ratio">
+Titanium (ρ = 4 430 kg/m³) is 43 % lighter than steel yet has comparable tensile strength. Aluminium (ρ ≈ 2 700 kg/m³) is about 3× lighter than steel — but its yield strength is typically 3–4× lower, so the specific strength (σ_y / ρ) of the two materials is similar. Always evaluate specific strength, not density alone.
 </Callout>
 
-## Related calculators and resources
+## Worked Example
 
-- [Materials Library](/en/
+Determine the mass of a solid steel shaft versus an equivalent aluminium shaft: D = 60 mm, L = 500 mm.
+
+```
+V = (π × 0.060² / 4) × 0.500 = 2.827 × 10⁻³ × 0.500 = 1.414 × 10⁻³ m³
+
+Steel:     m = 1.414 × 10⁻³ × 7 850 = 11.1 kg
+Aluminium: m = 1.414 × 10⁻³ × 2 700 =  3.8 kg
+```
+
+The aluminium shaft is 7.3 kg lighter — a 66 % mass saving for the same geometry. For a spindle rotating at 3 000 rpm, this mass reduction translates directly into lower radial bearing loads and faster acceleration response.
+
+For fluids, the same formula links gauge pressure and liquid column height. A 10 m column of water (ρ = 998 kg/m³) produces ΔP = 998 × 9.81 × 10 ≈ 97.9 kPa ≈ 0.979 bar.
+
+## Common Design Mistakes
+
+- **Using 1 000 kg/m³ for water at all temperatures:** Density of water varies from 999.8 kg/m³ at 4 °C to 971.8 kg/m³ at 80 °C. For pump head-to-pressure conversions in hot systems, the actual temperature must be used.
+- **Assuming density without checking alloy grade:** Aluminium alloy density spans 2 600–2 900 kg/m³ depending on grade; using a generic value can misstate part mass by up to 10 %.
+- **Ignoring density in fluid system Reynolds calculations:** Because Re = ρvD/μ, a 3 % change in density (e.g., due to dissolved solids or elevated temperature) shifts Re proportionally, potentially affecting the friction factor or flow regime determination.
+
+## Related Calculators and Resources
+
+- [Materials Library and Strength Values](/en/materials)
 - [Unit Converter](/en/tools/unit-converter)
+- [Power – Torque – Speed Calculator](/en/tools/torque-power)

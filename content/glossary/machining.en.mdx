@@ -1,29 +1,65 @@
 ---
 title: "Machining"
-description: "Machining is a core engineering term. Definition, usage notes, and a practical example."
+description: "Machining removes material from a workpiece using cutting tools to achieve dimensional tolerances and surface finish — governed by Taylor's tool life equation, Kienzle cutting force formula, and cutting speed selection for turning, milling, and drilling operations."
 date: "2026-05-09"
-tags: ["machining", "CNC", "chips"]
+tags: ["machining", "turning", "milling", "cutting speed", "tool life"]
 category: "Manufacturing"
 draft: false
-readingTime: 3
+readingTime: 5
 ---
 
-Machining shapes material by removing chips with cutting tools.
+Machining is the manufacturing process of removing material from a workpiece by applying a mechanical cutting force via a harder cutting tool — producing chips as by-product — to achieve the specified dimensional tolerance and surface quality. It is the dominant finishing process for bearing seats, threaded joints, sealing faces, and any surface requiring micron-level accuracy.
 
 ## Why it matters
 
-It is essential for tolerance, surface finish, and prototype production.
+Cast and forged blanks deliver raw shapes, but only machining can produce the IT5–IT7 tolerances required for bearing fits, gear meshes, and hydraulic cylinder bores. Machining is typically the largest single cost driver in mechanical component manufacturing. Selecting the wrong cutting speed or feed rate wastes tool inserts, causes thermal workpiece damage, and reduces dimensional repeatability. Good process engineering directly controls quality and cost.
 
-## How it is used
+## Formulas and Standards
 
-In a design check, first define the relevant load, dimension, material, or flow condition. Then interpret this term by its role in the formula and compare it with limits.
+**Taylor's Tool Life Equation** — relates cutting speed (vc) to tool life (T, minutes):
 
+```
+vc × T^n = C
+```
 
-<Callout type="info" title="Example">
-Turning and milling are common machining examples.
+where n and C are tool–workpiece material constants. A 20% increase in cutting speed typically reduces tool life by more than 50%.
+
+**Kienzle Cutting Force** — cutting force Fc for turning/milling:
+
+```
+Fc = kc1.1 × b × h^(1 - mc)
+```
+
+where kc1.1 = specific cutting force at 1 mm² chip cross-section, b = chip width (mm), h = chip thickness (mm), mc = material exponent (~0.2–0.3 for steels).
+
+**Machine power requirement:**
+
+```
+Pc = Fc × vc / 60,000   [kW]
+```
+
+**Key operations:**
+- **Turning:** Rotating workpiece, stationary tool — cylindrical and face surfaces.
+- **Milling:** Rotating multi-tooth cutter, moving table — prismatic surfaces and pockets.
+- **Drilling and reaming:** Hole-making and precision-bore finishing.
+
+## Worked Example
+
+Turning 42CrMo4 (quenched and tempered, 300 HBW) on a CNC lathe: recommended cutting speed vc = 150 m/min, feed f = 0.2 mm/rev, depth of cut ap = 2 mm. Estimated cutting force: kc1.1 ≈ 2,100 MPa for this steel; Fc ≈ 2,100 × 2 × 0.2^0.75 ≈ **940 N**. Machine power: Pc = 940 × 150/60,000 ≈ **2.35 kW** — well within a 7.5 kW lathe spindle capacity, leaving margin for interrupted cuts.
+
+<Callout type="info" title="Cost Reduction Rule">
+Assign tight tolerances (IT6–IT7) only to functional mating surfaces — bearing bores, shaft journals, and sealing faces. Leave non-contact surfaces at free machining tolerances (IT11–IT13). Each tightened tolerance step approximately doubles the machining cost.
 </Callout>
+
+## Common Design Mistakes
+
+- **Under-specifying pre-machined allowance:** Castings and forgings need sufficient machining stock (typically 2–5 mm per surface). Too little allowance leaves the tool cutting into surface scale or hard skin.
+- **Applying tight tolerances to all surfaces:** Unnecessary tight tolerances inflate cycle time and inspection cost with no functional benefit.
+- **Ignoring chip evacuation in deep pockets:** Deep pockets and blind holes trap chips, re-cutting them and causing poor surface finish and tool breakage. Specify chip-breaking geometry and adequate coolant pressure.
 
 ## Related calculators and resources
 
-- [Materials Library](/en/
-- [Quick Reference Center](/reference)
+- [Tolerance Lab and GD&T](/en/tools/tolerance-lab)
+- [Materials Library and Machinability](/en/materials)
+- [Unit Converter](/en/tools/unit-converter)
+- [Standards Reference Library](/en/standards)

@@ -1,29 +1,80 @@
 ---
 title: "Resonance"
-description: "Resonance is a core engineering term. Definition, usage notes, and a practical example."
+description: "Resonance occurs when a periodic excitation frequency matches a mechanical system's natural frequency (f_n = 1/(2π) · √(k/m)), causing vibration amplitude to grow rapidly and driving fatigue failure in rotating machinery, frames, and pipe systems."
 date: "2026-05-09"
-tags: ["resonance", "vibration", "natural frequency"]
+tags: ["resonance", "vibration", "natural frequency", "critical speed", "modal analysis"]
 category: "Dynamics"
 draft: false
-readingTime: 3
+readingTime: 4
 ---
 
-Resonance is vibration amplification when excitation frequency approaches natural frequency.
+Resonance is the condition in which a periodic external forcing frequency matches the natural vibration frequency of a mechanical system, causing the oscillation amplitude to grow theoretically without bound (in the undamped case) or to a large finite value limited only by damping. Even a tiny periodic force — such as residual rotor imbalance — can generate enormous dynamic stresses when it drives the system at its natural frequency.
 
 ## Why it matters
 
-It increases fatigue risk in rotating equipment, frames, and joints.
+Bridge collapses, turbine shaft fractures, and pipe joint failures have all been traced to resonance. In rotating machinery, the operating speed that excites a natural bending frequency of the shaft is called the critical speed — passing through it without adequate damping can destroy a machine within seconds. For structural frames carrying cyclically loaded equipment, resonance-driven fatigue cracks can propagate to failure orders of magnitude faster than static overload would. Identifying and separating natural frequencies from operating excitation frequencies is therefore a mandatory step in any dynamic system design.
 
-## How it is used
+## Formulas and Standards
 
-In a design check, first define the relevant load, dimension, material, or flow condition. Then interpret this term by its role in the formula and compare it with limits.
+### Natural Frequency — Single Degree of Freedom (SDOF)
 
+```
+ω_n = √(k / m)       [rad/s]
+f_n = (1 / 2π) · √(k / m)   [Hz]
+```
 
-<Callout type="info" title="Example">
-If a fan suddenly vibrates at a certain speed, it may be near resonance.
+Where `k` = system stiffness [N/m] and `m` = vibrating mass [kg].
+
+### Critical Shaft Speed
+
+For a rotating shaft, the critical speed in rpm corresponding to the natural bending frequency:
+
+```
+n_cr = 60 · f_n    [rpm]
+```
+
+### Resonance Avoidance Rule
+
+The operating frequency must be kept at least 20–30% away from any natural frequency:
+
+```
+f_operating < 0.70 · f_n    (rigid system, run below resonance)
+f_operating > 1.30 · f_n    (flexible system, run above resonance)
+```
+
+## Worked Example
+
+A machine skid-mounted fan has a rotor mass of `m = 50 kg` supported on mounts with a combined stiffness of `k = 500,000 N/m`. Calculate natural frequency and check whether a 1,500 rpm operating speed is safe:
+
+```
+f_n = (1 / 2π) · √(500,000 / 50)
+f_n = (1 / 6.2832) · √10,000
+f_n = (1 / 6.2832) · 100 = 15.92 Hz
+
+n_n = 60 × 15.92 = 955 rpm   (natural speed)
+```
+
+Operating speed = 1,500 rpm → `f_op = 1500 / 60 = 25.0 Hz`
+
+```
+f_op / f_n = 25.0 / 15.92 = 1.57  →  57% above natural frequency
+```
+
+This satisfies the `f_op > 1.30 · f_n` condition (flexible system). The fan operates safely above resonance with a 57% separation margin.
+
+<Callout type="info" title="Fixing a Resonating Frame">
+When a machine frame resonates at its operating speed, two remedies are available: (1) increase mass `m` to push `f_n` lower — moving resonance further below the operating speed, or (2) add stiffening ribs to increase `k` — pushing `f_n` above the operating speed. Adding damping (rubber mounts, viscoelastic pads) reduces peak amplitude at resonance but does not shift the natural frequency.
 </Callout>
+
+## Common Design Mistakes
+
+- **Running continuously at or near the critical speed:** Passing quickly through a critical speed during run-up is acceptable if damping is adequate; sustained operation within ±20% of `f_n` accumulates fatigue damage rapidly and must be avoided.
+- **Neglecting higher modes:** SDOF analysis finds only the fundamental frequency. Real structures have multiple modes — a rotating machine may be safe at the first critical speed but dangerously close to the second or third mode at a harmonic of the running speed.
+- **Assuming added mass always solves the problem:** Adding mass lowers `f_n`, which helps only if the target is to move `f_n` below the operating band. If the operating speed is already below `f_n`, adding mass brings `f_n` closer to the excitation — making the problem worse.
 
 ## Related calculators and resources
 
-- [Bearing Life Calculator](/en/tools/bearing-life)
-- [Power - Torque - RPM Calculator](/en/tools/torque-power)
+- [Rotating Equipment Balancing and Vibration Guide](/en/guides/rotating-equipment-balancing) — Critical speed estimation, balancing grades, and vibration severity limits.
+- [Power – Torque – RPM Calculator](/en/tools/torque-power) — Operating speed and torque for fan, pump, and motor systems.
+- [Shaft Torsion and Sizing Calculator](/en/tools/shaft-torsion) — Shaft diameter selection with torsional stiffness for critical speed estimation.
+- [Bearing Life Calculator](/en/tools/bearing-life) — Bearing load and life assessment for vibration-sensitive rotating machinery.

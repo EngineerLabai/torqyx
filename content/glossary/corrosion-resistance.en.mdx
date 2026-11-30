@@ -1,29 +1,53 @@
 ---
 title: "Corrosion Resistance"
-description: "Corrosion Resistance is a core engineering term. Definition, usage notes, and a practical example."
+description: "Corrosion resistance describes a metal's ability to withstand electrochemical degradation in humid, acidic, or chloride environments — characterised by the PREN index for stainless steels and by galvanic series compatibility for dissimilar-metal joints."
 date: "2026-05-09"
-tags: ["corrosion", "stainless", "coating"]
+tags: ["corrosion", "stainless steel", "PREN", "galvanic corrosion", "coating"]
 category: "Materials"
 draft: false
-readingTime: 3
+readingTime: 4
 ---
 
-Corrosion resistance is resistance to chemical or electrochemical degradation.
+Corrosion resistance is the ability of a metal or alloy to withstand electrochemical reactions with its surrounding environment — moisture, acids, salts, or oxygen — without suffering significant oxidation, dissolution, or loss of mechanical properties. Selecting the right level of corrosion resistance is a life-cycle cost decision: inadequate protection leads to premature failure, unplanned maintenance, and safety hazards.
 
 ## Why it matters
 
-It controls life-cycle cost in outdoor, marine, and chemical service.
+Corrosion is estimated to render approximately 3% of all steel produced globally unusable each year. In engineering applications, corrosion causes stress-corrosion cracking (SCC) in bolted joints, perforation of pipelines, and catastrophic structural collapse in bridges and offshore platforms. Even localised pitting corrosion on a stainless steel shaft or valve stem can initiate a fatigue crack that propagates to sudden failure at stresses well below the material's yield strength.
 
-## How it is used
+## Formulas and Standards
 
-In a design check, first define the relevant load, dimension, material, or flow condition. Then interpret this term by its role in the formula and compare it with limits.
+**Passivation layer:** Stainless steels containing at least 10.5% chromium spontaneously form a self-repairing Cr₂O₃ oxide film that blocks further oxidation — this is the basis of all stainless steel corrosion resistance.
 
+**PREN — Pitting Resistance Equivalent Number:** Used to rank austenitic, duplex, and super-duplex stainless steels against chloride pitting:
 
-<Callout type="info" title="Example">
-316 stainless can be safer than 304 in chloride service.
+```
+PREN = %Cr + 3.3 × %Mo + 16 × %N
+```
+
+Typical values:
+- AISI 304 (18-8): PREN ≈ 18–20 → suitable for indoor / mildly humid environments
+- AISI 316 (with ≥ 2% Mo): PREN ≈ 23–25 → suitable for coastal and mildly chloride-containing media
+- Super Duplex 2507: PREN > 40 → seawater, offshore, chemical processing
+
+**Galvanic corrosion prevention:** When two dissimilar metals are in electrical contact in an electrolyte, the less noble metal corrodes. For example, aluminium coupled to stainless steel in a wet joint accelerates aluminium dissolution. Use insulating washers and sealants to break the galvanic cell.
+
+## Worked Example
+
+A pump casing for a coastal desalination plant must handle chlorinated seawater at 35°C. AISI 304 (PREN ≈ 19) is rejected because PREN < 25 is inadequate for this chloride level. AISI 316L (PREN ≈ 24) is borderline. Super Duplex 2507 (PREN ≈ 42) is specified — well above the PREN > 40 threshold for seawater service — along with a cathodic protection system for submerged sections.
+
+<Callout type="info" title="Engineering Tip">
+In chloride-containing or coastal environments, never specify AISI 304 stainless steel for wetted surfaces. Choose AISI 316 (minimum 2% Mo) or a Duplex grade. Molybdenum widens stable pitting potential and dramatically slows pit initiation.
 </Callout>
+
+## Common Design Mistakes
+
+- **Using AISI 304 in marine environments:** Without molybdenum, 304 pits aggressively in chloride media. The corrosion damage may appear years after installation when replacement is costly.
+- **Ignoring galvanic couples:** Carbon steel fasteners in an aluminium structure will corrode rapidly. Always choose compatible materials from the galvanic series, or use isolation.
+- **Specifying salt-spray hours without context:** ISO 9227 / ASTM B117 salt-spray results vary by test geometry; always specify coating thickness and substrate preparation alongside test duration.
 
 ## Related calculators and resources
 
-- [Materials Library](/en/
-- [Quick Reference Center](/reference)
+- [Materials Library and Chemical Resistance](/en/materials)
+- [Surface Treatment and Coating Guide](/en/guides/surface-treatment-methods)
+- [Standards Reference Library](/en/standards)
+- [Simple Stress Calculator](/en/tools/simple-stress)

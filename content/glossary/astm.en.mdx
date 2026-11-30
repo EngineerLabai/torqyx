@@ -1,29 +1,64 @@
 ---
 title: "ASTM"
-description: "ASTM is a core engineering term. Definition, usage notes, and a practical example."
+description: "ASTM International publishes material specifications (ASTM A36, A193 B7) and mechanical test methods (ASTM E8 tensile test) that define chemical composition, yield strength, and inspection requirements for engineering materials worldwide."
 date: "2026-05-09"
-tags: ["ASTM", "material", "test"]
+tags: ["ASTM", "material", "test", "structural steel", "tensile test"]
 category: "Standards"
 draft: false
-readingTime: 3
+readingTime: 4
 ---
 
-ASTM publishes material, test method, and product standards.
+ASTM International (formerly the American Society for Testing and Materials) is a global standards organization that defines the chemical composition, mechanical properties, and test protocols for virtually every engineering material — from structural carbon steels and alloy fasteners to polymers, composites, and insulation products. An ASTM designation on a material certificate is a legally verifiable commitment that the material was manufactured and tested to specific, independently auditable requirements.
 
 ## Why it matters
 
-It is often used when interpreting material certificates and test procedures.
+When a material certificate reads "ASTM A36" or "ASTM A193 B7," every engineer receiving that document knows exactly what minimum yield strength, tensile strength, and chemical limits were verified — without requesting additional test data. This traceability is the foundation of material equivalency analysis across international supply chains. It also enables ASME BPVC and pressure piping codes to reference tabulated allowable stresses directly by ASTM grade, without further material testing at the design stage.
 
-## How it is used
+## Formulas and Standards
 
-In a design check, first define the relevant load, dimension, material, or flow condition. Then interpret this term by its role in the formula and compare it with limits.
+The most widely referenced ASTM standards in mechanical and structural engineering:
 
+- **ASTM A36:** Structural carbon steel for plates, shapes, and bars. Minimum yield strength `F_y = 250 MPa (36 ksi)`, minimum tensile strength `F_u = 400–550 MPa (58–80 ksi)`. European near-equivalent: EN 10025 S275JR.
 
-<Callout type="info" title="Example">
-ASTM A36 is a well-known structural steel material standard.
+- **ASTM A193 / A194:** Alloy steel stud bolts (Grade B7: Cr-Mo steel, `F_y = 724 MPa`, `F_u = 862 MPa`) and heavy hex nuts (Grade 2H) for high-temperature and high-pressure service.
+
+- **ASTM E8 / E8M — Standard Tensile Test Method:** Defines specimen geometry (rectangular or round), gauge length (`L₀ = 4√A₀` or fixed 50 mm), grip method, and measurement of:
+
+```
+R_p0.2  = 0.2% offset yield strength   [MPa]
+R_m     = ultimate tensile strength     [MPa]
+A_5     = elongation at fracture, %     [%]
+```
+
+- **ASTM A572 Grade 50:** High-strength low-alloy (HSLA) structural steel. `F_y = 345 MPa (50 ksi)`, `F_u = 450 MPa`. Commonly used where A36 weight savings are needed.
+
+## Worked Example
+
+A structural connection uses ASTM A193 B7 stud bolts. Verifying tensile capacity of a single M24 (Ø24 mm) stud:
+- Tensile stress area from ASME B1.1: `A_s = 353 mm²`
+- ASTM A193 B7 minimum tensile strength: `F_u = 862 MPa`
+
+```
+F_tensile = A_s × F_u = 353 mm² × 862 MPa = 304,286 N ≈ 304 kN
+```
+
+Applying a design factor of 0.75 (typical for bolt tension):
+```
+F_design = 0.75 × 304 kN = 228 kN allowable per bolt
+```
+
+<Callout type="info" title="Material Equivalency Note">
+ASTM A36 (F_y = 250 MPa) is roughly equivalent to EN 10025 S235JR or S275JR. However, chemical composition limits differ — particularly for carbon equivalency (CEV), which affects weldability. Always verify CEV when substituting ASTM grades with European equivalents for welded structures.
 </Callout>
+
+## Common Design Mistakes
+
+- **Using ASTM grade minimum values without checking mill certificate actuals:** ASTM specifies minimum properties, but mill-produced steel often exceeds them. For buckling or fatigue-sensitive components, using the actual certified values (not just the grade minimums) gives a more accurate design margin.
+- **Confusing ASTM A36 and A572 Gr.50 interchangeably in connection design:** Both are structural steels, but A572 Gr.50 has a higher yield strength. Using A36 allowable stresses for an A572 connection is conservative; reversing the error (using A572 values for A36 material) is unconservative and dangerous.
+- **Applying ASTM E8 results from non-standard specimens:** Elongation values (`A_5`) are gauge-length dependent. A result measured on a 25 mm gauge specimen cannot be directly compared to one on a 50 mm gauge specimen — the standard specimen must be specified on the test order.
 
 ## Related calculators and resources
 
-- [Materials Library](/en/
-- [Quick Reference Center](/reference)
+- [Materials Library and Strength Values](/en/materials) — Yield strength, tensile strength, and modulus data by ASTM grade.
+- [Simple Stress Calculator](/en/tools/simple-stress) — Tension, compression, and shear stress check with material limit comparison.
+- [Bolt Strength and Torque Calculator](/en/tools/bolt-calculator) — ASTM A193/A307/A325/A490 bolt grade strength and torque values.

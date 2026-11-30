@@ -1,33 +1,69 @@
 ---
 title: "Fatigue"
-description: "Fatigue is a core engineering term. Definition, usage notes, and a practical example."
+description: "Metal fatigue is crack initiation and propagation under cyclic loading — analysed using Wöhler S-N curves, the Goodman mean-stress criterion, and Marin correction factors per DIN 50100 and FKM guidelines."
 date: "2026-05-09"
-tags: ["fatigue", "life", "crack"]
+tags: ["fatigue", "life", "crack", "Wöhler", "Goodman", "S-N curve", "cyclic load"]
 category: "Mechanical"
 draft: false
-readingTime: 3
+readingTime: 4
 ---
 
-Fatigue is crack initiation and growth under repeated loads.
+Fatigue is the process by which a mechanical component initiates and propagates micro-cracks under repeated or cyclic mechanical stresses, eventually fracturing at stress levels far below the material's static yield strength (`R_e`). Unlike overload failures, fatigue fractures give no visible plastic deformation warning — they occur suddenly and in a brittle manner.
 
 ## Why it matters
 
-Parts that are safe statically can still fail under cyclic loading.
+More than 80 % of mechanical component failures in service originate from fatigue. A shaft, pin, or weld that passes every static strength check with margin to spare can still fracture after thousands or millions of load cycles if cyclic loading is not explicitly evaluated. Stress concentrations at keyways, section transitions, weld toes, and threaded roots amplify local stress far above the nominal value and act as preferred crack-initiation sites.
 
-## How it is used
+## Formulas and Standards
 
-In a design check, first define the relevant load, dimension, material, or flow condition. Then interpret this term by its role in the formula and compare it with limits.
+Analysis follows DIN 50100 and the FKM Guideline framework:
 
-## Design note
+**Wöhler (S-N) Curve** — relates stress amplitude `σ_a` to cycles to failure `N`. For steels, the curve flattens into a horizontal endurance limit `S_e` at approximately `N = 10⁶–10⁷` cycles (infinite life region):
 
-Fatigue checks should consider mean stress, surface finish, notch effects, and the expected number of load cycles together. Sharp corners, weld toes, keyways, and holes can create local stresses higher than the nominal value. A part may look safe in a static check while still needing S-N data, service spectrum review, and inspection intervals for cyclic duty.
+```
+S_e ≈ 0.5 · R_m   (for unnotched polished steel specimens)
+```
 
-<Callout type="info" title="Example">
-Alternating bending stress in a rotating shaft requires fatigue review.
+**Modified Goodman Criterion** — accounts for the combined effect of alternating stress amplitude `σ_a` and mean stress `σ_m`:
+
+```
+(σ_a / S_e) + (σ_m / R_m) = 1 / n_f
+```
+
+Where `n_f` is the fatigue safety factor (typically ≥ 1.5 for machinery).
+
+**Marin Correction Factors** reduce the idealised endurance limit to reflect real-world conditions:
+
+```
+S_e_actual = k_a · k_b · k_c · k_d · k_e · S_e
+```
+
+Factors cover: surface finish (`k_a`), size (`k_b`), load type (`k_c`), temperature (`k_d`), and reliability (`k_e`).
+
+## Worked Example
+
+A solid steel shaft (`R_m = 600 MPa`) has a nominal bending stress amplitude `σ_a = 120 MPa` and a mean tensile stress `σ_m = 60 MPa`. Using Goodman:
+
+```
+(120 / 300) + (60 / 600) = 0.40 + 0.10 = 0.50
+n_f = 1 / 0.50 = 2.0
+```
+
+The fatigue safety factor is 2.0 — acceptable for general machinery, but surface finish and notch effects (`K_t`) must still be applied to reduce `S_e` before confirming the design.
+
+<Callout type="info" title="Fatigue Life Improvement">
+Increasing fillet radii at section changes, improving surface finish to Ra ≤ 0.8 µm, and applying shot peening (introducing compressive residual stress) can increase fatigue life by 50–200 % without changing geometry.
 </Callout>
+
+## Common Design Mistakes
+
+- **Relying only on static checks:** A part can have a large static safety factor while still failing in fatigue if cyclic duty was not considered — always identify cyclic loads in the design brief.
+- **Ignoring stress concentrations:** Keyways, holes, and sharp corners carry a fatigue stress concentration factor `K_f` that can reduce effective endurance limit by 30–60 %. Never neglect notch sensitivity.
+- **Using base endurance limit without corrections:** The lab-measured `S_e` applies only to small, polished, axially loaded specimens. Marin factors must be applied for real shaft geometries and surface conditions.
 
 ## Related calculators and resources
 
-- [Shaft Torsion Calculator](/en/tools/shaft-torsion)
+- [Shaft Torsion and Fatigue Calculator](/en/tools/shaft-torsion)
 - [Bearing Life Calculator](/en/tools/bearing-life)
 - [Fillet Weld Sizing Calculator](/en/tools/fillet-weld)
+- [Machine Element Life and Fatigue Guide](/en/guides/machine-element-fatigue)

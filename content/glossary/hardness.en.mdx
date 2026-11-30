@@ -1,29 +1,58 @@
 ---
 title: "Hardness"
-description: "Hardness is a core engineering term. Definition, usage notes, and a practical example."
+description: "Hardness quantifies a material's resistance to permanent surface indentation, scratching, and wear — measured by Rockwell HRC, Brinell HBW, and Vickers HV scales — and correlates directly with tensile strength in carbon steels."
 date: "2026-05-09"
-tags: ["hardness", "material", "wear"]
+tags: ["hardness", "Rockwell HRC", "Brinell HB", "Vickers HV", "wear"]
 category: "Materials"
 draft: false
-readingTime: 3
+readingTime: 4
 ---
 
-Hardness is resistance to indentation or scratching.
+Hardness is the mechanical resistance a material offers against permanent plastic indentation, scratching, or abrasion by a harder indenter. Unlike tensile strength, hardness is measured by a simple surface test and can be performed non-destructively on finished parts, making it one of the most widely used quality-control checks in engineering production.
 
 ## Why it matters
 
-It is a quick indicator for wear, machinability, and heat treatment control.
+On gear flanks, rolling-element bearing raceways, and cutting tools, surface hardness is the primary parameter that prevents contact wear, pitting, and spalling. Insufficient hardness on a gear tooth surface leads to micro-pitting and progressive surface fatigue under cyclic Hertzian contact stress. Specifying the right hardness — and verifying it with the correct test method — directly controls wear life, machinability, and heat-treatment compliance.
 
-## How it is used
+## Formulas and Standards
 
-In a design check, first define the relevant load, dimension, material, or flow condition. Then interpret this term by its role in the formula and compare it with limits.
+Hardness tests are standardised under ISO 6506 (Brinell), ISO 6508 (Rockwell), and ASTM E18. The three most common scales are:
 
+- **Rockwell C (HRC):** 120° diamond cone indenter; the industrial standard for quenched and tempered or case-hardened steels (20–65 HRC).
+- **Brinell (HBW):** Hardened ball indenter; best for heterogeneous materials such as cast iron and coarse-grained forgings because the large impression averages the microstructure.
+- **Vickers (HV):** 136° diamond pyramid indenter; used for thin coatings, case depths, and microstructural studies under low loads.
 
-<Callout type="info" title="Example">
-A high HRC tool steel may resist wear but can become more brittle.
+**Hardness–Tensile Strength Correlation (carbon steels):**
+
+```
+Rm ≈ 3.2 to 3.5 × HBW   [MPa]
+```
+
+For example, a steel measuring 200 HBW yields an estimated tensile strength of 640–700 MPa — useful for quick material verification without destructive testing.
+
+## Worked Example
+
+A structural steel shaft is measured at 210 HBW after normalising. Estimate tensile strength:
+
+```
+Rm ≈ 3.3 × 210 = 693 MPa
+```
+
+This falls within the expected range for S355 (min 490 MPa), confirming the material is acceptable. For the shaft's bearing seat, the design calls for 58–62 HRC after induction hardening — equivalent to roughly 650–750 HBW — to resist surface fatigue under radial load.
+
+<Callout type="info" title="Design Values">
+A gear body heat-treated to 30 HRC provides core toughness, while the tooth flanks are induction- or case-hardened to 58–62 HRC to maximise wear resistance. Never use Rockwell C below 20 HRC — switch to Rockwell B or Brinell for soft materials.
 </Callout>
+
+## Common Design Mistakes
+
+- **Specifying hardness without defining the test scale:** HRC 60 and HB 60 are vastly different values. Always pair the number with the correct scale symbol.
+- **Ignoring case depth in surface-hardened parts:** A thin case (< 0.3 mm) can crack or spall under heavy contact loads. Specify effective case depth alongside surface hardness.
+- **Testing too close to an edge:** Indentation near a part edge gives falsely low readings. ASTM E18 requires the indent centre to be at least 2.5× the indent diameter from any edge.
 
 ## Related calculators and resources
 
-- [Materials Library](/en/
-- [Quick Reference Center](/reference)
+- [Materials Library and Strength Values](/en/materials)
+- [Simple Stress Calculator](/en/tools/simple-stress)
+- [Tolerance Lab and GD&T](/en/tools/tolerance-lab)
+- [Standards Reference Library](/en/standards)

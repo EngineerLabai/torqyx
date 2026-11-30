@@ -1,33 +1,66 @@
 ---
 title: "Reynolds Number"
-description: "Reynolds Number is a core engineering term. Definition, usage notes, and a practical example."
+description: "Dimensionless Reynolds number (Re = ρ·v·D/μ) — the definitive criterion for laminar vs. turbulent flow, critical thresholds for pipe flow, and a worked numerical example at 60 °C."
 date: "2026-05-09"
-tags: ["Reynolds", "flow", "viscosity"]
+tags: ["Reynolds number", "flow regimes", "laminar", "turbulent", "fluids"]
 category: "Fluids"
 draft: false
-readingTime: 3
+readingTime: 5
 ---
 
-Reynolds number is a dimensionless ratio of inertial to viscous forces.
+The Reynolds number (Re) is the most fundamental dimensionless parameter in fluid dynamics. It expresses the ratio of inertial forces to viscous forces acting within a flow field and was defined by British physicist Osborne Reynolds. For any pipe, channel, or flow over a body, Re determines whether the flow will be orderly and layered (laminar), unstable (transitional), or chaotic and vortical (turbulent).
 
-## Why it matters
+## Why It Matters
 
-It is a practical first check for flow regime.
+Every pressure-drop, heat-transfer, and mixing calculation depends on the flow regime identified by Re. Using a laminar friction formula in a turbulent flow underestimates pressure loss dramatically, leading to undersized pumps and overheated heat exchangers. Conversely, designing a heat exchanger assuming turbulent flow when Re is actually below 2 300 means the convective heat transfer coefficient will be 5–8× lower than expected.
 
-## How it is used
+## Formulas and Standards
 
-In a design check, first define the relevant load, dimension, material, or flow condition. Then interpret this term by its role in the formula and compare it with limits.
+For flow inside a circular pipe, the Reynolds number is:
 
+```
+Re = (ρ · v · D) / μ  =  (v · D) / ν
+```
 
-<Formula label="Basic expression">
-Re = density x velocity x diameter / dynamic viscosity
-</Formula>
+Where:
+- `ρ` — fluid density [kg/m³] at operating temperature  
+- `v` — cross-sectionally averaged velocity [m/s] (v = 4Q / πD²)  
+- `D` — internal pipe diameter [m]; for non-circular sections use D_h = 4A / P_wetted  
+- `μ` — dynamic viscosity [Pa·s]  
+- `ν` — kinematic viscosity [m²/s] (ν = μ/ρ)
 
-<Callout type="info" title="Example">
-In pipe flow, low Reynolds suggests laminar behavior and high Reynolds suggests turbulent behavior.
+**Critical thresholds for internal pipe flow:**
+
+```
+Re < 2 300        → Laminar regime   (f = 64 / Re)
+2 300 ≤ Re ≤ 4 000 → Transitional zone (unstable, avoid in design)
+Re > 4 000        → Turbulent regime  (use Colebrook-Haaland for f)
+```
+
+<Callout type="info" title="Geometry matters">
+The critical Re = 2 300 applies to circular pipes. For flow over a flat plate the laminar-to-turbulent transition occurs at Re ≈ 5 × 10⁵; for flow around a sphere it occurs near Re ≈ 2 × 10⁵.
 </Callout>
 
-## Related calculators and resources
+## Worked Example
+
+A stainless-steel pipe (ε = 0.015 mm) of internal diameter D = 50 mm carries hot water at 60 °C. The measured flow rate is Q = 3.93 L/s. Fluid properties at 60 °C: ρ = 983.2 kg/m³, ν = 0.475 × 10⁻⁶ m²/s.
+
+```
+A   = π × 0.050² / 4            = 0.001 964 m²
+v   = Q / A = 0.00393 / 0.001964 ≈ 2.0 m/s
+Re  = (v · D) / ν = (2.0 × 0.050) / (0.475 × 10⁻⁶) ≈ 210 526
+```
+
+Re = 210 526 >> 4 000 → fully turbulent. The laminar formula f = 64/Re must not be used; the Colebrook-Haaland equation with surface roughness ε/D = 0.0003 must be applied to find f before calculating pressure loss.
+
+## Common Design Mistakes
+
+- **Ignoring viscosity change with temperature:** Heating water from 20 °C to 80 °C drops μ from 1.002 × 10⁻³ to 0.355 × 10⁻³ Pa·s, nearly tripling Re at the same velocity and pipe diameter.
+- **Using outer diameter instead of inner diameter:** Wall thickness can account for 10–15 % of the outer diameter in heavy-wall pipe; substituting D_outer in the formula overestimates Re and misidentifies the flow regime.
+- **Applying pipe-flow critical Re to non-circular geometries:** For rectangular ducts or annuli always compute the hydraulic diameter D_h = 4A/P_wetted first, then use it in the Re formula.
+
+## Related Calculators and Resources
 
 - [Pipe Pressure Loss Calculator](/en/tools/pipe-pressure-loss)
-- [Hydraulic Cylinder Force and Speed](/en/tools/hydraulic-cylinder)
+- [Fluid Dynamics Fundamentals Guide](/en/guides/fluid-dynamics-fundamentals-pipe-channel-flow)
+- [Unit Converter](/en/tools/unit-converter)

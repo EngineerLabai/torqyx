@@ -1,29 +1,65 @@
 ---
 title: "Parallelism"
-description: "Parallelism is a core engineering term. Definition, usage notes, and a practical example."
+description: "ASME Y14.5 and ISO 1101 parallelism tolerance: surface and axis parallelism control, dial indicator measurement method, and binding risk in linear guides."
 date: "2026-05-09"
-tags: ["parallelism", "GD&T", "inspection"]
-category: "Design"
+tags: ["parallelism", "GD&T", "ASME Y14.5", "orientation", "datum"]
+category: "Tolerance"
 draft: false
-readingTime: 3
+readingTime: 4
 ---
 
-Parallelism controls whether two surfaces or axes maintain constant separation.
+Parallelism is a GD&T orientation control that limits how much a surface, axis, or center plane may deviate from being exactly parallel to a specified datum plane or datum axis. Its symbol is two equal diagonal lines `//`. It falls under orientation tolerances alongside perpendicularity and angularity.
 
 ## Why it matters
 
-It defines contact quality for slides, tables, fixtures, and bearing faces.
+In linear guideways, hydraulic cylinder mounting plates, and press platens, non-parallelism of mating surfaces causes binding, uneven preload on linear bearings, one-sided wear of guiding elements, and reduced positioning accuracy. For example, a linear rail out of parallel with its reference surface by 0.1 mm over 500 mm creates a binding angle of 0.0115° — enough to generate significant stick-slip in a precision axis.
 
-## How it is used
+## Formulas and Standards
 
-In a design check, first define the relevant load, dimension, material, or flow condition. Then interpret this term by its role in the formula and compare it with limits.
+Under ASME Y14.5-2018 and ISO 1101:
 
+**Surface parallelism:** The tolerance zone is two parallel planes separated by distance `t`, theoretically parallel to the datum plane. The entire controlled surface must fall between these planes.
 
-<Callout type="info" title="Example">
-A clamping face not parallel to the mill table can create dimensional error.
+**Axis parallelism:** The tolerance zone is a cylinder of diameter `t` (or two parallel planes if only one direction is controlled) with its axis parallel to the datum axis.
+
+```text
+Feature control frame: [// | 0.05 | A]
+= Controlled surface must fall between two parallel planes 0.05 mm apart,
+  both parallel to datum A
+```
+
+**Measurement method:**
+```text
+1. Place datum surface flat on a precision surface plate
+2. Sweep dial indicator across controlled surface along full length
+3. Record total indicator reading (TIR = max − min)
+4. TIR must be ≤ stated parallelism tolerance
+```
+
+<Callout type="info" title="Tolerance Hierarchy Rule">
+Parallelism tolerance must always be tighter than the size tolerance of the same feature. If a block is 50 ± 0.2 mm thick, parallelism of the top face relative to the bottom cannot be coarser than 0.4 mm — it makes no physical sense for the orientation to be worse than the thickness variation.
 </Callout>
+
+## Worked Example
+
+A machine bed casting has a top guideway surface that must be parallel to the bottom mounting face (Datum A) within 0.03 mm over the full 800 mm length. After scraping, a surface plate and dial indicator gauge measure the top surface:
+
+```text
+Maximum reading: 0.028 mm
+Minimum reading: 0.001 mm
+TIR = 0.028 − 0.001 = 0.027 mm
+Requirement: ≤ 0.030 mm → PASS
+```
+
+A linear ball rail bolted to this surface will then have a residual parallelism error of at most 0.027 mm — well within the rail manufacturer's mounting specification of 0.05 mm.
+
+## Common Design Mistakes
+
+- **Tolerancing parallelism coarser than size tolerance:** This creates a logical contradiction — a feature cannot be both within size and outside orientation simultaneously.
+- **Measuring parallelism without a stable datum setup:** Measuring a long machined surface with the part resting on three different support points on different trials introduces repeatability errors larger than the tolerance itself.
+- **Confusing parallelism with flatness:** Flatness is a form control (no datum) that limits surface waviness internally. Parallelism is an orientation control (requires datum) that positions the surface relative to a reference.
 
 ## Related calculators and resources
 
-- [Fixture Tools](/fixture-tools)
-- [Quick Reference Center](/reference)
+- [Tolerance Stack-up and GD&T Lab](/en/tools/tolerance-lab)
+- [Tolerance Chain and GD&T Guide](/en/guides/tolerans-zinciri-ve-gdt-rehberi)

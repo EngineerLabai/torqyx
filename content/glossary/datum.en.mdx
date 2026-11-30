@@ -1,29 +1,48 @@
 ---
 title: "Datum"
-description: "Datum is a core engineering term. Definition, usage notes, and a practical example."
+description: "ASME Y14.5 and ISO 5459 datum reference frames: the 3-2-1 rule, primary/secondary/tertiary datum sequence, and measurement alignment in GD&T."
 date: "2026-05-09"
-tags: ["datum", "reference", "inspection"]
-category: "Design"
+tags: ["datum", "reference", "GD&T", "ASME Y14.5", "coordinate"]
+category: "Tolerance"
 draft: false
-readingTime: 3
+readingTime: 4
 ---
 
-A datum is a reference surface, axis, or point for measurement and tolerances.
+A datum is a theoretically exact reference plane, axis, point, or line from which geometric tolerances, positions, and orientations of a part's features are defined and measured. In manufacturing and inspection, datums establish the coordinate origin — they are the agreed-upon starting point from which everything else is measured.
 
 ## Why it matters
 
-It defines assembly function and measurement repeatability.
+Without explicitly defined datums, a drawing's geometric tolerances have no unambiguous reference. A machinist might clamp a part on the rough casting surface to bore a hole, while the inspection CMM registers the finished flange face. The same part then passes machining and fails inspection — not because it is defective, but because the measurement reference was never agreed upon. Proper datum selection, reflected consistently in fixture design and inspection setup, eliminates this systematic mismatch.
 
-## How it is used
+## Formulas and Standards
 
-In a design check, first define the relevant load, dimension, material, or flow condition. Then interpret this term by its role in the formula and compare it with limits.
+ASME Y14.5-2018 and ISO 5459 define the **Datum Reference Frame (DRF)** using the 3-2-1 locating rule to constrain all six degrees of freedom (three translations, three rotations):
 
+- **Primary datum (A):** Contact with at least 3 non-collinear points on the datum feature. Constrains 3 DOF (1 translation + 2 rotations). This is typically the largest, most stable surface — the face that seats in the final assembly.
+- **Secondary datum (B):** Perpendicular to primary, minimum 2 contact points. Constrains 2 more DOF (1 translation + 1 rotation).
+- **Tertiary datum (C):** Perpendicular to both A and B, minimum 1 contact point. Constrains the last DOF (1 rotation).
 
-<Callout type="info" title="Example">
-The main seating face in a fixture is often the primary datum.
+```text
+Feature control frame: [⊕ | ⌀0.3 | A | B | C]
+                                         ↑ Primary datum A always listed first
+```
+
+<Callout type="info" title="Datum Selection Rule">
+Choose the primary datum as the surface that makes first contact in the final assembly. The datum letter sequence (A, B, C) in the feature control frame represents the order of physical contact — not the alphabet.
 </Callout>
+
+## Worked Example
+
+A pump housing cover is bolted to a cast body. The mating face (Datum A) is the primary datum — it seats flat against the body gasket. A precision bore on the cover (Datum B) establishes the secondary axis. A tapped hole pattern (Datum C) locks rotation. The position tolerance for the cover's oil port holes is then `[⊕ | ⌀0.5 | A | B | C]`, meaning the port centers must fall within a 0.5 mm diameter cylinder referenced to this DRF. The same coordinate system is programmed into the CNC machining centre and the CMM inspection routine, guaranteeing measurement agreement.
+
+## Common Design Mistakes
+
+- **Selecting datums from incomplete features:** A datum feature must be accessible and stable during machining and inspection. Using a small boss as primary datum when it cannot be physically contacted in a machining fixture is a common error.
+- **Reversing datum priority:** Specifying `[⊕ | 0.3 | B | A]` instead of `[⊕ | 0.3 | A | B]` changes the reference constraint order and can produce a different tolerance zone orientation.
+- **Omitting datums on orientation controls:** Parallelism, perpendicularity, and angularity always require at least one datum. Applying them without a datum reference is a drawing error.
 
 ## Related calculators and resources
 
-- [Fixture Tools](/fixture-tools)
-- [Quick Reference Center](/reference)
+- [Tolerance Stack-up and GD&T Lab](/en/tools/tolerance-lab)
+- [Tolerance Chain and GD&T Guide](/en/guides/tolerans-zinciri-ve-gdt-rehberi)
+- [Press Fit Tolerance Selection](/en/guides/press-fit-baglantilari-tolerans-secimi)

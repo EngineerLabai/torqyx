@@ -1,29 +1,66 @@
 ---
 title: "Cavitation"
-description: "Cavitation is a core engineering term. Definition, usage notes, and a practical example."
+description: "Cavitation in hydraulic systems — vapour bubble formation, impeller erosion mechanism, NPSH safety margin calculation, and practical diagnosis of pump cavitation."
 date: "2026-05-09"
-tags: ["cavitation", "pump", "pressure"]
+tags: ["cavitation", "pump", "NPSH", "vapour pressure", "fluids"]
 category: "Fluids"
 draft: false
-readingTime: 3
+readingTime: 4
 ---
 
-Cavitation is vapor bubble formation and collapse when local pressure drops below vapor pressure.
+Cavitation is the formation of microscopic vapour bubbles inside a liquid when the local static pressure drops below the fluid's saturated vapour pressure (P_v) at the operating temperature, followed by the violent collapse of those bubbles as they move into higher-pressure zones. It is one of the most damaging phenomena in hydraulic machinery — pumps, valves, propellers, and control orifices are all vulnerable.
 
-## Why it matters
+## Why It Matters
 
-It causes impeller damage, noise, and performance loss in pumps.
+When a vapour bubble collapses near a solid surface, micro-jets with local impact pressures exceeding 1 000 MPa are generated. These repeated impacts create sponge-like pitting (erosion) on pump impeller vanes and volute walls, leading to progressive material loss, intense noise (similar to gravel passing through the pump), severe vibration, and sudden collapse of pumping performance. Left uncorrected, cavitation can destroy an impeller in days.
 
-## How it is used
+## Formulas and Standards
 
-In a design check, first define the relevant load, dimension, material, or flow condition. Then interpret this term by its role in the formula and compare it with limits.
+The standard engineering criterion for cavitation prevention is the **Net Positive Suction Head** (NPSH) requirement:
 
+```
+NPSH_A = (P_atm − P_v) / (ρ · g)  ±  h_s  −  h_f,suction      [m]
+```
 
-<Callout type="info" title="Example">
-High suction line losses can trigger cavitation at pump inlet.
+Where:
+- `P_atm` — absolute pressure at the suction liquid surface [Pa]  
+- `P_v` — saturated vapour pressure of the fluid at operating temperature [Pa]  
+- `h_s` — suction static head (positive if pump is below the liquid surface, negative if above) [m]  
+- `h_f,suction` — total head loss in the suction pipe [m]
+
+The safety condition that must always be satisfied:
+
+```
+NPSH_A  ≥  NPSH_R  +  safety margin (0.5 – 1.0 m)
+```
+
+NPSH_R (required) is provided by the pump manufacturer and varies with flow rate — it increases sharply as flow exceeds the BEP.
+
+<Callout type="info" title="Practical cavitation diagnosis">
+If a running pump emits a crackling or rattling sound (similar to stones inside the casing) and the flow rate fluctuates erratically despite constant speed, the pump is almost certainly cavitating. Increasing suction-side pressure or reducing suction line losses will confirm the diagnosis if performance recovers.
 </Callout>
 
-## Related calculators and resources
+## Worked Example
+
+A centrifugal pump draws water at 80 °C (P_v = 47.4 kPa, ρ = 971.8 kg/m³) from an open tank. The pump is located 2.5 m above the tank surface. Suction pipe losses h_f,suction = 0.8 m. NPSH_R from the manufacturer = 3.2 m.
+
+```
+NPSH_A = (101 325 − 47 400) / (971.8 × 9.81)  −  2.5  −  0.8
+       = 53 925 / 9533.4  −  3.3
+       = 5.66  −  3.3
+       = 2.36 m
+```
+
+NPSH_A = 2.36 m < NPSH_R + 0.5 m = 3.70 m → **cavitation risk is high**. Corrective actions: lower the pump installation height, increase the suction pipe diameter to reduce h_f, or cool the water to reduce P_v.
+
+## Common Design Mistakes
+
+- **Oversizing suction pipe velocity:** Velocities above 1.2 m/s in the suction line create disproportionately large friction losses (h_f ∝ v²), rapidly consuming the available NPSH margin.
+- **Ignoring temperature rise of the fluid:** Vapour pressure increases exponentially with temperature. Water at 80 °C has P_v = 47.4 kPa — roughly six times higher than at 40 °C (7.4 kPa) — dramatically reducing NPSH_A without any change in piping layout.
+- **Assuming NPSH_R is constant:** Pump manufacturer curves show NPSH_R rising steeply at high flow rates. Operating the pump beyond its rated duty point in an emergency can trigger cavitation even if the original design had adequate margin.
+
+## Related Calculators and Resources
 
 - [Pipe Pressure Loss Calculator](/en/tools/pipe-pressure-loss)
-- [Hydraulic Cylinder Force and Speed](/en/tools/hydraulic-cylinder)
+- [Pump Types and Selection Guide](/en/guides/pump-types-selection-guide)
+- [Unit Converter](/en/tools/unit-converter)

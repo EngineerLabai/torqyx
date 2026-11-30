@@ -1,33 +1,84 @@
 ---
 title: "Young's Modulus"
-description: "Young's Modulus is a core engineering term. Definition, usage notes, and a practical example."
+description: "Young's modulus (E) is the elastic stiffness constant that relates stress to strain via Hooke's law (σ = E·ε) — governing elongation, beam deflection, and vibration natural frequency, with values of 210 GPa for steel, 70 GPa for aluminium, and 110 GPa for titanium alloys."
 date: "2026-05-09"
-tags: ["elasticity", "material", "deflection"]
+tags: ["Young's modulus", "elastic modulus", "stiffness", "Hooke's law", "deflection", "elasticity", "material"]
 category: "Materials"
 draft: false
-readingTime: 3
+readingTime: 5
 ---
 
-Young's modulus measures elastic stiffness.
+Young's modulus (`E`), also called the elastic modulus, is the proportionality constant between stress and strain in the linear elastic region of a material's behaviour, expressed as `E = σ / ε`. Measured in Gigapascals (`GPa`) or `N/mm²`, it quantifies a material's resistance to elastic deformation — its stiffness — and governs elongation under axial load, beam deflection, and structural vibration natural frequencies.
 
 ## Why it matters
 
-It directly affects deflection, elongation, and vibration behavior.
+Heat treatment, cold working, and alloying can multiply a steel's yield strength three-fold, but they do not meaningfully change its Young's modulus. All carbon and low-alloy steels share `E ≈ 210 GPa` regardless of grade. This means that if deflection or rigidity is the design constraint — not strength — the only levers are cross-sectional geometry and material choice. Switching from steel to aluminium to save weight triples the deflection under the same load; switching to titanium roughly doubles it.
 
-## How it is used
+## Formulas and Standards
 
-In a design check, first define the relevant load, dimension, material, or flow condition. Then interpret this term by its role in the formula and compare it with limits.
+**Hooke's Law (uniaxial elastic deformation):**
 
+```
+σ = E · ε   →   ΔL = (F · L₀) / (E · A)
+```
 
-<Formula label="Basic expression">
-E = Stress / Strain
-</Formula>
+**Beam deflection (cantilever, end point load):**
 
-<Callout type="info" title="Example">
-Steel is around 210 GPa and aluminum is around 70 GPa.
+```
+f = (F · L³) / (3 · E · I)
+```
+
+**Simply supported beam, central load:**
+
+```
+f_max = (F · L³) / (48 · E · I)
+```
+
+Young's modulus also appears in the natural frequency of vibration, shear modulus (`G = E / [2(1 + ν)]`), and bulk modulus relationships.
+
+**Typical elastic modulus values:**
+
+```
+Carbon / alloy steels:       E ≈ 200–210 GPa
+Stainless steels:            E ≈ 193–200 GPa
+Titanium alloys (Ti-6Al-4V): E ≈ 110–114 GPa
+Aluminium alloys:            E ≈ 70 GPa
+Grey cast iron:              E ≈ 100–120 GPa
+Engineering plastics (PA6):  E ≈ 2.5–3.5 GPa
+```
+
+## Worked Example
+
+A solid steel rod (`E = 210,000 MPa`), `d = 20 mm`, `L = 500 mm`, carries an axial tensile load of `F = 40 kN`.
+
+```
+A = π × 20² / 4 = 314.2 mm²
+ΔL = (F · L₀) / (E · A)
+ΔL = (40,000 × 500) / (210,000 × 314.2)
+ΔL = 20,000,000 / 65,982,000 ≈ 0.303 mm
+```
+
+If the same rod were made from aluminium (`E = 70,000 MPa`):
+
+```
+ΔL = (40,000 × 500) / (70,000 × 314.2) ≈ 0.909 mm
+```
+
+The aluminium rod elongates exactly 3× more — confirming the steel-to-aluminium stiffness ratio of 210/70 = 3.
+
+<Callout type="info" title="Stiffness vs Strength">
+Young's modulus is a material constant, independent of heat treatment or alloying. If your design is deflection-limited (precision machine tools, optical mounts, stiff frames), increasing yield strength does not help — increase E by choosing a stiffer material, or increase the section's moment of inertia I.
 </Callout>
+
+## Common Design Mistakes
+
+- **Assuming heat treatment changes stiffness:** Hardening a steel shaft from 250 HB to 500 HB doubles its yield strength but leaves `E` virtually unchanged at 210 GPa. Stiffness problems cannot be solved by heat treatment.
+- **Neglecting temperature dependence:** Young's modulus decreases with temperature. Steel's `E` drops from 210 GPa at room temperature to approximately 150 GPa at 500 °C. High-temperature applications must use temperature-corrected modulus values.
+- **Applying beam deflection formulas with wrong I values:** The moment of inertia `I` for a hollow section is very different from a solid section of the same outer diameter. Using the solid-section formula for a tube gives a large, non-conservative error in deflection predictions.
 
 ## Related calculators and resources
 
-- [Materials Library](/en/
-- [Bending and Deflection Calculator](/en/tools/bending-stress)
+- [Bending Stress and Deflection Calculator](/en/tools/bending-stress)
+- [Simple Stress Calculator](/en/tools/simple-stress)
+- [Materials Library and Stiffness Data](/en/materials)
+- [Unit Converter](/en/tools/unit-converter)

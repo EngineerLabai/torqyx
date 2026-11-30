@@ -1,29 +1,54 @@
 ---
 title: "Additive Manufacturing"
-description: "Additive Manufacturing is a core engineering term. Definition, usage notes, and a practical example."
+description: "Additive manufacturing (3D printing) builds parts layer by layer from CAD data using metal powder bed fusion (DMLS/SLM), polymer FDM, or binder jetting — enabling topology-optimised lattice structures, internal cooling channels, and near-net monolithic assemblies."
 date: "2026-05-09"
-tags: ["3D printing", "additive manufacturing", "prototype"]
+tags: ["additive manufacturing", "3D printing", "DMLS", "SLM", "topology optimisation"]
 category: "Manufacturing"
 draft: false
-readingTime: 3
+readingTime: 5
 ---
 
-Additive manufacturing builds a part layer by layer by adding material.
+Additive manufacturing (AM) is a family of processes that build three-dimensional parts directly from CAD data by depositing, sintering, or curing material layer by layer — the inverse of subtractive machining. Classified under ISO/ASTM 52900, AM encompasses powder bed fusion, directed energy deposition, binder jetting, and material extrusion, each suited to different materials and accuracy requirements.
 
 ## Why it matters
 
-It helps prototypes, complex internal channels, and low-volume production.
+AM unlocks geometries that are physically impossible to produce by any conventional subtractive or forming process: fully enclosed internal cooling channels, topology-optimised lattice cores, and multi-part assemblies consolidated into a single monolithic component. In aerospace and medical implant design this translates directly to mass reduction, improved thermal performance, and shorter supply chains. AM also dramatically reduces the buy-to-fly ratio — the ratio of raw material purchased to material in the finished part — compared to machining complex shapes from solid billet.
 
-## How it is used
+## Formulas and Standards
 
-In a design check, first define the relevant load, dimension, material, or flow condition. Then interpret this term by its role in the formula and compare it with limits.
+**Classification (ISO/ASTM 52900):** Seven process families — the most engineering-relevant for metals are Powder Bed Fusion (PBF) and Directed Energy Deposition (DED).
 
+**Key metal AM processes:**
+- **DMLS / SLM (Laser Powder Bed Fusion — L-PBF):** A 200–1000 W fibre laser melts metallic powder (Ti-6Al-4V, Inconel 718, AlSi10Mg, 316L stainless) in 20–80 µm layers. Achieves mechanical properties approaching those of wrought material.
+- **EBM (Electron Beam Melting):** Used for titanium implants and aerospace structural parts; vacuum environment prevents oxidation.
 
-<Callout type="info" title="Example">
-A fixture jaw can be trialed with 3D printing for rapid prototyping.
+**Anisotropy — Z-axis penalty:**
+
+```
+σ_z (build direction) ≈ 0.80–0.90 × σ_XY (in-plane)
+```
+
+Tensile and fatigue strength in the build direction are 10–20% lower than in the layer plane due to inter-layer bonding. Use an orthotropic material model in FEA for AM parts under multi-directional loading.
+
+**Residual stress and stress relief:** Laser scanning generates steep thermal gradients. After build, parts must be stress-relief annealed in a vacuum furnace before removal from the build plate to prevent distortion and cracking.
+
+## Worked Example
+
+An aerospace fuel nozzle originally required 20 welded and brazed sub-components, each individually cast and machined. By redesigning as a single L-PBF component in Inconel 718 with an internal swirler channel (impossible to drill conventionally), the part count drops from 20 to 1. Part mass is reduced by 25% through internal lattice structures and topology optimisation. The consolidated nozzle also eliminates 19 weld joints — each a potential fatigue initiation site — multiplying durability.
+
+<Callout type="info" title="Industrial Example">
+An aerospace fuel nozzle previously built from 20 welded parts was redesigned as a single DMLS Inconel 718 monobloc. Part weight fell 25% and durability improved five-fold by eliminating brazed joints — a result impossible with any conventional process.
 </Callout>
+
+## Common Design Mistakes
+
+- **Designing for AM without considering support structures:** Overhanging surfaces > 45° from horizontal require support material. Supports are costly to remove and can leave surface blemishes. Orient parts to minimise overhangs.
+- **Ignoring build-direction anisotropy in structural FEA:** Using isotropic material properties for an AM part loaded in the Z-direction can overestimate strength by 15–20%.
+- **Skipping post-process stress relief:** Parts removed from the build plate without stress relief often warp or crack. Always include vacuum stress-relief annealing and, for fatigue-critical parts, HIP (hot isostatic pressing) to close internal porosity.
 
 ## Related calculators and resources
 
-- [Fixture Tools](/fixture-tools)
-- [Quality Tools](/quality-tools)
+- [Materials Library and Strength Values](/en/materials)
+- [Simple Stress Calculator](/en/tools/simple-stress)
+- [Unit Converter](/en/tools/unit-converter)
+- [Tolerance Lab and GD&T](/en/tools/tolerance-lab)

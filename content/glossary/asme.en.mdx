@@ -1,30 +1,69 @@
 ---
 title: "ASME"
-description: "ASME is a core engineering term. Definition, usage notes, and a practical example."
+description: "ASME (American Society of Mechanical Engineers) publishes the Boiler and Pressure Vessel Code (BPVC), B31 piping codes, and the ASME Y14.5 GD&T standard — the global reference for pressure equipment design and geometric tolerancing."
 date: "2026-05-09"
-tags: ["ASME", "standard", "pressure"]
+tags: ["ASME", "standard", "pressure", "GD&T", "ASME Y14.5", "piping"]
 category: "Standards"
 draft: false
-readingTime: 3
+readingTime: 5
 ---
 
-ASME is known for mechanical engineering and pressure equipment standards.
+ASME (American Society of Mechanical Engineers) is a professional engineering organization that has published technically rigorous codes and standards for over 130 years. Its Boiler and Pressure Vessel Code (BPVC) and B31 piping series are legally required references for the design, fabrication, inspection, and certification of pressure-retaining equipment in most jurisdictions worldwide. ASME Y14.5 is the global standard language for geometric dimensioning and tolerancing (GD&T) on engineering drawings.
 
 ## Why it matters
 
-It can be a reference for boilers, pressure vessels, piping, and GD&T.
+Pressure vessels, steam boilers, and process piping that hold hazardous fluids at elevated pressures cannot be commissioned in most countries without demonstrating compliance with ASME codes. Beyond safety, ASME Y14.5 solves a fundamental communication problem: without a standardized symbology for form, orientation, position, and runout tolerances, two engineers reading the same drawing can interpret it differently. ASME Y14.5 eliminates that ambiguity by defining datum reference frames and tolerance zones precisely.
 
-## How it is used
+## Formulas and Standards
 
-In a design check, first define the relevant load, dimension, material, or flow condition. Then interpret this term by its role in the formula and compare it with limits.
+### ASME BPVC Section VIII — Pressure Vessel Wall Thickness
 
+The minimum required wall thickness for a cylindrical shell under internal pressure:
 
-<Callout type="info" title="Example">
-ASME Y14.5 is a common source for geometric tolerancing.
+```
+t = (P · D) / (2 · (S · E + P · Y)) + c
+```
+
+Where:
+- `P` = design internal pressure [MPa or psi]
+- `D` = inside diameter [mm or in]
+- `S` = allowable stress for material at design temperature [MPa or psi]
+- `E` = weld joint efficiency factor (typically 0.70–1.00)
+- `Y` = coefficient depending on material and temperature (typically 0.4)
+- `c` = corrosion allowance [mm or in]
+
+### ASME B31.3 — Process Piping
+
+The same wall-thickness formula applies to pressure piping, with `S` values tabulated in Appendix A by material and temperature, and `E` defined per the pipe's manufacturing method (seamless = 1.0, ERW = 0.85).
+
+### ASME Y14.5 — GD&T
+
+Geometric tolerances (flatness, cylindricity, true position, runout) are applied independently of the size dimension, allowing a part to be dimensioned for its function rather than its manufacturing method.
+
+## Worked Example
+
+A carbon steel (SA-516 Gr.70, `S = 137.9 MPa`) pressure vessel has an inside diameter of `D = 1000 mm`, design pressure `P = 1.5 MPa`, weld joint efficiency `E = 1.0`, temperature coefficient `Y = 0.4`, and corrosion allowance `c = 3 mm`.
+
+```
+t = (1.5 × 1000) / (2 × (137.9 × 1.0 + 1.5 × 0.4)) + 3
+t = 1500 / (2 × 138.5) + 3
+t = 1500 / 277.0 + 3
+t = 5.42 + 3 = 8.42 mm  →  specify 10 mm nominal plate
+```
+
+<Callout type="info" title="ASME Code Stamp">
+Only facilities holding an ASME Certificate of Authorization (the "U" stamp for pressure vessels, "S" for power boilers, "B" for fired boilers) may legally apply the ASME code stamp. Fabricators must maintain a Quality Control System audited by an Authorized Inspection Agency (AIA).
 </Callout>
+
+## Common Design Mistakes
+
+- **Using tabulated allowable stress at the wrong temperature:** ASME BPVC Appendix 1-A lists `S` values at 50°F increments. Using the room-temperature value at 400°C (752°F) can overestimate the allowable stress by 30–50% for carbon steels.
+- **Setting weld joint efficiency to 1.0 without full radiographic examination:** `E = 1.0` is only valid when 100% RT or UT is performed and accepted per BPVC rules. Spot examination permits only `E = 0.85`.
+- **Confusing GD&T true position with bilateral coordinate tolerance:** A ±0.5 mm coordinate tolerance allows the center to be anywhere in a 1 mm × 1 mm square zone. ASME Y14.5 true position Ø1.0 mm constrains the center to a circular zone of diameter 1.0 mm — which is significantly smaller in the corners.
 
 ## Related calculators and resources
 
-- [Pipe Pressure Loss Calculator](/en/tools/pipe-pressure-loss)
-- [Quick Reference Center](/reference)
-- [Hydraulic Cylinder Force and Speed](/en/tools/hydraulic-cylinder)
+- [Pipe Pressure Loss Calculator](/en/tools/pipe-pressure-loss) — Friction loss and flow velocity for ASME B31.3 process piping.
+- [Tolerance Stack-Up and GD&T Lab](/en/tools/tolerance-lab) — True position, datum shift, and 1D/2D stack-up analysis.
+- [Bolt Strength and Torque Calculator](/en/tools/bolt-calculator) — Flange bolt load and gasket seating stress per ASME B16 rules.
+- [Standards Library](/en/standards) — Full index of ASME, ISO, and EN standards for pressure equipment.

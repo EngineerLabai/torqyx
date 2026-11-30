@@ -1,33 +1,73 @@
 ---
 title: "Strain"
-description: "Strain is a core engineering term. Definition, usage notes, and a practical example."
+description: "Mechanical strain (ε = ΔL/L₀) is the dimensionless measure of deformation relative to original length — linking applied stress to deflection via Hooke's law, Poisson's ratio, and strain gauge measurement in experimental stress analysis."
 date: "2026-05-09"
-tags: ["strain", "elasticity"]
+tags: ["strain", "deformation", "elongation", "Hooke's law", "Poisson ratio", "strain gauge", "elasticity"]
 category: "Mechanical"
 draft: false
-readingTime: 3
+readingTime: 4
 ---
 
-Strain is the change in length divided by original length.
+Strain (`ε`) is the dimensionless ratio of a body's dimensional change to its original dimension under mechanical stress or thermal loading (`ε = ΔL / L₀`). Unlike stress, strain is a physically measurable quantity — it is what strain gauges record — and it directly determines whether a material is operating in the elastic (recoverable) or plastic (permanent) deformation regime.
 
 ## Why it matters
 
-It helps identify whether a material works in the elastic or plastic region.
+Stress itself cannot be directly measured in a physical component; only strain can be measured, using bonded resistance strain gauges. The corresponding stress is then calculated through the material's elastic modulus. This makes strain the foundation of all experimental stress analysis, structural health monitoring, and load verification testing. Additionally, strain limits define serviceability: a bridge that deflects too much or a precision machine tool spindle that elongates under load can fail its function well before it fails structurally.
 
-## How it is used
+## Formulas and Standards
 
-In a design check, first define the relevant load, dimension, material, or flow condition. Then interpret this term by its role in the formula and compare it with limits.
+**Normal strain (Hooke's Law in the elastic region):**
 
+```
+ε = ΔL / L₀ = σ / E   (dimensionless)
+```
 
-<Formula label="Basic expression">
-Strain = delta L / L0
-</Formula>
+**Shear strain** (`γ`) — angular distortion of a right-angle element:
 
-<Callout type="info" title="Example">
-A 1 m length that extends by 1 mm has strain of 0.001.
+```
+γ = τ / G
+```
+
+Where `G` is the shear modulus (`G = E / [2(1 + ν)]`).
+
+**Poisson's ratio (`ν`)** — ratio of transverse contraction to axial elongation under uniaxial tension:
+
+```
+ν = - ε_transverse / ε_axial
+```
+
+Typical values: steel `ν ≈ 0.30`, aluminium `ν ≈ 0.33`, rubber `ν ≈ 0.49`, cork `ν ≈ 0.0`.
+
+**Microstrain (µε):** Practical engineering strains are very small. Measured in microstrain: `1000 µε = 0.001 = 0.1 %` strain.
+
+## Worked Example
+
+A 1000 mm steel column is compressed by 1 mm under load.
+
+```
+ε = ΔL / L₀ = 1 mm / 1000 mm = 0.001 = 1000 µε
+```
+
+Using Hooke's Law with `E_steel = 210,000 MPa`:
+
+```
+σ = E · ε = 210,000 × 0.001 = 210 MPa (compressive)
+```
+
+For S355 steel (`R_e = 355 MPa`) with `S_f = 1.5`, allowable stress = 237 MPa. The calculated 210 MPa is within limit.
+
+<Callout type="info" title="Strain Gauge Tip">
+A standard resistance strain gauge measures strain in one direction. For biaxial stress states (plates, pressure vessels), use a 3-element rosette gauge to capture strains in three directions and calculate principal stresses using transformation equations.
 </Callout>
+
+## Common Design Mistakes
+
+- **Treating strain and deformation as the same thing:** Total elongation `ΔL` depends on length; strain `ε` is normalised and length-independent. Only strain can be compared across different-sized components.
+- **Ignoring Poisson effects in constrained structures:** When a plate is free to deform in one direction but constrained in another (biaxial state), Poisson's ratio causes coupling between strain components that must be included in deflection and stress calculations.
+- **Confusing elastic and plastic strain:** The Hooke's Law relationship `ε = σ/E` holds only in the elastic region. Beyond yield, plastic strain accumulates and the relationship is non-linear — elastic modulus alone is no longer sufficient.
 
 ## Related calculators and resources
 
-- [Materials Library](/en/
-- [Bending and Deflection Calculator](/en/tools/bending-stress)
+- [Simple Stress Calculator](/en/tools/simple-stress)
+- [Materials Library and Elasticity Data](/en/materials)
+- [Unit Converter](/en/tools/unit-converter)

@@ -1,28 +1,72 @@
 ---
 title: "Turbulent Flow"
-description: "Turbulent Flow is a core engineering term. Definition, usage notes, and a practical example."
+description: "Turbulent flow regime (Re > 4 000) — eddy dynamics, Haaland friction factor formula, wall roughness effects, and a worked Darcy-Weisbach pressure-drop calculation."
 date: "2026-05-09"
-tags: ["turbulence", "Reynolds", "pressure loss"]
+tags: ["turbulent flow", "Reynolds", "fluids", "eddy", "pressure loss"]
 category: "Fluids"
 draft: false
-readingTime: 3
+readingTime: 5
 ---
 
-Turbulent flow is a mixed flow regime with eddies.
+Turbulent flow is a high-energy flow regime in which fluid particles no longer travel in orderly parallel layers but instead form three-dimensional, chaotic, high-frequency vortices (eddies) that vigorously mix adjacent fluid volumes. It occurs when inertial forces overcome viscous damping — in circular pipes this happens when the Reynolds number exceeds Re > 4 000.
 
-## Why it matters
+## Why It Matters
 
-It strongly affects pipe loss, mixing, and heat transfer behavior.
+Turbulence is simultaneously an engineer's challenge and a tool. In piping systems it dramatically increases friction pressure loss compared to laminar flow, requiring larger pump heads and higher motor power. In heat exchangers and reactors, however, the vigorous mixing boosted by turbulent eddies raises the convective heat transfer coefficient (h) by 5–8× relative to laminar conditions — making turbulence deliberately targeted in thermal designs. Getting the regime wrong in either direction produces an undersized pump or an over-designed heat exchanger.
 
-## How it is used
+## Formulas and Standards
 
-In a design check, first define the relevant load, dimension, material, or flow condition. Then interpret this term by its role in the formula and compare it with limits.
+In turbulent flow the Darcy friction factor (f) depends on both Reynolds number and relative wall roughness (ε/D). The explicit **Haaland** approximation (error < 2 % vs. Colebrook) is widely used:
 
+```
+1 / √f ≈ -1.8 · log₁₀ [ ((ε/D) / 3.7)^1.11  +  6.9 / Re ]
+```
 
-<Callout type="info" title="Example">
-High-flow water lines commonly operate in turbulent flow.
+Friction pressure drop is then calculated with **Darcy-Weisbach**:
+
+```
+ΔP = f · (L / D) · (ρ · v² / 2)      [Pa]
+```
+
+The turbulent velocity profile follows the **1/7 power law** (much flatter than the laminar parabola):
+
+```
+v(r) ≈ v_max · (1 − r/R)^(1/7)
+```
+
+<Callout type="info" title="Roughness matters only in turbulent flow">
+In laminar flow, pipe wall roughness has zero effect on friction loss. Once Re > 4 000, even a small roughness (ε/D ≈ 0.001) can raise the friction factor by 50–100 % compared to a hydraulically smooth pipe.
 </Callout>
 
-## Related calculators and resources
+## Worked Example
+
+A commercial steel pipe (ε = 0.045 mm), D = 80 mm internal diameter, L = 50 m length, carries water at 20 °C (ρ = 1 000 kg/m³, ν = 1.0 × 10⁻⁶ m²/s) at an average velocity v = 2.5 m/s.
+
+```
+ε/D  = 0.000045 / 0.080 = 0.000 563
+
+Re   = (v · D) / ν = (2.5 × 0.080) / (1.0 × 10⁻⁶) = 200 000   (fully turbulent)
+
+1/√f = -1.8 · log₁₀ [ (0.000563/3.7)^1.11 + 6.9/200 000 ]
+     = -1.8 · log₁₀ [ 0.0000574 + 0.0000345 ]
+     = -1.8 · log₁₀ (0.0000919)
+     = -1.8 × (−4.037) ≈ 7.27
+f    ≈ (1/7.27)² ≈ 0.0189
+
+ΔP   = 0.0189 × (50/0.080) × (1000 × 2.5²/2)
+     = 0.0189 × 625 × 3 125 ≈ 36 914 Pa ≈ 36.9 kPa  (≈ 3.76 m water column)
+```
+
+This friction loss must be added to the static head when sizing the circulation pump.
+
+## Common Design Mistakes
+
+- **Ignoring wall roughness:** In turbulent flow, roughness protrusions that break through the viscous sublayer interact directly with the main eddy structure, potentially increasing the friction factor by 50–200 %. Always use the correct ε value for the pipe material and age.
+- **Dropping velocity to avoid pressure loss:** Oversizing the pipe to lower velocity below Re = 4 000 also kills the turbulent heat transfer advantage. In heat exchanger tubes, laminar flow can require 5–8× the tube area for the same thermal duty.
+- **Not anticipating cavitation at high velocity:** In turbulent flow past restrictions (valve seats, orifices), the local pressure can drop below the fluid vapour pressure, triggering cavitation that erodes metal surfaces.
+
+## Related Calculators and Resources
 
 - [Pipe Pressure Loss Calculator](/en/tools/pipe-pressure-loss)
+- [Fluid Dynamics Fundamentals Guide](/en/guides/fluid-dynamics-fundamentals-pipe-channel-flow)
+- [Unit Converter](/en/tools/unit-converter)

@@ -1,34 +1,70 @@
 ---
 title: "Torque"
-description: "Torque is a core engineering term. Definition, usage notes, and a practical example."
+description: "Torque (T = F × r) is the rotational turning effect of a force about an axis — the fundamental quantity for shaft design, power transmission, gear reducers, and bolt tightening calculations in mechanical engineering."
 date: "2026-05-09"
-tags: ["torque", "moment", "force"]
+tags: ["torque", "moment", "power", "rpm", "shaft", "Nm"]
 category: "Mechanical"
 draft: false
-readingTime: 3
+readingTime: 5
 ---
 
-Torque is the turning effect of a force around an axis.
+Torque (`T` or `M_d`) is the vector mechanical quantity that describes the tendency of a force to rotate a rigid body about a given axis. Expressed in Newton-metres (`N·m`) in the SI system, it is the most critical design parameter in rotating drive shafts, electric motors, gearboxes, and bolted connections.
 
 ## Why it matters
 
-It is a core value in bolt tightening, shaft design, and power transmission.
+Every time an engineer sizes a motor shaft, selects a coupling, or specifies a bolt tightening procedure, torque is the governing quantity. Undersizing a shaft for torque leads to immediate torsional yielding or fatigue fracture; ignoring start-up peak torque causes failures on first commissioning. At system level, torque also defines the entire power budget of a drivetrain — a 5 % error in torque can translate to a significantly under- or over-powered system.
 
-## How it is used
+## Formulas and Standards
 
-In a design check, first define the relevant load, dimension, material, or flow condition. Then interpret this term by its role in the formula and compare it with limits.
+In static mechanics, torque is the product of the applied force and the perpendicular moment arm:
 
+```
+T = F · r · sin(θ)   [N·m]
+```
 
-<Formula label="Basic expression">
-Torque = Force x radius
-</Formula>
+For rotating power transmission systems, the relationship between mechanical power (`P`), rotational speed (`n`), and torque is:
 
-<Callout type="info" title="Example">
-A 10 N force applied at a 2 m arm creates 20 N m of torque.
+```
+P = T · ω = T · (2π · n / 60)
+→ T = (9550 · P) / n
+```
+
+Where:
+- `P` = transmitted mechanical power [kW]
+- `n` = rotational speed [rpm]
+- `9550` = unit-conversion constant (60 × 1000 / 2π ≈ 9549.3)
+
+The maximum torsional shear stress in a solid circular shaft carrying this torque:
+
+```
+τ = (T · r) / J_p = (16 · T) / (π · d³)   ≤ τ_allowable
+```
+
+## Worked Example
+
+A 4-pole induction motor rated `P = 22 kW` runs at `n = 1460 rpm`. It drives a gearbox with ratio `i = 5` and mechanical efficiency `η = 0.96`. The output shaft material is C45 tempered steel with allowable shear stress `τ_em = 45 MPa`.
+
+1. **Motor shaft torque:** `T_motor = (9550 × 22) / 1460 ≈ 143.9 N·m`
+2. **Gearbox output torque:** `T_out = 143.9 × 5 × 0.96 = 690.7 N·m`
+3. **Minimum shaft diameter:**
+```
+d ≥ ∛[(16 × 690.7 × 10³) / (π × 45)]
+d ≥ ∛[78,172] ≈ 42.76 mm
+```
+4. **Engineering decision:** Accounting for keyway stress concentration, the nearest standard diameter `d = 45 mm` is selected.
+
+<Callout type="info" title="Start-up Peak Torque">
+Induction motors produce 2.2–3.0× their rated torque at direct-on-line start. Always check shaft, keyway, and coupling capacity against peak start-up torque — not just steady-state rated torque.
 </Callout>
+
+## Common Design Mistakes
+
+- **Ignoring start-up torque:** Sizing only to nominal rated torque causes shaft or coupling failure on first start-up when peak torque is 2–3× higher.
+- **Confusing torque with energy:** Both share the unit `N·m`, but energy is a scalar while torque is a moment vector acting along the rotation axis — they must never be interchanged in calculations.
+- **Omitting the service factor:** For impulsive loads (crushers, reciprocating compressors, mixers), the AGMA service factor `K_A = 1.5–2.0` must be applied to the calculated torque before sizing drivetrain components.
 
 ## Related calculators and resources
 
-- [Power - Torque - RPM Calculator](/en/tools/torque-power)
-- [Shaft Torsion Calculator](/en/tools/shaft-torsion)
-- [Bolt Size and Torque Calculator](/en/tools/bolt-calculator)
+- [Power – Torque – RPM Calculator](/en/tools/torque-power)
+- [Shaft Torsion and Sizing Calculator](/en/tools/shaft-torsion)
+- [Bolt Size and Tightening Torque Calculator](/en/tools/bolt-calculator)

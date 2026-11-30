@@ -1,29 +1,63 @@
 ---
 title: "Tensile Strength"
-description: "Tensile Strength is a core engineering term. Definition, usage notes, and a practical example."
+description: "Tensile strength (R_m or UTS) is the maximum engineering stress a material sustains in an axial tension test before necking begins — used for bolt grade classification, ultimate capacity checks, and fracture-based safety factors per ISO 6892 and ASTM E8."
 date: "2026-05-09"
-tags: ["tensile strength", "material"]
+tags: ["tensile strength", "Rm", "UTS", "fracture", "tensile test", "ASTM E8", "material"]
 category: "Materials"
 draft: false
-readingTime: 3
+readingTime: 4
 ---
 
-Tensile strength is the maximum stress a material can carry in tension.
+Tensile strength (`R_m`, also called Ultimate Tensile Strength — UTS) is the highest engineering stress recorded during a standardised axial tension test, reached at the onset of localised necking before final fracture. It represents the absolute upper bound of a material's load-carrying capacity and is a key identifier on material certificates and bolt grade markings.
 
 ## Why it matters
 
-It indicates capacity before fracture but is not enough alone for design.
+While yield strength governs most static ductile-material designs, tensile strength is the controlling property in several critical situations: brittle material design (cast iron, ceramics), pressure vessel ultimate load checks, bolt grade classification, and fatigue endurance estimation (`S_e ≈ 0.5 · R_m` for steels). It also sets the upper bound for Goodman mean-stress diagrams. Selecting a bolt grade or a pressure vessel material without knowing `R_m` is fundamentally incomplete.
 
-## How it is used
+## Formulas and Standards
 
-In a design check, first define the relevant load, dimension, material, or flow condition. Then interpret this term by its role in the formula and compare it with limits.
+Measured per **ISO 6892-1** and **ASTM E8/E8M** using a standard tensile coupon:
 
+```
+R_m = F_max / A_0   [MPa]
+```
 
-<Callout type="info" title="Example">
-A material may have high tensile strength but still yield permanently if yield strength is low.
+Where:
+- `F_max` = peak force on the load-extension curve [N]
+- `A_0` = original cross-sectional area of the specimen [mm²]
+
+**Bolt grade coding per ISO 898-1** — the first number times 100 gives `R_m` in MPa:
+
+```
+Grade 8.8  → R_m = 800 MPa,  R_e = 640 MPa
+Grade 10.9 → R_m = 1000 MPa, R_e = 900 MPa
+Grade 12.9 → R_m = 1200 MPa, R_e = 1080 MPa
+```
+
+The second number encodes the yield-to-tensile ratio: for 8.8, `R_e / R_m = 0.8`.
+
+## Worked Example
+
+An M16 bolt, grade 8.8, has a stress area `A_s = 157 mm²` per ISO 898-1. The theoretical tensile fracture load is:
+
+```
+F_fracture = R_m · A_s = 800 MPa × 157 mm² = 125,600 N ≈ 125.6 kN
+```
+
+In practice, the bolt is preloaded to approximately 70 % of this value (≈ 87.9 kN) to ensure reliable clamping without yielding.
+
+<Callout type="info" title="R_m vs R_e in Design">
+For ductile steels, always base allowable working stress on yield strength (R_e), not tensile strength. Use R_m only for ultimate/fracture limit states, brittle materials, or bolt capacity calculations where the full ISO code applies.
 </Callout>
+
+## Common Design Mistakes
+
+- **Using UTS directly as allowable stress for ductile parts:** A design that "passes" at `σ_allowable = R_m / 1.5` will still yield permanently because permanent deformation starts at `R_e`, well below `R_m`.
+- **Confusing bolt grade numbers:** Grade 8.8 means `R_m = 800 MPa`, not 8.8 MPa or 88 MPa. Misreading the grade code leads to catastrophic under-design of bolted joints.
+- **Assuming a fixed `S_e / R_m` ratio for all materials:** The `S_e ≈ 0.5 · R_m` approximation is only reliable for carbon steels up to `R_m ≈ 1400 MPa`. Beyond this, endurance limit saturates and the ratio drops.
 
 ## Related calculators and resources
 
-- [Materials Library](/en/
-- [Tensile Stress Calculator](/en/tools/simple-stress)
+- [Bolt Strength and Tightening Torque Calculator](/en/tools/bolt-calculator)
+- [Simple Stress and Safety Factor Calculator](/en/tools/simple-stress)
+- [Materials Library and Strength Data](/en/materials)

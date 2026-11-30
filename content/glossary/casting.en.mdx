@@ -1,28 +1,58 @@
 ---
 title: "Casting"
-description: "Casting is a core engineering term. Definition, usage notes, and a practical example."
+description: "Casting is a manufacturing process in which molten metal is poured into a shaped cavity and solidified — covering sand casting, die casting, and investment casting — with key design rules for shrinkage allowance, draft angles, and porosity control."
 date: "2026-05-09"
-tags: ["casting", "manufacturing", "mold"]
+tags: ["casting", "manufacturing", "shrinkage", "cast iron", "die casting"]
 category: "Manufacturing"
 draft: false
-readingTime: 3
+readingTime: 4
 ---
 
-Casting forms parts by pouring molten material into a mold.
+Casting is the fundamental manufacturing method in which molten metal is introduced into a pre-shaped mould cavity and allowed to solidify into the desired geometry. It is the most economical route for complex, curved, and hollow geometries — such as gearbox housings, engine blocks, pump casings, and intricate valve bodies — that would be prohibitively expensive to machine from solid stock.
 
 ## Why it matters
 
-It is useful for complex shapes and production volumes.
+Internal cavities, curved passages, and thin-walled enclosures that cannot be hollowed out by conventional machining are produced in a single casting operation. However, volumetric shrinkage during solidification and dissolved-gas porosity must be engineered correctly; uncontrolled defects cause pressure leaks, premature fatigue cracking, and scrapped parts. Understanding casting design rules at the concept stage avoids costly tooling rework.
 
-## How it is used
+## Formulas and Standards
 
-In a design check, first define the relevant load, dimension, material, or flow condition. Then interpret this term by its role in the formula and compare it with limits.
+**Shrinkage allowance:** Liquid metal contracts as it solidifies. Pattern dimensions must be enlarged by the shrinkage factor:
 
+```
+Pattern dimension = Finished dimension × (1 + shrinkage rate)
+```
 
-<Callout type="info" title="Example">
-Pump housings and engine blocks are common casting examples.
+Typical shrinkage rates:
+- Grey cast iron: ~1.0%
+- Steel casting: ~2.0%
+- Aluminium alloys: ~1.3–1.6%
+
+**Design for Manufacturability (DFM) rules:**
+- Avoid sharp internal corners — use fillets with radius ≥ wall thickness (R ≥ t) to prevent hot-spot cracking.
+- Maintain uniform wall thickness to avoid solidification differentials.
+- Apply a **draft angle** of 1°–3° on all vertical faces to allow pattern withdrawal from sand moulds and part ejection from die-cast tools.
+
+**Material selection — common casting alloys:**
+- Grey cast iron EN-GJL-250: excellent vibration damping, good machinability, low cost — used in machine beds, engine blocks.
+- Ductile (spheroidal graphite) iron EN-GJS-400-15: near-steel toughness with A% ≥ 15%, used in crankshafts and gearbox cases.
+
+## Worked Example
+
+A pump housing designed with a 10 mm uniform wall is to be sand-cast in grey iron. The pattern maker adds 1% linear shrinkage: a 300 mm nominal bore becomes 303 mm on the pattern. Fillets of R = 10 mm are added at all section transitions to prevent hot-tear cracks. Draft angles of 2° are applied to all vertical walls, allowing clean pattern withdrawal from the green-sand mould.
+
+<Callout type="info" title="Manufacturing Tip">
+Where wall thickness changes abruptly in a casting, a thermal hot spot forms and a shrinkage cavity appears at the last-to-solidify region. Transition all section changes with a radius of at least R ≥ wall thickness to redirect solidification fronts and avoid internal voids.
 </Callout>
+
+## Common Design Mistakes
+
+- **Ignoring shrinkage in early CAD models:** Nominal dimensions without shrinkage compensation lead to under-sized bores and mating surfaces that require excessive post-machining.
+- **Specifying zero draft angles:** Vertical walls without draft lock in sand moulds or die-cast tools, causing mould damage and torn surface finish.
+- **Abrupt thickness changes:** Thin-to-thick section transitions create thermal hot spots, shrinkage voids, and micro-porosity that may not be visible in X-ray unless orientation is correct.
 
 ## Related calculators and resources
 
-- [Materials Library](/en/
+- [Materials Library and Strength Values](/en/materials)
+- [Tolerance Lab and GD&T](/en/tools/tolerance-lab)
+- [Unit Converter](/en/tools/unit-converter)
+- [Standards Reference Library](/en/standards)

@@ -1,32 +1,75 @@
 ---
 title: "Bending Moment"
-description: "Bending Moment is a core engineering term. Definition, usage notes, and a practical example."
+description: "Bending moment (M_b) is the internal resultant moment that causes axial bending in beams and shafts under transverse loads — used with the Navier bending stress formula and section modulus to determine peak tensile and compressive stresses per Euler–Bernoulli beam theory."
 date: "2026-05-09"
-tags: ["bending", "moment", "beam"]
+tags: ["bending moment", "beam", "shaft", "bending stress", "section modulus", "moment of inertia", "structural"]
 category: "Mechanical"
 draft: false
-readingTime: 3
+readingTime: 4
 ---
 
-Bending moment is the force effect that causes bending at a section.
+Bending moment (`M_b`) is the internal resultant moment acting at a cross-section of a beam, shaft, or structural member that tends to curve the element about its neutral axis under transverse loads or applied couples. It is expressed in Newton-millimetres (`N·mm`) or Newton-metres (`N·m`) and is the primary driver of the highest tensile and compressive stresses in most structural and machine elements.
 
 ## Why it matters
 
-It is a key input for stress in beams, shafts, and plates.
+In beams and shafts, the extreme fibres farthest from the neutral axis carry the highest normal stress, and bending moment is what creates it. Failure to correctly identify the section of maximum bending moment — and to calculate the resulting bending stress — is the most common cause of fatigue fracture in rotating machine shafts and permanent deformation in structural beams. Bending moment diagrams are therefore the essential first step of any beam or shaft design.
 
-## How it is used
+## Formulas and Standards
 
-In a design check, first define the relevant load, dimension, material, or flow condition. Then interpret this term by its role in the formula and compare it with limits.
+Based on **Euler–Bernoulli beam theory** (Navier's bending stress formula):
 
+```
+σ_b = M_b · y / I_x = M_b / W_b   [MPa]
+```
 
-<Formula label="Basic expression">
-Moment = Force x distance
-</Formula>
+Where:
+- `M_b` = bending moment at the cross-section [N·mm]
+- `y` = distance from neutral axis to extreme fibre [mm]
+- `I_x` = second moment of area about the neutral axis [mm⁴]
+- `W_b = I_x / y_max` = section modulus [mm³]
 
-<Callout type="info" title="Example">
-A simply supported beam with center load usually has maximum moment at midspan.
+**Section modulus for common cross-sections:**
+
+```
+Solid circle (shaft):  W_b = π · d³ / 32
+Hollow circle:         W_b = π · (d_o⁴ - d_i⁴) / (32 · d_o)
+Rectangle:             W_b = b · h² / 6
+```
+
+**Maximum bending moments for common load cases:**
+
+```
+Simply supported, central point load:  M_max = F · L / 4
+Simply supported, UDL:                 M_max = w · L² / 8
+Cantilever, end point load:            M_max = F · L
+```
+
+## Worked Example
+
+A solid steel shaft, `d = 50 mm`, is simply supported over a span of `L = 600 mm` with a central gear force of `F = 8 kN`.
+
+```
+M_max = F · L / 4 = 8000 × 600 / 4 = 1,200,000 N·mm = 1200 N·m
+
+W_b = π × 50³ / 32 ≈ 12,272 mm³
+
+σ_b = 1,200,000 / 12,272 ≈ 97.8 MPa
+```
+
+For C45 steel (`R_e = 390 MPa`) with `S_f = 2.0`: allowable bending stress = 195 MPa. The 97.8 MPa result gives `S_f_actual = 390 / 97.8 ≈ 3.99` — well within limits for static loading, but cyclic fatigue must still be verified with the endurance limit.
+
+<Callout type="info" title="Shaft Design Rule">
+In rotating shafts, bending stress is fully reversed (R = -1) because every fibre alternates between tension and compression each revolution. Always check bending stress against the material's fully reversed fatigue endurance limit — not just the static yield strength.
 </Callout>
+
+## Common Design Mistakes
+
+- **Locating maximum moment incorrectly:** For shafts with multiple loads at different positions, superimpose reactions and draw the full moment diagram — the maximum does not always occur at mid-span or under the largest single load.
+- **Ignoring shear force alongside bending moment:** Near supports or at load application points, shear stress `τ` can be significant. Combined bending and shear must be evaluated with von Mises unless one clearly dominates.
+- **Using beam formulas for curved or short members:** Standard Euler–Bernoulli formulae assume a slender, straight beam (span-to-depth ratio > 10). For deep beams or curved members, more advanced models are required.
 
 ## Related calculators and resources
 
-- [Bending and Deflection Calculator](/en/tools/bending-stress)
+- [Bending Stress and Deflection Calculator](/en/tools/bending-stress)
+- [Shaft Torsion and Sizing Calculator](/en/tools/shaft-torsion)
+- [Simple Stress Calculator](/en/tools/simple-stress)

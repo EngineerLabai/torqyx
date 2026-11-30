@@ -1,29 +1,61 @@
 ---
 title: "Clearance"
-description: "Clearance is a core engineering term. Definition, usage notes, and a practical example."
+description: "ISO 286 clearance fits (H7/g6, H7/h6): minimum and maximum clearance calculation, oil film requirements, and thermal expansion allowance."
 date: "2026-05-09"
-tags: ["clearance", "fit", "tolerance"]
-category: "Design"
+tags: ["clearance", "tolerance", "ISO 286", "fit", "bearing"]
+category: "Tolerance"
 draft: false
-readingTime: 3
+readingTime: 4
 ---
 
-Clearance is the positive space between two parts.
+Clearance is the positive difference between the hole size and the shaft size in an assembled pair where the hole is always larger than the shaft. It permits relative rotation or sliding motion between the two mating parts without mechanical interference.
 
 ## Why it matters
 
-It can be required for rotation, sliding, assembly, and thermal expansion.
+Rotating shaft bearings and sliding bushings require a minimum clearance to allow hydrodynamic oil film formation — the thin pressurized wedge of lubricant that prevents metal-to-metal contact. Too little clearance causes oil starvation and seizure; too much clearance allows shaft whirl, vibration, and reduced load capacity. Thermal expansion during operation further reduces the room-temperature clearance, so both the assembly and hot-running conditions must be checked.
 
-## How it is used
+## Formulas and Standards
 
-In a design check, first define the relevant load, dimension, material, or flow condition. Then interpret this term by its role in the formula and compare it with limits.
+Under ISO 286-1, clearance fits are designated by combinations where the shaft letter falls in the range `a` through `h`:
 
+```text
+C_min = D_hole,min − d_shaft,max
+C_max = D_hole,max − d_shaft,min
+```
 
-<Callout type="info" title="Example">
-If the shaft is smaller than the hole, the difference is clearance.
+Common clearance fit pairs:
+- **H7/h6** — Sliding fit, virtually zero minimum clearance; used for spigot location, precision tool shanks.
+- **H7/g6** — Precision running fit; machine tool spindles, precision mechanisms.
+- **H8/f7** — General running fit; widely used for journal bearings in gearboxes and pumps.
+- **H9/d9** — Loose running fit; free-spinning pivots, elevated temperature assemblies.
+
+<Callout type="info" title="Hydrodynamic Bearing Rule">
+The recommended diametral clearance ratio for hydrodynamic plain bearings is approximately ψ = Δd / d ≈ 0.001 to 0.0015 (1 to 1.5 thousandths of the shaft diameter).
 </Callout>
+
+## Worked Example
+
+A pump shaft of nominal diameter 50 mm runs in a plain bronze bushing. The fit designation is `Ø50 H8/f7`.
+
+From ISO 286-1 tables at ø50 mm:
+- IT8 = 39 µm → Hole `H8`: 50.000 / 50.039 mm
+- IT7 = 25 µm, upper deviation of `f` = −25 µm → Shaft `f7`: 49.975 / 49.950 mm
+
+```text
+C_min = 50.000 − 49.975 = 0.025 mm (25 µm)
+C_max = 50.039 − 49.950 = 0.089 mm (89 µm)
+```
+
+At operating temperature (80 °C), if shaft material (steel, α = 12×10⁻⁶/°C) expands 0.030 mm more than the bushing (bronze, α ≈ 18×10⁻⁶/°C is larger, so bushing grows more): net hot clearance remains positive — this fit is thermally suitable.
+
+## Common Design Mistakes
+
+- **Ignoring thermal differential expansion:** A steel shaft in an aluminium housing (α_Al ≈ 23×10⁻⁶/°C vs α_steel ≈ 12×10⁻⁶/°C) can lose 30–50 µm of clearance between room temperature and operating temperature.
+- **Using the same fit for lubricated and dry contact:** H7/g6 designed for oil lubrication will seize without it; a dry contact bearing requires a larger clearance and self-lubricating material.
+- **Specifying maximum clearance without checking vibration:** Excessive clearance in journal bearings triggers oil-whirl instability above approximately half the first critical speed.
 
 ## Related calculators and resources
 
-- [Quick Reference Center](/reference)
-- [Fixture Tools](/fixture-tools)
+- [Tolerance Stack-up and GD&T Lab](/en/tools/tolerance-lab)
+- [Bearing Life Calculator](/en/tools/bearing-life)
+- [Press Fit and Tolerance Selection Guide](/en/guides/press-fit-baglantilari-tolerans-secimi)

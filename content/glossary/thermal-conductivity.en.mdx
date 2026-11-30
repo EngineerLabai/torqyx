@@ -1,33 +1,70 @@
 ---
 title: "Thermal Conductivity"
-description: "Thermal Conductivity is a core engineering term. Definition, usage notes, and a practical example."
+description: "Thermal conductivity (k) in engineering — Fourier's one-dimensional heat conduction law, typical material k-values from copper to mineral wool, and an insulation heat-loss worked example."
 date: "2026-05-09"
-tags: ["heat", "conductivity", "material"]
+tags: ["heat", "conductivity", "material", "Fourier", "insulation", "thermodynamics"]
 category: "Thermal"
 draft: false
-readingTime: 3
+readingTime: 4
 ---
 
-Thermal conductivity is the ability of a material to conduct heat.
+Thermal conductivity (k or λ) is a fundamental thermophysical property that quantifies how much heat energy a material transmits per unit time through a unit area across a unit thickness when a unit temperature difference is maintained across it. The SI unit is W/(m·K). It governs every steady-state conduction calculation — from pipe insulation sizing to heat-sink design and furnace wall construction.
 
-## Why it matters
+## Why It Matters
 
-It is essential for heat sinks, insulation, and temperature gradient checks.
+High thermal conductivity is essential where heat must be removed quickly: electronics heat sinks, heat exchanger tube walls, and engine cooling fins all demand materials like copper or aluminium. Low thermal conductivity is equally critical where heat must be retained or blocked: pipe insulation, building envelopes, and furnace linings require materials like mineral wool or aerogel. Selecting a material with k an order of magnitude too high or too low makes the design thermally non-functional regardless of geometry.
 
-## How it is used
+## Formulas and Standards
 
-In a design check, first define the relevant load, dimension, material, or flow condition. Then interpret this term by its role in the formula and compare it with limits.
+**Fourier's first law of heat conduction** (one-dimensional, steady state):
 
+```
+q = −k · (dT/dx)      [W/m²]   (heat flux)
+Q = k · A · (T_hot − T_cold) / s      [W]   (total heat flow rate)
+```
 
-<Formula label="Basic expression">
-Heat flow = conductivity x area x temperature difference / thickness
-</Formula>
+Where `A` is the surface area [m²] and `s` is the material thickness [m].
 
-<Callout type="info" title="Example">
-Aluminum is often used for heat spreading because of high conductivity.
+**Typical k-values at 20 °C:**
+
+| Material | k [W/(m·K)] |
+|---|---|
+| Copper | 390–400 |
+| Aluminium 6082 | 170–200 |
+| Carbon steel | 45–55 |
+| Stainless steel 316 | 13–16 |
+| Titanium Ti-6Al-4V | 7.2 |
+| Mineral wool insulation | 0.035–0.040 |
+| Aerogel blanket | 0.015–0.020 |
+
+<Callout type="info" title="Thermal resistance analogy">
+Thermal resistance R_th = s / (k · A) [K/W] is the heat-flow analogue of electrical resistance. Insulation layers in series add their R_th values directly, allowing multi-layer wall or pipe calculations to be treated like series electrical resistors.
 </Callout>
 
-## Related calculators and resources
+## Worked Example
 
-- [Materials Library](/en/
+A steam pipe is insulated with 50 mm of mineral wool (k = 0.040 W/(m·K)). The outer pipe surface is at 180 °C; the insulation outer surface is at 30 °C (ΔT = 150 K). Find the heat loss per square metre of insulation outer surface.
+
+```
+s = 0.050 m
+ΔT = 150 K
+k  = 0.040 W/(m·K)
+
+q = k · ΔT / s = 0.040 × 150 / 0.050 = 120 W/m²
+```
+
+Doubling the insulation thickness to 100 mm would halve this to 60 W/m², illustrating a simple inverse-proportional relationship in flat-wall conduction.
+
+For comparison, uninsulated carbon steel (k = 50 W/(m·K)) at the same wall thickness would transmit: q = 50 × 150 / 0.050 = 150 000 W/m² — confirming that steel offers essentially no thermal resistance and insulation must carry the full burden.
+
+## Common Design Mistakes
+
+- **Using room-temperature k for high-temperature applications:** Thermal conductivity changes with temperature — steel k drops slightly at high temperatures while insulation k rises. Always use k at the mean design temperature.
+- **Ignoring contact resistance in multi-layer assemblies:** An air gap of even 0.1 mm between insulation layers can add significant thermal resistance in both directions — unwanted in heat sinks, potentially helpful in insulation.
+- **Selecting high-k material only by peak conductivity:** Aluminium has lower k than copper but far better strength-to-conductivity ratio and lower weight, making it the preferred heat-sink material in most weight-sensitive applications.
+
+## Related Calculators and Resources
+
+- [Heat Insulation and Thermal Expansion Guide](/en/guides/heat-insulation-thermal-expansion-guide)
 - [Unit Converter](/en/tools/unit-converter)
+- [Materials Library and Thermal Properties](/en/materials)
