@@ -1,62 +1,77 @@
 ---
-title: "Cıvata Mukavemet Sınıfları: 8.8, 10.9 ve 12.9 Arasındaki Fark Nedir?"
-description: "8.8, 10.9 ve 12.9 cıvata sınıflarını; dayanım, süneklik, kullanım alanı ve doğru seçim kriterleriyle karşılaştırın."
+title: "Cıvata Mukavemet Sınıfları: 8.8, 10.9 ve 12.9 (ISO 898-1)"
+description: "ISO 898-1 standardına göre 8.8, 10.9 ve 12.9 cıvata sınıflarının çekme ve akma dayanımı, somun eşleştirmesi (ISO 898-2) ve seçim ölçütleri."
 date: "2026-06-29"
-tags: ["cıvata mukavemet sınıfları", "cıvata", "cıvata bağlantısı", "mühendislik hesabı"]
+dateModified: "2026-11-30"
+tags: ["cıvata mukavemet sınıfları", "ISO 898-1", "8.8", "10.9", "12.9", "bağlantı elemanları"]
 category: "Cıvata"
 draft: false
-readingTime: 5
+readingTime: 7
 canonical: "https://torqyx.com/blog/civata-mukavemet-siniflari-8-8-10-9-12-9"
 ---
 
-<Image src="/images/blog/civata-mukavemet-siniflari-8-8-10-9-12-9.webp" alt="Civata mukavemet siniflarini karsilastiran teknik blog gorseli" width={1200} height={900} caption="Bu yazi icin olusturulan benzersiz civata mukavemet sinifi gorseli." />
+<Image src="/images/blog/civata-mukavemet-siniflari-8-8-10-9-12-9.webp" alt="ISO 898-1 cıvata mukavemet sınıflarını karşılaştıran teknik görsel" width={1200} height={900} caption="Metrik cıvata başı damgaları (8.8, 10.9, 12.9) ve mekanik dayanım ilişkisi." />
 
-## Mukavemet sınıfı neyi anlatır?
+Metrik cıvata başındaki `8.8`, `10.9` veya `12.9` işareti genel bir kalite etiketi değildir; karbon ve alaşımlı çelik bağlantı elemanlarının mekanik özelliklerini tanımlayan **ISO 898-1** kodlama sistemidir. İki sayıdan oluşan bu gösterim cıvatanın hem nominal çekme dayanımını (`R_m`) hem akma dayanımını (`R_eL` veya `R_p0.2`) doğrudan verir.
 
-Cıvata üzerindeki 8.8, 10.9 veya 12.9 damgası yalnızca "kaliteli" veya "kalitesiz" şeklinde okunacak bir etiket değildir. Bu işaret, cıvatanın çekme dayanımı ile akma davranışı hakkında standartlaştırılmış bir bilgi verir. İlk sayı 100 ile çarpıldığında yaklaşık nominal çekme dayanımını, ikinci sayı ise bu dayanımın hangi oranında akma sınırına ulaşıldığını anlatır. Bu nedenle 8.8 sınıfı için yaklaşık çekme dayanımı 800 MPa, akma dayanımı ise 0,8 x 800 = 640 MPa mertebesindedir. Aynı mantıkla 10.9 sınıfı yaklaşık 1.000 MPa çekme ve 900 MPa akma dayanımıyla, 12.9 sınıfı ise yaklaşık 1.200 MPa çekme ve 1.080 MPa akma dayanımıyla yorumlanır. Bu değerler seçimin başlangıç noktasıdır; cıvatanın çapı, diş alanı, kaplaması ve bağlantının çalışma koşulları sonucu değiştirebilir.
+## ISO 898-1 kodlarının matematiksel anlamı
+
+`X.Y` biçimindeki mukavemet sınıfında iki basamak şu değerleri temsil eder:
+
+1. **İlk sayı (`X`):** `100` ile çarpıldığında nominal minimum çekme dayanımını (`MPa`) verir: `R_m = X * 100`.
+2. **İkinci sayı (`Y`):** `10`'a bölündüğünde akma dayanımının çekme dayanımına oranını verir: `R_p0.2 ≈ X * Y * 10` (`MPa`).
+
+| Mukavemet Sınıfı | Min. Çekme Dayanımı R_m (MPa) | Min. Akma Dayanımı R_p0.2 (MPa) | Akma / Çekme Oranı | Sertlik Aralığı | Kopma Uzaması A_5 (min.) |
+| --- | --- | --- | --- | --- | --- |
+| **4.6** | `400` | `240` | %60 | `67 - 95 HRB` | %22 |
+| **5.8** | `500` | `400` | %80 | `82 - 95 HRB` | %10 |
+| **8.8** (d ≤ 16 mm) | `800` | `640` | %80 | `22 - 32 HRC` | %12 |
+| **8.8** (d > 16 mm) | `830` (`R_m,min`) | `660` | %80 | `23 - 34 HRC` | %12 |
+| **10.9** | `1000` (`1040` min.) | `900` (`940` nominal) | %90 | `32 - 39 HRC` | %9 |
+| **12.9** | `1200` (`1220` min.) | `1080` (`1100` nominal) | %90 | `39 - 44 HRC` | %8 |
 
 ## 8.8, 10.9 ve 12.9 nerede ayrışır?
 
-8.8 sınıfı, genel makine imalatında ve orta seviyeli statik yüklerde yaygın bir çözümdür. Montaj toleranslarına nispeten daha hoşgörülü olması, maliyetinin daha erişilebilir olması ve yeterli tokluğu birçok şasi, kapak, flanş ve konstrüksiyon bağlantısında avantaj sağlar. 10.9 sınıfı daha yüksek ön yük gerektiğinde, bağlantının kayma ile açılmasının istenmediği makine elemanlarında ve otomotiv tipi uygulamalarda öne çıkar. 12.9 ise en yüksek sınıf olduğu için otomatik olarak en doğru seçim değildir. Yüksek dayanımın yanında daha hassas yüzey durumu, kaplama riski, hidrojen gevrekliği kontrolü ve doğru torklama ihtiyacı getirir. Özellikle çok yüksek sıkma kuvveti hedeflenirken cıvatanın yanında somun sınıfı, pul yüzeyi, diş kavrama boyu ve karşı parçanın ezilme direnci de değerlendirilmelidir.
+- **Sınıf 8.8 (Genel makine ve çelik yapı imalatı):** Orta karbonlu ıslah çeliğinden üretilir. Yüzde 12 minimum kopma uzamasıyla yeterli süneklik ve darbe tokluğu sunar; şasi, kapak, flanş ve genel redüktör bağlantılarında montaj toleranslarına daha hoşgörülüdür.
+- **Sınıf 10.9 (Ağır hizmet ve kompakt yüksek ön yük):** Alaşımlı ıslah çeliğinden (örneğin `42CrMo4`) üretilir. Sınırlı bağlantı hacminde daha yüksek eksenel ön yük gerekiyorsa tercih edilir.
+- **Sınıf 12.9 (Çok yüksek statik yükler):** En yüksek çekme ve akma değerini sunar ancak sünekliği daha düşüktür (%8 uzama) ve çentik duyarlılığı yüksektir. Elektrokaplama veya asitle temizleme sonrası hidrojen kırılganlığına (`320 HV` üzeri çeliklerde) duyarlı olduğu için uygun ısıl işlem veya çinko lamel kaplama (`ISO 10683`) gerektirir.
 
-## Seçim nasıl yapılmalı?
+## Somun uyumu ve karşı parça kontrolü (ISO 898-2)
 
-Doğru sınıfı seçmek için önce bağlantının neyi taşıdığını belirleyin. Cıvata doğrudan çekme yükü mü taşıyor, parçaları sürtünme ile birbirine mi bağlıyor, yoksa titreşim altında konumunu mu koruyor? Ardından dış yükün büyüklüğü, yönü, tekrarlı olup olmadığı ve servis ortamı incelenmelidir. Örneğin bir motor ayağında yalnız çekme dayanımı değil, titreşim ve gevşeme riski de belirleyicidir. Bir kalıp bağlama noktasında ise sıkma kuvveti ile tekrar eden çevrim sayısı daha kritik olabilir. Çok yüksek sınıfa geçmek, zayıf bir döküm gövdede diş sıyırma veya yüzey ezilmesi sorununu büyütebilir. Bu yüzden cıvata sınıfı, bağlantının tamamıyla uyumlu seçilmelidir; sadece cıvatanın katalogdaki maksimum dayanımına bakmak yeterli değildir.
+Aşırı yük altında istenen güvenlik davranışı, dişlerin sessizce sıyrılması değil cıvatanın gövdeden kopmasıdır. **ISO 898-2** uyarınca somun dayanım sınıfı cıvatadan düşük olmamalıdır:
 
-## Kısa uygulama örneği
+- `8.8` cıvata ile en az **Sınıf 8** somun,
+- `10.9` cıvata ile en az **Sınıf 10** somun,
+- `12.9` cıvata ile en az **Sınıf 12** somun kullanılmalıdır.
 
-Aynı M10 çapında iki cıvata düşünelim. 8.8 sınıfı cıvata belirli bir ön yükte güvenli çalışırken, 10.9 sınıfı daha yüksek ön yük potansiyeli sunar. Ancak somun ve bağlanan parçalar bu ek kuvveti taşıyamıyorsa 10.9'a geçmek bağlantıyı iyileştirmez. Yüksek ön yük nedeniyle alüminyum parçada oturma, boya altında gömülme veya dişli delikte hasar oluşabilir. Benzer şekilde 12.9 sınıfı bir cıvata galvanik veya kimyasal olarak zorlayıcı bir ortamda yanlış kaplama ile kullanılırsa, teorik dayanımına rağmen güvenilirlik kaybedebilir. Bu nedenle sınıf seçimi ile malzeme, kaplama ve montaj yöntemi birlikte yazılmalıdır.
+Ayrıca alüminyum veya gri dökme demir bir gövdeye doğrudan diş çekilmişse, cıvata sınıfını `8.8`'den `10.9` veya `12.9`'a çıkarmak bağlantıyı güçlendirmez; önce gövdedeki iç diş sıyrılır veya başaltı yüzey ezilir.
+
+## Sayısal örnek: M16 Sınıf 8.8 akma kuvveti
+
+Gerilme kesit alanı `A_s = 157 mm²` olan bir `M16` (Sınıf `8.8`, `R_p0.2 = 640 MPa`) cıvata için:
+
+- Nominal akma kuvveti: `F_y = R_p0.2 * A_s = 640 * 157 = 100.480 N ≈ 100.5 kN`
+- Yüzde 90 akma kriterine göre üst montaj ön yükü sınırı: `F_M,max = 0.90 * 100.5 = 90.4 kN`
+
+`M10` çapta Sınıf `8.8`'den `10.9`'a geçildiğinde aynı geometride yaklaşık yüzde 40 daha yüksek ön yük kapasitesine ulaşılır; ancak hem tork değerinin hem pul/karşı parça yüzey basıncının yeniden hesaplanması şarttır.
 
 ## Sık yapılan hatalar
 
-En yaygın hata, 12.9'u her koşulda "daha güvenli" kabul etmektir. İkinci hata, cıvata sınıfını yükseltip aynı tork değerini kullanmaktır; oysa hedef ön yük, sürtünme ve izin verilen gerilme yeniden değerlendirilmelidir. Üçüncü hata, işareti olmayan veya izlenebilirliği belirsiz ürünlerde sınıf varsayımı yapmaktır. Dördüncü hata ise paslanmaz cıvata sınıflarını 8.8, 10.9 ve 12.9 ile doğrudan eşdeğer saymaktır. Paslanmaz ürünler farklı standartlarda ve farklı mekanik-korozyon dengeleriyle tanımlanır. Son olarak, yüksek dayanımlı bağlantılarda somunun uygun dayanım sınıfı ile eşleşmemesi gerçek taşıma kapasitesini sınırlar.
+- **12.9 sınıfını her zaman daha güvenli sanmak:** Yüksek dayanım, darbe altında gevrek kırılma ve hidrojen kırılganlığı hassasiyetini beraberinde getirir.
+- **Sınıfı yükseltip eski torkla sıkmak:** `10.9` cıvatayı `8.8` torkuyla sıkmak hedef ön yüke ulaşmayı engeller ve titreşimle gevşeme yaratır.
+- **Paslanmaz sınıfları karbon çeliklerle eşdeğer tutmak:** `A2-70` veya `A4-80` paslanmaz cıvatalar farklı standartlara (ISO 3506) ve farklı sıkma/sürtünme davranışına tabidir.
 
-## Saha senaryosu ve karar mantığı
+## İlgili araç ve rehberler
 
-M10-10.9 ile 12.9 arasında karar verilen bir makine kapağında, daha yüksek sınıfı seçmeden önce gövde dişinin veya somunun hangi yükte sınırlandığı incelenmelidir. Bir cıvatanın dayanımı artarken bağlantıdaki en zayıf eleman değişebilir. Yükün doğrudan çekme mi yoksa sürtünmeli kayma mı olduğu bu kararın yönünü değiştirir. Bu yaklaşım, okuyucunun tek bir tablo değerini doğrudan tasarım kararı olarak kullanmasını engeller. Hesap sonucu ilk filtreleme için güçlü bir araçtır; ancak nihai seçimde uygulamanın kendi yükleri, malzemeleri, çevresi ve bakım şekli mutlaka dikkate alınmalıdır.
+<ToolLink href="/tr/tools/bolt-calculator" title="Cıvata Boyut ve Ön Yük Hesaplayıcı" description="Nominal çap, diş adımı, mukavemet sınıfı ve sürtünme varsayımlarını kontrol edin." badge="Hesaplayıcı" />
 
-## Tasarım ve yayın notu
-
-Yayın içinde okuyucuya şu soruyu sordurmak faydalıdır: Aynı çapta daha yüksek sınıfa geçildiğinde hedef ön yük, sıkma torku ve karşı parça dayanımı da yeniden kontrol edildi mi? Bu soru, yalnız katalog değerine bakarak yapılan seçimi daha sistematik bir değerlendirmeye taşır. Pratikte en güvenilir süreç; bağlantı fonksiyonunu tanımlamak, uygun ürün sınıfını seçmek, hedef ön yükü belirlemek, tork yöntemini netleştirmek ve montaj sonucunu kayıt altına almaktır. Daha sonra gevşeme, oturma veya korozyon ihtimali olan bağlantılar bakım planına dahil edilmelidir. Böylece seçim bir katalog tercihi olmaktan çıkar ve izlenebilir bir montaj standardına dönüşür.
-
-## Uygulama kontrolü
-
-Uygulama kontrolü için cıvata çapı, diş adımı, hedef ön yük, sürtünme durumu ve karşı parçanın malzemesi aynı tabloda tutulmalıdır. Kritik bağlantılarda yalnız nominal dayanım değil, yorulma, gevşeme, kaplama ve servis sıcaklığı etkileri de proje doğrulamasına eklenmelidir.
-
-## İlgili Torqyx hesaplayıcısı
-
-Bu konudaki temel girdileri hızlıca kontrol etmek için Cıvata Boyut ve Ön Yük Hesaplayıcı aracını kullanın.
-
-<ToolLink href="/tr/tools/bolt-calculator" title="Cıvata Boyut ve Ön Yük Hesaplayıcı" description="Çap, diş adımı, sınıf ve sürtünme varsayımlarını birlikte kontrol edin." badge="Hesaplayıcı" />
-
-
-## İlgili mühendislik rehberleri
-
+- [M3–M36 Metrik Cıvata Sıkma Torku Tablosu](/tr/referans/civata-sikma-torku-tablosu)
 - [Malzeme Seçimi Rehberi](/tr/guides/malzeme-secimi-rehberi)
 - [Cıvata Başı Şekilleri ve Türleri](/tr/guides/civata-basi-sekilleri-ve-turleri)
 
-## Teknik kaynaklar
+## Kaynaklar
 
-- ISO 898-1 - Carbon steel and alloy steel fasteners - Mechanical properties.
-
-- VDI 2230 Part 1 - Systematic calculation of high duty bolted joints.
+- **ISO 898-1** `[KONTROL: baskı yılı]` — Mechanical properties of fasteners made of carbon steel and alloy steel — Bolts, screws and studs.
+- **ISO 898-2** `[KONTROL: baskı yılı]` — Mechanical properties of fasteners — Nuts with specified property classes.
+- **ISO 10683** `[KONTROL: baskı yılı]` — Fasteners — Non-electrolytically applied zinc flake coating systems.
+- **VDI 2230 Blatt 1** `[KONTROL: baskı yılı]` — Systematic calculation of high duty bolted joints.

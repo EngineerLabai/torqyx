@@ -1,80 +1,68 @@
 ---
-title: "Excel ile Mühendislik Hesabı Yapmanın 7 Tehlikeli Riski"
-description: "Excel ile mühendislik hesaplarında görülen birim, formül, kopyalama, sürüm, veri girişi, doğrulama ve izlenebilirlik risklerini öğrenin."
+title: "Excel ile Mühendislik Hesabı Yapmanın 7 Riski ve Kontrol Yöntemleri"
+description: "Mühendislik hesap tablolarında birim karışıklığı, bozulan formüller, sürüm karmaşası, sınır kontrolü eksikliği ve izlenebilirlik risklerini azaltma yöntemleri."
 date: "2026-05-31"
-tags: ["Excel ile mühendislik hesabı riskleri", "mühendislik yöntemleri", "mühendislik hesabı"]
+dateModified: "2026-11-30"
+tags: ["hesap tablosu riskleri", "mühendislik doğrulama", "birim tutarlılığı", "kalite yönetimi"]
 category: "Mühendislik Yöntemleri"
 draft: false
-readingTime: 5
+readingTime: 6
 canonical: "https://torqyx.com/blog/excel-ile-muhendislik-hesabi-yapmanin-7-riski"
 ---
 
-<Image src="/images/blog/excel-ile-muhendislik-hesabi-yapmanin-7-riski.webp" alt="Muhendislik hesaplarinda tablo ve form risklerini gosteren blog gorseli" width={1200} height={900} caption="Bu yazi icin olusturulan benzersiz hesap tablosu risk gorseli." />
+<Image src="/images/blog/excel-ile-muhendislik-hesabi-yapmanin-7-riski.webp" alt="Mühendislik hesap tablolarında formül ve birim risklerini gösteren illüstrasyon" width={1200} height={900} caption="Hesap tablolarında formül bütünlüğü, birim takibi ve revizyon kontrolü." />
 
-## Excel sorun değildir; kontrolsüz Excel sorundur
-
-Excel, ön boyutlandırma, veri analizi ve mühendislik hesapları için güçlü bir araçtır. Sorun, formülün nasıl kurulduğunun, hangi birimlerin kullanıldığının, hangi revizyonun geçerli olduğunun ve sonuçların nasıl doğrulandığının görünmez hale gelmesidir. Özellikle yıllar içinde kopyalanarak büyüyen dosyalarda bir hücredeki küçük hata, çok sayıda projeye yayılabilir. Bu nedenle Excel'i bırakmak değil; hesap akışını denetlenebilir hale getirmek gerekir. Aşağıdaki yedi risk, teknik ekiplerin en sık karşılaştığı hata kaynaklarını özetler.
+Hesap tabloları veri düzenleme, maliyet özetleme ve hızlı karşılaştırma için pratik bir ortamdır. Ancak tekrarlı mekanik boyutlandırma işlerinde formüllerin nasıl kurulduğu, hangi birimlerin kullanıldığı, son geçerli revizyonun hangisi olduğu ve girdilerin hangi sınırlar içinde geçerli sayıldığı çoğu zaman belirsizleşir. Yıllar içinde projeden projeye kopyalanan çalışma kitaplarında tek bir hücredeki sessiz hata, tüm tasarım paketine yayılabilir. Aşağıdaki yedi risk alanı, bu tür hataların en sık görüldüğü noktaları ve uygulanabilir doğrulama önlemlerini toplar.
 
 ## 1. Birim karışıklığı
 
-mm ile m, MPa ile Pa, N ile kN veya rpm ile rad/s karıştığında sonuç yüzlerce veya binlerce kat sapabilir. Hücrede yalnız sayı varsa, dosyayı devralan kişi bu değerin hangi birime ait olduğunu anlayamayabilir. Çözüm; her girişin yanında birim yazmak, dönüşümleri merkezi yapmak ve kritik sonuçlarda boyut kontrolü uygulamaktır.
+`mm` ile `m`, `MPa` ile `Pa`, `N` ile `kN` veya `rpm` ile `rad/s` birbirine karıştığında sonuç `10³` ya da `10⁶` kat sapar. Hücrede yalnız çıplak bir sayı varsa, dosyayı devralan mühendis birimin ne olduğunu tahmin etmek zorunda kalır. Her girdi hücresinin yanında açık birim etiketi bulunmalı, dönüşümler formül içinde dağılmak yerine merkezi hücrelerde toplanmalı ve boyut tutarlılığı ayrıca kontrol edilmelidir.
 
-## 2. Gizli veya kırık formüller
+## 2. Gizli veya kırılmış formüller
 
-Sabit sayı ile değiştirilmiş formül, yanlış hücre referansı veya boş hücreye bağlı hesap fark edilmeden kalabilir. Özellikle satır ekleme, kopyala-yapıştır ve filtreleme sırasında referanslar bozulabilir. Çözüm; kilitli şablon, formül görünümü, hücre koruması, bağımsız kontrol hesabı ve sürüm onayı kullanmaktır.
+Zaman baskısı altında bir formül hücresine geçici olarak sabit sayı yazılması (`=B4*COS(C2)` yerine `12.5` girilmesi) veya satır ekleme/sıralama sırasında hücre referansının kayması yaygın bir hata kaynağıdır. Hesap tablolarında girdi hücreleri ile formül hücreleri renk veya kilitleme ile net biçimde ayrılmalı, kritik çıktılar ikinci bir yöntemle karşılaştırılmalıdır.
 
-## 3. Kopya dosya ve revizyon karmaşası
+## 3. Kopya dosya ve sürüm karmaşası
 
-"son", "son2", "son_final", "final_yeni" isimli dosyalar hangi hesabın geçerli olduğunu belirsizleştirir. Aynı ürün için farklı ekiplerin farklı katsayılarla çalışması kalite riskidir. Çözüm; tek kaynaklı dosya yönetimi, değişiklik kaydı, onay durumu ve açık dosya sorumluluğu tanımlamaktır. Kritik hesaplar için PDF raporu veya değiştirilemeyen çıktı saklamak izlenebilirliği artırır.
+Aynı klasörde `"hesap_son"`, `"hesap_son2"`, `"final_guncel"` gibi kopyaların çoğalması, sahaya veya müşteri onayına hangi katsayıların gönderildiğini belirsizleştirir. Bir mühendis güncel `ISO 898-1` cıvata gerilme alanı tablosunu kullanırken başka bir kopyada eski katsayılar kalabilir. Dosya adı yerine sürüm numarası, değişiklik kaydı ve salt okunur PDF çıktı arşivi tutmak bu karmaşayı azaltır.
 
-## 4. Girdi doğrulamasının olmaması
+## 4. Girdi sınır kontrolünün olmaması
 
-Bir kullanıcı nominal çap yerine yarıçap, debi yerine hacim veya yüzde yerine oran girebilir. Excel çoğu zaman bu değeri kabul eder ve matematiksel olarak sonuç üretir. Çözüm; veri doğrulama listeleri, aralık kontrolleri, mantık uyarıları ve sınır dışı değerlerde hata mesajı kullanmaktır. Hesaplayıcıların giriş alanlarında birim ve tipik aralık göstermesi bu yüzden önemlidir.
+Bir tabloya çap yerine yarıçap, sürtünme katsayısı `0.15` yerine `15` veya negatif kesit değeri yazıldığında tablo uyarı vermeden matematiksel sonuç üretmeye devam eder. Fiziksel olarak anlamlı olan alt-üst değer aralıkları veri doğrulama kurallarıyla kısıtlanmalı ve sınır dışı girişlerde kullanıcı uyarılmalıdır.
 
-## 5. Varsayımların kaybolması
+## 5. Kaybolan varsayımlar
 
-Sürtünme katsayısı, verim, malzeme dayanımı veya sıcaklık gibi varsayımlar ayrı bir notta kalırsa zamanla unutulur. Sonuç doğru görünür ama hangi koşul için doğru olduğu bilinmez. Çözüm; varsayımları sonuçla aynı sayfada, görünür ve güncellenebilir biçimde tutmaktır.
+Seçilen sürtünme katsayısı (`μ = 0.12`), dinamik darbe faktörü (`K_A`) veya çalışma sıcaklığı gibi kabuller ayrı bir not dosyasında kaldığında, aylar sonra sonucun hangi varsayım altında geçerli olduğu unutulur. Varsayımlar çıktı sayfasının üzerinde görünür biçimde yer almalıdır.
 
-## 6. Bağımsız doğrulama yapılmaması
+## 6. Model seçimi ve bağımsız doğrulama eksikliği
 
-Bir formül doğru kopyalanmış olsa bile yanlış model seçilmiş olabilir. Örneğin sadece düz boru kaybı hesabı ile pompa seçmek veya statik gerilme hesabıyla yorulma ömrü sonucu vermek model hatasıdır. Çözüm; ikinci kişi kontrolü, referans tablo, alternatif yöntem veya fiziksel test kullanmaktır.
+Matematiksel işlemi doğru çalışan bir tablo, yanlış fiziksel model seçilmişse yine hatalı karar üretir. Örneğin yerel vana ve dirsek kayıplarını atlayıp yalnız düz boru sürtünmesiyle pompa seçmek ya da statik gerilmeyle yorulma ömrünü tahmin etmek model hatasıdır. Önemli tasarımlarda bağımsız ikinci kontrol, el hesabı veya standart tabanlı referans araçla çapraz doğrulama yapılmalıdır.
 
-## 7. Raporlanabilirlik eksikliği
+## 7. İzlenebilirlik ve denetim kaydı eksikliği
 
-Sonuç ekrana yazdırılmış bir sayıysa, aylar sonra hangi girişlerden üretildiğini bulmak zorlaşır. Mühendislik hesabı için girişler, formüller, birimler, varsayımlar, kaynaklar ve sonuçlar birlikte saklanmalıdır. Bu yaklaşım kalite denetimi, müşteri iletişimi ve hata araştırmasında büyük zaman kazandırır.
+ISO 9001 benzeri kalite sistemlerinde veya hasar incelemelerinde, bir parçanın boyutlandırılmasında hangi standart maddesinin ve hangi girdi setinin kullanıldığını sonradan kanıtlamak gerekir. Ekrandaki tek bir sayı yerine girdileri, formülleri, standart referanslarını ve çıktıları tek belgede dondurmak denetim sürecini kolaylaştırır.
 
-## Saha senaryosu ve karar mantığı
+## Tablo esnekliği ile standart hesabı dengelemek
 
-Bir Excel dosyasında tek bir hücreye yanlışlıkla 1.5 yerine 15 yazılması, uygun sınır kontrolü yoksa çok farklı bir tork veya basınç sonucu üretebilir. Formül doğru olsa bile girdi yanlışsa hesap tehlikeli biçimde ikna edici görünür. Bu nedenle veri doğrulama tasarımın parçasıdır. Bu yaklaşım, okuyucunun tek bir tablo değerini doğrudan tasarım kararı olarak kullanmasını engeller. Hesap sonucu ilk filtreleme için güçlü bir araçtır; ancak nihai seçimde uygulamanın kendi yükleri, malzemeleri, çevresi ve bakım şekli mutlaka dikkate alınmalıdır.
+Hesap tablolarını tamamen terk etmek gerekmez; önemli olan hangi işi hangi araçta yaptığınızı ayırmaktır:
 
-## Tasarım ve yayın notu
+| İş Akışı Adımı | Uygun Araç Yaklaşımı | Neden |
+| --- | --- | --- |
+| Standart formül kontrolü (cıvata, rulman, basınç kaybı, dişli) | Sabit denklemli ve birim kontrollü hesap modülü | Formül kazara değişmez, varsayımlar görünür kalır |
+| Malzeme listesi (BOM), maliyet ve proje çizelgesi | Hesap tablosu | Özel sütun yapısı ve proje maliyet kuralları esnektir |
+| Nihai doğrulama | İki yöntemin çapraz kontrolü | Bağımsız hesap farkı `%5` üzerinde çıkarsa girdi kaynağı incelenir |
 
-Yayın için hesap çıktısının yanında girilen parametrelerin, birimlerin ve sürüm bilgisinin saklanması önerilebilir. Böylece aylar sonra bir sonuç sorgulandığında, yalnız sayıyı değil o sayının üretildiği bağlamı da görmek mümkün olur. Bir mühendislik hesabını yayımlamadan veya onaya göndermeden önce birim dönüşümleri, giriş hücreleri, varsayımlar ve sonuçların uygulanabilir sınırları tekrar gözden geçirilmelidir. İyi bir doküman, yalnız sonucu değil, sonuca hangi koşullarda ulaşıldığını da açıkça anlatır. Bu nedenle hesap dosyası ile teknik çizim ve satın alma şartnamesi arasında sürüm uyumu kurulmalıdır.
+Tekrarlı yapılan, doğrudan ISO/DIN/VDI standartlarına dayanan veya birden fazla mühendisin paylaşacağı hesaplarda sabit ve test edilmiş hesap modülleriyle ilk sonucu alıp, proje özelindeki ticari veya özel katsayıları tabloda toplamak hata olasılığını düşürür.
 
-## Excel kullanırken doğrulama katmanı kurmak
+## İlgili araç ve rehberler
 
-Excel, hızlı hesap ve veri karşılaştırması için çok yararlıdır; risk, dosyanın hesap makinesi gibi görünmesine rağmen sürüm ve giriş hatalarını gizleyebilmesidir. Yanlış hücre referansı, kopmuş formül, karışmış birim, eski katalog verisi veya yanlış kopyalanmış satır uzun süre fark edilmeyebilir. Kritik hesaplarda giriş hücreleri belirginleştirilmeli, birim kontrolleri eklenmeli ve formüller kilitlenmelidir. Bağımsız ikinci kontrol, örnek elle hesap veya doğrulanmış bir araçla sonuç kıyaslaması da gerekir. Dosya adı, revizyon tarihi, veri kaynağı ve sorumlu kişi görünür olduğunda Excel dosyası daha izlenebilir hale gelir. Böylece hız avantajı korunurken karar hatası riski azaltılır.
-
-## Uygulama kontrolü
-
-Uygulama kontrolünde her hesap için girişler, birimler, formüller, varsayımlar, revizyon ve doğrulama notu aynı kayıtta tutulmalıdır. Torqyx Mühendislik Hesaplayıcı Kütüphanesi, hesap akışını daha görünür ve izlenebilir hale getiren araçlara doğrudan erişim sağlar.
-
-## İlgili Torqyx hesaplayıcısı
-
-Bu konudaki temel girdileri hızlıca kontrol etmek için Mühendislik Hesaplayıcı Kütüphanesi aracını kullanın.
-
-<ToolLink href="/tools" title="Mühendislik Hesaplayıcı Kütüphanesi" description="Aktif mühendislik hesaplayıcılarını tek kütüphanede açın." badge="Hesaplayıcı" />
-
-
-## İlgili mühendislik rehberleri
+<ToolLink href="/tr/tools" title="Mühendislik Hesaplayıcı Kütüphanesi" description="Birim kontrollü ve formülü açık mekanik hesaplama araçlarına erişin." badge="Hesaplayıcı" />
 
 - [Standart Birim Sistemi Rehberi](/tr/guides/standart-birim-sistemi-rehberi)
 - [Tolerans Zinciri ve GD&T Rehberi](/tr/guides/tolerans-zinciri-ve-gdt-rehberi)
 
-## Teknik kaynaklar
+## Kaynaklar
 
-- Panko, R.R. - What We Know About Spreadsheet Errors, Journal of End User Computing.
-
-- ISO 9001 - Quality management systems - Requirements, documented information principles.
-
-- ISO 80000-1 - Quantities and units - General.
+- Panko, R. R. `[KONTROL: baskı yılı]` — *What We Know About Spreadsheet Errors*, Journal of End User Computing.
+- **ISO 9001** `[KONTROL: baskı yılı]` — *Quality management systems — Requirements* (Dokümante edilmiş bilgi kontrolü ilkeleri).
+- **ISO 80000-1** `[KONTROL: baskı yılı]` — *Quantities and units — Part 1: General*.

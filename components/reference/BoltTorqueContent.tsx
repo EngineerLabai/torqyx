@@ -260,20 +260,20 @@ export default function BoltTorqueContent({ locale }: BoltTorqueContentProps) {
               className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-emerald-500 hover:shadow-md"
             >
               <span className="text-xs font-bold text-amber-700">Malzeme Standartları</span>
-              <p className="mt-1 text-sm font-semibold text-slate-900">Cıvata Mukavemet Sınıfları (8.8, 10.9, 12.9)</p>
+              <p className="mt-1 text-sm font-semibold text-slate-900">Cıvata Mukavemet Sınıfları (8.8, 10.9, 12.9) ve ISO 898-1</p>
               <p className="mt-1 text-xs text-slate-500">
-                Çekme dayanımı, akma dayanımı ve cıvata seçimi için mühendislik kriterleri.
+                ISO 898-1 çekme/akma dayanımı, ISO 898-2 somun uyumu ve seçim kriterleri.
               </p>
             </Link>
 
             <Link
-              href={withLocalePrefix("/blog/iso-898-1-civata-standartlari", "tr")}
+              href={withLocalePrefix("/guides/malzeme-secimi-rehberi", "tr")}
               className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-emerald-500 hover:shadow-md"
             >
-              <span className="text-xs font-bold text-slate-700">Standart İncelemesi</span>
-              <p className="mt-1 text-sm font-semibold text-slate-900">ISO 898-1 Bağlantı Elemanı Mekaniği</p>
+              <span className="text-xs font-bold text-slate-700">Mühendislik Rehberi</span>
+              <p className="mt-1 text-sm font-semibold text-slate-900">Malzeme Seçimi Rehberi</p>
               <p className="mt-1 text-xs text-slate-500">
-                Karbon çeliği ve alaşımlı cıvataların mekanik özellikleri, çekme testleri ve toleransları.
+                Çekme, akma, korozyon ve maliyet dengesiyle yapı ve makine çeliği seçimi.
               </p>
             </Link>
 
@@ -546,20 +546,20 @@ export default function BoltTorqueContent({ locale }: BoltTorqueContentProps) {
             className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-emerald-500 hover:shadow-md"
           >
             <span className="text-xs font-bold text-amber-700">Fastener Standards</span>
-            <p className="mt-1 text-sm font-semibold text-slate-900">Bolt Property Classes 8.8, 10.9, 12.9</p>
+            <p className="mt-1 text-sm font-semibold text-slate-900">Bolt Property Classes 8.8, 10.9, 12.9 (ISO 898-1)</p>
             <p className="mt-1 text-xs text-slate-500">
-              Tensile strength, proof loads, and engineering selection criteria for industrial fasteners.
+              ISO 898-1 tensile strength, proof loads, nut matching, and engineering selection criteria.
             </p>
           </Link>
 
           <Link
-            href={withLocalePrefix("/blog/iso-898-1-civata-standartlari", "en")}
+            href={withLocalePrefix("/guides/malzeme-secimi-rehberi", "en")}
             className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-emerald-500 hover:shadow-md"
           >
-            <span className="text-xs font-bold text-slate-700">Standard Analysis</span>
-            <p className="mt-1 text-sm font-semibold text-slate-900">ISO 898-1 Fastener Mechanics</p>
+            <span className="text-xs font-bold text-slate-700">Engineering Guide</span>
+            <p className="mt-1 text-sm font-semibold text-slate-900">Materials Selection Guide</p>
             <p className="mt-1 text-xs text-slate-500">
-              Mechanical properties of carbon steel and alloy steel fasteners, tensile test methods, and tolerances.
+              Evaluating yield strength, corrosion resistance, and cost for structural and machine steels.
             </p>
           </Link>
 

@@ -173,7 +173,6 @@ describe("Bolt Tightening Torque Table (M3 - M36)", () => {
     expect(fileContent).toContain("/tools/bolt-calculator");
     expect(fileContent).toContain("/blog/civata-on-yuku-vdi-2230");
     expect(fileContent).toContain("/blog/tork-katsayisi-k-faktoru-nedir");
-    expect(fileContent).toContain("/blog/iso-898-1-civata-standartlari");
     expect(fileContent).toContain("/blog/civata-mukavemet-siniflari-8-8-10-9-12-9");
     expect(fileContent).toContain("/guides/civata-basi-sekilleri-ve-turleri");
   });

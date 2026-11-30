@@ -1,67 +1,75 @@
 ---
-title: 'Bolt Property Classes: Understanding 8.8, 10.9, and 12.9 Fasteners'
-description: >-
-  Compare metric bolt grades 8.8, 10.9, and 12.9: tensile strength, yield
-  behavior, ductility, and engineering selection criteria.
-date: '2026-06-29'
-tags:
-  - bolt property classes
-  - fasteners
-  - bolted joints
-  - mechanical calculation
-category: Fasteners
+title: "Bolt Property Classes: 8.8, 10.9, and 12.9 Under ISO 898-1"
+description: "Compare ISO 898-1 metric bolt grades 8.8, 10.9, and 12.9: tensile and yield formulas, ISO 898-2 nut compatibility, worked sizing, and selection limits."
+date: "2026-06-29"
+dateModified: "2026-11-30"
+tags: ["bolt property classes", "ISO 898-1", "8.8", "10.9", "12.9", "fasteners"]
+category: "Fasteners"
 draft: false
-readingTime: 5
-canonical: 'https://torqyx.com/en/blog/civata-mukavemet-siniflari-8-8-10-9-12-9'
+readingTime: 7
+canonical: "https://torqyx.com/en/blog/civata-mukavemet-siniflari-8-8-10-9-12-9"
 ---
 
-<Image src="/images/blog/civata-mukavemet-siniflari-8-8-10-9-12-9.webp" alt="Technical blog image comparing bolt property classes" width={1200} height={900} caption="Visual reference for ISO metric bolt property class markings." />
+<Image src="/images/blog/civata-mukavemet-siniflari-8-8-10-9-12-9.webp" alt="Visual reference comparing ISO 898-1 metric bolt property class markings" width={1200} height={900} caption="ISO metric bolt head markings (8.8, 10.9, 12.9) and mechanical limits." />
 
-## What Does a Bolt Property Class Signify?
+Head stamps such as `8.8`, `10.9`, or `12.9` on metric fasteners are not arbitrary quality tiers. They define standardized carbon and alloy steel mechanical properties under **ISO 898-1**. The two-number code directly specifies nominal ultimate tensile strength (`R_m`) and yield or `0.2%` proof stress (`R_p0.2`).
 
-The head markings 8.8, 10.9, or 12.9 stamped onto metric structural fasteners are not generic quality labels. They represent standardized mechanical properties governed by ISO 898-1:
-- **First Digit:** Multiplied by 100, it denotes nominal ultimate tensile strength (R_m in MPa). For example, class 8.8 has R_m  ≈  800  MPa; class 10.9 has R_m  ≈  1000  MPa; class 12.9 has R_m  ≈  1200  MPa.
-- **Second Digit:** Divided by 10, it indicates the ratio of yield strength (R_e or R_p0.2) to nominal tensile strength. For class 8.8, the yield strength is 0.8  *  800 = 640  MPa. For class 10.9, it is 0.9  *  1000 = 900  MPa, and for class 12.9, it is 0.9  *  1200 = 1080  MPa.
+## Mathematical meaning of ISO 898-1 codes
 
-These baseline material limits form the foundation for clamped joint sizing, thread stripping checks, and preloading strategy.
+For any property class `X.Y`:
 
-## Comparing 8.8, 10.9, and 12.9 in Engineering Applications
+1. **First number (`X`):** Multiply by `100` to obtain nominal minimum tensile strength in `MPa`: `R_m = X * 100`.
+2. **Second number (`Y`):** Divided by `10`, gives the yield-to-tensile ratio: `R_p0.2 ≈ X * Y * 10` (`MPa`).
 
-- **Class 8.8 (Medium Carbon Quenched & Tempered):** The workhorse of general machinery, automotive brackets, and structural framing. It combines robust static load carrying with high ductility (A  >=  12%) and forgiving assembly tolerances.
-- **Class 10.9 (Alloy Steel Quenched & Tempered):** Essential when compact joint envelopes require higher clamping forces to prevent interface slippage under cyclic shear. Common in automotive powertrain, suspension linkages, and pressure flanged piping.
-- **Class 12.9 (High-Strength Alloy Steel):** Offers the highest load capacity per unit cross-section (R_e = 1080  MPa). However, it possesses lower elongation and impact toughness, higher notch sensitivity, and strict susceptibility to hydrogen embrittlement if improperly electroplated.
+| Property Class | Nominal / Min. Tensile Strength R_m (MPa) | Min. Proof Yield Strength R_p0.2 (MPa) | Yield Ratio | Core Hardness | Min. Elongation A_5 |
+| --- | --- | --- | --- | --- | --- |
+| **4.6** | `400` | `240` | 60% | `67 - 95 HRB` | 22% |
+| **5.8** | `500` | `400` | 80% | `82 - 95 HRB` | 10% |
+| **8.8** (`d <= 16 mm`) | `800` | `640` | 80% | `22 - 32 HRC` | 12% |
+| **8.8** (`d > 16 mm`) | `830` min. | `660` | 80% | `23 - 34 HRC` | 12% |
+| **10.9** | `1000` (`1040` min.) | `900` (`940` nominal) | 90% | `32 - 39 HRC` | 9% |
+| **12.9** | `1200` (`1220` min.) | `1080` (`1100` nominal) | 90% | `39 - 44 HRC` | 8% |
 
-## Engineering Selection Criteria
+## Comparing 8.8, 10.9, and 12.9 in design
 
-Selecting the optimum grade requires evaluating the entire joint system:
-1. **Load Mode:** Is the fastener subjected to static pure tension, friction-grip shear, or cyclic fatigue?
-2. **Mating Part Strength:** Upgrading to a 12.9 fastener inside an aluminum or soft cast iron housing can lead to internal thread stripping or surface crushing (embedment) beneath the head.
-3. **Nut Compatibility:** A class 10.9 bolt requires a property class 10 nut (ISO 898-2) to ensure the bolt yields before the threads strip.
-4. **Hydrogen Embrittlement:** Fasteners above 320 HV (such as 10.9 and 12.9) must be baked immediately after electroplating or specified with zinc flake coatings (ISO 10683).
+- **Class 8.8 (General machinery and structural frames):** Quenched and tempered medium-carbon steel offering `12%` minimum elongation and good impact toughness. Tolerates field assembly variation well across brackets, housings, and flanged covers.
+- **Class 10.9 (High-clamp and compact assemblies):** Quenched and tempered alloy steel (such as `42CrMo4`). Used when limited joint space demands higher clamping force against cyclic transverse shear.
+- **Class 12.9 (Extreme static capacity):** Provides the highest strength per unit area, at the trade-off of reduced ductility (`8%` elongation) and higher notch sensitivity. Above `320 HV` hardness, electroplating carries hydrogen embrittlement risk unless baked properly or replaced by non-electrolytic zinc flake coatings (`ISO 10683`).
 
-## Practical Sizing Example
+## Nut matching and mating parts (ISO 898-2)
 
-Consider an M10 clamped joint. While an 8.8 bolt can safely deliver approximately 25 kN preload, a 10.9 fastener can provide over 36 kN. If the clamped flange is cast iron, the increased clamping pressure must be verified against the material's compressive yield strength; otherwise, flange embedment and bolt preload relaxation will occur in service.
+Under overload, a bolted joint should fail by ductile bolt shank necking rather than sudden internal thread stripping. Per **ISO 898-2**, nut property class must equal or exceed bolt class:
 
-## Common Fastener Sizing Mistakes
+- Class `8.8` bolt -> minimum **Class 8** nut
+- Class `10.9` bolt -> minimum **Class 10** nut
+- Class `12.9` bolt -> minimum **Class 12** nut
 
-1. **Assuming 12.9 is Always "Safer":** Higher strength brings reduced ductility and heightened vulnerability to stress corrosion cracking and hydrogen embrittlement.
-2. **Upgrading Grade Without Recalculating Torque:** Installing a 10.9 bolt with 8.8 torque settings yields insufficient clamping force, leaving the joint susceptible to vibration loosening.
-3. **Mismatched Nut Grades:** Pairing an 8.8 nut with a 10.9 bolt invalidates the joint's load rating.
-4. **Equating Stainless with Carbon Steel Grades:** A2-70 or A4-80 stainless fasteners have distinct galling behaviors and lower yield limits than quenched alloy steels.
+When tapping directly into aluminum or soft cast iron, upgrading a bolt from `8.8` to `12.9` does not raise joint capacity—the weaker internal housing threads or under-head bearing face will yield or strip first.
 
-## Related Torqyx Calculation Tool
+## Worked example: M16 Class 8.8 yield and preload
 
-Quickly evaluate bolt diameter, pitch, preload force, and tightening torque using our dedicated calculator:
+For an `M16` coarse fastener (`A_s = 157 mm²`, Class `8.8`, `R_p0.2 = 640 MPa`):
 
-<ToolLink href="/en/tools/bolt-calculator" title="Bolt Size & Preload Calculator" description="Check thread diameter, pitch, grade, and friction assumptions in unified SI units." badge="Calculator" />
+- Yield force: `F_y = 640 * 157 = 100,480 N ≈ 100.5 kN`
+- Maximum assembly preload at 90% yield utilization (VDI 2230): `F_M,max = 0.90 * 100.5 = 90.4 kN`
 
-## Related Engineering Guides
+## Common selection mistakes
 
+- **Assuming 12.9 is always safer:** Higher strength lowers ductility and raises susceptibility to stress-corrosion cracking and hydrogen embrittlement.
+- **Upgrading grade without updating torque:** Tightening a `10.9` bolt to `8.8` torque values under-clamps the joint and accelerates vibration loosening.
+- **Equating stainless grades with 8.8 or 10.9:** Austenitic stainless fasteners (`A2-70`, `A4-80`) follow ISO 3506 and exhibit distinct yield curves and thread galling behavior.
+
+## Related tool and guides
+
+<ToolLink href="/en/tools/bolt-calculator" title="Bolt Size & Preload Calculator" description="Check thread diameter, pitch, property class, and friction assumptions in SI units." badge="Calculator" />
+
+- [Metric Bolt Tightening Torque Table (M3–M36)](/en/reference/bolt-tightening-torque-table)
 - [Materials Selection Guide](/en/guides/malzeme-secimi-rehberi)
 - [Bolt Head Styles and Drive Types](/en/guides/civata-basi-sekilleri-ve-turleri)
 
-## Reference Standards
+## Technical references
 
-- **ISO 898-1:** Mechanical properties of fasteners made of carbon steel and alloy steel — Bolts, screws and studs.
-- **VDI 2230:** Systematic calculation of high duty bolted joints — Joints with one cylindrical bolt.
+- **ISO 898-1** `[KONTROL: edition year]` — *Mechanical properties of fasteners made of carbon steel and alloy steel — Bolts, screws and studs*.
+- **ISO 898-2** `[KONTROL: edition year]` — *Mechanical properties of fasteners — Nuts with specified property classes*.
+- **ISO 10683** `[KONTROL: edition year]` — *Fasteners — Non-electrolytically applied zinc flake coating systems*.
+- **VDI 2230 Part 1** `[KONTROL: edition year]` — *Systematic calculation of high duty bolted joints*.

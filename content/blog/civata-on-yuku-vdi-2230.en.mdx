@@ -1,95 +1,85 @@
 ---
-title: "Bolt Preload and Tightening Torque Guide: VDI 2230 Systematic Calculation"
-description: "Engineering guide on calculating bolt clamp preload F_M, tightening torque M_A, thread friction, embedment settling losses, and joint slip under VDI 2230."
+title: "Bolt Preload Force and Tightening Torque Guide: VDI 2230"
+description: "Calculate bolt preload force F_M, tightening torque M_A, thread and underhead friction sensitivity, embedment loss, and joint sizing under VDI 2230."
 date: "2026-05-19"
-tags: ["bolt calculation", "preload", "VDI 2230", "tightening torque", "ISO 898-1", "fasteners"]
+dateModified: "2026-11-30"
+tags: ["bolt preload", "tightening torque", "VDI 2230", "ISO 898-1", "fasteners"]
 category: "Fasteners"
 draft: false
-readingTime: 10
+readingTime: 7
 canonical: "https://torqyx.com/en/blog/civata-on-yuku-vdi-2230"
 ---
 
-<Callout type="info" title="Engineering Practice Note">
-This guide details static and dynamic preloading procedures for high-strength metric bolts (Grades 8.8, 10.9, 12.9) across flanged process lines, heavy machinery, and wind turbine towers in accordance with VDI 2230 Part 1 and ISO 898-1.
+<Image src="/images/blog/civata-on-yuk-kuvveti-nedir.webp" alt="Diagram illustrating bolt clamp preload elongation and joint compression" width={1200} height={900} caption="Elastic tension spring behavior of the bolt and compression spring behavior of the clamped plates." />
+
+<Callout type="info" title="Engineering Scope">
+This article summarizes metric fastener preload sizing, torque distribution, friction sensitivity, and embedment relaxation under VDI 2230 Part 1 and ISO 898-1.
 </Callout>
 
-## Industrial Context and Critical Assembly Challenge
+A bolted joint is rarely designed for the fastener shank to carry external loads directly in unassisted tension. Its main job is to generate an axial clamping force (`F_M`) that holds mating interfaces together against separation, transverse shear slip, and vibration. During tightening, the bolt stretches like an elastic tension spring while the clamped flanges compress. When an external load acts on a properly preloaded joint, the clamped interface absorbs most of the cyclic force through decompression; only a small load factor (`Φ_K`, governed by joint stiffness) reaches the bolt shank. If preload is lost and the interface separates, cyclic working loads act directly on the bolt threads and trigger rapid fatigue failure.
 
-In modern structural assemblies, bolted joints do not function merely as threaded fasteners holding mating parts together; they operate as stiff, highly stressed elastic tension springs. When a bolt is tightened to target torque, it elongates elastically along its axis, while clamped flange plates compress elastically. The resulting clamping preload force (F_M) is the principal mechanical mechanism safeguarding the joint against cyclic external separation, transverse shear slip, and fatigue failure.
+## Why tightening torque does not equal preload
 
-Over 80 percent of bolted joint failures in the field stem not from excessive operational loads, but from **insufficient or uncalibrated preload**. If bolt clamping force is inadequate, cyclic dynamic working loads transfer directly into the bolt shank, leading to fatigue fracture within relatively few load reversals. Conversely, with calibrated preload, the lion's share of cyclic external loading is absorbed by elastic decompression of the clamped interface, keeping dynamic stress amplitudes in the bolt shank negligible.
+Technicians control wrench torque (`M_A`), while mechanical integrity depends on axial preload (`F_M`). Although the simplified relation `T = K * F_M * d` is widely used for quick estimates, the nut factor `K` is not a universal constant. Only about 10% to 15% of applied wrench torque actually stretches the bolt; the remaining 85% to 90% is consumed by friction along the thread flanks and under the bolt head or nut collar.
 
-## Theoretical Foundations and the VDI 2230 Model
+Because friction dominates, changing from dry hot-dip galvanized steel to lightly oiled steel at the exact same wrench torque can swing actual clamping preload by a factor of two to three. Calibrated clicker wrenches typically hold `±5%` torque accuracy and transducer tools reach `±2%`, whereas final preload scatter depends primarily on lubrication control. For critical joints with narrow clamping envelopes, torque-angle tightening, ultrasonic elongation measurement, or hydraulic tensioning reduces preload scatter.
 
-During tightening with a calibrated torque wrench, total applied tightening torque (M_A) divides across three distinct mechanical actions:
+## VDI 2230 tightening torque and permissible preload
 
-1. Thread helix torque converting rotation into axial bolt stretch,
-2. Parasitic friction torque resisting sliding across mating thread flanks,
-3. Parasitic friction torque resisting sliding beneath the bolt head or washer.
+### 1. Tightening torque equation
 
-Typically, only 10 to 15 percent of input torque transforms into useful clamping force; the remaining 85 to 90 percent is dissipated as frictional heat.
+Under VDI 2230 Part 1, assembly tightening torque (`M_A`) relates to target assembly preload (`F_M`) as:
 
-### 1. VDI 2230 Tightening Torque Equation
+`M_A = F_M * ( 0.16 * P + 0.58 * d_2 * μ_th + (D_b / 2) * μ_b )`
 
-Under VDI 2230 Part 1, nominal tightening torque (M_A) and assembly preload (F_M) are linked through the following relationship:
+- `F_M`: Target assembly clamp preload (`N`)
+- `P`: Thread pitch (`mm`)
+- `d_2`: Basic pitch diameter (`d_2 = d - 0.6495 * P`, `mm`)
+- `μ_th`: Thread flank friction coefficient
+- `μ_b`: Under-head or nut bearing friction coefficient
+- `D_b`: Effective bearing diameter (`(d_w + d_h) / 2`, `mm`)
 
-`M_A = F_M * [ 0.16 * P + 0.58 * d_2 * mu_th + (D_b / 2) * mu_b ]`
+### 2. Maximum assembly preload (F_Mzul) and combined stress
 
-- `F_M`: Target assembly clamp preload (N)
-- `P`: Thread pitch (mm)
-- `d_2`: Basic pitch diameter (mm) (`d_2 = d - 0.6495 * P`)
-- `mu_th`: Coefficient of friction on thread flanks
-- `mu_b`: Coefficient of friction under the bolt head or nut bearing surface
-- `D_b`: Effective bearing diameter under head (mm) (`D_b = (d_w + d_h) / 2`)
+Tightening superimposes axial tension (`σ_z`) and torsional shear (`τ_t`) across the bolt shank. Combined von Mises stress is typically limited to utilization factor `ν = 0.90` of proof yield strength (`R_p0.2`):
 
-### 2. Permissible Maximum Preload (F_Mzul) and Proof Load Limits
+`σ_eq = sqrt(σ_z² + 3 * τ_t²) <= ν * R_p0.2`
 
-To prevent permanent plastic yield during tightening, combined equivalent stress under the von Mises criterion must be monitored. Tightening superimposes axial tensile stress and torsional shear stress:
+Across tensile stress area `A_s`, maximum allowable assembly preload is:
 
-`sigma_eq = sqrt(sigma_t^2 + 3 * tau_t^2) <= nu * R_p0.2`
+`F_Mzul = (ν * R_p0.2 * A_s) / sqrt(1 + 3 * ( 1.5 * (d_2 / d_0) * (P / (π * d_2) + 1.155 * μ_th) )²)`
 
-Where `R_p0.2` is proof yield strength (e.g., 640 MPa for Grade 8.8, 940 MPa for Grade 10.9, 1100 MPa for Grade 12.9). `nu` denotes the utilization factor (typically 0.90). Across tensile stress area `A_s`, maximum permissible assembly preload is:
+Over-tightening must also be checked against clamped parts: aluminum housings, thin flanges, and soft castings can experience local embedment or internal thread stripping before the bolt reaches yield.
 
-`F_Mzul = (nu * R_p0.2 * A_s) / sqrt(1 + 3 * [1.5 * (d_2 / d_0) * (P / (pi * d_2) + 1.155 * mu_th)]^2)`
+### 3. Embedment and settling losses (f_z)
 
-### 3. Embedment and Settling Losses (f_z)
+Microscopic surface asperities yield plastically after assembly, shedding roughly 5% to 20% of initial preload. Short-grip connections (`l_k / d < 3`) are particularly stiff, so small embedment displacements wipe out a large portion of preload. Painted surfaces, soft gaskets, and thick coatings amplify relaxation; sleeve spacers help increase elastic grip length where needed.
 
-After torquing is complete, microscopic surface asperities yield plastically under high contact pressure. This settling produces an irreversible drop of 5 to 20 percent in clamping force. Crucially, the shorter the elastic clamping length (grip length l_k), the more severe this settling loss becomes relative to total preload.
+## Numerical sensitivity example: M30 Class 10.9 friction effect
 
-## Real-World Case Study: Wind Turbine Tower Flange Connection
+Take an `M30 x 3.5` bolt (tensile stress area `A_s = 561 mm²`, Property Class `10.9`, `R_p0.2 = 940 MPa`), where 90% yield assembly preload corresponds to roughly `F_M ≈ 370 kN`.
 
-A wind turbine tubular tower uses M30 Grade 10.9 hot-dip galvanized bolts. The field maintenance manual specified a torque of 1850 Nm.
+- **Lubricated black surface (`μ = 0.12`):** Tightening around `1,420 Nm` develops roughly `365 kN` axial preload.
+- **Dry hot-dip galvanized surface (`μ = 0.28`):** Even at `1,850 Nm` torque, thread and collar friction absorb most input energy and leave clamping force near `145 kN` (about 39% of target).
 
-### Field Failure Observation
-Following commissioning, during the first winter storm, six flange bolts sheared off and dropped into the tower base.
+That contrast shows why specifying torque values without specifying thread and under-head lubrication conditions creates unreliable joints.
 
-### Engineering Root Cause Analysis
-1. M30 x 3.5 bolt tensile stress area: `A_s = 561 mm^2`.
-2. Grade 10.9 material: `R_p0.2 = 940 MPa`. Targeted 90 percent yield preload was `F_M = 370 kN`.
-3. Standard black lubricated bolts exhibit `mu = 0.12`, whereas dry hot-dip galvanized threads measured in the lab reached `mu = 0.28`.
-4. At 1850 Nm torque, excessive friction absorbed nearly all wrench energy; actual developed clamping force was only `F_M = 145 kN` (39 percent of target).
-5. Cyclic tower swaying induced flange face separation, subjecting bolts to severe cyclic bending and resulting in rapid low-cycle fatigue failure.
+## Common assembly mistakes and field symptoms
 
-### Corrective Action and Implementation
-- All threads and under-head contact surfaces were treated with a certified molybdenum disulfide (MoS2) assembly paste, stabilizing friction to `mu = 0.10 - 0.12`.
-- Tightening torque was recalculated at 1420 Nm under controlled friction.
-- True developed preload reached 365 kN. Subsequent ultrasound inspection verified zero joint opening and zero loosening across subsequent storm seasons.
+- **Applying universal torque charts:** Oiled steel (`μ ≈ 0.10`), dry bare steel (`μ ≈ 0.15`), and dry galvanized steel (`μ ≈ 0.30`) generate dramatically different clamp forces under identical wrench readings.
+- **Relying on split spring washers (DIN 127):** Under Class 8.8 or higher bolt preloads, split washers crush flat and provide no reliable locking action; DIN 127 has been withdrawn for high-strength bolting in favor of hardened flat washers.
+- **Misreading preload loss symptoms:** Polished fretting marks around bolt holes, crushed paint, recurring gasket weeping, and transverse bending fatigue failures near the first engaged thread frequently indicate low initial preload rather than excessive external overload.
 
-## Common Workshop and Assembly Errors
+## Related tool and reference
 
-1. **Assuming Universal Constant Friction:** Applying one standard torque chart regardless of surface condition is dangerous. Oiled surfaces (`mu = 0.10`), dry bare steel (`mu = 0.15`), and dry galvanized steel (`mu = 0.30`) produce a 300 percent variation in preload under the exact same torque wrench reading.
-2. **Insufficient Grip Length:** Fastening thin flanges with stubby bolts results in extreme stiffness where `l_k / d < 3`. Asperities flatten and consume up to 40 percent of total bolt elongation. Sleeve spacers should be used to extend elastic length.
-3. **Reliance on Split Spring Washers (DIN 127):** Under Grade 8.8 or 10.9 preloads, split washers crush flat immediately, becoming dead washers that offer zero anti-loosening resistance. DIN 127 has been withdrawn from international standards for high-strength bolting.
-4. **Jerking Torque Wrenches:** Dynamic friction differs from static breakaway friction. Torque must be applied smoothly and continuously until the calibrated click is achieved.
+- [Metric Bolt Tightening Torque Table (M3–M36)](/en/reference/bolt-tightening-torque-table)
+- [Bolt Head Styles and Drive Types](/en/guides/civata-basi-sekilleri-ve-turleri)
 
-## International Standards and Literature
+<ToolLink href="/en/tools/bolt-calculator" title="Bolt Strength and Preload Calculator" description="Verify thread diameter, pitch, property class, friction coefficient, and tightening torque." badge="Calculator" />
 
-- **VDI 2230 Part 1:** Systematic calculation of high-duty bolted joints - Joints with one cylindrical bolt.
-- **ISO 898-1:** Mechanical properties of fasteners made of carbon steel and alloy steel - Bolts, screws and studs.
-- **ISO 16047:** Fasteners - Torque/clamp force testing.
-- **Interactive Reference & Tools:** [Metric Bolt Tightening Torque Table (M3–M36)](/en/reference/bolt-tightening-torque-table) · [Bolt Size & Torque Calculator](/en/tools/bolt-calculator)
-- **Key Literature:** J. H. Bickford, *An Introduction to the Design and Behavior of Bolted Joints*; G. H. Junker, *New Criteria for Self-Loosening of Fasteners Under Vibration*.
+## Technical references
 
----
-
-*This guide has been prepared and verified by the TORQYX Engineering Editorial Board (Fasteners Desk) in accordance with VDI 2230 and ISO 898-1 standards.*
+- **VDI 2230 Part 1:2015** `[KONTROL: edition year]` — *Systematic calculation of high duty bolted joints — Joints with one cylindrical bolt*.
+- **ISO 898-1:2013** — *Mechanical properties of fasteners made of carbon steel and alloy steel — Bolts, screws and studs*.
+- **ISO 16047:2005** — *Fasteners — Torque/clamp force testing*.
+- J. H. Bickford, *An Introduction to the Design and Behavior of Bolted Joints* `[KONTROL: edition year]`; G. H. Junker, *New Criteria for Self-Loosening of Fasteners Under Vibration*, SAE Paper 690055, 1969.

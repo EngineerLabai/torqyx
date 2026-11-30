@@ -1,123 +1,92 @@
 ﻿---
 title: "Darcy-Weisbach Formülü ile Boru Basınç Kaybı Hesabı"
-description: "Darcy-Weisbach denklemi ile dairesel borularda sürtünme faktörü, akış hızı ve hidrolik basınç kaybı hesaplama adımları, laminer ve türbülanslı akış kriterleri."
+description: "Darcy-Weisbach denklemiyle dairesel borularda hız, Reynolds sayısı, Colebrook-White sürtünme faktörü, yerel kayıplar ve çap seçimi."
 date: "2026-05-16"
-tags: ["Darcy-Weisbach", "basınç kaybı", "akışkan", "boru"]
+dateModified: "2026-11-30"
+tags: ["Darcy-Weisbach", "basınç kaybı", "akışkanlar", "Colebrook-White", "boru hesabı"]
 category: "Akışkanlar"
 draft: false
-readingTime: 3
+readingTime: 6
 canonical: "https://torqyx.com/blog/darcy-weisbach-boru-basinc-kaybi"
 ---
 
-Boru hatlarında basınç kaybı, pompa seçimi ve sistem verimi için erken tasarım aşamasında kontrol edilmelidir. Darcy-Weisbach yaklaşımı; boru çapı, hat uzunluğu, akış hızı, akışkan yoğunluğu ve sürtünme katsayısını aynı denklemde birleştirerek izlenebilir bir kayıp hesabı sağlar.
+<Image src="/images/blog/darcy-weisbach-denklemi-boru-basinc-kaybi.webp" alt="Darcy-Weisbach boru akışı ve sürtünme basınç kaybı şeması" width={1200} height={900} caption="Düz boru sürtünme kaybı ve hız profilinin şematik gösterimi." />
 
-## Teori
+Boru hatlarında basınç kaybı hesabı, pompa basma yüksekliğini (H) ve yıllık enerji tüketimini doğrudan belirler. Ampirik Hazen-Williams yaklaşımı yalnızca ortam sıcaklığındaki suyla sınırlıyken, Darcy-Weisbach denklemi momentum korunumuna dayanır ve yoğunluk ile viskozitesi bilinen tüm tek fazlı Newtonyen akışkanlarda (su, termal yağ, hidrolik yağ, basınçlı hava) geçerlidir.
 
-- Basınç kaybı boru uzunluğu, çap, hız, yoğunluk ve sürtünme katsayısına bağlıdır.
-- Reynolds sayısı akış rejimini belirlemek için kullanılır.
-- Yerel kayıplar ve bağlantı elemanları ayrıca değerlendirilmelidir.
+## Darcy-Weisbach denklemi ve terimleri
 
-## Sürtünme katsayısı
+Sabit kesitli düz bir dairesel boruda sürtünme kaynaklı basınç düşümü şu ifadeyle verilir:
 
-- Laminer akışta katsayı daha basit ilişkilerle bulunabilir.
-- Türbülanslı akışta pürüzlülük ve Reynolds sayısı birlikte etkilidir.
-- Yaklaşım seçimi sonuç hassasiyetini doğrudan etkiler.
+`ΔP = f * (L / D) * (ρ * v² / 2)` ve yük kaybı olarak `h_f = f * (L / D) * (v² / (2 * g))`
 
-## Moody diyagramı
+- **f (Darcy sürtünme faktörü):** Akış rejimine ve iç yüzey pürüzlülüğüne bağlı boyutsuz direnç katsayısıdır. Bazı kimya mühendisliği el kitaplarında geçen Fanning sürtünme faktörüyle karıştırılmamalıdır (`f_Darcy = 4 * f_Fanning`).
+- **L / D oranı:** Boru uzunluğunun gerçek iç çapa (`D`) oranıdır ve hattın geometrik uzama direncini temsil eder. Nominal dış çap değil, et kalınlığı düşülmüş gerçek iç çap (Schedule 40, 80 vb.) kullanılmalıdır.
+- **ρ * v² / 2 (dinamik basınç):** Akışkanın birim hacim kinetik enerjisidir.
 
-- Moody diyagramı sürtünme katsayısını görsel olarak seçmek için kullanılır.
-- Sayısal hesaplarda Colebrook veya benzeri yaklaşımlar tercih edilebilir.
-- TORQYX hesaplayıcısı seçilen yaklaşımı ve ara değerleri görünür kılar.
+Sabit debide akış hızı `v = 4 * Q / (π * D²)` olduğu için hız çapın karesiyle ters orantılıdır. Dinamik basınç teriminde hızın karesi yer aldığından, basınç kaybı gerçek iç çapın yaklaşık beşinci kuvvetiyle ters orantılı değişir (`ΔP ∝ 1 / D⁵`). İç çapta yüzde 15'lik bir küçülme, aynı debide sürtünme kaybını yaklaşık iki katına çıkarır.
 
-## Hesap örneği
+## Adım adım basınç kaybı hesabı
 
-- Debi, çap, uzunluk, pürüzlülük ve akışkan özellikleri girilir.
-- Hız, Reynolds sayısı, sürtünme katsayısı ve basınç kaybı hesaplanır.
-- Sonuç pompa basma yüksekliği ve enerji kaybı açısından yorumlanır.
+1. **Ortalama akış hızını hesaplayın:** `v = 4 * Q / (π * D²)`. Su hatlarında genellikle `1.0 - 2.5 m/s`, pompa basma hatlarında `3.0 - 5.0 m/s` aralığı gürültü ve erozyon açısından sınır kabul edilir.
+2. **Reynolds sayısını kontrol edin:** `Re = ρ * v * D / μ = v * D / ν`.
+   - `Re < 2300`: Laminer akış. Duvar pürüzlülüğü etkisizdir ve `f = 64 / Re` olur.
+   - `2300 <= Re <= 4000`: Geçiş bölgesi. Akış kararsız olduğu için güvenli tarafta kalmak adına türbülanslı formüller esas alınır.
+   - `Re > 4000`: Türbülanslı akış. Sürtünme faktörü hem `Re` değerine hem de bağıl pürüzlülüğe (`ε / D`) bağlıdır.
+3. **Sürtünme faktörünü bulun:** Türbülanslı akışta kapalı formdaki Colebrook-White eşitliği iterasyonla çözülür:
 
-## Tasarım yorumu
+`1 / sqrt(f) = -2 * log10( (ε / (3.71 * D)) + (2.51 / (Re * sqrt(f))) )`
 
-Basınç kaybı hesabı yalnızca boru segmentinin sonunda kaç kPa kayıp olduğunu söylemez; aynı zamanda çap seçiminin enerji tüketimine etkisini de gösterir. Küçük çap yatırım maliyetini azaltabilir fakat akış hızını ve sürtünme kaybını artırır. Büyük çap ise pompa gücünü düşürürken tesisat maliyetini yükseltir. Bu denge, özellikle sürekli çalışan soğutma suyu, proses suyu ve HVAC hatlarında yıllık enerji tüketimini doğrudan etkiler.
+Ön tasarım için iterasyonsuz Haaland veya Swamee-Jain yaklaşımları yüzde 2 altında sapmayla kullanılabilir:
 
-Hesap yapılırken yerel kayıplar ihmal edilmemelidir. Dirsek, vana, filtre, daralma ve ani genişleme gibi elemanlar toplam kaybı düz boru kaybından daha yüksek hale getirebilir. TORQYX sonucunu kullanırken önce düz boru kaybını kontrol edin, ardından sistemdeki bağlantı elemanları için kayıp katsayılarını ayrıca toplayın. Böylece pompa seçiminde hem nominal çalışma noktasını hem de emniyet payını daha gerçekçi belirleyebilirsiniz.
+`1 / sqrt(f) = -1.8 * log10( (ε / (3.7 * D))^1.11 + 6.9 / Re )`
 
+## Düz boru kaybı ve yerel kayıplar
 
-## Formülün bileşenleri ve fiziksel anlamı
+Darcy-Weisbach yalnızca düz borudaki ana sürtünme kaybını verir. Gerçek bir tesisatta dirsek, vana, filtre, daralma ve genişleme elemanları yerel (minör) kayıplar yaratır:
 
-Darcy-Weisbach denklemi: `delta_P = f * (L/D) * (rho * v^2 / 2)`
+`ΔP_yerel = ΣK * (ρ * v² / 2)`
 
-Her terimin fiziksel karşılığı şöyledir:
-
-- **f (sürünme katsayısı):** Boru iç yüzeyi ile akışkan arasındaki etkileşimi temsil eder. Laminer akışta (`Re < 2300`) doğrudan hesaplanır: `f = 64 / Re`. Türbülanslı akışta (`Re > 4000`) Colebrook-White denklemi kullanılır.
-- **L/D (uzunluk-çap oranı):** Boru uzunluğunun çapa oranıdır. Aynı debi ve çap için uzun boru daha yüksek basınç kaybı üretir — bu oran geometrik direnci temsil eder.
-- **rho * v^2 / 2 (dinamik basınç):** Akışkanın kinetik enerjisi. Hız ikinci kuvvetle orantılı olduğundan boru çapındaki küçük bir azalma basınç kaybını büyük ölçüde artırır: çap yarıya düşürülürse hız dört kat artar, basınç kaybı on altı kat büyür.
-
-## Reynolds sayısı ve akış rejimi
-
-`Re = rho * v * D / mu`
-
-Reynolds sayısı 2300'ün altında ise akış laminardır — düzenli katmanlar halinde ilerler, sürünme katsayısı sadece Re'ye bağlıdır. 4000'in üzerinde ise akış türbülanslıdır; sürünme katsayısı hem Re'ye hem de boru iç pürüzlülüğüne (eps/D) bağımlı hale gelir.
-
-**Geçiş bölgesi (2300 < Re < 4000):** Bu aralıkta akış kararsızdır; laminer ve türbülanslı yapı arasında geçiş yapar. Mühendislik hesaplarında geçiş bölgesi için türbülanslı formüller muhafazakar tarafta kullanılır.
-
-## Colebrook-White denklemi ve pratik alternatifler
-
-Türbülanslı akış için sürünme katsayısı iteratif Colebrook-White denklemiyle belirlenir:
-
-`1 / sqrt(f) = -2 * log10( eps/(3.71*D) + 2.51/(Re*sqrt(f)) )`
-
-Bu denklem doğrudan çözülemez; iterasyon gerekir. TORQYX hesaplayıcısı bu iterasyonu otomatik yapar ve sonuçları görünür kılar.
-
-**Haaland yaklaşımı (açık form):**
-`1 / sqrt(f) = -1.8 * log10( (eps/(3.7*D))^1.11 + 6.9/Re )`
-
-Bu form doğrudan hesaplanabilir. Colebrook-White'a göre hata oranı genellikle %2'nin altındadır; ön boyutlandırma için yeterlidir.
-
-## Yerel kayıplar: dirsek, vana ve bağlantı elemanları
-
-Gerçek sistemlerde toplam basınç kaybı yalnızca düz boru kaybından oluşmaz. Her fitins, vana ve yön değişikliği yerel kayıp üretir:
-
-`delta_P_yerel = K * rho * v^2 / 2`
-
-Yaygın kayıp katsayıları (K):
-
-| Eleman | Tip | K değeri (yaklaşık) |
-|---|---|---|
+| Eleman | Tip | Yaklaşık K katsayısı |
+| --- | --- | --- |
 | 90° standart dirsek | Kısa yarıçap | 1.5 |
 | 90° uzun yarıçaplı dirsek | Geniş yarıçap | 0.4 |
-| Küresel vana (tam açık) | Gate valve | 0.2 |
-| Glob vana (tam açık) | Globe valve | 6–10 |
-| Ani daralma | d2/d1 = 0.5 | 0.5 |
-| Ani genişleme | Borda-Carnot | `(1 - A1/A2)^2` |
+| Küresel / sürgülü vana | Tam açık | 0.2 |
+| Glob vana | Tam açık | 6.0 - 10.0 |
+| Ani daralma | `d2 / d1 = 0.5` | 0.5 |
+| Ani genişleme | Borda-Carnot | `(1 - A1 / A2)²` |
 
-Sistemde birden fazla glob vana veya filtre varsa yerel kayıpların toplamı düz boru kaybını geçebilir. Pompa seçimi yapılırken bu elemanların kayıpları sistematik olarak toplanmalıdır.
+Uzun iletim hatlarında toplam kaybın büyük bölümünü düz boru sürtünmesi oluştururken, kompakt makine veya eşanjör devrelerinde armatür ve filtre kayıpları düz boruyu geçebilir. Filtrelerin temiz ve kirli basınç farkları hesapta ayrı ayrı kontrol edilmelidir.
 
-## Pratik tasarım örneği
+## Sayısal örnek: DN50 su hattı
 
-**Durum:** DN50 (iç çap 52 mm) çelik boru, 40 m uzunluk, su debisi 8 m³/h, su sıcaklığı 20 °C.
+**Senaryo:** İç çapı `D = 52 mm` olan `40 m` uzunluğundaki çelik borudan `20 °C` sıcaklıkta `Q = 8 m³/h` (`0.00222 m³/s`) su basılıyor. Hatta `3` adet 90° kısa yarıçaplı dirsek ve `1` adet tam açık vana (`ΣK = 4.9`) var. Yeni ticari çelik için `ε = 0.046 mm`, su için `ρ = 998 kg/m³` ve `μ = 0.001002 Pa·s` alınsın.
 
-**Adımlar:**
-1. Hız: `v = Q / A = (8/3600) / (pi * 0.052^2 / 4) = 1.06 m/s`
-2. Re: `Re = 1000 * 1.06 * 0.052 / 0.001002 = 55 000` → türbülanslı
-3. Pürüzlülük: çelik boru eps = 0.046 mm → eps/D = 0.00088
-4. Sürünme katsayısı (Haaland): f ≈ 0.021
-5. Basınç kaybı: `delta_P = 0.021 * (40/0.052) * (1000 * 1.06^2 / 2) = 9 070 Pa ≈ 0.91 m su kolonu`
-6. Yerel kayıplar (3 adet 90° dirsek, 1 adet küresel vana): K toplam ≈ 4.9 → `delta_P_yerel ≈ 2 750 Pa`
-7. **Toplam:** ≈ 11 800 Pa = 1.18 m su kolonu
+1. Akış hızı: `v = (8 / 3600) / (π * 0.052² / 4) ≈ 1.05 m/s`
+2. Reynolds sayısı: `Re = 998 * 1.05 * 0.052 / 0.001002 ≈ 54 380` (türbülanslı akış)
+3. Bağıl pürüzlülük: `ε / D = 0.046 / 52 ≈ 0.000885`
+4. Sürtünme katsayısı (Haaland): `f ≈ 0.0226`
+5. Düz boru sürtünme kaybı: `ΔP_düz = 0.0226 * (40 / 0.052) * (998 * 1.05² / 2) ≈ 9.56 kPa`
+6. Yerel kayıplar: `ΔP_yerel = 4.9 * (998 * 1.05² / 2) ≈ 2.70 kPa`
+7. Toplam hat basınç düşümü: `ΔP_toplam ≈ 12.26 kPa` (`≈ 1.25 m` su sütunu)
 
-Bu bilgi pompa seçiminde emniyet payı dahil minimum 1.5 m basma yüksekliği gerektiğini gösterir.
+Hidrolik güç gereksinimi `P_hid = Q * ΔP_toplam` eşitliğiyle bulunur; motor gücü belirlenirken pompa hidrolik verimi ve motor verimi hesaba katılmalıdır.
 
-## Çap optimizasyonu ve ekonomik denge
+## Uygulamada sık yapılan hatalar
 
-Küçük boru çapı ilk yatırım maliyetini düşürür ancak yıllık enerji giderini artırır. Büyük çap enerji verimlidir fakat tesisat maliyeti yüksektir. Bu dengeyi bulmak için yıllık işletme maliyetini çap fonksiyonu olarak hesaplayın:
+- **Fanning ile Darcy faktörünü karıştırmak:** Darcy katsayısı Fanning katsayısının 4 katıdır; yanlış değer seçimi kaybı dört kat eksik gösterir.
+- **Sıcaklık ve korozyon etkisini atlamak:** Yağ devrelerinde sıcaklık düştükçe viskozite hızla yükselir. Eski karbon çelik borularda korozyon pürüzlülüğü `0.045 mm` seviyesinden `0.15 - 0.5 mm` bandına çıkabilir.
+- **Tek çalışma noktasıyla yetinmek:** Hat hem normal debi hem olası maksimum debi ve kirli filtre senaryosunda kontrol edilmelidir.
 
-`Maliyet_toplam = Maliyet_yatırım(D) + Maliyet_enerji(D) * yıl`
+## İlgili araç ve rehberler
 
-Sürekli çalışan sistemlerde (pompa >4000 saat/yıl) genellikle bir üst nominal çap seçmek 5–10 yıl içinde enerji tasarrufu ile kendini amorti eder. Bu hesabı TORQYX boru basınç kaybı hesaplayıcısının farklı çap senaryoları üzerinden çalıştırarak karşılaştırabilirsiniz.
+<ToolLink href="/tr/tools/pipe-pressure-loss" title="Boru Basınç Kaybı Hesaplayıcı" description="Debi, gerçek iç çap ve pürüzlülükle Reynolds sayısı ve Darcy-Weisbach kaybını hesaplayın." badge="Hesaplayıcı" />
 
-## İlgili mühendislik rehberleri
-
-- [Boru Basınç Kaybı Hesaplayıcı](/tr/tools/pipe-pressure-loss)
 - [Akışkan Dinamiği Temelleri Rehberi](/tr/guides/akiskan-dinamigi-temelleri-boru-kanal-akisi)
 - [Viskozite Sınıflandırması Rehberi](/tr/guides/viskozite-siniflandirmasi-rehberi)
 
+## Kaynaklar
+
+- Crane Co., Technical Paper No. 410 (TP-410), Flow of Fluids Through Valves, Fittings and Pipe.
+- ISO 5167-1 `[KONTROL: güncel baskı yılı]` — Measurement of fluid flow by means of pressure differential devices.
+- VDI-Wärmeatlas / VDI 2048 `[KONTROL: baskı yılı]` — Akış ölçümü ve basınç kaybı ilkeleri.

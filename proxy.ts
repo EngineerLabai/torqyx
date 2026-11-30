@@ -7,6 +7,19 @@ import { resolveApiRateLimitRule } from "@/utils/api-rate-limit-policy";
 
 const PUBLIC_FILE = /\.(.*)$/;
 const ONE_YEAR = 60 * 60 * 24 * 365;
+const GONE_BLOG_SLUGS = new Set([
+  "haftalik-blog-planlama",
+  "teknik-icerik-basliklari",
+  "icerik-altyapisina-hizli-giris",
+  "muhendislik-hesaplama-surecleri",
+]);
+const REDIRECT_BLOG_SLUGS: Record<string, string> = {
+  "darcy-weisbach-denklemi-boru-basinc-kaybi": "darcy-weisbach-boru-basinc-kaybi",
+  "l10-rulman-omru-nedir-nasil-hesaplanir": "rulman-omru-l10-iso-281",
+  "civata-on-yuk-kuvveti-nedir": "civata-on-yuku-vdi-2230",
+  "iso-898-1-civata-standartlari": "civata-mukavemet-siniflari-8-8-10-9-12-9",
+  "excel-mi-torqyx-mi": "excel-ile-muhendislik-hesabi-yapmanin-7-riski",
+};
 const CANONICAL_HOST = "torqyx.com";
 const VERCEL_APP_HOST = "vercel.app";
 const LOCALE_PREFIXED_PATHS = ["/tools", "/project-hub", "/quality-tools", "/standards", "/materials", "/projects"];
@@ -90,6 +103,30 @@ export default function proxy(request: NextRequest) {
     const canonicalUrl = request.nextUrl.clone();
     canonicalUrl.search = "";
     return NextResponse.redirect(canonicalUrl, 308);
+  }
+
+  const normalizedPathname = pathname.replace(/\/+$/, "") || "/";
+  const baseForGone = stripLocaleFromPath(normalizedPathname);
+  if (baseForGone.startsWith("/blog/")) {
+    const blogSlug = baseForGone.slice("/blog/".length);
+    if (GONE_BLOG_SLUGS.has(blogSlug)) {
+      return new NextResponse("410 Gone", {
+        status: 410,
+        headers: {
+          "Content-Type": "text/plain; charset=utf-8",
+          "X-Robots-Tag": "noindex",
+          "Cache-Control": "public, max-age=86400",
+        },
+      });
+    }
+    const redirectTargetSlug = REDIRECT_BLOG_SLUGS[blogSlug];
+    if (redirectTargetSlug) {
+      const segmentCandidate = normalizedPathname.split("/")[1];
+      const targetLocale = isLocale(segmentCandidate) ? segmentCandidate : DEFAULT_LOCALE;
+      const targetUrl = request.nextUrl.clone();
+      targetUrl.pathname = toLocalePath(targetLocale, `/blog/${redirectTargetSlug}`);
+      return NextResponse.redirect(targetUrl, 301);
+    }
   }
 
   const rateLimitRule = resolveApiRateLimitRule(pathname);

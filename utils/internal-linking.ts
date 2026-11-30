@@ -88,8 +88,8 @@ const toolRelationships: Record<string, string[]> = {
 // Blog/guide bağlantıları
 const contentRelationships: Record<string, string[]> = {
   "rulman-secimi-icin-hizli-rehber": ["bearing-life", "shaft-torsion"],
-  "muhendislik-hesaplama-surecleri": ["sanity-check", "unit-converter", "basic-engineering"],
-  "teknik-icerik-basliklari": ["gear-design", "bolt-calculator", "shaft-torsion"],
+  "excel-ile-muhendislik-hesabi-yapmanin-7-riski": ["sanity-check", "unit-converter", "basic-engineering"],
+  "standart-birim-sistemi-rehberi": ["unit-converter", "pipe-pressure-loss", "torque-power"],
 };
 
 // Anchor text önerileri

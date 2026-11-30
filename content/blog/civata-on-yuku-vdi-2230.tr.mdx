@@ -1,95 +1,85 @@
 ---
-title: "Cıvata Ön Yük ve Sıkma Torku Hesabı Rehberi: VDI 2230 Standardı ve Uygulaması"
-description: "VDI 2230 standardına göre cıvata ön yük kuvveti F_M, sıkma torku M_A, diş ve kafa sürtünme katsayıları, yerleşme kaybı ve enine kayma önleme hesabı."
+title: "Cıvata Ön Yük Kuvveti ve Sıkma Torku Hesabı: VDI 2230"
+description: "VDI 2230 standardına göre cıvata ön yük kuvveti F_M, sıkma torku M_A, diş ve başaltı sürtünmesi, yerleşme kaybı ve montaj doğruluğu."
 date: "2026-05-19"
+dateModified: "2026-11-30"
 tags: ["cıvata hesabı", "ön yük", "VDI 2230", "sıkma torku", "ISO 898-1", "bağlantı elemanları"]
 category: "Bağlantı Elemanları"
 draft: false
-readingTime: 10
+readingTime: 7
 canonical: "https://torqyx.com/blog/civata-on-yuku-vdi-2230"
 ---
 
+<Image src="/images/blog/civata-on-yuk-kuvveti-nedir.webp" alt="Cıvata ön yük kuvveti ve flanş sıkıştırma davranışı diyagramı" width={1200} height={900} caption="Cıvata uzaması ve sıkılan flanşların basma yükü altındaki yay modeli." />
+
 <Callout type="info" title="Mühendislik Kullanım Notu">
-Bu rehber; flanşlı boru hatları, ağır iş makineleri ve rüzgar türbini kule bağlantılarında yüksek mukavemetli metrik cıvataların (8.8, 10.9, 12.9) statik ve dinamik ön yükleme hesabını VDI 2230 Sayfa 1 ve ISO 898-1 standartlarına uygun olarak detaylandırır.
+Bu yazı; metrik cıvatalarda (8.8, 10.9, 12.9) montaj ön yükü, sıkma torku dağılımı, sürtünme duyarlılığı ve yerleşme kayıplarını VDI 2230 Sayfa 1 ve ISO 898-1 çerçevesinde özetler.
 </Callout>
 
-## Endüstriyel Bağlam ve Kritik Montaj Problemi
+Bir cıvata bağlantısında asıl görev dış yükü doğrudan tek başına taşımak değil, bağlanan parçaları yüksek eksenel ön yükle (`F_M`) birbirine bastırmaktır. Sıkma sırasında cıvata elastik bir çekme yayı gibi uzarken flanş plakaları basma yayı gibi sıkışır. Yeterli ön yük sağlandığında dış işletme kuvvetinin büyük bölümü flanşların sıkışmasının gevşemesiyle karşılanır; cıvata gövdesine yansıyan değişken gerilme genliği (yay rijitliği oranı `Φ_K`'ya bağlı olarak) küçük kalır. Ön yük yetersizse yüzeyler birbirinden ayrılır, yükün tamamı cıvataya biner ve yorulma kırılması veya titreşimle gevşeme başlar.
 
-Endüstriyel tesislerde cıvatalı bağlantılar, parçaları bir arada tutan basit vidalı elemanlar olarak değil, yüksek gerilme altında çalışan rijit birer "mekanik yay" olarak görev yapar. Bir cıvata torklandığında eksenel olarak uzar; bağlanan flanş veya gövde parçaları ise basma gerilmesi altında sıkışır. Bu elastik deformasyonun yarattığı ön yükleme kuvveti (F_M), işletme sırasında bağlantıya gelen eksenel çekme, enine kesme ve titreşim yüklerine karşı eklemin ayrılmasını ve gevşemesini önleyen temel emniyet mekanizmasıdır.
+## Tork ile ön yük neden aynı değildir?
 
-Sahada ve atölyelerde karşılaşılan cıvata gevşemeleri veya kırılmalarının yüzde 80'inden fazlası aşırı yükten değil, **yetersiz veya kontrolsüz ön yüklemeden** kaynaklanır. Cıvata yeterince sıkılmadığında, değişken dinamik işletme kuvveti cıvata gövdesine doğrudan yansır ve cıvata birkaç milyon çevrim içerisinde yorulma kırılmasına uğrar. Doğru ön yükleme yapıldığında ise dış işletme yükünün büyük kısmı flanş plakalarının elastik dekompresyonu tarafından karşılanır; cıvataya yansıyan dinamik gerilme genliği minimum düzeyde kalır.
+Montajda anahtarla uygulanan değer tork (`M_A`), tasarımda hedeflenen büyüklük ise eksenel ön yük kuvvetidir (`F_M`). Hızlı tahminlerde `T = K * F_M * d` kısa formülü kullanılsa da tork katsayısı (`K`) sabit bir malzeme özelliği değildir. Uygulanan sıkma torkunun yaklaşık yüzde 10 - 15'i cıvatayı eksenel olarak gerer; kalan yüzde 85 - 90'lık bölüm diş helisi ve başaltı sürtünmesinde ısıya dönüşür.
 
-## Teorik Altyapı ve VDI 2230 Matematiksel Modeli
+Bu nedenle kuru siyah fosfatlı, hafif yağlı, sıcak daldırma galvanizli veya paslanmaz bir bağlantıda aynı tork anahtarı ayarıyla elde edilen sıkma kuvveti yarı yarıya değişebilir. Tork kontrollü sıkma genel imalatta pratiktir; dar ön yük penceresi isteyen kritik bağlantılarda tork-açı yöntemi, ultrasonik boy uzaması ölçümü veya hidrolik gerdirme daha tutarlı ön yük sağlar. Sıkma ekipmanı toleransı mekanik tork anahtarlarında tipik olarak `±%5`, sensörlü elektronik anahtarlarda `±%2` mertebesindedir.
 
-Cıvatanın sıkılması sırasında tork anahtarı ile uygulanan toplam sıkma torku (M_A), üç ana bileşene harcanır:
+## VDI 2230 sıkma torku ve izin verilen ön yük modeli
 
-1. Diş helisi boyunca cıvatayı eksenel olarak geren yararlı tork,
-2. Diş temas yüzeylerindeki sürtünmeyi yenen parazit tork,
-3. Cıvata başı veya somun altı temas yüzeyindeki sürtünmeyi yenen parazit tork.
+### 1. Sıkma torku eşitliği
 
-Uygulanan toplam torkun yalnızca yüzde 10 ila 15'i cıvatayı geren faydalı ön yüke dönüşürken, kalan yüzde 85 ila 90'lık kısım sürtünme ısısı olarak kaybolur.
+VDI 2230 Sayfa 1'e göre metrik cıvatalarda montaj sıkma torku (`M_A`) ile ön yük (`F_M`) ilişkisi:
 
-### 1. VDI 2230 Sıkma Torku Formülü
+`M_A = F_M * ( 0.16 * P + 0.58 * d_2 * μ_th + (D_b / 2) * μ_b )`
 
-VDI 2230 Sayfa 1 standardına göre metrik cıvatalarda montaj sıkma torku (M_A) ve montaj ön yük kuvveti (F_M) arasındaki ilişki şu formülle ifade edilir:
+- `F_M`: Hedef montaj ön yükü (`N`)
+- `P`: Diş adımı (`mm`)
+- `d_2`: Diş böğür çapı (`d_2 = d - 0.6495 * P`, `mm`)
+- `μ_th`: Diş yanakları sürtünme katsayısı
+- `μ_b`: Cıvata başı veya somun altı sürtünme katsayısı
+- `D_b`: Başaltı efektif temas çapı (`(d_w + d_h) / 2`, `mm`)
 
-`M_A = F_M * [ 0.16 * P + 0.58 * d_2 * mu_th + (D_b / 2) * mu_b ]`
+### 2. Maksimum montaj ön yükü (F_Mzul) ve akma kontrolü
 
-- `F_M`: Hedef montaj ön yükleme kuvveti (N)
-- `P`: Diş adımı (mm)
-- `d_2`: Diş böğür çapı (mm) (`d_2 = d - 0.6495 * P`)
-- `mu_th`: Diş sürtünme katsayısı
-- `mu_b`: Cıvata başı veya somun altı sürtünme katsayısı
-- `D_b`: Baş altı sürtünme efektif temas çapı (mm) (`D_b = (d_w + d_h) / 2`)
+Sıkma sırasında cıvata hem eksenel çekme gerilmesine (`σ_z`) hem diş sürtünmesinden doğan burulma gerilmesine (`τ_t`) maruz kalır. İzin verilen von Mises eşdeğer gerilmesi genellikle `0.90 * R_p0.2` ile sınırlandırılır:
 
-### 2. İzin Verilen Maksimum Ön Yük (F_Mzul) ve Akma Sınırı
+`σ_eq = sqrt(σ_z² + 3 * τ_t²) <= ν * R_p0.2` (`ν = 0.90`)
 
-Cıvatanın sıkma anında plastik deformasyona uğramaması için von Mises eşdeğer gerilmesi kontrol edilmelidir. Sıkma sırasında cıvata hem çekme gerilmesine hem de diş sürtünmesinden kaynaklanan burulma gerilmesine maruz kalır:
+Buna göre izin verilen maksimum montaj ön yükü gerilme kesit alanı `A_s` üzerinden şu eşitlikle belirlenir:
 
-`sigma_ek = sqrt(sigma_z^2 + 3 * tau_t^2) <= nu * R_p0.2`
+`F_Mzul = (ν * R_p0.2 * A_s) / sqrt(1 + 3 * ( 1.5 * (d_2 / d_0) * (P / (π * d_2) + 1.155 * μ_th) )²)`
 
-Burada `R_p0.2` cıvata malzeme sınıfının akma dayanımıdır (Örn: 8.8 kalite için 640 MPa, 10.9 kalite için 940 MPa, 12.9 kalite için 1100 MPa). `nu` sıkma emniyet faktörüdür (genellikle 0.90 seçilir). Gerilme kesit alanı `A_s` olmak üzere izin verilen maksimum montaj ön yükü:
+Ancak gereğinden yüksek ön yük seçimi cıvata kadar karşı parçayı da zorlar; alüminyum veya ince döküm flanşlarda ezilme, gömülme ya da iç diş sıyırma riski doğabilir.
 
-`F_Mzul = (nu * R_p0.2 * A_s) / sqrt(1 + 3 * [1.5 * (d_2 / d_0) * (P / (pi * d_2) + 1.155 * mu_th)]^2)`
+### 3. Yerleşme kaybı (f_z)
 
-### 3. Yerleşme Kaybı (Settling - f_z)
+Montaj sonrasında temas yüzeylerindeki pürüzlülük tepeleri plastik olarak ezilir ve ön yük ilk saatlerde tipik olarak yüzde 5 - 20 oranında düşer. Kısa kavrama boylu (`l_k / d < 3`) bağlantılarda yay rijitliği yüksek olduğu için yerleşme kaybı ön yükün önemli kısmını tüketir. Boyalı yüzeyler, yumuşak contalar ve kalın kaplamalar oturma kaybını büyütür; gerektiğinde kavrama boyu burç (spacer) ile uzatılmalıdır.
 
-Montaj tamamlandıktan sonra temas eden pürüzlü mikroskobik yüzey tepeleri yük altında ezilir ve plastik olarak düzleşir. Bu mikro yerleşme (settling) sonucunda cıvata ön yükünde yüzde 5 ila 20 arasında kalıcı kuvvet düşüşü meydana gelir. Eklemin elastik boyu (kavrama boyu l_k) ne kadar kısa ise, yerleşme kaybının ön yük üzerindeki oransal etkisi o kadar yıkıcı olur.
+## Sayısal duyarlılık örneği: M30 10.9 flanşta sürtünme etkisi
 
-## Gerçek Dünya Vaka Analizi: Rüzgar Türbini Flanş Bağlantısı
+`A_s = 561 mm²` kesit alanına sahip `M30 x 3.5` (kalite `10.9`, `R_p0.2 = 940 MPa`) bir cıvatada `1850 Nm` tork uygulandığını varsayalım (`%90` akma hedefi için beklenen montaj ön yükü `F_M ≈ 370 kN`).
 
-Bir rüzgar türbini kule flanşında M30 kalite 10.9 daldırma galvanizli cıvatalar kullanılmaktadır. Saha montaj kılavuzunda tork değeri 1850 Nm olarak belirtilmiştir.
+- **Yağlı siyah yüzey (`μ = 0.12`):** `1420 Nm` mertebesindeki torkla yaklaşık `365 kN` eksenel ön yük üretilebilir.
+- **Kuru sıcak daldırma galvanizli yüzey (`μ = 0.28`):** `1850 Nm` torkun çok büyük kısmı sürtünmede harcanacağı için cıvataya ulaşan eksenel kuvvet yaklaşık `145 kN` seviyesinde (hedefin yüzde 39'u) kalır.
 
-### Yaşanan Problem
-Montaj ekipleri kuru ve galvanizli cıvataları tork anahtarıyla sıktıktan sonra ilk kış fırtınasında 6 adet cıvatanın somun sıyırarak ve gövdeden koparak düştüğü gözlemlenmiştir.
+Aynı tork değerinin yağlı bağlantıda cıvatayı akmaya yaklaştırırken yüksek sürtünmeli kuru galvanizde yetersiz sıkma üretmesi, montaj talimatında sürtünme şartının mutlaka tork değeriyle birlikte tanımlanması gerektiğini gösterir.
 
-### Mühendislik İncelemesi ve Kök Neden
-1. M30 x 3.5 cıvatanın gerilme kesit alanı: `A_s = 561 mm^2`.
-2. 10.9 kalite için `R_p0.2 = 940 MPa`. Yüzde 90 akma sınırında hedeflenen montaj ön yükü: `F_M = 370 kN`.
-3. Standart siyah fosfatlı/yağlı cıvatalarda sürtünme katsayısı `mu = 0.12` iken, sıcak daldırma galvanizli ve kuru yüzeylerde sürtünme katsayısı laboratuvarda ölçüldüğünde `mu = 0.28` çıkmıştır.
-4. Tork anahtarı 1850 Nm torka ulaştığında, yüksek sürtünme enerjiyi yutmuş ve cıvataya iletilen gerçek ön yük yalnızca `F_M = 145 kN` seviyesinde kalmıştır (hedeflenenin yüzde 39'u).
-5. Fırtına sırasında kule gövdesinin salınımından kaynaklanan dinamik eksenel çekme kuvveti flanşı aralamış; cıvatalar değişken eğilme yüküne maruz kalarak düşük çevrimli yorulma ile kırılmıştır.
+## Sık yapılan montaj hataları ve sahadaki belirtiler
 
-### Çözüm ve Düzeltici Mühendislik Önlemi
-- Tüm cıvata dişleri ve pul temas yüzeyleri sürtünme katsayısını `mu = 0.10 - 0.12` bandına sabitleyen molibden disülfür (MoS2) bazlı montaj pastası ile yağlanmıştır.
-- VDI 2230 hesabı `mu = 0.12` sürtünme için yenilenmiş ve tork değeri 1420 Nm olarak güncellenmiştir.
-- Bu revizyon ile gerçek eksenel ön yük 365 kN seviyesine çıkarılmış ve periyodik tork kontrollerinde sıfır gevşeme raporlanmıştır.
+- **Sürtünme şartını yazmadan tork tablosu vermek:** Yağlı (`μ ≈ 0.10`), kuru çelik (`μ ≈ 0.15`) ve kuru galvanizli (`μ ≈ 0.30`) yüzeylerde aynı torkla elde edilen ön yük 2 - 3 kat değişebilir.
+- **DIN 127 yaylı rondela kullanmak:** `8.8` ve üzeri cıvata ön yükleri altında yaylı rondelalar düzleşip plastik deformasyona uğrar ve kilitleme işlevi görmez; yüksek mukavemetli cıvatalarda düz sertleştirilmiş rondela tercih edilmelidir.
+- **Ön yük kaybı belirtilerini yanlış okumak:** Somun çevresinde parlatılmış sürtünme izi, boya ezilmesi, conta terlemesi ve ilk diş kökünde eğilme kaynaklı yorulma kırılması çoğu zaman aşırı yükten değil, yetersiz ön yükten kaynaklanan eklem açılmasına işaret eder.
 
-## Sahada Sık Yapılan Cıvata Montaj Hataları
+## İlgili araç ve referanslar
 
-1. **Sürtünme Katsayısını Sabit Varsaymak:** En ölümcül hata, her cıvatayı aynı tork tablosuyla sıkmaktır. Yağlı yüzey (`mu = 0.10`), kuru çelik (`mu = 0.15`) ve paslı veya galvanizli yüzey (`mu = 0.30`) arasındaki fark, aynı tork altında cıvataya binen ön yükü 3 kat değiştirebilir.
-2. **Kısa Kavrama Boyu Kullanımı:** İki ince flanşı kısa bir cıvatayla sıkmak sistemin yay rijitliğini aşırı sertleştirir. `l_k / d < 3` olan bağlantılarda yerleşme kaybı ön yükün yüzde 40'ını yok eder. Kavrama boyunu uzatmak için mesafe kovanları (spacer) kullanılmalıdır.
-3. **Yaylı Rondela (Grover) Yanılgısı:** 8.8 ve üzeri yüksek mukavemetli cıvatalarda DIN 127 yaylı rondelalar tamamen işlevsizdir; çünkü cıvatanın ön yükü altında rondela tamamen düzleşerek plastik deformasyona uğrar ve kilitleme özelliğini kaybeder. DIN 127 standardı DIN normlarından çekilmiştir.
-4. **Tork Anahtarını Hızlı Çekmek:** Dinamik sıkma sırasında sürtünme katsayısı statik katsayıdan farklıdır. Tork anahtarı sarsıntısız, sabit hızla ve tek hamlede tık sesi duyulana kadar çekilmelidir.
+- [M3–M36 Metrik Cıvata Sıkma Torku Tablosu](/tr/referans/civata-sikma-torku-tablosu)
+- [Cıvata Başı Şekilleri ve Türleri Rehberi](/tr/guides/civata-basi-sekilleri-ve-turleri)
 
-## İlgili Standartlar ve Referanslar
+<ToolLink href="/tr/tools/bolt-calculator" title="Cıvata Boyut ve Ön Yük Hesaplayıcı" description="Nominal çap, adım, mukavemet sınıfı ve sürtünme katsayısına göre ön yük ve sıkma torkunu hesaplayın." badge="Hesaplayıcı" />
 
-- **VDI 2230 Sayfa 1 (Blatt 1):** Yüksek mukavemetli cıvatalı bağlantıların sistematik hesabı ve silindirik vidalı bağlantıların boyutlandırılması.
-- **ISO 898-1:** Karbon çeliği ve alaşımlı çelikten yapılmış bağlantı elemanlarının mekanik özellikleri - Cıvatalar, vidalar ve saplamalar.
-- **ISO 16047:** Bağlantı elemanları - Tork/ön yükleme deney yöntemleri.
-- **Pratik Referans & Araçlar:** [M3–M36 Metrik Cıvata Sıkma Torku Tablosu](/tr/referans/civata-sikma-torku-tablosu) · [Cıvata Ön Yük ve Tork Hesaplayıcı](/tr/tools/bolt-calculator)
-- **Literatür Referansı:** J. H. Bickford, *An Introduction to the Design and Behavior of Bolted Joints*; G. H. Junker, *New Criteria for Self-Loosening of Fasteners Under Vibration*.
+## Kaynaklar
 
----
-
-*Bu rehber, TORQYX Mühendislik Kurulu (Bağlantı Elemanları Masası) tarafından VDI 2230 ve ISO 898-1 standartları çerçevesinde hazırlanmış ve doğrulanmıştır.*
+- **VDI 2230 Blatt 1:2015** `[KONTROL: güncel bölüm baskı yılı]` — Systematic calculation of high duty bolted joints — Joints with one cylindrical bolt.
+- **ISO 898-1:2013** — Mechanical properties of fasteners made of carbon steel and alloy steel — Bolts, screws and studs.
+- **ISO 16047:2005** — Fasteners — Torque/clamp force testing.
+- J. H. Bickford, *An Introduction to the Design and Behavior of Bolted Joints* `[KONTROL: baskı yılı]`; G. H. Junker, *New Criteria for Self-Loosening of Fasteners Under Vibration*, SAE Paper 690055, 1969.
