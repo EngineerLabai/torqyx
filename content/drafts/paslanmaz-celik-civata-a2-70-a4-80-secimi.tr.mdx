@@ -1,0 +1,56 @@
+---
+title: "Paslanmaz Çelik Cıvata Seçimi: A2-70 ile A4-80 Karşılaştırması"
+slug: "paslanmaz-celik-civata-a2-70-a4-80-secimi"
+category: "Bağlantı Elemanları ve Mukavemet"
+tags: ["paslanmaz cıvata", "A2-70", "A4-80", "ISO 3506", "korozyon"]
+dateCreated: "2026-11-30"
+status: "draft"
+---
+
+# Paslanmaz Çelik Cıvata Seçimi: A2-70 ile A4-80 Karşılaştırması
+
+## Giriş
+
+Kimyasal tesis, gıda endüstrisi veya denizcilik uygulamalarında paslanmaz çelik cıvata kullanımı zorunludur. A2-70 (304 SS) ve A4-80 (316 SS) arasındaki seçim, ortam agresifliği ve yük taşıma kapasitesine bağlıdır.
+
+> [DOLDUR: sahadan not — hangi uygulamada A2 ve A4 arasında karşılaştırma yaptınız?]
+
+## Mekanik Özellikler (ISO 3506-1)
+
+| Özellik | A2-70 | A4-80 |
+|---|---|---|
+| Çekme dayanımı (MPa) | 700 | 800 |
+| Akma dayanımı 0,2% (MPa) | 450 | 640 |
+| Uzama (%) | 40 | 25 |
+| Sertlik (HV) | 220 maks | 250 maks |
+
+[KONTROL: ISO 3506-1 Tablo 2 ile karşılaştır]
+
+## Korozyon Direnci
+
+| Ortam | A2 (304) | A4 (316) |
+|---|---|---|
+| Atmosfer, tatlı su | ✅ | ✅ |
+| Hafif kimyasal | ✅ | ✅ |
+| Klor içeren su | ⚠️ | ✅ |
+| Deniz suyu | ❌ | ✅ |
+| Aside dirençli | ⚠️ | ✅ |
+
+**A4 (316), Mo içeriği sayesinde klor ve asit ortamlarda üstündür.**
+
+## Sıkma Torku Karşılaştırması (M12)
+
+```
+M_A(A2-70) = K × d × F_M = 0,16 × 12 × (0,9 × 84,3 × 450/1000)
+           ≈ 82 N·m
+
+M_A(A4-80) = K × d × F_M = 0,16 × 12 × (0,9 × 84,3 × 640/1000)
+           ≈ 117 N·m
+```
+
+> [KONTROL: TORQYX Cıvata Hesaplayıcısı ile çapraz doğrula]
+
+## Kaynaklar
+
+- ISO 3506-1: [KONTROL: baskı yılı] — Paslanmaz çelik bağlantı elemanları
+- TORQYX Blog: [Paslanmaz Çelik Cıvata mı Galvanizli mi?](/tr/blog/paslanmaz-celik-civata-mi-galvanizli-mi)

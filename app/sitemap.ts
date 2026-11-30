@@ -30,6 +30,7 @@ const baseStaticPaths = [
   "/kullanim-sartlari",
   "/hakkinda",
   "/metodoloji",
+  "/editoryal-politika",
   "/sorumluluk-reddi",
   "/reference/civata-sikma-torku-tablosu",
   "/reference/kama-olculeri-ve-tolerans-tablosu",

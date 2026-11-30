@@ -1,0 +1,105 @@
+---
+title: "DN50 Boru Basınç Kaybı Hesabı: Darcy-Weisbach ile Adım Adım Örnek"
+slug: "dn50-boru-basinc-kaybi-ornegi"
+category: "Akışkanlar ve Isı"
+tags: ["boru", "basınç kaybı", "DN50", "Darcy-Weisbach", "Reynolds"]
+dateCreated: "2026-11-30"
+status: "draft"
+---
+
+# DN50 Boru Basınç Kaybı Hesabı: Darcy-Weisbach ile Adım Adım Örnek
+
+## Giriş
+
+DN50 boru (iç çap ≈ 50,8 mm), endüstriyel su, yağ veya proses sıvısı hatlarında standart bir seçimdir. Bu taslakta TORQYX Boru Basınç Kaybı Hesaplayıcısı ile gerçek bir senaryo adım adım çözülecektir.
+
+> [DOLDUR: sahadan not — hangi tesiste DN50 hattında ne kadar basınç kaybı ölçtünüz?]
+
+## Parametreler
+
+| Parametre | Değer |
+|---|---|
+| Boru standardı | EN 10255 / DIN 2440 |
+| Nominal çap | DN50 |
+| İç çap (d) | 50,8 mm = 0,0508 m |
+| Boru uzunluğu (L) | 25 m |
+| Akışkan | Su (20 °C) |
+| Yoğunluk (ρ) | 998 kg/m³ |
+| Kinematik viskozite (ν) | 1,004 × 10⁻⁶ m²/s |
+| Debi (Q) | 10 m³/h |
+| Pürüzlülük (ε, çelik) | 0,046 mm |
+
+## Çözümlü Örnek
+
+### Adım 1: Ortalama akış hızı
+
+```
+A = π/4 × d² = π/4 × (0,0508)² = 0,002027 m²
+Q = 10 m³/h = 10/3600 = 0,002778 m³/s
+v = Q / A = 0,002778 / 0,002027 = 1,37 m/s
+```
+
+### Adım 2: Reynolds sayısı
+
+```
+Re = v × d / ν
+Re = 1,37 × 0,0508 / (1,004 × 10⁻⁶)
+Re ≈ 69.400   → Türbülanslı akış (Re > 4000)
+```
+
+### Adım 3: Sürtünme katsayısı (Colebrook-White)
+
+ε/d = 0,046 / 50,8 = 9,06 × 10⁻⁴
+
+Swamee-Jain yaklaşımı:
+```
+f = 0,25 / [log(ε/(3,7×d) + 5,74/Re^0,9)]²
+f ≈ 0,021
+```
+
+> [KONTROL: TORQYX hesaplayıcısı Colebrook iterasyonu kullanır — /tr/tools/pipe-pressure-loss]
+
+### Adım 4: Darcy-Weisbach basınç kaybı
+
+```
+ΔP = f × (L/d) × (ρ × v² / 2)
+ΔP = 0,021 × (25/0,0508) × (998 × 1,37² / 2)
+ΔP = 0,021 × 492,1 × 937,8
+ΔP ≈ 9.685 Pa ≈ 9,7 kPa ≈ 0,097 bar
+```
+
+**Sonuç: 25 m DN50 çelik boru, 10 m³/h su debisinde ≈ 0,097 bar basınç kaybı.**
+
+## Tablo: Farklı Debi Değerleri İçin DN50 Basınç Kaybı
+
+| Q (m³/h) | v (m/s) | Re | f | ΔP/m (Pa/m) |
+|---|---|---|---|---|
+| 5 | 0,69 | 34.700 | 0,023 | 97 |
+| 10 | 1,37 | 69.400 | 0,021 | 387 |
+| 15 | 2,06 | 104.100 | 0,021 | 876 |
+| 20 | 2,74 | 138.800 | 0,020 | 1.550 |
+
+> [KONTROL: bu değerleri TORQYX Boru Basınç Kaybı Hesaplayıcısı ile doğrula]
+
+## Yerel Kayıplar (Bağlantı Elemanları)
+
+Uzun borularda yerel kayıplar ihmal edilebilir, ancak kısa hatlarda önemlidir:
+
+| Eleman | ξ katsayısı |
+|---|---|
+| Küresel vana (tam açık) | 0,05 |
+| Dirsek 90° (kaynak) | 0,3 |
+| T-boru (düz geçiş) | 0,1 |
+
+```
+ΔP_yerel = ξ × ρ × v² / 2
+```
+
+> [DOLDUR: çizim yeri — DN50 boru izometrik şeması]
+
+## Kaynaklar
+
+- Darcy-Weisbach denklemi: [KONTROL: Moody diyagramı referansı]
+- TORQYX Boru Basınç Kaybı Hesaplayıcısı: `/tr/tools/pipe-pressure-loss`
+- TORQYX Blog: [Darcy-Weisbach Boru Basınç Kaybı](/tr/blog/darcy-weisbach-boru-basinc-kaybi)
+- ISO 4200: [KONTROL: baskı yılı] — Çelik boru boyutları

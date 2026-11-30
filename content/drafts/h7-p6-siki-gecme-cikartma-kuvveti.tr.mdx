@@ -1,0 +1,49 @@
+---
+title: "Kayma Toleransı H7/p6: Sıkı Geçme Hesabı ve Çıkarma Kuvveti"
+slug: "h7-p6-siki-gecme-cikartma-kuvveti"
+category: "İmalat ve Tolerans"
+tags: ["tolerans", "H7/p6", "sıkı geçme", "ISO 286", "çıkarma kuvveti"]
+dateCreated: "2026-11-30"
+status: "draft"
+---
+
+# Kayma Toleransı H7/p6: Sıkı Geçme Hesabı ve Çıkarma Kuvveti
+
+## Giriş
+
+H7/p6 sıkı (pres) geçme, dişli, kasnak ve volantların millere sabitlenmesinde standart bir yöntemdir. Bu taslakta çakma kuvveti ve çıkarma kuvveti hesabı adım adım yapılacaktır.
+
+> [DOLDUR: sahadan not — hangi uygulamada H7/p6 pres geçme yaptınız?]
+
+## ISO 286: H7/p6 Sapmaları (Ø50 mm)
+
+| | Delik H7 | Mil p6 |
+|---|---|---|
+| Üst sapma | +25 µm | +42 µm |
+| Alt sapma | 0 µm | +26 µm |
+| Aralık | 50,000–50,025 mm | 50,026–50,042 mm |
+
+```
+Min girinti = 26 − 25 = 1 µm
+Maks girinti = 42 − 0 = 42 µm
+```
+
+[KONTROL: TORQYX Tolerans Hesaplayıcısı ile doğrula]
+
+## Çakma ve Çıkarma Kuvveti (Lame Formülü)
+
+**Parametreler:** d=50 mm, L=60 mm, E=210 GPa, ν=0,3, μ=0,12 (kuru çelik), δ=20 µm (orta girinti)
+
+```
+Temas basıncı p = (E × δ) / (2 × d) = (210.000 × 0,020) / (2 × 50) = 42 MPa
+F_çakma = μ × p × π × d × L
+F_çakma = 0,12 × 42 × π × 50 × 60
+F_çakma ≈ 47.500 N ≈ 47,5 kN
+```
+
+> [DOLDUR: çizim yeri — pres geçme girinti diyagramı]
+
+## Kaynaklar
+
+- ISO 286-1: [KONTROL: baskı yılı]
+- TORQYX Tolerans Hesaplayıcısı: `/tr/tools/tolerance-lab`

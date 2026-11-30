@@ -1,0 +1,88 @@
+---
+title: "H7/g6 Geçme Toleransı Nedir? Boşluk Hesabı ve Uygulama Tablosu"
+slug: "h7-g6-gecme-toleransi-bosluk-hesabi"
+category: "İmalat ve Tolerans"
+tags: ["tolerans", "H7/g6", "geçme", "ISO 286", "mil-delik sistemi"]
+dateCreated: "2026-11-30"
+status: "draft"
+---
+
+# H7/g6 Geçme Toleransı Nedir? Boşluk Hesabı ve Uygulama Tablosu
+
+## Giriş
+
+H7/g6 geçme toleransı, makine tasarımında en sık kullanılan kayıcı (sürgülü) geçmelerden biridir. Mil rulman iç bileziğine veya kayıcı yataklara montaj edildiğinde bu sistem tercih edilir. Bu taslakta TORQYX Tolerans Hesaplayıcısı ile Ø50 mm çap için adım adım hesap yapılacaktır.
+
+> [DOLDUR: sahadan not — hangi bağlantı elemanında H7/g6 kullandınız?]
+
+## ISO 286 Temel Kavramlar
+
+| Sembol | Anlam |
+|---|---|
+| H | Delik için temel sapma; alt sapma = 0 (ES_i = 0) |
+| g | Mil için temel sapma; negatif (üst sapma < 0) |
+| 7 | IT7 tolerans sınıfı (delik) |
+| 6 | IT6 tolerans sınıfı (mil) |
+
+**Delik sistemi:** Delik (H) sabit, milin üst/alt sapması geçme tipini belirler.
+
+## Çözümlü Örnek: Ø50 H7/g6
+
+### 1. Temel tolerans değerleri (ISO 286-1)
+
+Nominal çap aralığı: 30–50 mm (50 mm dahil)
+
+**IT6:** 16 µm [KONTROL: ISO 286-1 Tablo 1]  
+**IT7:** 25 µm [KONTROL: ISO 286-1 Tablo 1]
+
+### 2. Delik Ø50 H7
+
+```
+Alt sapma (EI) = 0 µm   [H temel sapması]
+Üst sapma (ES) = +IT7 = +25 µm
+Delik aralığı: 50,000 – 50,025 mm
+```
+
+### 3. Mil Ø50 g6
+
+Temel sapma `g`: es = −9 µm (30–50 mm aralığı) [KONTROL: ISO 286-1 Tablo 3]
+
+```
+Üst sapma (es) = −9 µm
+Alt sapma (ei) = es − IT6 = −9 − 16 = −25 µm
+Mil aralığı: 49,975 – 49,991 mm
+```
+
+### 4. Boşluk hesabı
+
+```
+Minimum boşluk = EI − es = 0 − (−9) = +9 µm
+Maksimum boşluk = ES − ei = 25 − (−25) = +50 µm
+```
+
+**Sonuç: H7/g6 Ø50 mm → Boşluk: +9 µm ... +50 µm (her zaman boşluklu geçme)**
+
+> [KONTROL: TORQYX Tolerans Hesaplayıcısı ile doğrula — /tr/tools/tolerance-lab]
+
+## Tablo: Yaygın Çaplar İçin H7/g6 Boşlukları
+
+| Nominal çap (mm) | Delik (H7) | Mil (g6) | Min boşluk (µm) | Maks boşluk (µm) |
+|---|---|---|---|---|
+| 18 | +21/0 | −7/−16 | 7 | 37 |
+| 30 | +25/0 | −7/−20 | 7 | 45 |
+| 50 | +25/0 | −9/−25 | 9 | 50 |
+| 80 | +30/0 | −10/−29 | 10 | 59 |
+
+[KONTROL: bu tablo değerlerini ISO 286-1 ile karşılaştır]
+
+## Tipik Uygulama Alanları
+
+- **Kayıcı rulman montajı:** İç bilezik milde H7/g6 veya H7/f7 — servis sırasında mil dönmez, bilezik serbestçe oturur
+- **Kayıcı yatak:** Bronz/PTFE yatak geçmesi, yağlama boşluğu için
+- **Piston-silindir:** H7/h6 veya H7/g6, kaçak minimumda tutmak için sızdırmazlık elemanıyla
+
+## Kaynaklar
+
+- ISO 286-1: [KONTROL: baskı yılı] — Geometrik ürün spesifikasyonları — Tolerans sistemi
+- TORQYX Tolerans Hesaplayıcısı: `/tr/tools/tolerance-lab`
+- [DOLDUR: çizim yeri — delik ve mil sapma diyagramı]

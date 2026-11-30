@@ -1,0 +1,79 @@
+---
+title: "42CrMo4 mi C45 mi? Mil Malzemesi Seçimi: Teknik Karşılaştırma"
+slug: "42crmo4-c45-mil-malzemesi-secimi"
+category: "İmalat ve Tolerans"
+tags: ["malzeme seçimi", "42CrMo4", "C45", "mil", "çelik"]
+dateCreated: "2026-11-30"
+status: "draft"
+---
+
+# 42CrMo4 mi C45 mi? Mil Malzemesi Seçimi: Teknik Karşılaştırma
+
+## Giriş
+
+Makine mühendisliğinde mil tasarımı yapılırken en sık sorulan sorulardan biri şudur: Hangi çeliği seçmeliyim — ekonomik ama yeterli C45 mi, yoksa alaşımlı ve daha dayanıklı 42CrMo4 mü? Bu taslakta her iki malzemenin mekanik özellikleri, ısıl işlem davranışları ve maliyet-performans dengesi ele alınacaktır.
+
+> [DOLDUR: sahadan not — hangi uygulamada malzeme seçimi kararı verdiniz ve sonucu ne oldu?]
+
+## Temel Mekanik Özellikler
+
+| Özellik | C45 (normalize) | C45 (ıslah) | 42CrMo4 (ıslah) |
+|---|---|---|---|
+| Çekme dayanımı R_m (MPa) | 580–750 | 700–850 | 900–1100 |
+| Akma dayanımı R_e (MPa) | 305 min | 490 min | 650 min |
+| Uzama A (%) | 16 | 14 | 11 |
+| Çentik darbe dayanımı (J) | 35 | 45 | 50+ |
+| Sertlik (HB) | 170–200 | 200–240 | 250–300 |
+
+[KONTROL: bu değerler EN 10083-1/2 ve malzeme kartları ile uyuşuyor mu?]
+
+## Isıl İşlem Davranışı
+
+### C45
+
+- **Normalize:** Orta düzey dayanım, iyi işlenebilirlik
+- **Islah (Q+T):** 850 °C su verme + 550 °C temperle orta-yüksek dayanım
+- **Sertleştirme:** Yüzeyden 25–30 mm derinliğe kadar tam sertleşme güçtür
+- **Sementasyon:** Uygun değil (düşük C aralığı gerekir)
+
+### 42CrMo4
+
+- **Islah (Q+T):** 850 °C su verme + 600 °C temperle yüksek dayanım ve tokluk
+- **Nitrürleme:** Uygun — yüzey sertliği 700+ HV
+- **Sertleşme derinliği:** Büyük kesitlere uygun (Cr-Mo alaşımı nedeniyle)
+
+## Çözümlü Seçim Örneği
+
+**Senaryo:** Bir redüktör çıkış mili, Ø60 mm, 500 N·m tork, 1500 d/dak, yorulma yükü dominant.
+
+**Adım 1 — Tork gerilmesi:**
+```
+τ = 16 × T / (π × d³)
+τ = 16 × 500.000 / (π × 60³)
+τ = 11,8 MPa
+```
+
+Statik dayanım her iki malzeme için yeterli. Ancak yorulma ve titreşim göz önüne alındığında:
+
+**Adım 2 — Yorulma eşdeğer gerilmesi:**
+> [KONTROL: TORQYX Şaft Hesaplayıcısı ile adım adım çözüm — /tr/tools/shaft-torsion]
+
+**Adım 3 — Karar:**
+
+| Kriter | C45 | 42CrMo4 |
+|---|---|---|
+| Statik yük | ✅ Yeterli | ✅ Fazlasıyla |
+| Yorulma (N>10⁷) | ⚠️ Yeterli | ✅ Tercih edilir |
+| Darbe yükü | ⚠️ Orta | ✅ İyi |
+| İmalat maliyeti | ✅ Düşük | ⚠️ %20–30 daha yüksek |
+| Kesit >Ø60 mm | ⚠️ Dikkatli sertleşme | ✅ Derin sertleşme |
+
+**Öneri:** Titreşimli, darbe yüklü veya büyük kesitli millerde **42CrMo4** tercih edin. Statik/hafif dinamik yüklerde **C45** ekonomik çözüm sunar.
+
+## Kaynaklar
+
+- EN 10083-1: [KONTROL: baskı yılı] — Islah çelikleri — Teknik teslim şartları
+- EN 10083-2: [KONTROL: baskı yılı] — Islah çelikleri — Alaşımsız çelikler
+- TORQYX Malzeme Kartları: `/tr/tools/material-cards`
+- TORQYX Şaft Tork Hesaplayıcısı: `/tr/tools/shaft-torsion`
+- [DOLDUR: çizim yeri — iki malzeme için S-N (Wöhler) eğrisi karşılaştırması]
