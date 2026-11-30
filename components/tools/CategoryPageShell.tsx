@@ -12,6 +12,36 @@ import {
 } from "@/data/tool-categories";
 import { notFound } from "next/navigation";
 import { ChevronRight } from "lucide-react";
+import { getIndexableContentList, type ContentListItem } from "@/utils/content";
+
+// Maps category slug → blog and guide category keywords
+const CATEGORY_CONTENT_MAP: Record<CategorySlug, { blogKeywords: string[]; guideKeywords: string[] }> = {
+  "power-drives": {
+    blogKeywords: ["Güç ve Aktarma", "Power & Drivetrain"],
+    guideKeywords: ["Makine Elemanları", "Makine", "Machine"],
+  },
+  "fasteners-strength": {
+    blogKeywords: ["Bağlantı Elemanları ve Mukavemet", "Fasteners & Strength"],
+    guideKeywords: ["Bağlantı Elemanları", "Mukavemet", "Fasteners", "Strength"],
+  },
+  "fluids-heat": {
+    blogKeywords: ["Akışkanlar ve Isı", "Fluids & Thermal"],
+    guideKeywords: ["Akışkanlar", "Termal", "Fluids", "Thermal"],
+  },
+  "manufacturing-tolerance": {
+    blogKeywords: ["Genel / Standartlar", "General / Standards"],
+    guideKeywords: ["Tolerans", "İmalat", "Tolerance", "Manufacturing"],
+  },
+  "utilities": {
+    blogKeywords: ["Genel / Standartlar", "General / Standards"],
+    guideKeywords: ["Standartlar", "Standards"],
+  },
+};
+
+function matchesKeywords(category: string, keywords: string[]) {
+  const lower = category.toLowerCase();
+  return keywords.some((kw) => lower.includes(kw.toLowerCase()));
+}
 
 type CategoryPageShellProps = {
   categorySlug: CategorySlug;
@@ -30,6 +60,21 @@ export default async function CategoryPageShell({ categorySlug }: CategoryPageSh
   const tools = category.toolIds
     .map((id) => toolCatalog.find((tool) => tool.id === id))
     .filter((tool): tool is NonNullable<typeof tool> => Boolean(tool));
+
+  const contentMap = CATEGORY_CONTENT_MAP[categorySlug];
+  const [allGuides, allBlog] = await Promise.all([
+    getIndexableContentList("guides", { locale }),
+    getIndexableContentList("blog", { locale }),
+  ]);
+
+  const relatedGuides: ContentListItem[] = allGuides
+    .filter((g) => matchesKeywords(g.category, contentMap.guideKeywords))
+    .slice(0, 4);
+
+  const relatedBlog: ContentListItem[] = allBlog
+    .filter((b) => matchesKeywords(b.category, contentMap.blogKeywords))
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+    .slice(0, 4);
 
   const homeHref = withLocalePrefix("/", locale);
   const toolsHref = withLocalePrefix("/tools", locale);
@@ -145,6 +190,62 @@ export default async function CategoryPageShell({ categorySlug }: CategoryPageSh
           })}
         </div>
       </section>
+
+      {/* Related Guides */}
+      {relatedGuides.length > 0 && (
+        <section className="mt-8 space-y-4">
+          <div className="space-y-1">
+            <h2 className="text-xl font-bold text-slate-900">
+              {locale === "tr" ? "İlgili Mühendislik Rehberleri" : "Related Engineering Guides"}
+            </h2>
+            <p className="text-sm text-slate-600">
+              {locale === "tr"
+                ? "Bu kategorideki konuları derinlemesine açıklayan teknik rehberler."
+                : "In-depth technical guides covering topics in this category."}
+            </p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {relatedGuides.map((guide) => (
+              <ActionCard
+                key={guide.slug}
+                title={guide.title}
+                description={guide.description}
+                href={withLocalePrefix(`/guides/${guide.slug}`, locale)}
+                badge={guide.category}
+                ctaLabel={locale === "tr" ? "Rehberi Oku" : "Read Guide"}
+              />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Related Blog Articles */}
+      {relatedBlog.length > 0 && (
+        <section className="mt-8 space-y-4">
+          <div className="space-y-1">
+            <h2 className="text-xl font-bold text-slate-900">
+              {locale === "tr" ? "İlgili Makaleler" : "Related Articles"}
+            </h2>
+            <p className="text-sm text-slate-600">
+              {locale === "tr"
+                ? "Bu kategoriyle ilgili mühendislik konularını ele alan güncel yazılar."
+                : "Recent articles on engineering topics relevant to this category."}
+            </p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {relatedBlog.map((post) => (
+              <ActionCard
+                key={post.slug}
+                title={post.title}
+                description={post.description}
+                href={withLocalePrefix(`/blog/${post.slug}`, locale)}
+                badge={post.category}
+                ctaLabel={locale === "tr" ? "Makaleyi Oku" : "Read Article"}
+              />
+            ))}
+          </div>
+        </section>
+      )}
     </PageShell>
   );
 }

@@ -20,6 +20,31 @@ const formatDate = (value: string, locale: "tr" | "en") =>
     new Date(value),
   );
 
+/**
+ * Extracts FAQ Q&A pairs from MDX content.
+ * Looks for ### Soru: ... headings followed by paragraph text.
+ */
+const extractFaqPairs = (content: string): Array<{ question: string; answer: string }> => {
+  const pairs: Array<{ question: string; answer: string }> = [];
+  // Match "### Soru: ..." or "### Q: ..." headings
+  const faqPattern = /###\s+(?:Soru|Q):\s*(.+)\n([\s\S]*?)(?=###|##|$)/g;
+  let match: RegExpExecArray | null;
+  while ((match = faqPattern.exec(content)) !== null) {
+    const question = match[1].trim();
+    // Take first non-empty paragraph as answer (strip markdown)
+    const answerRaw = match[2]
+      .split("\n")
+      .map((line) => line.trim())
+      .filter((line) => line.length > 0 && !line.startsWith("#") && !line.startsWith("```"))
+      .slice(0, 3)
+      .join(" ");
+    if (question && answerRaw) {
+      pairs.push({ question, answer: answerRaw });
+    }
+  }
+  return pairs.slice(0, 8);
+};
+
 type GuidePageProps = {
   params: Promise<{ slug: string }>;
 };
@@ -161,9 +186,25 @@ export default async function GuidePage({ params }: GuidePageProps) {
       },
     ],
   };
+  const faqPairs = extractFaqPairs(guide.content);
+  const faqJsonLd = faqPairs.length > 0
+    ? {
+        "@type": "FAQPage",
+        mainEntity: faqPairs.map(({ question, answer }) => ({
+          "@type": "Question",
+          name: question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: answer,
+          },
+        })),
+      }
+    : null;
+
+  const graphNodes = [articleJsonLd, breadcrumbJsonLd, ...(faqJsonLd ? [faqJsonLd] : [])];
   const guideJsonLd = {
     "@context": "https://schema.org",
-    "@graph": [articleJsonLd, breadcrumbJsonLd],
+    "@graph": graphNodes,
   };
 
   const toc = extractToc(guide.content);
