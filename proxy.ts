@@ -82,6 +82,8 @@ export default function proxy(request: NextRequest) {
     pathname === "/ads.txt" ||
     pathname === "/robots.txt" ||
     pathname === "/sitemap.xml" ||
+    pathname === "/sitemap-tr.xml" ||
+    pathname === "/sitemap-en.xml" ||
     pathname === "/feed.xml" ||
     pathname === "/changelog/feed.xml" ||
     pathname.startsWith("/.well-known/")
@@ -228,9 +230,9 @@ export const config = {
      * - favicon.ico (favicon file)
      * - ads.txt
      * - robots.txt
-     * - sitemap.xml
+     * - sitemap.xml / sitemap-tr.xml / sitemap-en.xml
      * - .well-known
      */
-    "/((?!_next/static|_next/image|favicon.ico|ads\\.txt|robots\\.txt|sitemap\\.xml|\\.well-known).*)",
+    "/((?!_next/static|_next/image|favicon.ico|ads\\.txt|robots\\.txt|sitemap(?:-(?:tr|en))?\\.xml|\\.well-known).*)",
   ],
 };

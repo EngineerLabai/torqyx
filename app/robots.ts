@@ -37,6 +37,10 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
         allow: ["/", "/ads.txt"],
       },
     ],
-    sitemap: buildCanonical("/sitemap.xml") ?? "/sitemap.xml",
+    sitemap: [
+      buildCanonical("/sitemap.xml") ?? "/sitemap.xml",
+      buildCanonical("/sitemap-tr.xml") ?? "/sitemap-tr.xml",
+      buildCanonical("/sitemap-en.xml") ?? "/sitemap-en.xml",
+    ],
   };
 }
