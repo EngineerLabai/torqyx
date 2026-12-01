@@ -30,6 +30,7 @@ const LOCALE_PUBLIC_ALIASES = {
     "/kullanim-sartlari": "/kullanim-sartlari",
     "/satis-iade-teslimat": "/satis-iade-teslimat",
     "/iletisim": "/iletisim",
+    "/editoryal-politika": "/editoryal-politika",
     "/reference/civata-sikma-torku-tablosu": "/referans/civata-sikma-torku-tablosu",
     "/reference/kama-olculeri-ve-tolerans-tablosu": "/referans/kama-olculeri-ve-tolerans-tablosu",
   },
@@ -42,6 +43,7 @@ const LOCALE_PUBLIC_ALIASES = {
     "/kullanim-sartlari": "/terms",
     "/satis-iade-teslimat": "/sales-refunds-delivery",
     "/iletisim": "/contact",
+    "/editoryal-politika": "/editorial-policy",
     "/reference/civata-sikma-torku-tablosu": "/reference/bolt-tightening-torque-table",
     "/reference/kama-olculeri-ve-tolerans-tablosu": "/reference/parallel-key-size-and-tolerance-table",
   },
@@ -80,11 +82,21 @@ export const stripLocaleFromPath = (pathname: string) => {
 
 export const resolveInternalPath = (pathname: string) => {
   const normalized = stripLocaleFromPath(pathname);
+  if (normalized === "/author") return "/yazar";
+  if (normalized.startsWith("/author/")) {
+    return `/yazar/${normalized.slice("/author/".length)}`;
+  }
   return INTERNAL_ALIAS_LOOKUP[normalized] ?? normalized;
 };
 
 export const resolveLocalePublicPath = (locale: Locale, pathname: string) => {
   const internalPath = resolveInternalPath(pathname);
+  if (locale === "en") {
+    if (internalPath === "/yazar") return "/author";
+    if (internalPath.startsWith("/yazar/")) {
+      return `/author/${internalPath.slice("/yazar/".length)}`;
+    }
+  }
   const localeAliases = LOCALE_PUBLIC_ALIASES[locale] as Record<string, string>;
   return localeAliases[internalPath] ?? internalPath;
 };

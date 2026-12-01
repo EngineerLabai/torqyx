@@ -23,24 +23,24 @@ canonical: 'https://torqyx.com/en/blog/reduktor-seciminde-5-kriter'
 The first governing parameter when sizing an industrial gear reducer is the required speed reduction ratio (i):
 
 
-`i = fracn_ in n_ out`
+`i = n_in / n_out`
 
 
-Where n_ in is prime mover velocity (e.g., standard 4-pole motor running at 1450  rpm at 50  Hz) and n_ out is the target machine operational speed (rpm).
+Where `n_in` is prime mover velocity (e.g., standard 4-pole motor running at 1450 rpm at 50 Hz) and `n_out` is the target machine operational speed (rpm).
 
-In precision continuous processes (such as dosing feeders, printing rollers, or synchronized indexing tables), engineers must distinguish between **nominal catalog ratio** and **exact kinematic ratio**. Because standard gear tooth counts are integers, a catalog ratio quoted as "15:1" might actually be z_2/z_1 = 46/3 = 15.33:1. Over an extended shift, this 2% variance can disrupt automation timing unless accounted for during control loop calibration.
+In precision continuous processes (such as dosing feeders, printing rollers, or synchronized indexing tables), engineers must distinguish between **nominal catalog ratio** and **exact kinematic ratio**. Because standard gear tooth counts are integers, a catalog ratio quoted as "15:1" might actually be `z_2 / z_1 = 46 / 3 = 15.33:1`. Over an extended shift, this 2% variance can disrupt automation timing unless accounted for during control loop calibration.
 
 ## 2. Continuous Rated Torque vs. Transient Peak Torque
 
 A common sizing mistake is matching the gear reducer purely to the electric motor's nominal kW rating. The mechanical stress on gear teeth is dictated by torque, not power alone:
 
 
-`T_ out  = frac9550  *  P_ in   *  ηn_ out    [ N  *  m ]`
+`T_out = (9550 × P_in × η) / n_out [N·m]`
 
 
 Two distinct torque limits must be validated against gearbox manufacturer limits:
-- **Nominal Gearbox Torque (T_2N):** The steady-state continuous torque rating for standard catalog life (typically 20,000 to 100,000 hours per ISO 6336).
-- **Maximum Permissible Peak Torque (T_2max):** The highest allowable transient surge during electric motor direct-on-line (DOL) startup, sudden conveyor jams, or emergency stops (typically 2.0 --2.5  *  T_2N).
+- **Nominal Gearbox Torque (`T_2N`):** The steady-state continuous torque rating for standard catalog life (typically 20,000 to 100,000 hours per ISO 6336).
+- **Maximum Permissible Peak Torque (`T_2max`):** The highest allowable transient surge during electric motor direct-on-line (DOL) startup, sudden conveyor jams, or emergency stops (typically `2.0–2.5 × T_2N`).
 
 ## 3. Service Factor (f_B or S_F) and Operating Duty Cycle
 
@@ -64,17 +64,17 @@ Gear types exhibit drastically different internal mechanical efficiencies (η):
 - **Planetary Gearboxes:** η  ≈  94% - 97% with compact spatial envelopes.
 - **Worm Gear Reducers:** η  ≈  50% - 85%, deteriorating as ratio increases due to sliding friction along bronze gear flanks.
 
-In inefficient gearboxes, lost energy converts entirely into heat. Engineers must verify the **thermal power rating** (P_th) of the housing. If actual continuous power through the box exceeds P_th, the lubricant temperature will surpass 90^circ C, degrading oil film thickness and triggering tooth scuffing unless external cooling fans or oil coolers are installed.
+In inefficient gearboxes, lost energy converts entirely into heat. Engineers must verify the **thermal power rating** (`P_th`) of the housing. If actual continuous power through the box exceeds `P_th`, the lubricant temperature will surpass `90 °C`, degrading oil film thickness and triggering tooth scuffing unless external cooling fans or oil coolers are installed.
 
 Furthermore, if backdriving prevention (hoisting or downhill braking) is required, do not assume worm gears are fully self-locking under vibration. Independent mechanical brakes are mandatory for safety.
 
 ## 5. Mounting Position, Overhung Radial Loads, and Seals
 
 A gearbox is not an isolated component; it is mechanically connected to sprockets, pulleys, or couplings on its output shaft.
-- **Overhung Radial Load (F_r):** Mounting a roller chain sprocket or V-belt pulley on the output shaft induces a transverse bending load. The applied radial force must be checked against the manufacturer's permissible overhung load (F_r, allow):
+- **Overhung Radial Load (`F_r`):** Mounting a roller chain sprocket or V-belt pulley on the output shaft induces a transverse bending load. The applied radial force must be checked against the manufacturer's permissible overhung load (`F_r,allow`):
 
 
-`F_r = frac2  *  T_ out d_ pitch   *  k_r`
+`F_r = (2 × T_out / d_pitch) × k_r`
 
 
 Where k_r is the transmission element factor (k_r  ≈  1.0 for chains, 1.5 for timing belts, 2.5 for V-belts). Excessive overhung load causes rapid bearing failure and shaft deflection.

@@ -3,6 +3,7 @@ import PageHero from "@/components/layout/PageHero";
 import PageShell from "@/components/layout/PageShell";
 import JsonLd from "@/components/seo/JsonLd";
 import SupportForm from "@/components/support/SupportForm";
+import { brandConfig } from "@/config/brand";
 import { getHeroImageSrc } from "@/lib/assets";
 import { getLocaleFromCookies } from "@/utils/locale-server";
 import { getMessages } from "@/utils/messages";
@@ -51,16 +52,18 @@ export default async function ContactPage() {
     mainEntity: {
       "@type": "Organization",
       name: "TORQYX",
-      email: "infotorqyx@gmail.com",
+      email: brandConfig.supportEmail,
       url: "https://torqyx.com",
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "customer support and technical verification",
-        email: "infotorqyx@gmail.com",
+        email: brandConfig.supportEmail,
         availableLanguage: ["Turkish", "English"],
       },
     },
   };
+  const emailBody = brandConfig.supportEmail;
+  const emailHref = emailBody.includes("[DOLDUR") ? undefined : `mailto:${emailBody}`;
 
   return (
     <PageShell>
@@ -78,8 +81,8 @@ export default async function ContactPage() {
         <ContactInfoCard
           icon={<Mail size={18} />}
           title={supportCopy.emailLabel}
-          body={supportCopy.email}
-          href={`mailto:${supportCopy.email}`}
+          body={emailBody}
+          href={emailHref}
         />
         <ContactInfoCard
           icon={<Timer size={18} />}
@@ -89,7 +92,7 @@ export default async function ContactPage() {
         <ContactInfoCard
           icon={<ShieldCheck size={18} />}
           title={supportCopy.linkedinLabel}
-          body={supportCopy.linkedinUnavailable}
+          body={`${supportCopy.linkedinUnavailable} — ${isEn ? "Responsible person" : "Sorumlu"}: [DOLDUR: Sorumlu kişi adı ve şehir]`}
         />
       </section>
 

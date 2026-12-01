@@ -54,30 +54,30 @@ In rotating machinery, any offset between the center of mass and the geometric a
 4. **Quantify Unbalance Dynamic Centrifugal Force:**
    The cyclic force transmitted into radial bearings is:
    
-`F_c = m_u  *  r  *  ω^2 = fracU_per1000  *  ω^2   [ N ]`
+`F_c = m_u × r × ω² = (U_per / 1000) × ω² [N]`
 
 
 5. **Evaluate ISO 20816 Vibration Severity Zones:**
    Evaluate overall bearing housing RMS velocity (`v_rms` [`mm/s`]):
-   - **Zone A (New Machine / Commissioning):** `v_rms &lt; 1.4  mm/s` (Medium industrial motors)
-   - **Zone B (Unrestricted Long-Term Operation):** `1.4  <=  v_rms  <=  2.8  mm/s`
-   - **Zone C (Restricted Operation / Plan Maintenance):** `2.8 &lt; v_rms  <=  4.5  mm/s`
-   - **Zone D (Unacceptable / Immediate Shutdown):** `v_rms > 4.5  mm/s`
+   - **Zone A (New Machine / Commissioning):** `v_rms < 1.4 mm/s` (Medium industrial motors)
+   - **Zone B (Unrestricted Long-Term Operation):** `1.4 ≤ v_rms ≤ 2.8 mm/s`
+   - **Zone C (Restricted Operation / Plan Maintenance):** `2.8 < v_rms ≤ 4.5 mm/s`
+   - **Zone D (Unacceptable / Immediate Shutdown):** `v_rms > 4.5 mm/s`
 
 6. **Industrial Worked Example:**
-   An industrial electric motor rotor with mass `m = 60  kg` operates at `n = 3000  rpm`. The target balancing grade is G2.5:
-   - Angular velocity: `ω = (2pi  *  3000 / 60) = mathbf314.16  rad/s`
+   An industrial electric motor rotor with mass `m = 60 kg` operates at `n = 3000 rpm`. The target balancing grade is G2.5:
+   - Angular velocity: `ω = (2π × 3000) / 60 = 314.16 rad/s`
    - Maximum permissible residual unbalance:
      
-`U_per = 1000  *  (2.5  *  60 / 314.16) = mathbf477.5  g  *  mm`
+`U_per = 1000 × (2.5 × 60 / 314.16) = 477.5 g·mm`
 
    - Shared between two symmetrical balancing correction planes:
      
-`U_1 = U_2 = (477.5 / 2) = mathbf238.8  g  *  mm`
+`U_1 = U_2 = 477.5 / 2 = 238.8 g·mm`
 
-   - At a bolt correction radius of `r = 120  mm`, the permissible unbalance mass tolerance is:
+   - At a bolt correction radius of `r = 120 mm`, the permissible unbalance mass tolerance is:
      
-`m_corr = (238.8 / 120) = mathbf1.99  grams`
+`m_corr = 238.8 / 120 = 1.99 g`
 
 
 ## Common mistakes

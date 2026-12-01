@@ -40,50 +40,50 @@ Endüstriyel akışkan transferinde yanlış pompa türü seçmek sistem verimin
    - **Pozitif Deplasmanlı Pompalar (Dişli, Loblu, İlerleyen Boşluklu, Pistonlu):** Yüksek viskozite (`μ > 150  cSt` / ağır yağ, reçine, macun), sabit debi gereksinimi veya yüksek basınç (`P > 25  bar`) için seçilir.
 
 2. **Gerekli Toplam Basma Yüksekliğini (`H`) Hesaplayın:**
-   Statik basma kot farkı (`Δ z`), sistem basınç farkı (`Δ P / ρ g`) ve boru sürtünme kayıpları (`sum h_f`) toplamı:
+   Statik basma kot farkı (`Δz`), sistem basınç farkı (`ΔP / (ρ·g)`) ve boru sürtünme kayıpları (`Σh_f`) toplamı:
    
-`H = Δ z + fracP_cikis - P_girisρ  *  g + sum h_f   [ mSS ]`
+`H = Δz + (P_çıkış − P_giriş) / (ρ × g) + Σh_f [mSS]`
 
 
 3. **Hidrolik Güç (`P_h`) ve Motor Gücünü (`P_m`) Belirleyin:**
-   Debi `Q` [`m ^3 /s`], basma yüksekliği `H` [`m`] ve sıvı yoğunluğu `ρ` [`kg/m ^3`] için:
+   Debi `Q` [`m³/s`], basma yüksekliği `H` [`m`] ve sıvı yoğunluğu `ρ` [`kg/m³`] için:
    
-`P_h = (ρ  *  g  *  Q  *  H / 1000)   [ kW ]`
+`P_h = (ρ × g × Q × H) / 1000 [kW]`
 
-   Pompa hidrolik verimi (`η_p`) ve mekanik emniyet marjı (`S_m  ≈  %15 - %20`) eklenerek şebeke motor gücü:
+   Pompa hidrolik verimi (`η_p`) ve mekanik emniyet marjı (`S_m ≈ %15–%20`) eklenerek şebeke motor gücü:
    
-`P_m = (P_h / η_p)  *  (1 + S_m)`
+`P_m = (P_h / η_p) × (1 + S_m)`
 
 
 4. **NPSH ve Kavitasyon Kontrolünü Yapın:**
    Pompa emiş ağzındaki net pozitif emme yüksekliği (`NPSH_A`):
    
-`NPSH_A = fracP_ortam - P_buharρ  *  g pm h_statik - h_f,emis`
+`NPSH_A = (P_ortam − P_buhar) / (ρ × g) ± h_statik − h_f,emiş`
 
-   Kavitasyonsuz güvenli çalışma için pompanın üretici tarafından istenen `NPSH_R` değerinden en az `0.5 - 1.0  m` yüksek olmalıdır:
+   Kavitasyonsuz güvenli çalışma için pompanın üretici tarafından istenen `NPSH_R` değerinden en az `0.5–1.0 m` yüksek olmalıdır:
    
-`NPSH_A  >=  NPSH_R + 0.5  m`
+`NPSH_A ≥ NPSH_R + 0.5 m`
 
 
 5. **Çözümlü Endüstriyel Seçim Senaryosu:**
-   `Q = 36  m ^3 /h` (`0.01  m ^3 /s`) temiz su (`ρ = 1000  kg/m ^3`), toplam `H = 45  mSS` yüksekliğe basılacaktır. Seçilen radyal çarklı santrifüj pompanın BEP verimi `η_p = 0.72`, `NPSH_R = 2.4  m`'dir:
+   `Q = 36 m³/h` (`0.01 m³/s`) temiz su (`ρ = 1000 kg/m³`), toplam `H = 45 mSS` yüksekliğe basılacaktır. Seçilen radyal çarklı santrifüj pompanın BEP verimi `η_p = 0.72`, `NPSH_R = 2.4 m`'dir:
    - Hidrolik güç:
      
-`P_h = (1000  *  9.81  *  0.01  *  45 / 1000) = mathbf4.41  kW`
+`P_h = (1000 × 9.81 × 0.01 × 45) / 1000 = 4.41 kW`
 
    - Pompa mil gücü:
      
-`P_mil = (4.41 / 0.72) = mathbf6.13  kW`
+`P_mil = 4.41 / 0.72 = 6.13 kW`
 
    - %20 emniyet payı ile standart motor seçimi:
      
-`P_m = 6.13  *  1.20 = 7.36  kW  implies mathbf7.5  kW   standart elektrik motoru`
+`P_m = 6.13 × 1.20 = 7.36 kW ⇒ 7.5 kW standart elektrik motoru`
 
-   - Atmosferik açık emiş deposunda (`1.013  bar`), 20 °C su buhar basıncı `0.0234  bar`, emiş kotu `h_s = +2.0  m`, emiş boru sürtünme kaybı `h_f,emis = 0.6  m`:
+   - Atmosferik açık emiş deposunda (`1.013 bar`), 20 °C su buhar basıncı `0.0234 bar`, emiş kotu `h_s = +2.0 m`, emiş boru sürtünme kaybı `h_f,emiş = 0.6 m`:
      
-`NPSH_A = (101,300 - 2340 / 1000  *  9.81) + 2.0 - 0.6 = 10.09 + 1.4 = mathbf11.49  m`
+`NPSH_A = (101,300 − 2,340) / (1000 × 9.81) + 2.0 − 0.6 = 10.09 + 1.4 = 11.49 m`
 
-   - `NPSH_A (11.49  m ) gg NPSH_R (2.4  m ) + 0.5  m`, kavitasyon riski sıfırdır.
+   - `NPSH_A (11.49 m) ≫ NPSH_R (2.4 m) + 0.5 m`, kavitasyon riski düşüktür.
 
 ## Sık hatalar
 

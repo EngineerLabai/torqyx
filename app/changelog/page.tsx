@@ -11,8 +11,6 @@ import { buildLocalizedCanonical, buildBreadcrumbJsonLd } from "@/utils/seo";
 import { getLocaleFromCookies } from "@/utils/locale-server";
 import type { Locale } from "@/utils/locale";
 
-export const dynamic = "force-static";
-
 const CHANGELOG_LIST_ID = "changelog-entry-list";
 
 const formatDate = (value: string, locale: Locale) =>

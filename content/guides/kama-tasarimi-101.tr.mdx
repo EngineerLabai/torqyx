@@ -44,39 +44,40 @@ Döner millerde torku dişliye, kasnağa veya kapline aktarırken en yaygın kul
 
 2. **DIN 6885-1 Standardından Kama Kesitini Seçin:**
    Mil çapına (`d`) göre kamanın genişliği (`b`), toplam yüksekliği (`h`) ve mil kanalı derinliği (`t_1`) standart tablodan belirlenir:
-   - `d = 38dots 44  mm` için: `b = 12  mm`, `h = 8  mm`, `t_1 = 5.0  mm`, göbek derinliği `t_2 = 3.3  mm`.
+   - `d = 38–44 mm` için: `b = 12 mm`, `h = 8 mm`, `t_1 = 5.0 mm`, göbek derinliği `t_2 = 3.3 mm`.
 
 3. **Göbek Yüzey Ezilme Gerilmesini (`σ_p`) Kontrol Edin:**
    En zayıf halkanın genellikle göbek malzemesi olduğu göz önüne alınarak aktif kama boyu `l_k` üzerinden temas basıncı:
    
-`σ_p = (F_t / l_k  *  t_2)  <=  σ_p,em`
+`σ_p = F_t / (l_k × t_2) ≤ σ_p,em`
 
-   *(Emniyetli ezilme sınırları: Gri dökme demir GG-25 için `60 - 80  MPa`, Çelik döküm GS-45 için `90 - 120  MPa`, C45 ıslah çeliği için `120 - 150  MPa`)*
+   *(Emniyetli ezilme sınırları: Gri dökme demir GG-25 için `60–80 MPa`, Çelik döküm GS-45 için `90–120 MPa`, C45 ıslah çeliği için `120–150 MPa`)*
 
 4. **Kama Kesme Gerilmesini (`τ_k`) Kontrol Edin:**
    Kamanın gövde kesitindeki kayma gerilmesi:
    
-`τ_k = (F_t / b  *  l_k)  <=  τ_em  ≈  0.6  *  R_e / S_g`
+`τ_k = F_t / (b × l_k) ≤ τ_em ≈ 0.6 × R_e / S_g`
 
 
 5. **Mekanik Kama/Takoz Açısı ve Kendi Kendine Kilitlenme Kontrolü:**
    Kuvvet artıran eğimli takoz mekanizmalarında kamayı yerinde tutan kendi kendine kilitlenme (self-locking) şartı:
    
-`tan(α)  <=  μ implies α  <=  arctan(μ)`
+`tan(α) ≤ μ ⇒ α ≤ arctan(μ)`
 
-   *(Yağlanmış çelikte `μ  ≈  0.10 implies α  <=  5.7^circ`; kuru çelikte `μ  ≈  0.15 implies α  <=  8.5^circ`)*
+   *(Yağlanmış çelikte `μ ≈ 0.10 ⇒ α ≤ 5.7°`; kuru çelikte `μ ≈ 0.15 ⇒ α ≤ 8.5°`)*
 
 6. **Çözümlü Endüstriyel Tasarım Örneği:**
-   `d = 40  mm` çapındaki elektrik motoru milinden `T = 300  Nm` tork GS-45 döküm çelik göbeğe aktarılacaktır. Standart kama `b = 12  mm`, `h = 8  mm`, `t_2 = 3.3  mm`, toplam boy `l = 50  mm` (Form A yuvarlak uçlu):
-   - Teğetsel kuvvet: `F_t = (2  *  300 / 0.040) = mathbf15,000  N`
-   - Aktif temas boyu: `l_k = 50 - 12 = mathbf38  mm`
+   `d = 40 mm` çapındaki elektrik motoru milinden `T_nom = 240 N·m` nominal tork GS-45 döküm çelik göbeğe aktarılacaktır. Hafif darbeli tahrik için uygulama katsayısı `K_A = 1.25` seçilir. Standart kama `b = 12 mm`, `h = 8 mm`, `t_2 = 3.3 mm`, toplam boy `l = 50 mm` (Form A yuvarlak uçlu):
+   - Tasarım torku: `T_d = K_A × T_nom = 1.25 × 240 = 300 N·m`
+   - Teğetsel kuvvet: `F_t = (2 × 300) / 0.040 = 15,000 N`
+   - Aktif temas boyu: `l_k = 50 − 12 = 38 mm`
    - Yüzey ezilme gerilmesi:
      
-`σ_p = (15,000 / 38  *  3.3) = mathbf119.6  MPa   <=  σ_p,em  ≈  120  MPa     (Emniyetli)`
+`σ_p = 15,000 / (38 × 3.3) = 119.6 MPa ≤ σ_p,em ≈ 120 MPa (Emniyetli)`
 
    - Kesme gerilmesi:
      
-`τ_k = (15,000 / 12  *  38) = mathbf32.9  MPa  ll τ_em  ≈  75  MPa     (Yüksek emniyet)`
+`τ_k = 15,000 / (12 × 38) = 32.9 MPa ≪ τ_em ≈ 75 MPa (Yüksek emniyet)`
 
 
 ## Sık hatalar

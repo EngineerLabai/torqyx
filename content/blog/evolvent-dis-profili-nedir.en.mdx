@@ -27,7 +27,7 @@ The involute of a circle is the spiral path traced out by the endpoint of a taut
 `d_b = d  *  cosα`
 
 
-Where d is the standard pitch diameter (d = m  *  z) and α is the operational pressure angle (standardized internationally at 20^circ).
+Where `d` is the standard pitch diameter (`d = m × z`) and `α` is the operational pressure angle (standardized internationally at `20°`).
 
 While this geometric derivation may sound theoretical, it is the bedrock of modern mechanical power transmission. Every standard cylindrical spur, helical, and planetary gear tooth flank is formed as an involute curve extending from the base circle outwards to the addendum tip diameter (d_a).
 
@@ -57,22 +57,22 @@ In real-world gearboxes, shaft center distance (a) is never mathematically nomin
 
 This remarkable resilience allows involute gears to be produced with standard manufacturing tolerances and assembled into welded or cast casings without requiring micrometer-level match fitting.
 
-## Pressure Angle (α = 20^circ) and Tooth Strength
+## Pressure Angle (α = 20°) and Tooth Strength
 
-Modern standards (ISO 54, DIN 867, AGMA 2001) standardize the basic rack pressure angle at α = 20^circ:
-- **Bending Strength:** A 20^circ pressure angle produces wider, stronger tooth roots compared to legacy 14.5^circ systems, dramatically lowering root bending fatigue stress.
-- **Separation Force:** A 20^circ flank generates a moderate radial separation force (F_r = F_t  *  tan 20^circ  ≈  0.364  *  F_t), striking an optimal balance between tooth root strength and bearing radial loads.
-- **Transverse Contact Ratio (epsilon_α):** Standard 20^circ systems typically maintain contact ratios between 1.2 and 1.6, ensuring that at least one pair of teeth is fully engaged before the preceding pair exits mesh.
+Modern standards (ISO 54, DIN 867, AGMA 2001) standardize the basic rack pressure angle at `α = 20°`:
+- **Bending Strength:** A `20°` pressure angle produces wider, stronger tooth roots compared to legacy `14.5°` systems, dramatically lowering root bending fatigue stress.
+- **Separation Force:** A `20°` flank generates a moderate radial separation force (`F_r = F_t × tan 20° ≈ 0.364 × F_t`), striking an optimal balance between tooth root strength and bearing radial loads.
+- **Transverse Contact Ratio (`ε_α`):** Standard `20°` systems typically maintain contact ratios between `1.2` and `1.6`, ensuring that at least one pair of teeth is fully engaged before the preceding pair exits mesh.
 
 ## Undercutting Risks on Small Pinions
 
 When generating an involute pinion with a standard rack cutter, if the number of teeth drops below a critical threshold, the tip of the cutting tool sweeps into the flank below the base circle. This phenomenon, known as **undercutting**, scoops material out of the tooth root:
 
 
-`z_min = (2 / sin^2α)`
+`z_min = 2 / sin²(α)`
 
 
-For a standard 20^circ pressure angle without profile shift, z_min  ≈  (2 / sin^2 20^circ)  ≈  17.1  ->  17  teeth.
+For a standard `20°` pressure angle without profile shift, `z_min ≈ 2 / sin²(20°) ≈ 17.1 → 17 teeth`.
 
 Pinions designed with fewer than 17 teeth suffer catastrophic root thinning unless corrected via positive profile shift (x > 0), which withdraws the cutter outwards to preserve tooth thickness.
 

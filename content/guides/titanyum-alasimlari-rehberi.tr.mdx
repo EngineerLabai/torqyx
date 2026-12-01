@@ -42,36 +42,36 @@ Hafifletme ve yüksek korozyon direncinin kritik olduğu projelerde titanyum caz
 
 2. **Özgül Mukavemet Karşılaştırmasını Yapın:**
    Malzemelerin çekme mukavemeti (`R_m`) ile yoğunlukları (`ρ`) oranlandığında:
-   - AISI 4340 Çelik: `σ / ρ = (1000  MPa  / 7.85  g/cm ^3)  ≈  127  kN  *  m/kg`
-   - Al 7075-T6: `σ / ρ = (540  MPa  / 2.81  g/cm ^3)  ≈  192  kN  *  m/kg`
-   - Ti-6Al-4V Grade 5: `σ / ρ = (950  MPa  / 4.43  g/cm ^3)  ≈  mathbf214  kN  *  m/kg`
+   - AISI 4340 Çelik: `σ / ρ = 1000 MPa / 7.85 g/cm³ ≈ 127 kN·m/kg`
+   - Al 7075-T6: `σ / ρ = 540 MPa / 2.81 g/cm³ ≈ 192 kN·m/kg`
+   - Ti-6Al-4V Grade 5: `σ / ρ = 950 MPa / 4.43 g/cm³ ≈ 214 kN·m/kg`
    Titanyum çeliğe göre **%40'a varan ağırlık tasarrufu** sağlar.
 
 3. **Düşük Elastisite Modülü Sehimini Kontrol Edin:**
    Çelik mil yerine titanyum kullanıldığında aynı geometri altında sehim iki katına çıkar:
    
-`f_Ti = fracE_celikE_Ti  *  f_celik  ≈  (210  GPa  / 110  GPa )  *  f_celik  ≈  1.91  *  f_celik`
+`f_Ti = (E_çelik / E_Ti) × f_çelik ≈ (210 GPa / 110 GPa) × f_çelik ≈ 1.91 × f_çelik`
 
    Rijitlik gerektiren şaftlarda titanyum kullanılıyorsa atalet momenti (`I`) kesit büyütülerek dengelenmelidir.
 
 4. **CNC Talaşlı İmalat Parametrelerini Optimize Edin:**
-   - Düşük kesme hızı: `v_c = 40 - 70  m/dak` (karbür takımlar ile).
-   - Yüksek ve sabit ilerleme: `f_z = 0.08 - 0.15  mm/diş` (iş sertleşmesi tabakasının altına girmek için).
-   - Yüksek basınçlı soğutma: Minimum 20 - 70 bar kesme sıvısı doğrudan kesme kenarına yönlendirilmelidir.
+   - Düşük kesme hızı: `v_c = 40–70 m/dak` (karbür takımlar ile).
+   - Yüksek ve sabit ilerleme: `f_z = 0.08–0.15 mm/diş` (iş sertleşmesi tabakasının altına girmek için).
+   - Yüksek basınçlı soğutma: Minimum 20–70 bar kesme sıvısı doğrudan kesme kenarına yönlendirilmelidir.
 
 5. **Çözümlü Endüstriyel Tasarım Karşılaştırması:**
    Bir havacılık bağlantı braketi 45 kN çekme kuvveti taşımaktadır (`S_g = 1.5`):
    - Gereken emniyetli kesit alanı:
      
-`A_req = (45,000  *  1.5 / 830  MPa ) = mathbf81.3  mm ^2`
+`A_req = (45,000 × 1.5) / 830 MPa = 81.3 mm²`
 
    - 200 mm uzunluğundaki çubuk gövdesinin kütlesi:
      
-`m_Ti = (81.3  *  10^-6  m ^2)  *  0.20  m   *  4430  kg/m ^3 = mathbf0.072  kg  (72  g )`
+`m_Ti = (81.3 × 10⁻⁶ m²) × 0.20 m × 4430 kg/m³ = 0.072 kg (72 g)`
 
-   - Aynı parça ıslah çeliğinden imal edilirse (`R_e = 600  MPa`, `ρ = 7850  kg/m ^3`):
+   - Aynı parça ıslah çeliğinden imal edilirse (`R_e = 600 MPa`, `ρ = 7850 kg/m³`):
      
-`A_req,celik = (67,500 / 600) = 112.5  mm ^2 implies m_celik = 112.5  *  10^-6  *  0.20  *  7850 = mathbf0.177  kg  (177  g )`
+`A_req,çelik = 67,500 / 600 = 112.5 mm² ⇒ m_çelik = 112.5 × 10⁻⁶ × 0.20 × 7850 = 0.177 kg (177 g)`
 
    - *Tasarruf:* Parça başına 105 gram (%59.3) net hafifleme elde edilir.
 

@@ -54,30 +54,30 @@ Döner makinelerde kütle merkezinin geometrik dönme ekseninden kaçık olması
 4. **Dengesizlik Santrifüj Kuvvetini Doğrulayın:**
    Radyal yataklara iletilen dinamik kuvvet:
    
-`F_c = m_u  *  r  *  ω^2 = fracU_per1000  *  ω^2   [ N ]`
+`F_c = m_u × r × ω² = (U_per / 1000) × ω² [N]`
 
 
 5. **ISO 20816 Titreşim Şiddeti Seviyelerini Kontrol Edin:**
    10 Hz - 1000 Hz frekans bandında ölçülen RMS hız (`v_rms` [`mm/s`]):
-   - **Bölge A (Yeni/Mükemmel):** `v_rms &lt; 1.4  mm/s` (Orta boy motorlar için)
-   - **Bölge B (Kabul Edilebilir Sürekli Çalışma):** `1.4  <=  v_rms  <=  2.8  mm/s`
-   - **Bölge C (Sınırlı İzin - Bakım Planlanmalı):** `2.8 &lt; v_rms  <=  4.5  mm/s`
-   - **Bölge D (Tehlikeli - Acil Durdurma):** `v_rms > 4.5  mm/s`
+   - **Bölge A (Yeni/Mükemmel):** `v_rms < 1.4 mm/s` (Orta boy motorlar için)
+   - **Bölge B (Kabul Edilebilir Sürekli Çalışma):** `1.4 ≤ v_rms ≤ 2.8 mm/s`
+   - **Bölge C (Sınırlı İzin - Bakım Planlanmalı):** `2.8 < v_rms ≤ 4.5 mm/s`
+   - **Bölge D (Tehlikeli - Acil Durdurma):** `v_rms > 4.5 mm/s`
 
 6. **Çözümlü Endüstriyel Hesap Örneği:**
-   Kütlesi `m = 60  kg` olan bir sanayi elektrik motoru rotoru `n = 3000  rpm` devirde dönecektir. Kalite sınıfı G2.5 seçilmiştir:
-   - Açısal hız: `ω = (2pi  *  3000 / 60) = mathbf314.16  rad/s`
+   Kütlesi `m = 60 kg` olan bir sanayi elektrik motoru rotoru `n = 3000 rpm` devirde dönecektir. Kalite sınıfı G2.5 seçilmiştir:
+   - Açısal hız: `ω = (2π × 3000) / 60 = 314.16 rad/s`
    - İzin verilen toplam artık dengesizlik:
      
-`U_per = 1000  *  (2.5  *  60 / 314.16) = mathbf477.5  g  *  mm`
+`U_per = 1000 × (2.5 × 60 / 314.16) = 477.5 g·mm`
 
    - İki simetrik balans düzlemi için düzlem başına:
      
-`U_1 = U_2 = (477.5 / 2) = mathbf238.8  g  *  mm`
+`U_1 = U_2 = 477.5 / 2 = 238.8 g·mm`
 
-   - Balans cıvatalarının takıldığı yarıçap `r = 120  mm` ise eklenecek/çıkarılacak azami tolerans kütlesi:
+   - Balans cıvatalarının takıldığı yarıçap `r = 120 mm` ise eklenecek/çıkarılacak azami tolerans kütlesi:
      
-`m_ek = (238.8 / 120) = mathbf1.99  gram`
+`m_ek = 238.8 / 120 = 1.99 gram`
 
 
 ## Sık hatalar

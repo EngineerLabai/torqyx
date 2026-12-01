@@ -3,17 +3,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import type { ToolCompareVisualizationProps } from "@/tools/_shared/types";
 import type { ChartInput, ChartResult } from "./types";
-import {
-  Chart,
-  LineController,
-  LineElement,
-  PointElement,
-  LinearScale,
-  Tooltip,
-  Legend,
-} from "chart.js";
-
-Chart.register(LineController, LineElement, PointElement, LinearScale, Tooltip, Legend);
+import type { Chart as ChartInstance } from "chart.js";
 
 const fallbackColors = ["#10b981", "#0ea5e9", "#f59e0b"];
 
@@ -21,7 +11,7 @@ export default function CompareVisualizationSection({
   scenarios,
 }: ToolCompareVisualizationProps<ChartInput, ChartResult>) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const chartRef = useRef<Chart | null>(null);
+  const chartRef = useRef<ChartInstance | null>(null);
 
   const datasets = useMemo(
     () =>
@@ -51,40 +41,49 @@ export default function CompareVisualizationSection({
       return;
     }
 
-    const ctx = canvasRef.current.getContext("2d");
-    if (!ctx) return;
+    let cancelled = false;
+    const canvas = canvasRef.current;
 
-    if (chartRef.current) {
-      chartRef.current.destroy();
-    }
+    void import("chart.js").then(({ Chart, LineController, LineElement, PointElement, LinearScale, Tooltip, Legend }) => {
+      if (cancelled || !canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
 
-    chartRef.current = new Chart(ctx, {
-      type: "line",
-      data: { datasets },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          legend: { display: true, labels: { boxWidth: 10, boxHeight: 10 } },
-          tooltip: { enabled: true },
-        },
-        scales: {
-          x: {
-            type: "linear",
-            title: { display: true, text: "x (mm)", color: "#64748b", font: { size: 11 } },
-            ticks: { color: "#64748b", font: { size: 10 } },
-            grid: { color: "rgba(148, 163, 184, 0.2)" },
+      Chart.register(LineController, LineElement, PointElement, LinearScale, Tooltip, Legend);
+
+      if (chartRef.current) {
+        chartRef.current.destroy();
+      }
+
+      chartRef.current = new Chart(ctx, {
+        type: "line",
+        data: { datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: true, labels: { boxWidth: 10, boxHeight: 10 } },
+            tooltip: { enabled: true },
           },
-          y: {
-            title: { display: true, text: "F (N)", color: "#64748b", font: { size: 11 } },
-            ticks: { color: "#64748b", font: { size: 10 } },
-            grid: { color: "rgba(148, 163, 184, 0.2)" },
+          scales: {
+            x: {
+              type: "linear",
+              title: { display: true, text: "x (mm)", color: "#64748b", font: { size: 11 } },
+              ticks: { color: "#64748b", font: { size: 10 } },
+              grid: { color: "rgba(148, 163, 184, 0.2)" },
+            },
+            y: {
+              title: { display: true, text: "F (N)", color: "#64748b", font: { size: 11 } },
+              ticks: { color: "#64748b", font: { size: 10 } },
+              grid: { color: "rgba(148, 163, 184, 0.2)" },
+            },
           },
         },
-      },
+      });
     });
 
     return () => {
+      cancelled = true;
       if (chartRef.current) {
         chartRef.current.destroy();
         chartRef.current = null;

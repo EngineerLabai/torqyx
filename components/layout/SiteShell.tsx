@@ -478,9 +478,13 @@ export default function SiteShell({ children, messages }: { children: ReactNode;
                 ? "Görünür formüller ve araca özgü referanslarla mekanik hesap motoru."
                 : "A mechanical calculation engine with visible formulas and tool-specific references."}
             </p>
-            <a className="block text-sm font-semibold text-brand hover:brightness-90" href={`mailto:${contactEmail}`}>
-              {contactEmail}
-            </a>
+            {contactEmail.includes("[DOLDUR") ? (
+              <span className="block text-sm font-semibold text-slate-600">{contactEmail}</span>
+            ) : (
+              <a className="block text-sm font-semibold text-brand hover:brightness-90" href={`mailto:${contactEmail}`}>
+                {contactEmail}
+              </a>
+            )}
           </div>
 
           {/* Column 2: Calculator Categories */}
@@ -496,8 +500,15 @@ export default function SiteShell({ children, messages }: { children: ReactNode;
           />
         </div>
 
-        <div className="site-container border-t border-slate-100 py-4 text-[11px] text-slate-500">
+        <div className="site-container flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 py-4 text-[11px] text-slate-500">
           <span>© 2026 {brandContent.siteName}. {locale === "tr" ? "Tüm hesaplamalar referans amaçlıdır." : "All calculations are for reference only."}</span>
+          <Link
+            href={`${getRoute("contact", locale)}?subject=bug&page=${encodeURIComponent(pathname)}#support-form`}
+            prefetch={false}
+            className="font-semibold text-slate-600 underline-offset-2 transition hover:text-brand hover:underline"
+          >
+            {locale === "tr" ? "Hata bildir" : "Report an issue"}
+          </Link>
         </div>
       </footer>
 

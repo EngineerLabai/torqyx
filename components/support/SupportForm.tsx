@@ -42,6 +42,27 @@ export default function SupportForm() {
   }, [status, copy]);
 
   useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const subjectParam = params.get("subject");
+    const pageParam = params.get("page");
+    if (!subjectParam && !pageParam) return;
+    setForm((prev) => ({
+      ...prev,
+      subject:
+        subjectParam === "bug" || subjectParam === "technical" || subjectParam === "feature" || subjectParam === "other"
+          ? subjectParam
+          : prev.subject,
+      message:
+        pageParam && !prev.message
+          ? locale === "tr"
+            ? `Bildirilen sayfa URL: ${pageParam}\n\nHata / Düzeltme açıklaması:\n`
+            : `Reported page URL: ${pageParam}\n\nIssue / Correction details:\n`
+          : prev.message,
+    }));
+  }, [locale]);
+
+  useEffect(() => {
     if (status !== "success") return;
     setToastMessage(copy.successToast ?? copy.success);
   }, [status, copy.successToast, copy.success]);

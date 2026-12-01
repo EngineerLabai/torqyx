@@ -11,7 +11,7 @@ status: "draft"
 
 ## Giriş
 
-Kimyasal tesis, gıda endüstrisi veya denizcilik uygulamalarında paslanmaz çelik cıvata kullanımı zorunludur. A2-70 (304 SS) ve A4-80 (316 SS) arasındaki seçim, ortam agresifliği ve yük taşıma kapasitesine bağlıdır.
+Kimyasal tesis, gıda endüstrisi veya denizcilik uygulamalarında korozyon direnci ve yük taşıma kapasitesi birlikte değerlendirilmelidir. ISO 3506-1 kapsamındaki A2-70 (AISI 304) ve A4-80 (AISI 316) paslanmaz çelik cıvataların temel farkı: A4'teki %2–3 molibden (Mo) alaşımı, klorür ve aside maruz ortamlarda paslanma direncini belirgin şekilde artırır. Bu taslakta mekanik özellikler, korozyon senaryoları ve M12 sıkma torku karşılaştırmalı olarak verilmiştir.
 
 > [DOLDUR: sahadan not — hangi uygulamada A2 ve A4 arasında karşılaştırma yaptınız?]
 
@@ -19,38 +19,56 @@ Kimyasal tesis, gıda endüstrisi veya denizcilik uygulamalarında paslanmaz çe
 
 | Özellik | A2-70 | A4-80 |
 |---|---|---|
-| Çekme dayanımı (MPa) | 700 | 800 |
-| Akma dayanımı 0,2% (MPa) | 450 | 640 |
-| Uzama (%) | 40 | 25 |
-| Sertlik (HV) | 220 maks | 250 maks |
+| Çekme dayanımı Rm [MPa] | 700 | 800 |
+| Akma dayanımı Rp0,2 [MPa] | 450 | 640 |
+| Uzama A [%] | 40 | 25 |
+| Sertlik maks. [HV] | 220 | 250 |
 
 [KONTROL: ISO 3506-1 Tablo 2 ile karşılaştır]
 
-## Korozyon Direnci
+A4-80, A2-70'e kıyasla yaklaşık %42 daha yüksek akma dayanımı sunar. Titreşimli veya dinamik yük altında A2-70'in yüksek uzaması avantajlıdır; sabit yük ve korozif ortamda A4-80 tercih edilmelidir.
+
+## Korozyon Direnci Karşılaştırması
 
 | Ortam | A2 (304) | A4 (316) |
 |---|---|---|
 | Atmosfer, tatlı su | ✅ | ✅ |
 | Hafif kimyasal | ✅ | ✅ |
-| Klor içeren su | ⚠️ | ✅ |
-| Deniz suyu | ❌ | ✅ |
-| Aside dirençli | ⚠️ | ✅ |
+| Klor içeren su (havuz, içme suyu tesisi) | ⚠️ | ✅ |
+| Deniz suyu, tuzlu ortam | ❌ | ✅ |
+| Aside dirençli (HCl, HNO₃ seyreltik) | ⚠️ | ✅ |
+| Alkali ortam | ✅ | ✅ |
 
-**A4 (316), Mo içeriği sayesinde klor ve asit ortamlarda üstündür.**
+**A4 (316), Mo içeriği sayesinde klor ve asit ortamlarda üstündür.** Galvanik korozyon riskini azaltmak için flanş ve bağlantı parçalarının da aynı alaşımdan seçilmesi önerilir.
 
-## Sıkma Torku Karşılaştırması (M12)
+## M12 Sıkma Torku Hesabı (ISO/TR 7902)
 
+```text
+F_M = 0,9 × A_s × Rp0,2 / 1000     [kN]
+
+A2-70 → F_M = 0,9 × 84,3 mm² × 450 MPa / 1000 = 34,1 kN
+A4-80 → F_M = 0,9 × 84,3 mm² × 640 MPa / 1000 = 48,5 kN
+
+M_A = K × d × F_M   (K = 0,16 kuru çelik-çelik)
+
+M_A(A2-70) = 0,16 × 12 mm × 34,1 kN = 65 N·m
+M_A(A4-80) = 0,16 × 12 mm × 48,5 kN = 93 N·m
 ```
-M_A(A2-70) = K × d × F_M = 0,16 × 12 × (0,9 × 84,3 × 450/1000)
-           ≈ 82 N·m
 
-M_A(A4-80) = K × d × F_M = 0,16 × 12 × (0,9 × 84,3 × 640/1000)
-           ≈ 117 N·m
-```
+A_s = M12 gerilme alanı (ISO 898-1'den) = 84,3 mm²
 
-> [KONTROL: TORQYX Cıvata Hesaplayıcısı ile çapraz doğrula]
+[KONTROL: TORQYX Cıvata Hesaplayıcısı ile çapraz doğrula → `/tr/tools/bolt-calculator`]
+
+## Seçim Kılavuzu
+
+- **Gıda ve ilaç tesisi:** A4-80 — CIP (temizleme) proseslerinde asidik/alkali çözeltiler kullanılır.
+- **Havuz ve yüzme tesisi:** A4-80 — klor konsantrasyonu A2'yi yorar.
+- **Makine gövdesi, iç mekan:** A2-70 — ekonomik ve yeterlidir.
+- **Dış mekan, kıyı bölgesi:** A4-80 veya duplex paslanmaz.
 
 ## Kaynaklar
 
-- ISO 3506-1: [KONTROL: baskı yılı] — Paslanmaz çelik bağlantı elemanları
+- ISO 3506-1: [KONTROL: baskı yılı] — Paslanmaz çelik bağlantı elemanları mekanik özellikleri
+- TORQYX Cıvata Veritabanı: `/tr/tools/bolt-database`
 - TORQYX Blog: [Paslanmaz Çelik Cıvata mı Galvanizli mi?](/tr/blog/paslanmaz-celik-civata-mi-galvanizli-mi)
+

@@ -52,36 +52,36 @@ Typical single-stage spur and helical gear pairs achieve efficiencies between 97
 
 ## Step-by-Step Gear Ratio Calculation Procedure
 
-1. **Establish Tooth Counts:** Verify that both gears share the identical standard module (m) and pressure angle (α = 20^circ).
-2. **Compute the Kinematic Ratio:** Divide driven teeth by driver teeth (i = z_2 / z_1).
-3. **Determine Output Speed:** Calculate n_2 = n_1 / i.
-4. **Evaluate Delivered Torque:** Apply motor torque and estimated stage efficiency (T_2 = T_1  *  i  *  η).
-5. **Verify Pitch Center Distance:** Calculate a = (m  *  (z_1 + z_2) / 2) to confirm housing layout dimensions and clearance limits.
+1. **Establish Tooth Counts:** Verify that both gears share the identical standard module (`m`) and pressure angle (`α = 20°`).
+2. **Compute the Kinematic Ratio:** Divide driven teeth by driver teeth (`i = z_2 / z_1`).
+3. **Determine Output Speed:** Calculate `n_2 = n_1 / i`.
+4. **Evaluate Delivered Torque:** Apply motor torque and estimated stage efficiency (`T_2 = T_1 × i × η`).
+5. **Verify Pitch Center Distance:** Calculate `a = m × (z_1 + z_2) / 2` to confirm housing layout dimensions and clearance limits.
 
 ## Compound and Multi-Stage Gear Trains
 
-Attempting a large speed reduction in a single stage (e.g., i > 6:1) creates severe design compromises: the driving pinion becomes excessively small, causing tooth undercut risks, or the driven gear becomes unwieldy in diameter.
+Attempting a large speed reduction in a single stage (e.g., `i > 6:1`) creates severe design compromises: the driving pinion becomes excessively small, causing tooth undercut risks, or the driven gear becomes unwieldy in diameter.
 
-To overcome this, engineers distribute overall reduction across compound gear trains. The overall transmission ratio (i_ total) equals the product of individual gear mesh ratios:
+To overcome this, engineers distribute overall reduction across compound gear trains. The overall transmission ratio (`i_total`) equals the product of individual gear mesh ratios:
 
 
-`i_ total  = i_1  *  i_2  *  i_3  * s i_n = ((z_2 / z_1))  *  ((z_4 / z_3))  * s (fracz_2nz_2n-1)`
+`i_total = i_1 × i_2 × i_3 × ... × i_n = (z_2 / z_1) × (z_4 / z_3) × ... × (z_2n / z_(2n-1))`
 
 
 Similarly, total transmission efficiency compounds multiplicatively:
 
 
-`η_ total  = η_1  *  η_2  * s η_n`
+`η_total = η_1 × η_2 × ... × η_n`
 
 
-A two-stage reducer with i_1 = 3:1 and i_2 = 4:1 provides an overall ratio of 12:1. If each mesh has an efficiency of 0.98, the net efficiency is 0.98  *  0.98 = 0.9604 (96.0%).
+A two-stage reducer with `i_1 = 3:1` and `i_2 = 4:1` provides an overall ratio of `12:1`. If each mesh has an efficiency of `0.98`, the net efficiency is `0.98 × 0.98 = 0.9604` (`96.0%`).
 
 ## The Role of Idler Gears
 
 Inserting an idler gear between the driver and driven wheels alters the direction of rotation without changing the numerical gear ratio:
 
 
-`i = (fracz_ idler z_1)  *  ((z_2 / z_ idler )) = (z_2 / z_1)`
+`i = (z_idler / z_1) × (z_2 / z_idler) = z_2 / z_1`
 
 
 While the idler cancels out mathematically in the kinematic ratio, its tooth flanks experience two-way bending stress cycles on every revolution, making its fatigue life half that of a unidirectional gear.

@@ -44,39 +44,40 @@ DIN 6885 parallel keys (feather keys) are the most prevalent mechanical coupling
 
 2. **Select Standard Key Cross-Section (DIN 6885-1 / ISO 773):**
    Standard dimensions for key width (`b`), height (`h`), and shaft seat depth (`t_1`) are selected based on shaft diameter (`d`):
-   - For `d = 38dots 44  mm`: `b = 12  mm`, `h = 8  mm`, `t_1 = 5.0  mm`, and hub depth `t_2 = 3.3  mm`.
+   - For `d = 38–44 mm`: `b = 12 mm`, `h = 8 mm`, `t_1 = 5.0 mm`, and hub depth `t_2 = 3.3 mm`.
 
 3. **Verify Hub Surface Bearing/Crushing Stress (`σ_p`):**
    Because the hub is usually the softer material, check the compressive stress over the effective engagement length `l_k`:
    
-`σ_p = (F_t / l_k  *  t_2)  <=  σ_p,allow`
+`σ_p = F_t / (l_k × t_2) ≤ σ_p,allow`
 
-   *(Permissible crushing limits: Grey Cast Iron GG-25: `60 - 80  MPa`; Cast Steel GS-45: `90 - 120  MPa`; Quenched & Tempered C45: `120 - 150  MPa`)*
+   *(Permissible crushing limits: Grey Cast Iron GG-25: `60–80 MPa`; Cast Steel GS-45: `90–120 MPa`; Quenched & Tempered C45: `120–150 MPa`)*
 
 4. **Verify Key Shear Stress (`τ_k`):**
    Check shear across the transverse cross-section:
    
-`τ_k = (F_t / b  *  l_k)  <=  τ_allow  ≈  0.6  *  R_e / S_f`
+`τ_k = F_t / (b × l_k) ≤ τ_allow ≈ 0.6 × R_e / S_f`
 
 
 5. **Verify Wedge Clamping Angle and Self-Locking Condition:**
    In inclined mechanical clamping wedges, self-locking occurs when the wedge taper angle `α` satisfies:
    
-`tan(α)  <=  μ implies α  <=  arctan(μ)`
+`tan(α) ≤ μ ⇒ α ≤ arctan(μ)`
 
-   *(Lubricated steel: `μ  ≈  0.10 implies α  <=  5.7^circ`; Dry clean steel: `μ  ≈  0.15 implies α  <=  8.5^circ`)*
+   *(Lubricated steel: `μ ≈ 0.10 ⇒ α ≤ 5.7°`; Dry clean steel: `μ ≈ 0.15 ⇒ α ≤ 8.5°`)*
 
 6. **Industrial Worked Example:**
-   A drive shaft with `d = 40  mm` transmits `T = 300  Nm` torque to a cast steel GS-45 hub. A DIN 6885 Form A key is specified (`b = 12  mm`, `h = 8  mm`, `t_2 = 3.3  mm`, total length `l = 50  mm`):
-   - Tangential force: `F_t = (2  *  300 / 0.040) = mathbf15,000  N`
-   - Effective contact length: `l_k = 50 - 12 = mathbf38  mm`
+   A drive shaft with `d = 40 mm` transmits nominal torque `T_nom = 240 N·m` to a cast steel GS-45 hub, with a light-shock application factor `K_A = 1.25`. A DIN 6885 Form A key is specified (`b = 12 mm`, `h = 8 mm`, `t_2 = 3.3 mm`, total length `l = 50 mm`):
+   - Design peak torque: `T_d = K_A × T_nom = 1.25 × 240 = 300 N·m`
+   - Tangential force: `F_t = (2 × 300) / 0.040 = 15,000 N`
+   - Effective contact length: `l_k = 50 − 12 = 38 mm`
    - Compressive bearing stress:
      
-`σ_p = (15,000 / 38  *  3.3) = mathbf119.6  MPa   <=  σ_p,allow  ≈  120  MPa     (Safe)`
+`σ_p = 15,000 / (38 × 3.3) = 119.6 MPa ≤ σ_p,allow ≈ 120 MPa (Safe)`
 
    - Key shear stress:
      
-`τ_k = (15,000 / 12  *  38) = mathbf32.9  MPa  ll τ_allow  ≈  75  MPa     (High Safety Factor)`
+`τ_k = 15,000 / (12 × 38) = 32.9 MPa ≪ τ_allow ≈ 75 MPa (High Safety Factor)`
 
 
 ## Common mistakes

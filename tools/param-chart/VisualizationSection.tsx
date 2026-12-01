@@ -7,24 +7,13 @@ import ExportPanel from "@/components/tools/ExportPanel";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { exportCanvasPng, exportCanvasSvg, getCanvasPreview } from "@/utils/export";
 import { formatNumberFixed } from "@/utils/number-format";
-import {
-  Chart,
-  LineController,
-  LineElement,
-  PointElement,
-  LinearScale,
-  CategoryScale,
-  Tooltip,
-  Filler,
-} from "chart.js";
-
-Chart.register(LineController, LineElement, PointElement, LinearScale, CategoryScale, Tooltip, Filler);
+import type { Chart as ChartInstance } from "chart.js";
 
 export default function VisualizationSection({ result }: ToolVisualizationProps<ChartInput, ChartResult>) {
   const { locale } = useLocale();
   const formatNumber = (value: number | null, digits = 2) => formatNumberFixed(value, locale, digits);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const chartRef = useRef<Chart | null>(null);
+  const chartRef = useRef<ChartInstance | null>(null);
   const [previewUrl, setPreviewUrl] = useState("");
 
   const labels = useMemo(
@@ -43,55 +32,70 @@ export default function VisualizationSection({ result }: ToolVisualizationProps<
       return;
     }
 
-    const ctx = canvasRef.current.getContext("2d");
-    if (!ctx) return;
+    let cancelled = false;
+    const canvas = canvasRef.current;
 
-    if (chartRef.current) {
-      chartRef.current.destroy();
-    }
+    void import("chart.js").then(
+      ({ Chart, LineController, LineElement, PointElement, LinearScale, CategoryScale, Tooltip, Filler }) => {
+        if (cancelled || !canvas) return;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
 
-    chartRef.current = new Chart(ctx, {
-      type: "line",
-      data: {
-        labels,
-        datasets: [
-          {
-            label: "F (N)",
-            data,
-            borderColor: "#10b981",
-            backgroundColor: "rgba(16, 185, 129, 0.12)",
-            pointRadius: 3,
-            pointBackgroundColor: "#10b981",
-            tension: 0.2,
-            fill: true,
+        Chart.register(LineController, LineElement, PointElement, LinearScale, CategoryScale, Tooltip, Filler);
+
+        if (chartRef.current) {
+          chartRef.current.destroy();
+        }
+
+        chartRef.current = new Chart(ctx, {
+          type: "line",
+          data: {
+            labels,
+            datasets: [
+              {
+                label: "F (N)",
+                data,
+                borderColor: "#10b981",
+                backgroundColor: "rgba(16, 185, 129, 0.12)",
+                pointRadius: 3,
+                pointBackgroundColor: "#10b981",
+                tension: 0.2,
+                fill: true,
+              },
+            ],
           },
-        ],
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: { enabled: true },
+            },
+            scales: {
+              x: {
+                title: { display: true, text: "x (mm)", color: "#64748b", font: { size: 11 } },
+                ticks: { color: "#64748b", font: { size: 10 } },
+                grid: { color: "rgba(148, 163, 184, 0.2)" },
+              },
+              y: {
+                title: { display: true, text: "F (N)", color: "#64748b", font: { size: 11 } },
+                ticks: { color: "#64748b", font: { size: 10 } },
+                grid: { color: "rgba(148, 163, 184, 0.2)" },
+              },
+            },
+          },
+        });
+
+        Promise.resolve().then(() => {
+          if (!cancelled) {
+            setPreviewUrl(getCanvasPreview(canvas));
+          }
+        });
       },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          legend: { display: false },
-          tooltip: { enabled: true },
-        },
-        scales: {
-          x: {
-            title: { display: true, text: "x (mm)", color: "#64748b", font: { size: 11 } },
-            ticks: { color: "#64748b", font: { size: 10 } },
-            grid: { color: "rgba(148, 163, 184, 0.2)" },
-          },
-          y: {
-            title: { display: true, text: "F (N)", color: "#64748b", font: { size: 11 } },
-            ticks: { color: "#64748b", font: { size: 10 } },
-            grid: { color: "rgba(148, 163, 184, 0.2)" },
-          },
-        },
-      },
-    });
-
-    Promise.resolve().then(() => setPreviewUrl(getCanvasPreview(canvasRef.current)));
+    );
 
     return () => {
+      cancelled = true;
       if (chartRef.current) {
         chartRef.current.destroy();
         chartRef.current = null;

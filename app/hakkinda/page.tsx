@@ -1,26 +1,29 @@
-﻿import PageHero from "@/components/layout/PageHero";
+﻿import Link from "next/link";
+import PageHero from "@/components/layout/PageHero";
 import PageShell from "@/components/layout/PageShell";
 import JsonLd from "@/components/seo/JsonLd";
-import { getBrandCopy } from "@/config/brand";
+import { brandConfig, getBrandCopy } from "@/config/brand";
+import { VERIFIED_TEST_COUNT } from "@/config/metrics";
 import { getHeroImageSrc } from "@/lib/assets";
 import { getLocaleFromCookies } from "@/utils/locale-server";
+import { withLocalePrefix } from "@/utils/locale-path";
 import { buildPageMetadata } from "@/utils/metadata";
 import { buildBreadcrumbJsonLd, buildLocalizedCanonical } from "@/utils/seo";
 import { BookOpen, CheckCircle2, Cpu, FileText, Layers, ShieldCheck, Users } from "lucide-react";
 
 const pageCopy = {
-  title: "TORQYX Hakkında — Mühendisler İçin Geliştirilen Deterministik Hesap Motoru",
+  title: "TORQYX Hakkında — Mühendisler İçin Hesaplama Araçları",
   description:
-    "TORQYX'in makine mühendisliği hesaplama metodolojisi, 424 vitest test güvencesi, akademik kaynakları ve kurumsal vizyonu.",
+    `TORQYX'in makine mühendisliği hesaplama metodolojisi, ${VERIFIED_TEST_COUNT} vitest birim testi güvencesi, standart kaynakları ve kapsam sınırları.`,
   imageAlt: "TORQYX hakkında görsel",
   sections: {
-    whyTitle: "Neden TORQYX? — Deterministik Mühendislik Vizyonu",
+    whyTitle: "Neden TORQYX?",
     whyBody:
-      "Mekanik tasarım ve ürün geliştirme süreçlerinde en kritik zaman kaybı, hesaplamaların doğruluğundan ve izlenebilirliğinden emin olmak için harcanan çabadır. Karmaşık Excel tablolarında gizlenmiş formüller, kaynak gösterilmemiş varsayımlar ve mühendisten mühendise farklılık gösteren sonuçlar, modern endüstride tasarım hatalarına ve maliyetli prototip revizyonlarına yol açmaktadır. TORQYX, mekanik hesaplama süreçlerini şeffaf, tekrarlanabilir ve bağımsız biçimde doğrulanabilir hale getirmek için geliştirildi: aynı girdide her zaman aynı fiziksel sonucu veren, uluslararası normlara dayalı deterministik bir hesaplama altyapısı.",
+      "Mekanik tasarım ve üretim hazırlık aşamalarında aynı hesap farklı Excel sayfalarında farklı sonuçlar verebiliyor; çoğu dosyada hangi standardın veya emniyet katsayısının kullanıldığı sonradan anlaşılmıyor. TORQYX, her girdiyi, varsayımı ve ara adımı açık formüllerle göstermek için kuruldu: aynı girdiye her zaman aynı sayısal çıktıyı verir ve sonucu el hesabıyla kontrol edebilmenizi sağlar.",
 
     editorialTitle: "Geliştirici ve Çalışma Alanları",
     editorialBody:
-      "TORQYX, bağımsız bir makine mühendisi/geliştirici tarafından hazırlanır ve sürdürülür. Platformda yer alan her hesaplama modülü; uluslararası standartlar (ISO, DIN, EN, VDI) ve temel akademik mühendislik literatürü esas alınarak doğrudan tek elden geliştirilmektedir.",
+      "TORQYX, bağımsız bir makine mühendisi/geliştirici tarafından hazırlanır ve sürdürülür. Her hesap modülü ISO, DIN, EN, VDI standartları ve temel mühendislik literatürü esas alınarak kodlanır.",
     editorialDesks: [
       {
         title: "Mekanik Tasarım ve Mukavemet",
@@ -30,7 +33,7 @@ const pageCopy = {
       {
         title: "İmalat ve Tolerans Sistemleri",
         description:
-          "ISO tolerans sistemleri (ISO 286), genel toleranslar (ISO 2768) ve kaynak hesapları (Eurocode 3) standart normlara tam uyumlu olarak modellenmiştir.",
+          "ISO tolerans sistemleri (ISO 286), genel toleranslar (ISO 2768) ve kaynak hesapları (Eurocode 3) standart normlara uyumlu olarak modellenmiştir.",
       },
       {
         title: "Termal ve Akışkan Sistemleri",
@@ -40,7 +43,7 @@ const pageCopy = {
       {
         title: "Algoritmik Doğrulama ve Test",
         description:
-          "Hesaplama motoru, 424'ten fazla otomatik birim test (Vitest) ile test edilmekte; birim dönüşümleri ve sınır şartları deterministik olarak kilitlenmektedir.",
+          `Hesaplama motoru, ${VERIFIED_TEST_COUNT} otomatik birim test (Vitest) ile doğrulanmakta; birim dönüşümleri ve sınır şartları her değişiklikte kontrol edilmektedir.`,
       },
     ],
 
@@ -51,7 +54,7 @@ const pageCopy = {
         text: "Hiçbir araçta formüller kapalı kutu değildir; uygulanan fiziksel eşitlikler ve ara adımlar matematiksel notasyonla açıkça gösterilir.",
       },
       {
-        title: "424+ Otomatik Birim Test",
+        title: `${VERIFIED_TEST_COUNT} Otomatik Birim Test`,
         text: "Tüm hesaplayıcılar, akademik literatürdeki çözümlü örnek senaryolarla kod seviyesinde test edilerek sürüm güncellemelerinde geriye dönük tutarlılık korunur.",
       },
       {
@@ -64,7 +67,7 @@ const pageCopy = {
       },
       {
         title: "Şeffaf Sürüm Günlüğü (Changelog)",
-        text: "Formül optimizasyonları, yeni araç eklemeleri ve standart güncellemeleri tarih ve versiyon bazında kamuya açık şekilde belgelenir.",
+        text: "Formül güncellemeleri, yeni araç eklemeleri ve standart revizyonları tarih ve versiyon bazında kamuya açık şekilde belgelenir.",
       },
     ],
 
@@ -92,18 +95,18 @@ const pageCopy = {
 };
 
 const pageCopyEn = {
-  title: "About TORQYX — A Deterministic Calculation Engine Built for Engineers",
+  title: "About TORQYX — Engineering Calculators Built for Traceable Design",
   description:
-    "TORQYX's mechanical engineering calculation methodology, 424 vitest test assurance, academic references, and platform vision.",
+    `TORQYX mechanical engineering calculation methodology, ${VERIFIED_TEST_COUNT} automated Vitest unit tests, standard references, and application boundaries.`,
   imageAlt: "About TORQYX visual",
   sections: {
-    whyTitle: "Why TORQYX? — Deterministic Engineering Vision",
+    whyTitle: "Why TORQYX?",
     whyBody:
-      "The most significant bottleneck in mechanical design and product development is the effort required to verify the accuracy and traceability of calculations. Complex spreadsheets with hidden formulas, uncited assumptions, and results that vary from engineer to engineer lead to design errors and expensive prototype revisions in modern industry. TORQYX was engineered to make mechanical calculation transparent, repeatable, and independently verifiable: a deterministic computing platform rooted in international engineering standards that delivers identical results for identical inputs every time.",
+      "During mechanical design and production preparation, identical inputs often produce conflicting numbers across legacy spreadsheets because assumptions and cited standards are hidden inside cell formulas. TORQYX publishes every governing equation, assumption, and unit conversion openly so you can cross-check any calculated value by hand.",
 
     editorialTitle: "Developer & Core Disciplines",
     editorialBody:
-      "TORQYX is developed and maintained by an independent mechanical engineer and software developer. Every calculation module on the platform is authored from the ground up based on governing international standards (ISO, DIN, EN, VDI) and foundational academic engineering literature.",
+      "TORQYX is developed and maintained by an independent mechanical engineer and software developer. Every calculation module is authored from governing international standards (ISO, DIN, EN, VDI) and foundational engineering textbooks.",
     editorialDesks: [
       {
         title: "Mechanical Design & Strength",
@@ -123,7 +126,7 @@ const pageCopyEn = {
       {
         title: "Algorithmic Verification & Testing",
         description:
-          "The calculation engine is continuously verified by more than 424 automated unit tests (Vitest), locking dimensional units and boundary condition integrity.",
+          `The calculation engine is continuously verified by ${VERIFIED_TEST_COUNT} automated unit tests (Vitest), locking dimensional units and boundary condition integrity.`,
       },
     ],
 
@@ -134,7 +137,7 @@ const pageCopyEn = {
         text: "Calculations are never black boxes; governing physical equations and intermediate variables are published with clear mathematical notation.",
       },
       {
-        title: "424+ Automated Unit Tests",
+        title: `${VERIFIED_TEST_COUNT} Automated Unit Tests`,
         text: "Every calculator is continuously tested against textbook benchmark problems and boundary conditions to ensure zero regression across deployments.",
       },
       {
@@ -207,7 +210,7 @@ export default async function AboutPage() {
           : "Bağımsız Makine Mühendisi ve Yazılım Geliştirici",
       url: "https://torqyx.com",
       description: copy.sections.whyBody,
-      email: "infotorqyx@gmail.com",
+      email: brandConfig.supportEmail,
       knowsAbout: [
         "Mechanical Engineering",
         "Deterministic Engineering Calculations",
@@ -249,6 +252,20 @@ export default async function AboutPage() {
             <h2 className="text-xl font-bold text-slate-900">{copy.sections.editorialTitle}</h2>
           </div>
           <p className="leading-relaxed text-slate-600">{copy.sections.editorialBody}</p>
+          <div className="flex flex-wrap gap-3 text-xs font-semibold">
+            <Link
+              href={withLocalePrefix("/yazar/torqyx-muhendislik", locale)}
+              className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-slate-800 transition hover:border-brand hover:text-brand"
+            >
+              {locale === "tr" ? "Yazar Profili" : "Author Profile"}
+            </Link>
+            <Link
+              href={withLocalePrefix("/editoryal-politika", locale)}
+              className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-slate-800 transition hover:border-brand hover:text-brand"
+            >
+              {locale === "tr" ? "Editoryal Politika" : "Editorial Policy"}
+            </Link>
+          </div>
 
           <div className="grid gap-4 md:grid-cols-2">
             {copy.sections.editorialDesks.map((desk) => (
