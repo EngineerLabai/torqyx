@@ -33,6 +33,9 @@ const LOCALE_PUBLIC_ALIASES = {
     "/editoryal-politika": "/editoryal-politika",
     "/reference/civata-sikma-torku-tablosu": "/referans/civata-sikma-torku-tablosu",
     "/reference/kama-olculeri-ve-tolerans-tablosu": "/referans/kama-olculeri-ve-tolerans-tablosu",
+    "/reference/celik-mekanik-ozellikleri-tablosu": "/referans/celik-mekanik-ozellikleri-tablosu",
+    "/reference/metrik-dis-olculeri-tablosu": "/referans/metrik-dis-olculeri-tablosu",
+    "/reference/iso-vg-viskozite-siniflari-tablosu": "/referans/iso-vg-viskozite-siniflari-tablosu",
   },
   en: {
     "/hakkinda": "/about",
@@ -46,6 +49,9 @@ const LOCALE_PUBLIC_ALIASES = {
     "/editoryal-politika": "/editorial-policy",
     "/reference/civata-sikma-torku-tablosu": "/reference/bolt-tightening-torque-table",
     "/reference/kama-olculeri-ve-tolerans-tablosu": "/reference/parallel-key-size-and-tolerance-table",
+    "/reference/celik-mekanik-ozellikleri-tablosu": "/reference/steel-mechanical-properties-table",
+    "/reference/metrik-dis-olculeri-tablosu": "/reference/metric-thread-dimensions-table",
+    "/reference/iso-vg-viskozite-siniflari-tablosu": "/reference/iso-vg-viscosity-grades-table",
   },
 } as const satisfies Record<Locale, Record<string, string>>;
 

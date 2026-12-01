@@ -28,6 +28,30 @@ const referenceLinks: HubLink[] = [
     },
   },
   {
+    href: "/reference/celik-mekanik-ozellikleri-tablosu",
+    title: { tr: "Çelik mekanik özellikleri tablosu", en: "Steel mechanical properties table" },
+    description: {
+      tr: "S235, S355, C45, 42CrMo4 ve paslanmaz çelikler için akma, çekme, elastisite modülü ve EN/ASTM eşdeğerleri.",
+      en: "Yield strength, UTS, modulus of elasticity, and EN/ASTM equivalents for S235, S355, C45, 42CrMo4, and stainless grades.",
+    },
+  },
+  {
+    href: "/reference/metrik-dis-olculeri-tablosu",
+    title: { tr: "ISO metrik diş ölçüleri tablosu", en: "ISO metric thread dimensions table" },
+    description: {
+      tr: "ISO 261/724 M3–M24 hatve, gerilme alanı (As), kılavuz matkap ve ISO 273 boşluk deliği çapları.",
+      en: "ISO 261/724 M3–M24 pitch, stress area (As), tap drill, and ISO 273 clearance hole diameters.",
+    },
+  },
+  {
+    href: "/reference/iso-vg-viskozite-siniflari-tablosu",
+    title: { tr: "ISO VG viskozite sınıfları tablosu", en: "ISO VG viscosity grades table" },
+    description: {
+      tr: "ISO 3448 VG 2–VG 1500 sınıfları için 40 °C kinematik viskozite orta değeri ve ±%10 alt-üst sınırları.",
+      en: "ISO 3448 VG 2–VG 1500 nominal 40 °C kinematic viscosity midpoint and ±10% limits.",
+    },
+  },
+  {
     href: "/reference#threads",
     title: { tr: "Dişler ve cıvata delikleri", en: "Threads and bolt holes" },
     description: {

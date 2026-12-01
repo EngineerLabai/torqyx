@@ -35,6 +35,9 @@ const baseStaticPaths = [
   "/sorumluluk-reddi",
   "/reference/civata-sikma-torku-tablosu",
   "/reference/kama-olculeri-ve-tolerans-tablosu",
+  "/reference/celik-mekanik-ozellikleri-tablosu",
+  "/reference/metrik-dis-olculeri-tablosu",
+  "/reference/iso-vg-viskozite-siniflari-tablosu",
 ] as const;
 
 const staticPaths = [
