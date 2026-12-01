@@ -1,7 +1,7 @@
 ---
 title: Çekme mukavemeti (tensile strength)
 description: >-
-  Çekme mukavemeti ($R_m$), çekme deneyinde ulaşılan tepe mühendislik gerilmesi,
+  Çekme mukavemeti (R_m), çekme deneyinde ulaşılan tepe mühendislik gerilmesi,
   cıvata mukavemet sınıfları ve malzeme sınırları.
 date: '2026-05-09'
 tags:
@@ -25,19 +25,19 @@ Statik tasarımda genellikle akma mukavemeti (`R_e`) esas alınsa da, darbe, pat
 
 ISO 6892-1 ve ASTM E8 çekme testi standartlarına göre:
 
-`R_m = fracF_maxS_0 quad [	extMPa]`
+`R_m = F_max / S_0 [MPa]`
 
-- `F_max`: Çekme eğrisindeki tepe kuvvet [`extN`],
-- `S_0`: Numunenin başlangıç orijinal kesit alanı [`extmm^2`].
+- `F_max`: Çekme eğrisindeki tepe kuvvet [`N`],
+- `S_0`: Numunenin başlangıç orijinal kesit alanı [`mm^2`].
 - **Cıvata Mukavemet Kodları (ISO 898-1):**
-  - **8.8 Cıvata:** İlk rakam "8", nominal çekme mukavemetinin `R_m = 8 	imes 100 = mathbf800	ext MPa` olduğunu belirtir.
-  - **10.9 Cıvata:** `R_m = 10 	imes 100 = mathbf1000	ext MPa`.
-  - **12.9 Cıvata:** `R_m = 12 	imes 100 = mathbf1200	ext MPa`.
+  - **8.8 Cıvata:** İlk rakam "8", nominal çekme mukavemetinin `R_m = 8 × 100 = 800 MPa` olduğunu belirtir.
+  - **10.9 Cıvata:** `R_m = 10 × 100 = 1000 MPa`.
+  - **12.9 Cıvata:** `R_m = 12 × 100 = 1200 MPa`.
 
 <Callout type="info" title="Çözümlü Örnek">
-M16 (8.8 kalite) bir cıvatanın gerilme kesit alanı `A_s = 157	ext mm^2`'dir. Bu cıvatanın kopabileceği teorik çekme yükü:
+M16 (8.8 kalite) bir cıvatanın gerilme kesit alanı `A_s = 157 mm^2`'dir. Bu cıvatanın kopabileceği teorik çekme yükü:
 
-`F_kopma = R_m  *  A_s = 800	ext MPa 	imes 157	ext mm^2 = mathbf125,600	ext N approx mathbf125.6	ext kN`
+`F_kopma = R_m * A_s = 800 MPa × 157 mm^2 = 125,600 N ≈ 125.6 kN`
 
 </Callout>
 

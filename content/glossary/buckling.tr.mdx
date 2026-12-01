@@ -1,7 +1,7 @@
 ---
 title: Burkulma (buckling)
 description: >-
-  Basma altındaki narin elemanlarda Euler burkulması, kritik yük ($P_{cr}$),
+  Basma altındaki narin elemanlarda Euler burkulması, kritik yük (P_{cr}),
   narinlik oranı ve elastik stabilite kaybı analizi.
 date: '2026-05-09'
 tags:
@@ -25,18 +25,18 @@ Bir hidrolik silindir mili veya kolon statik basma gerilmesi açısından tamame
 
 Euler formülü elastik burkulma için kritik yükü (`P_cr`) verir:
 
-`P_cr = (pi^2  *  E  *  I / (K  *  L)^2)`
+`P_cr = (pi^2 * E * I / (K * L)^2)`
 
-- `E`: Elastisite modülü [`extMPa`],
-- `I`: En küçük kesit atalet momenti [`extmm^4`],
-- `L`: Elemanın serbest boyu [`extmm`],
+- `E`: Elastisite modülü [`MPa`],
+- `I`: En küçük kesit atalet momenti [`mm^4`],
+- `L`: Elemanın serbest boyu [`mm`],
 - `K`: Uç mesnet katsayısı (İki ucu mafsallı: `K = 1.0`, bir ucu ankastre bir ucu serbest: `K = 2.0`, iki ucu ankastre: `K = 0.5`).
-Narinlik oranı `lambda = fracK  *  Lr_gyr` kritik narinlik sınırından (`lambda_c approx 89 - 105` çelik için) küçükse Tetmajer veya Johnson elastoplastik burkulma formülleri uygulanır.
+Narinlik oranı `λ = (K × L) / r_gyr` kritik narinlik sınırından (`λ_c ≈ 89–105` çelik için) küçükse Tetmajer veya Johnson elastoplastik burkulma formülleri uygulanır.
 
 <Callout type="info" title="Çözümlü Örnek">
-`L = 1000	ext mm` boyunda iki ucu mafsallı (`K = 1`) çelik çubuk (`d = 20	ext mm`, `E = 210,000	ext MPa`, `I = (pi 	imes 20^4 / 64) approx 7854	ext mm^4`):
+`L = 1000 mm` boyunda iki ucu mafsallı (`K = 1`) çelik çubuk (`d = 20 mm`, `E = 210,000 MPa`, `I = (pi × 20^4 / 64) ≈ 7854 mm^4`):
 
-`P_cr = (pi^2 	imes 210,000 	imes 7854 / (1 	imes 1000)^2) approx mathbf16,277	ext N approx mathbf16.3	ext kN`
+`P_cr = (pi^2 × 210,000 × 7854 / (1 × 1000)^2) ≈ 16,277 N ≈ 16.3 kN`
 
 16.3 kN üzerindeki eksenel basma yükünde çubuk anında burkulur.
 </Callout>

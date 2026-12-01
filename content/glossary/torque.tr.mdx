@@ -1,7 +1,7 @@
 ---
 title: Tork (döndürme momenti)
 description: >-
-  Tork formülü ($T = F \times r$), motor gücü ve devir sayısı ilişkisi ($P = 9550·P/n$),
+  Tork formülü (T = F × r), motor gücü ve devir sayısı ilişkisi (P = 9550·P/n),
   şaft burulma gerilmesi, redüktör tork hesabı ve çözümlü mil çapı tayini.
 date: '2026-05-09'
 tags:
@@ -23,39 +23,39 @@ Tork (`T` veya `M_d`), bir dış kuvvetin bir rijit cismi belirli bir dönme eks
 Statik mekanikte tork, uygulanan kuvvet vektörü ile dönme merkezine olan dik kol mesafesinin çarpımıdır:
 
 ```text
-T = F · r · \sin(\theta)  [Nm]
+T = F · r · sin(θ) [Nm]
 ```
 
-Dönen güç aktarım sistemlerinde açısal hız (`\omega = 2\pi n / 60`) ve mekanik güç (`P`) arasındaki bağıntı pratik mühendislik denklemine dönüşür:
+Dönen güç aktarım sistemlerinde açısal hız (`ω = 2π n / 60`) ve mekanik güç (`P`) arasındaki bağıntı pratik mühendislik denklemine dönüşür:
 
 ```text
-P = T · \omega = T · (2\pi · n / 60) \implies T = (9550 · P) / n
+P = T · ω = T · (2π · n / 60) ⇒ T = (9550 · P) / n
 ```
 
 Burada:
 - `P`: Sisteme iletilen mekanik güç [kW],
 - `n`: Dönme hızı (devir sayısı) [rpm veya d/dk],
 - `T`: Mil kesitindeki tork momenti [Nm],
-- `9550`: Birim dönüşümünden (`60 × 1000 / 2\pi \approx 9549.3`) gelen standart mühendislik sabitidir.
+- `9550`: Birim dönüşümünden (`60 × 1000 / 2π ≈ 9549.3`) gelen standart mühendislik sabitidir.
 
 Dairesel dolu bir milde bu torkun yarattığı maksimum burulma kayma gerilmesi:
 
 ```text
-\tau = (T · r) / J_p = (16 · T) / (\pi · d³) \le \tau_em
+τ = (T · r) / J_p = (16 · T) / (π · d³) ≤ τ_em
 ```
 
 ## Sayılarla Çözümlü Uygulama Örneği
 
-Nominal gücü `P = 22 kW` olan 4 kutuplu bir asenkron elektrik motoru `n = 1460 rpm` devirle dönmektedir. Motor miline bağlı `i = 5` tahvil oranına ve `\eta = 0.96` mekanik verime sahip bir dişli redüktör tahrik sistemine güç iletecektir. Çıkış milinde kullanılacak C45 ıslah çeliği için emniyetli kayma gerilmesi `\tau_em = 45 MPa` olarak belirlenmiştir.
+Nominal gücü `P = 22 kW` olan 4 kutuplu bir asenkron elektrik motoru `n = 1460 rpm` devirle dönmektedir. Motor miline bağlı `i = 5` tahvil oranına ve `η = 0.96` mekanik verime sahip bir dişli redüktör tahrik sistemine güç iletecektir. Çıkış milinde kullanılacak C45 ıslah çeliği için emniyetli kayma gerilmesi `τ_em = 45 MPa` olarak belirlenmiştir.
 
 1. **Motor Mili Nominal Torku:**
-   `T_motor = (9550 × 22) / 1460 = 210,100 / 1460 \approx 143.9 Nm`
+   `T_motor = (9550 × 22) / 1460 = 210,100 / 1460 ≈ 143.9 Nm`
 2. **Redüktör Çıkış Mili Torku:**
-   `T_çıkış = T_motor × i × \eta = 143.9 × 5 × 0.96 = 690.7 Nm`
+   `T_çıkış = T_motor × i × η = 143.9 × 5 × 0.96 = 690.7 Nm`
 3. **Emniyetli Minimum Mil Çapı:**
-   `d \ge \sqrt[3]{(16 · T_çıkış) / (\pi · \tau_em)}`
-   `d \ge \sqrt[3]{(16 × 690.7 × 10³) / (\pi × 45)}`
-   `d \ge \sqrt[3]{11,051,200 / 141.37} = \sqrt[3]{78,172} \approx 42.76 mm`
+   `d ≥ ∛((16 · T_çıkış) / (π · τ_em))`
+   `d ≥ ∛((16 × 690.7 × 10³) / (π × 45))`
+   `d ≥ ∛(11,051,200 / 141.37) = ∛(78,172) ≈ 42.76 mm`
 4. **Mühendislik Kararı:**
    Standart mil toleransı ve kama kanalı gerilme yığılması da dikkate alınarak en yakın standart anma çapı olan `d = 45 mm` mil çapı seçilmelidir.
 

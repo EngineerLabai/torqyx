@@ -1,7 +1,7 @@
 ---
 title: Mekanik gerilme (stress)
 description: >-
-  Mekanik gerilme türleri ($sigma = F/A$), çekme, basma, eğilme, burulma ve çok
+  Mekanik gerilme türleri (σ = F / A), çekme, basma, eğilme, burulma ve çok
   eksenli von Mises eşdeğer gerilmesi.
 date: '2026-05-09'
 tags:
@@ -15,7 +15,7 @@ draft: false
 readingTime: 4
 ---
 
-Gerilme (`sigma` veya `au`), bir cismin uygulanan dış kuvvetlere, momentlere veya termal genleşmeye karşı kendi iç moleküler bağları arasında birim alana düşen iç direnç kuvvetidir. SI birim sisteminde Megapaskal [`extMPa`] veya [`extN/mm^2`] olarak tanımlanır.
+Gerilme (`σ` veya `τ`), bir cismin uygulanan dış kuvvetlere, momentlere veya termal genleşmeye karşı kendi iç moleküler bağları arasında birim alana düşen iç direnç kuvvetidir. SI birim sisteminde Megapaskal [`MPa`] veya [`N/mm^2`] olarak tanımlanır.
 
 ## Neden önemli?
 
@@ -25,19 +25,19 @@ Bir parçanın kırılıp kırılmayacağını toplam kuvvet değil, gerilmenin 
 
 - **Normal Gerilme (Çekme / Basma):**
   
-`sigma = (F / A) quad [	extMPa]`
+`σ = F / A [MPa]`
 
-- **Eğilme Gerilmesi:** `sigma_b = (M_b / W_b)`.
-- **Burulma Gerilmesi:** `au = (T / W_p)`.
-- **von Mises Eşdeğer Gerilmesi (`sigma_vm`):** Çok eksenli karmaşık yükler altındaki sünek metallerde eşdeğer gerilme:
+- **Eğilme Gerilmesi:** `σ_b = M_b / W_b`.
+- **Burulma Gerilmesi:** `τ = (T / W_p)`.
+- **von Mises Eşdeğer Gerilmesi (`σ_vm`):** Çok eksenli karmaşık yükler altındaki sünek metallerde eşdeğer gerilme:
   
-`sigma_vm = sqrtsigma_x^2 - sigma_x  *  sigma_y + sigma_y^2 + 3	au_xy^2 le fracR_p0.2S_f`
+`σ_vm = √(σ_x² - σ_x·σ_y + σ_y² + 3τ_xy²) ≤ R_p0.2 / S_f`
 
 
 <Callout type="info" title="Tasarım Kuralı">
-`F = 50	ext kN` çekme kuvveti taşıyan çelik bir çubukta kesit alanı `A = 250	ext mm^2` ise nominal çekme gerilmesi:
+`F = 50 kN` çekme kuvveti taşıyan çelik bir çubukta kesit alanı `A = 250 mm^2` ise nominal çekme gerilmesi:
 
-`sigma = frac50,000	ext N250	ext mm^2 = mathbf200	ext MPa`
+`σ = 50,000 N / 250 mm² = 200 MPa`
 
 Bu gerilme seçilen malzemenin emniyetli akma dayanımıyla (`R_e / S_f`) karşılaştırılır.
 </Callout>

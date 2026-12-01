@@ -2,7 +2,7 @@
 title: CNC (Bilgisayarlı Sayısal Kontrol)
 description: >-
   CNC talaşlı imalat tezgahları (3/5 eksen frezeleme, torna), G-kodları, kesme
-  hızı ($v_c$), diş başına ilerleme ($f_z$) ve takım ömrü.
+  hızı (v_c), diş başına ilerleme (f_z) ve takım ömrü.
 date: '2026-05-09'
 tags:
   - CNC
@@ -23,24 +23,24 @@ Mikron seviyesinde boyutsal tekrarlanabilirlik (`IT6 - IT7`), karmaşık serbest
 
 ## Mühendislik uygulaması ve standartlar
 
-- **Kesme Hızı (`v_c` [`extm/dak`]):** Takım çapı (`D_c`) ve fener mili devri (`n`) ilişkisi:
+- **Kesme Hızı (`v_c` [`m/dak`]):** Takım çapı (`D_c`) ve fener mili devri (`n`) ilişkisi:
   
-`v_c = (pi  *  D_c  *  n / 1000) implies n = (1000  *  v_c / pi  *  D_c)`
+`v_c = (pi * D_c * n / 1000) ⇒ n = (1000 * v_c / pi * D_c)`
 
-- **Tabla İlerleme Hızı (`v_f` [`extmm/dak`]):** Kesici diş sayısı (`z`) ve diş başına ilerleme (`f_z`):
+- **Tabla İlerleme Hızı (`v_f` [`mm/dak`]):** Kesici diş sayısı (`z`) ve diş başına ilerleme (`f_z`):
   
-`v_f = n  *  z  *  f_z`
+`v_f = n * z * f_z`
 
 - **Talaş Hacmi Kaldırma Oranı (MRR):**
   
-`MRR = (a_p  *  a_e  *  v_f / 1000) quad [	extcm^3	ext/dak]`
+`MRR = (a_p * a_e * v_f / 1000) [ cm^3 /dak]`
 
   *(burada `a_p` eksenel kesme derinliği, `a_e` radyal kesme genişliğidir).*
 
 <Callout type="info" title="İmalat Örneği">
-`D_c = 10	ext mm` 4 ağızlı karbür freze ile çelik işlerken (`v_c = 120	ext m/dak`, `f_z = 0.05	ext mm/diş`):
+`D_c = 10 mm` 4 ağızlı karbür freze ile çelik işlerken (`v_c = 120 m/dak`, `f_z = 0.05 mm/diş`):
 
-`n = (1000 	imes 120 / pi 	imes 10) approx mathbf3820	ext rpm, quad v_f = 3820 	imes 4 	imes 0.05 approx mathbf764	ext mm/dak`
+`n = (1000 × 120 / pi × 10) ≈ 3820 rpm, v_f = 3820 × 4 × 0.05 ≈ 764 mm/dak`
 
 </Callout>
 

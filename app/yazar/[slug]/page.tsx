@@ -5,13 +5,14 @@ import PageShell from "@/components/layout/PageShell";
 import JsonLd from "@/components/seo/JsonLd";
 import { authors, getAuthorBySlug } from "@/config/authors";
 import { getBrandCopy } from "@/config/brand";
+import { VERIFIED_TEST_COUNT } from "@/config/metrics";
 import { getHeroImageSrc } from "@/lib/assets";
 import { getIndexableContentList } from "@/utils/content";
 import { getLocaleFromCookies } from "@/utils/locale-server";
 import { withLocalePrefix } from "@/utils/locale-path";
 import { buildPageMetadata } from "@/utils/metadata";
 import { buildBreadcrumbJsonLd, buildLanguageAlternates, buildLocalizedCanonical } from "@/utils/seo";
-import { Award, Briefcase, ExternalLink, GraduationCap, UserCheck } from "lucide-react";
+import { Award, ShieldCheck, UserCheck } from "lucide-react";
 
 type AuthorPageProps = {
   params: Promise<{ slug: string }>;
@@ -37,16 +38,11 @@ export async function generateMetadata({ params }: AuthorPageProps) {
     });
   }
 
-  const displayName = author.name.includes("[DOLDUR")
-    ? locale === "tr"
-      ? "Yazar Profili"
-      : "Author Profile"
-    : author.name;
-  const title = `${displayName} — ${locale === "tr" ? author.title : author.titleEn}`;
+  const title = `${author.name} — ${locale === "tr" ? author.title : author.titleEn}`;
   const description =
     locale === "tr"
-      ? `${author.title}: eğitim, uzmanlık alanları, çalıştığı sektörler ve TORQYX teknik içerikleri.`
-      : `${author.titleEn}: education, engineering specialties, industry experience, and published TORQYX guides.`;
+      ? `${author.title}: teknik kapsam, uzmanlık alanları ve TORQYX mühendislik içerikleri.`
+      : `${author.titleEn}: engineering specialties, validation workflow, and published TORQYX technical content.`;
 
   return buildPageMetadata({
     title: `${title} | ${brandContent.siteName}`,
@@ -72,11 +68,9 @@ export default async function AuthorPage({ params }: AuthorPageProps) {
   ]);
 
   const roleTitle = isEn ? author.titleEn : author.title;
-  const education = isEn ? author.educationEn : author.education;
   const specialties = isEn ? author.specialtiesEn : author.specialties;
-  const sectors = isEn ? author.sectorsEn : author.sectors;
+  const scopeNote = isEn ? author.scopeNoteEn : author.scopeNote;
   const bio = isEn ? author.bioEn : author.bio;
-  const hasRealLinkedin = Boolean(author.linkedinUrl && !author.linkedinUrl.includes("[DOLDUR"));
   const canonical = buildLocalizedCanonical(`/yazar/${author.slug}`, locale);
 
   const personJsonLd = {
@@ -87,7 +81,6 @@ export default async function AuthorPage({ params }: AuthorPageProps) {
     url: canonical,
     description: bio,
     knowsAbout: specialties,
-    ...(hasRealLinkedin ? { sameAs: [author.linkedinUrl] } : {}),
   };
 
   return (
@@ -99,7 +92,7 @@ export default async function AuthorPage({ params }: AuthorPageProps) {
           [
             { name: isEn ? "Home" : "Ana Sayfa", path: "/" },
             { name: isEn ? "About" : "Hakkında", path: "/hakkinda" },
-            { name: author.name.includes("[DOLDUR") ? (isEn ? "Author" : "Yazar") : author.name, path: `/yazar/${author.slug}` },
+            { name: author.name, path: `/yazar/${author.slug}` },
           ],
           locale,
         )}
@@ -108,7 +101,7 @@ export default async function AuthorPage({ params }: AuthorPageProps) {
       <PageHero
         title={`${author.name} — ${roleTitle}`}
         description={bio}
-        eyebrow={isEn ? "Author & Technical Reviewer" : "Yazar ve Teknik Sorumlu"}
+        eyebrow={isEn ? "Engineering Authorship" : "Teknik Yazarlık"}
         imageSrc={getHeroImageSrc("about")}
         imageAlt={roleTitle}
       />
@@ -117,21 +110,22 @@ export default async function AuthorPage({ params }: AuthorPageProps) {
         <section className="grid gap-4 md:grid-cols-2">
           <div className="rounded-2xl border border-slate-100 bg-slate-50/60 p-4">
             <div className="flex items-center gap-2 font-semibold text-slate-900">
-              <GraduationCap className="h-4 w-4 text-brand" />
-              <span>{isEn ? "Education" : "Eğitim"}</span>
+              <ShieldCheck className="h-4 w-4 text-brand" />
+              <span>{isEn ? "Technical Scope" : "Çalışma Kapsamı"}</span>
             </div>
-            <p className="mt-2 text-xs leading-relaxed text-slate-600 md:text-sm">{education}</p>
+            <p className="mt-2 text-xs leading-relaxed text-slate-600 md:text-sm">{scopeNote}</p>
           </div>
 
           <div className="rounded-2xl border border-slate-100 bg-slate-50/60 p-4">
             <div className="flex items-center gap-2 font-semibold text-slate-900">
-              <Briefcase className="h-4 w-4 text-brand" />
-              <span>{isEn ? "Experience & Sectors" : "Deneyim ve Sektörler"}</span>
+              <UserCheck className="h-4 w-4 text-brand" />
+              <span>{isEn ? "Verification Standard" : "Doğrulama Standardı"}</span>
             </div>
-            <p className="mt-2 text-xs text-slate-600 md:text-sm">
-              {isEn ? "Experience:" : "Deneyim:"} {author.experienceYears}
+            <p className="mt-2 text-xs leading-relaxed text-slate-600 md:text-sm">
+              {isEn
+                ? `${VERIFIED_TEST_COUNT} automated Vitest unit tests, textbook benchmarks, and ISO/DIN/VDI/ASME references.`
+                : `${VERIFIED_TEST_COUNT} otomatik Vitest birim testi, ders kitabı örnekleri ve ISO/DIN/VDI/ASME normları.`}
             </p>
-            <p className="mt-1 text-xs text-slate-600 md:text-sm">{sectors.join(" · ")}</p>
           </div>
         </section>
 
@@ -155,28 +149,10 @@ export default async function AuthorPage({ params }: AuthorPageProps) {
         </section>
 
         <section className="space-y-3">
-          <div className="flex items-center gap-2 font-semibold text-slate-900">
-            <UserCheck className="h-4 w-4 text-brand" />
-            <h2 className="text-base font-semibold md:text-lg">
-              {isEn ? "Verification & Profile Links" : "Doğrulama ve Profil Bağlantıları"}
-            </h2>
-          </div>
+          <h2 className="text-base font-semibold text-slate-900 md:text-lg">
+            {isEn ? "Editorial & Contact Links" : "Editoryal ve İletişim Bağlantıları"}
+          </h2>
           <div className="flex flex-wrap gap-3 text-xs font-semibold">
-            {hasRealLinkedin ? (
-              <a
-                href={author.linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-slate-800 hover:border-brand hover:text-brand"
-              >
-                <span>LinkedIn</span>
-                <ExternalLink className="h-3.5 w-3.5" />
-              </a>
-            ) : (
-              <span className="inline-flex items-center rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-amber-800">
-                LinkedIn: {author.linkedinUrl ?? "[DOLDUR: LinkedIn URL]"}
-              </span>
-            )}
             <Link
               href={withLocalePrefix("/editoryal-politika", locale)}
               className="inline-flex items-center rounded-lg border border-slate-200 bg-white px-3 py-2 text-slate-800 hover:border-brand hover:text-brand"
@@ -188,6 +164,12 @@ export default async function AuthorPage({ params }: AuthorPageProps) {
               className="inline-flex items-center rounded-lg border border-slate-200 bg-white px-3 py-2 text-slate-800 hover:border-brand hover:text-brand"
             >
               {isEn ? "Calculation Methodology" : "Hesaplama Metodolojisi"}
+            </Link>
+            <Link
+              href={withLocalePrefix("/iletisim", locale)}
+              className="inline-flex items-center rounded-lg border border-slate-200 bg-white px-3 py-2 text-slate-800 hover:border-brand hover:text-brand"
+            >
+              {isEn ? "Report a Correction / Contact" : "Düzeltme Bildir / İletişim"}
             </Link>
           </div>
         </section>

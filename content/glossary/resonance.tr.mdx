@@ -1,7 +1,7 @@
 ---
 title: Rezonans
 description: >-
-  Mekanik sistemlerde doğal frekans ($f_n$), tahrik frekansı, rezonans felaketi,
+  Mekanik sistemlerde doğal frekans (f_n), tahrik frekansı, rezonans felaketi,
   kritik devir sayısı ve titreşim sönümleme.
 date: '2026-05-09'
 tags:
@@ -25,17 +25,17 @@ Rezonans durumunda çok küçük bir döner dengesizlik kuvveti dahi devasa meka
 
 - **Doğal Frekans Formülü (Tek Serbestlik Dereceli Sistem):**
   
-`omega_n = sqrtrackm quad [	extrad/s], quad f_n = rac12pisqrtrackm quad [	extHz]`
+`ω_n = √(k / m) [rad/s], f_n = (1 / (2π)) × √(k / m) [Hz]`
 
-  *(burada `k` sistem rijitliği [`extN/m`], `m` hareketli kütledir [`extkg`]).*
-- **Kritik Hız (`n_kritik`):** Döner şaftlarda doğal eğilme frekansına karşılık gelen devir sayısıdır (`n_kr = 60 cdot f_n`).
-- **Rezonanstan Kaçınma Kuralı:** Makinenin çalışma devri doğal frekansın en az `pm %20 - %30` uzağında tutulmalıdır:
+  *(burada `k` sistem rijitliği [`N/m`], `m` hareketli kütledir [`kg`]).*
+- **Kritik Hız (`n_kritik`):** Döner şaftlarda doğal eğilme frekansına karşılık gelen devir sayısıdır (`n_kr = 60 · f_n`).
+- **Rezonanstan Kaçınma Kuralı:** Makinenin çalışma devri doğal frekansın en az `± %20 - %30` uzağında tutulmalıdır:
   
-`f_calisma &lt; 0.70 cdot f_n quad (	extrijit sistem) quad 	extveya quad f_calisma > 1.30 cdot f_n quad (	extesnek sistem)`
+`f_çalışma < 0.70 · f_n` (rijit sistem) veya `f_çalışma > 1.30 · f_n` (esnek sistem)
 
 
 <Callout type="info" title="Tasarım Çözümü">
-Rezonansa giren bir makine şasesini kurtarmak için ya kütle ($m$) artırılarak frekans düşürülür ya da takviye kaburgaları ile rijitlik ($k$) artırılarak doğal frekans çalışma devrinin üzerine taşınır.
+Rezonansa giren bir makine şasesini kurtarmak için ya kütle (m) artırılarak frekans düşürülür ya da takviye kaburgaları ile rijitlik (k) artırılarak doğal frekans çalışma devrinin üzerine taşınır.
 </Callout>
 
 ## İlgili hesaplayıcılar ve kaynaklar

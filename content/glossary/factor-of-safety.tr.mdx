@@ -1,7 +1,7 @@
 ---
 title: Güvenlik faktörü (factor of safety)
 description: >-
-  Mühendislik hesaplarında güvenlik faktörü ($S_f$), izin verilen emniyetli
+  Mühendislik hesaplarında güvenlik faktörü (S_f), izin verilen emniyetli
   gerilme, tasarım belirsizlikleri ve ASME/Eurocode standartları.
 date: '2026-05-09'
 tags:
@@ -15,7 +15,7 @@ draft: false
 readingTime: 4
 ---
 
-Güvenlik faktörü (`S_f` veya `n`), bir mekanik parçanın nihai taşıma kapasitesinin (akma veya çekme mukavemeti), maruz kalacağı izin verilen maksimum çalışma gerilmesine oranıdır (`S_f = 	extKapasite / 	extYük`).
+Güvenlik faktörü (`S_f` veya `n`), bir mekanik parçanın nihai taşıma kapasitesinin (akma veya çekme mukavemeti), maruz kalacağı izin verilen maksimum çalışma gerilmesine oranıdır (`S_f = Kapasite / Yük`).
 
 ## Neden önemli?
 
@@ -25,17 +25,17 @@ Malzeme homojenliğindeki kusurları, imalat toleransı sapmalarını, hesaplama
 
 - **Statik Sünek Malzemelerde (Akma Kriteri):**
   
-`S_f = racR_p0.2sigma_max ge 1.3dots 2.0`
+`S_f = R_p0.2 / σ_max ≥ 1.3–2.0`
 
 - **Statik Gevrek Malzemelerde (Çekme Kriteri):** Gevrek malzemelerde akma olmadığı için çekme mukavemeti kullanılır ve katsayı yüksek tutulur:
   
-`S_f = racR_msigma_max ge 3.0dots 5.0`
+`S_f = R_m / σ_max ≥ 3.0–5.0`
 
 - **Havacılık vs İnşaat:** Havacılıkta ağırlık kritik olduğundan faktör `1.2 - 1.5` aralığında tutulur ve sıkı testlerle doğrulanır; basınçlı kaplarda ve asansörlerde ise `3.0 - 5.0` seçilir.
 
 <Callout type="info" title="Hesaplama Örneği">
-$R_e = 360	ext{ MPa}$ akma sınırına sahip bir C45 mil üzerinde von Mises eşdeğer gerilmesi $sigma_{vm} = 180	ext{ MPa}$ hesaplanmışsa:
-$$S_f = rac{360}{180} = mathbf{2.00}$$
+R_e = 360 MPa akma sınırına sahip bir C45 mil üzerinde von Mises eşdeğer gerilmesi σ_vm = 180 MPa hesaplanmışsa:
+`S_f = 360 / 180 = 2.00`
 Tasarım 2 kat statik emniyete sahiptir.
 </Callout>
 

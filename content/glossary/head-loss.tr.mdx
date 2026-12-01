@@ -1,7 +1,7 @@
 ---
 title: Yük kaybı (head loss)
 description: >-
-  Boru hatlarında ve hidrolik devrelerde sürtünme yük kaybı ($h_f$),
+  Boru hatlarında ve hidrolik devrelerde sürtünme yük kaybı (h_f),
   Darcy-Weisbach denklemi, armatür yerel kayıpları ve çözümlü pompa basma yüksekliği hesabı.
 date: '2026-05-09'
 tags:
@@ -15,27 +15,27 @@ draft: false
 readingTime: 5
 ---
 
-Yük kaybı (`h_f` veya `\Delta H`), viskoz bir akışkanın kapalı bir boru, açık kanal veya hidrolik kontrol devresinde hareketi esnasında iç moleküler kayma sürtünmesi ve çeper pürüzlülüğü nedeniyle mekanik enerjisini geri döndürülemez biçimde ısıya dönüştürmesidir. Akışkanlar mekaniğinde bu enerji kaybı, akışkan sütununun dikey yüksekliği cinsinden metre sıvı sütunu (`mSS` veya `m`) olarak tanımlanır.
+Yük kaybı (`h_f` veya `Δ H`), viskoz bir akışkanın kapalı bir boru, açık kanal veya hidrolik kontrol devresinde hareketi esnasında iç moleküler kayma sürtünmesi ve çeper pürüzlülüğü nedeniyle mekanik enerjisini geri döndürülemez biçimde ısıya dönüştürmesidir. Akışkanlar mekaniğinde bu enerji kaybı, akışkan sütununun dikey yüksekliği cinsinden metre sıvı sütunu (`mSS` veya `m`) olarak tanımlanır.
 
 ## Temel Mühendislik Formülü ve Değişkenler
 
 Düz dairesel boru hatlarındaki sürekli sürtünme yük kaybı evrensel **Darcy-Weisbach** bağıntısıyla hesaplanır:
 
 ```text
-h_f = f · (L / D) · (v² / 2g)  [mSS]
+h_f = f · (L / D) · (v² / 2g) [mSS]
 ```
 
 Bu denklemdeki değişkenlerin fiziksel anlamları şunlardır:
 - `f`: Boyutsuz Darcy-Weisbach sürtünme katsayısı (laminer akışta `64/Re`, türbülanslı rejimde çeper bağıl pürüzlülüğüne ve Reynolds sayısına bağlı Colebrook-Haaland çözümü),
 - `L`: Boru hattının doğrusal toplam boyu [m],
 - `D`: Borunun net iç çapı [m],
-- `v`: Kesitteki ortalama akış hızı [m/s] (`v = 4Q / (\pi D²)`),
+- `v`: Kesitteki ortalama akış hızı [m/s] (`v = 4Q / (π D²)`),
 - `g`: Standart yerçekimi ivmesi (`9.81 m/s²`).
 
 Düz borudaki sürtünmenin yanı sıra vana, dirsek, redüksiyon ve te gibi armatürlerin sebep olduğu yerel (minör) kayıplar katsayı yöntemiyle belirlenir:
 
 ```text
-h_m = \sum K_L · (v² / 2g)  [mSS]
+h_m = Σ K_L · (v² / 2g) [mSS]
 ```
 
 Toplam hidrolik yük kaybı, sürekli sürtünme ve yerel dirençlerin skaler toplamıdır: `H_toplam = h_f + h_m`.
@@ -45,13 +45,13 @@ Toplam hidrolik yük kaybı, sürekli sürtünme ve yerel dirençlerin skaler to
 Bir endüstriyel soğutma tesisatında `D = 100 mm` (`0.10 m`) iç çapında, toplam boyu `L = 120 m` olan karbon çelik borudan debisi `Q = 14.13 L/s` (`0.01413 m³/s`) olan su basılmaktadır. Tesisatta 4 adet 90° standart dirsek (`K_L = 0.75`) ve 1 adet yaylı çekvalf (`K_L = 2.0`) yer almaktadır. Akış rejiminde hesaplanan Darcy sürtünme faktörü `f = 0.022` olarak verilmiştir.
 
 1. **Akış Hızı:**
-   `v = (4 × 0.01413) / (\pi × 0.10²) = 0.05652 / 0.031416 = 1.80 m/s`
+   `v = (4 × 0.01413) / (π × 0.10²) = 0.05652 / 0.031416 = 1.80 m/s`
 2. **Dinamik Yük:**
    `v² / 2g = (1.80)² / (2 × 9.81) = 3.24 / 19.62 = 0.1651 mSS`
 3. **Sürekli Sürtünme Kaybı:**
    `h_f = 0.022 × (120 / 0.10) × 0.1651 = 0.022 × 1200 × 0.1651 = 4.36 mSS`
 4. **Yerel Kayıplar Toplamı:**
-   `\sum K_L = (4 × 0.75) + 2.0 = 5.0`
+   `Σ K_L = (4 × 0.75) + 2.0 = 5.0`
    `h_m = 5.0 × 0.1651 = 0.83 mSS`
 5. **Toplam Yük Kaybı:**
    `H_toplam = 4.36 + 0.83 = 5.19 mSS` (yaklaşık `50.9 kPa` basınç düşüşü).

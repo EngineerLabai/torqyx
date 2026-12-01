@@ -92,7 +92,7 @@ export default async function ContactPage() {
         <ContactInfoCard
           icon={<ShieldCheck size={18} />}
           title={supportCopy.linkedinLabel}
-          body={`${supportCopy.linkedinUnavailable} — ${isEn ? "Responsible person" : "Sorumlu"}: [DOLDUR: Sorumlu kişi adı ve şehir]`}
+          body={supportCopy.linkedinUnavailable}
         />
       </section>
 

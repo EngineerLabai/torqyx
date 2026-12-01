@@ -1,6 +1,6 @@
 ---
 title: "Yüzey işleme ve pürüzlülük"
-description: "Yüzey pürüzlülük parametreleri ($Ra$, $Rz$), ISO 4287 standardı, talaşlı imalat yöntemlerinin pürüzlülük kabiliyeti ve korozyon direnci."
+description: "Yüzey pürüzlülük parametreleri (Ra, Rz), ISO 4287 standardı, talaşlı imalat yöntemlerinin pürüzlülük kabiliyeti ve korozyon direnci."
 date: "2026-05-09"
 tags: ["yüzey pürüzlülüğü","Ra","Rz","yüzey işleme","ISO 4287","kaplama"]
 category: "İmalat"
@@ -8,7 +8,7 @@ draft: false
 readingTime: 4
 ---
 
-Yüzey işleme ve pürüzlülük, imalat süreçleri (torna, freze, taşlama, honlama) sonrasında parçanın yüzeyinde kalan mikroskobik tepe ve vadilerin geometrik profil sapmalarıdır. ISO 4287 standardına göre aritmetik ortalama sapma ($Ra$ [$mu	ext{m}$]) ile ifade edilir.
+Yüzey işleme ve pürüzlülük, imalat süreçleri (torna, freze, taşlama, honlama) sonrasında parçanın yüzeyinde kalan mikroskobik tepe ve vadilerin geometrik profil sapmalarıdır. ISO 4287 standardına göre aritmetik ortalama sapma (Ra [mum]) ile ifade edilir.
 
 ## Neden önemli?
 
@@ -16,17 +16,17 @@ Yüzey pürüzlülüğü yorulma mukavemetini, hidrodinamik sürtünmeyi, sızd�
 
 ## Mühendislik uygulaması ve standartlar
 
-- **Aritmetik Ortalama Pürüzlülük ($Ra$):** Profil sapmalarının mutlak değer ortalamasıdır:
-  $$Ra = rac{1}{L} int_0^L |y(x)| dx$$
-- **On Nokta Yükseklik Ortalaması ($Rz$):** En yüksek 5 tepe ile en derin 5 vadi arasındaki farktır ($Rz approx 4dots 7 cdot Ra$).
+- **Aritmetik Ortalama Pürüzlülük (Ra):** Profil sapmalarının mutlak değer ortalamasıdır:
+  `Ra = (1 / L) ∫₀ᴸ |y(x)| dx`
+- **On Nokta Yükseklik Ortalaması (Rz):** En yüksek 5 tepe ile en derin 5 vadi arasındaki farktır (Rz ≈ 4– 7 · Ra).
 - **İmalat Yöntemleri Kabiliyeti:**
-  - Kaba Torna / Freze: $Ra = 3.2 - 6.3 mu	ext{m}$
-  - Hassas Torna / Freze: $Ra = 0.8 - 1.6 mu	ext{m}$
-  - Silindirik Taşlama: $Ra = 0.2 - 0.4 mu	ext{m}$
-  - Honlama / Parlatma: $Ra le 0.05 - 0.1 mu	ext{m}$
+  - Kaba Torna / Freze: Ra = 3.2 - 6.3 mum
+  - Hassas Torna / Freze: Ra = 0.8 - 1.6 mum
+  - Silindirik Taşlama: Ra = 0.2 - 0.4 mum
+  - Honlama / Parlatma: Ra ≤ 0.05 - 0.1 mum
 
 <Callout type="info" title="Keçe Yüzeyi Kuralı">
-Döner mil radyal yağ keçelerinin (simmering) bastığı bölgelerde $Ra = 0.2 - 0.5 mu	ext{m}$ ve $Rz = 1.0 - 3.0 mu	ext{m}$ olmalı; ayrıca yüzeyde spiral işleme izi (lead-in) kesinlikle bulunmamalıdır.
+Döner mil radyal yağ keçelerinin (simmering) bastığı bölgelerde Ra = 0.2 - 0.5 mum ve Rz = 1.0 - 3.0 mum olmalı; ayrıca yüzeyde spiral işleme izi (lead-in) kesinlikle bulunmamalıdır.
 </Callout>
 
 ## İlgili hesaplayıcılar ve kaynaklar

@@ -19,15 +19,15 @@ Türbülanslı akış, akışkan parçacıklarının düzenli hatlar boyunca akm
 
 ## Hız Profili ve Sürtünme Mekanizması
 
-Laminer akışın sivri parabolik hız profilinin (`v_max = 2 · v_ort`) aksine türbülanslı akışta hız profili kütleşir ve boru çekirdeğinde neredeyse homojen düz bir hal alır (`1/7` güç yasası: `v(r) \approx v_{max}(1 - r/R)^{1/7}`). Ancak boru çeperine çok yakın bölgede ("viskoz alt tabaka") hız çok kısa mesafede sıfıra indiğinden, çeperdeki kayma gerilmesi ve sürtünme direnci laminer akışa kıyasla katbekat yüksektir.
+Laminer akışın sivri parabolik hız profilinin (`v_max = 2 · v_ort`) aksine türbülanslı akışta hız profili kütleşir ve boru çekirdeğinde neredeyse homojen düz bir hal alır (`1/7` güç yasası: `v(r) ≈ v_{max}(1 - r/R)^{1/7}`). Ancak boru çeperine çok yakın bölgede ("viskoz alt tabaka") hız çok kısa mesafede sıfıra indiğinden, çeperdeki kayma gerilmesi ve sürtünme direnci laminer akışa kıyasla katbekat yüksektir.
 
 Türbülanslı akışta Darcy sürtünme katsayısı (`f`), hem Reynolds sayısına hem de borunun bağıl pürüzlülüğüne (`ε / D`) bağlıdır. Açık biçimli **Haaland** formülü ile hassas şekilde hesaplanır:
 
 ```text
-1 / \sqrt{f} \approx -1.8 · \log_{10} [ ((ε / D) / 3.7)¹·¹¹ + 6.9 / Re ]
+1 / √(f) ≈ -1.8 · log₁₀ [ ((ε / D) / 3.7)¹·¹¹ + 6.9 / Re ]
 ```
 
-Basınç kaybı ise Darcy-Weisbach formülü ile belirlenir: `\Delta P = f · (L / D) · (ρ · v² / 2)`.
+Basınç kaybı ise Darcy-Weisbach formülü ile belirlenir: `Δ P = f · (L / D) · (ρ · v² / 2)`.
 
 ## Sayılarla Çözümlü Uygulama Örneği
 
@@ -38,14 +38,14 @@ Basınç kaybı ise Darcy-Weisbach formülü ile belirlenir: `\Delta P = f · (L
 2. **Reynolds Sayısı Kontrolü:**
    `Re = (v · D) / ν = (2.5 × 0.080) / (1.0 × 10⁻⁶) = 200,000` (`Re > 4000`, tam türbülanslı rejim).
 3. **Haaland Formülü ile Sürtünme Katsayısı (`f`):**
-   `1 / \sqrt{f} = -1.8 · \log_{10} [ (0.0005625 / 3.7)¹·¹¹ + 6.9 / 200,000 ]`
-   `= -1.8 · \log_{10} [ (0.000152)¹·¹¹ + 0.0000345 ]`
-   `= -1.8 · \log_{10} [ 0.0000574 + 0.0000345 ] = -1.8 · \log_{10} [ 0.0000919 ]`
-   `= -1.8 · (-4.037) \approx 7.266`
-   `\sqrt{f} = 1 / 7.266 \approx 0.1376 \implies f \approx (0.1376)² \approx 0.0189`
+   `1 / √(f) = -1.8 · log₁₀ [ (0.0005625 / 3.7)¹·¹¹ + 6.9 / 200,000 ]`
+   `= -1.8 · log₁₀ [ (0.000152)¹·¹¹ + 0.0000345 ]`
+   `= -1.8 · log₁₀ [ 0.0000574 + 0.0000345 ] = -1.8 · log₁₀ [ 0.0000919 ]`
+   `= -1.8 · (-4.037) ≈ 7.266`
+   `√(f) = 1 / 7.266 ≈ 0.1376 ⇒ f ≈ (0.1376)² ≈ 0.0189`
 4. **Sürtünme Basınç Düşüşü:**
-   `\Delta P = 0.0189 × (50 / 0.080) × (1000 × 2.5² / 2)`
-   `= 0.0189 × 625 × 3125 \approx 36,914 Pa = 36.9 kPa` (yaklaşık `3.76 mSS`).
+   `Δ P = 0.0189 × (50 / 0.080) × (1000 × 2.5² / 2)`
+   `= 0.0189 × 625 × 3125 ≈ 36,914 Pa = 36.9 kPa` (yaklaşık `3.76 mSS`).
 
 Bu basınç kaybı, boru tesisatını besleyecek sirkülasyon pompasının basma yüksekliği gereksinimine doğrudan eklenir.
 

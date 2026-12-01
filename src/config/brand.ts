@@ -23,7 +23,7 @@ export type BrandCopy = {
 
 export const brandConfig: BrandConfig = {
   siteName: "TORQYX",
-  supportEmail: "[DOLDUR: info@torqyx.com]",
+  supportEmail: "infotorqyx@gmail.com",
   taglineTR: "Deterministik mühendislik hesaplayıcıları, standartlar ve raporlama.",
   taglineEN: "Deterministic engineering calculators, standards, and reporting.",
   brandStoryTR:

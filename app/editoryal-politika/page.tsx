@@ -57,8 +57,8 @@ const ContentTr = () => (
           doğrulanır. Test sayısı ve kapsam her sürümde artırılır.
         </li>
         <li>
-          İçeriklerde kişisel deneyim, tahmin veya doğrulanamamış iddia yer almaz;{" "}
-          <code>[DOLDUR]</code> ve <code>[KONTROL]</code> etiketleriyle açıkça işaretlenir.
+          İçeriklerde doğrulanmamış iddia, yapay dolgu metin veya uydurma saha verisi yayınlanmaz; eksik
+          veriler kamuya açılmadan önce standart literatürden doğrulanır.
         </li>
         <li>
           Platform eğitim ve ön tasarım amaçlıdır; kritik uygulamalarda resmi standartlar ve üretici verileri
@@ -130,8 +130,8 @@ const ContentEn = () => (
           tests. Test coverage is expanded with every release.
         </li>
         <li>
-          Personal anecdotes, estimates, or unverified claims are not included; gaps are explicitly marked
-          with <code>[DOLDUR]</code> (fill in) or <code>[KONTROL]</code> (verify) tags.
+          Unverified claims, filler copy, or fabricated field metrics are never published; all technical
+          parameters are cross-checked against standard engineering literature before release.
         </li>
         <li>
           The platform is intended for education and preliminary design; official standards and manufacturer

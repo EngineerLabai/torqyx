@@ -7,18 +7,16 @@ Güncellenme tarihi: 2026-12-01 · Dal: `adsense-hazirlik`
 
 ---
 
-## 🔴 Kritik — Senin Yapman Gerekenler
+## 🔴 Kritik — Senin Yapman Gerekenler (Anonim Yayıncı Modu)
 
-### Kimlik ve İletişim
+> Canlı sayfalardaki tüm `[DOLDUR]` ve `[KONTROL]` etiketleri kaldırıldı; site şu an bağımsız/anonim yayıncı (`TORQYX Mühendislik` + `infotorqyx@gmail.com`) kimliğiyle tutarlı çalışır. İstersen ileride aşağıdaki opsiyonel adımları uygulayabilirsin:
 
-| Dosya | Satır/Yer | Ne Yapılacak |
-|---|---|---|
-| `src/config/brand.ts` | `supportEmail` | `info@torqyx.com` kurumsal e-postası kur; `src/config/brand.ts`, `messages/tr.json` ve `messages/en.json` içindeki `[DOLDUR: info@torqyx.com]` değerini güncelle |
-| `config/authors.ts` | `name`, `education`, `experienceYears`, `sectors`, `bio`, `linkedinUrl`, `avatarUrl` | Yazar adı, eğitim, deneyim yılı, sektörler, biyografi ve LinkedIn bağlantısını doldur (`/tr/yazar/torqyx-muhendislik` ve `/en/author/torqyx-muhendislik` buradan okur) |
-| `app/editoryal-politika/page.tsx` | Yazar bölümü | `[DOLDUR: yazar adı ve LinkedIn bağlantısı]` ve `[DOLDUR: benim gerçek sürecim]` alanlarını doldur |
-| `app/gizlilik/page.tsx` | KVKK / GDPR bölümü | `[DOLDUR: şirket adı ve adresi]` / `[DOLDUR: company name and address]` — veri sorumlusu bilgisi |
-| `app/gizlilik/page.tsx` | KVKK / GDPR bölümü | `[KONTROL: hukuki metni hukuk danışmanına onaylat]` |
-| `app/iletisim/page.tsx` | Sorumlu kişi | `[DOLDUR: Sorumlu kişi adı ve şehir]` |
+### Opsiyonel Kimlik / E-posta İyileştirmeleri
+
+| Dosya | Açıklama |
+|---|---|
+| `src/config/brand.ts` & `messages/*.json` | Şu an aktif olan `infotorqyx@gmail.com` yerine alan adı e-postası (`info@torqyx.com`) kurulduğunda tek yerden güncellenebilir |
+| `config/authors.ts` | İleride kişisel isim/LinkedIn/fotoğraf eklenmek istenirse buradan açılabilir (şu an anonim `TORQYX Mühendislik` kullanılıyor) |
 
 ### AdSense ve CMP Kurulumu
 
@@ -66,7 +64,7 @@ Aşağıdaki **11 Türkçe taslak** hazır (tümü 290–454 kelime aralığınd
 | Alan | Durum |
 |---|---|
 | Tüm 21 rehber | "Sahadan" kutusu (`[DOLDUR: gerçek vaka]`) ve `components/content/diagrams/` altında 2'şer React SVG diyagram (henüz eklenmedi) |
-| TR sözlük (`content/glossary/*.tr.mdx`) | 41 TR sözlük maddesi şu an <300 kelime (bu yüzden `noindex`); bazılarında ham KaTeX artıkları mevcut |
+| TR sözlük (`content/glossary/*.tr.mdx`) | KaTeX kaçış bozulmaları temizlendi; 41 TR sözlük maddesi şu an <300 kelime (bu yüzden `noindex` ile korunuyor) |
 | EN slug yerelleştirmesi | EN rehber ve blog slug'ları hâlâ Türkçe slug kullanıyor (ör. `/en/guides/kama-tasarimi-101`) — isteğe bağlı EN slug taşıması + 301 planlanabilir |
 
 ---

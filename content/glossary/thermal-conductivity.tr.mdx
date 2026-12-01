@@ -1,7 +1,7 @@
 ---
 title: Isıl iletkenlik (thermal conductivity)
 description: >-
-  Isıl iletkenlik katsayısı ($k$), Fourier ısı iletim yasası, endüstriyel
+  Isıl iletkenlik katsayısı (k), Fourier ısı iletim yasası, endüstriyel
   yalıtım malzemeleri ve eşanjör tasarımı.
 date: '2026-05-09'
 tags:
@@ -15,7 +15,7 @@ draft: false
 readingTime: 4
 ---
 
-Isıl iletkenlik (`k` veya `lambda`), bir malzemenin sıcaklık farkı etkisi altında birim alandan ve birim kalınlıktan birim zamanda iletebildiği ısı enerjisi miktarını temsil eden temel termofiziksel özelliktir. SI birim sisteminde `[	extW/(m * 	extK)]` olarak tanımlanır.
+Isıl iletkenlik (`k` veya `lambda`), bir malzemenin sıcaklık farkı etkisi altında birim alandan ve birim kalınlıktan birim zamanda iletebildiği ısı enerjisi miktarını temsil eden temel termofiziksel özelliktir. SI birim sisteminde `[ W/(m * K)]` olarak tanımlanır.
 
 ## Neden önemli?
 
@@ -25,19 +25,19 @@ Elektronik soğutucularda (heat sink) ve eşanjörlerde ısıl iletkenliğin yü
 
 Fourier 1 boyutlu ısı iletim yasası:
 
-`q = -k  *  (dT / dx) implies Q = k  *  A  *  fracT_sicak - T_soguks quad [	extW]`
+`q = -k · (dT / dx) ⇒ Q = k · A · (T_sıcak - T_soğuk) / s [W]`
 
-- `k`: Malzemenin ısıl iletkenliği [`extW/(m * 	extK)`],
-- `A`: Isı transfer alanı [`extm^2`], `s`: Et kalınlığı [`extm`].
+- `k`: Malzemenin ısıl iletkenliği [`W/(m * K)`],
+- `A`: Isı transfer alanı [`m^2`], `s`: Et kalınlığı [`m`].
 **Tipik Malzeme Değerleri (20 °C):**
-- Bakır: `k approx 390 - 400	ext W/(m * 	extK)` (mükemmel iletken)
-- Alüminyum (6082): `k approx 170 - 200	ext W/(m * 	extK)`
-- Karbon Çeliği: `k approx 45 - 55	ext W/(m * 	extK)`
-- Titanyum (Ti-6Al-4V): `k approx 7.2	ext W/(m * 	extK)` (çok düşük iletken)
-- Taş Yünü Yalıtımı: `k approx 0.035 - 0.040	ext W/(m * 	extK)` (yüksek yalıtım)
+- Bakır: `k ≈ 390 - 400 W/(m * K)` (mükemmel iletken)
+- Alüminyum (6082): `k ≈ 170 - 200 W/(m * K)`
+- Karbon Çeliği: `k ≈ 45 - 55 W/(m * K)`
+- Titanyum (Ti-6Al-4V): `k ≈ 7.2 W/(m * K)` (çok düşük iletken)
+- Taş Yünü Yalıtımı: `k ≈ 0.035 - 0.040 W/(m * K)` (yüksek yalıtım)
 
 <Callout type="info" title="Yalıtım Örneği">
-`k = 0.04	ext W/(m * 	extK)` taş yünü ile yalıtılmış `s = 50	ext mm` (`0.05	ext m`) kalınlığındaki bir boruda `Delta T = 100	ext °C` sıcaklık farkında birim alandan geçen ısı kaybı `q = (0.04 / 0.05) 	imes 100 = mathbf80	ext W/m^2` seviyesine düşer.
+`k = 0.04 W/(m * K)` taş yünü ile yalıtılmış `s = 50 mm` (`0.05 m`) kalınlığındaki bir boruda `Delta T = 100 °C` sıcaklık farkında birim alandan geçen ısı kaybı `q = (0.04 / 0.05) × 100 = 80 W/m^2` seviyesine düşer.
 </Callout>
 
 ## İlgili hesaplayıcılar ve kaynaklar

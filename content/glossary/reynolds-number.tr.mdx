@@ -20,7 +20,7 @@ Re = (ρ · v · D) / μ = (v · D) / ν
 
 Denklemdeki değişkenler ve birimleri:
 - `ρ`: Akışkanın çalışma sıcaklığındaki kütlesel yoğunluğu [kg/m³],
-- `v`: Akış kesitindeki debi ortalamalı akış hızı [m/s] (`v = 4Q / (\pi D²)`),
+- `v`: Akış kesitindeki debi ortalamalı akış hızı [m/s] (`v = 4Q / (π D²)`),
 - `D`: Borunun iç hidrolik çapı [m] (dairesel olmayan kanallarda `D_h = 4A / P_islak`),
 - `μ`: Akışkanın dinamik viskozitesi [Pa·s veya kg/(m·s)],
 - `ν`: Akışkanın kinematik viskozitesi [m²/s] (`ν = μ / ρ`).
@@ -28,7 +28,7 @@ Denklemdeki değişkenler ve birimleri:
 ### Boru İçi Kritik Akış Sınırları
 
 - **Laminer Rejim (`Re < 2300`):** Viskoz kuvvetler baskındır. Akışkan paralel laminalar halinde akar; basınç düşüşü çeper pürüzlülüğünden bağımsızdır (`f = 64/Re`).
-- **Geçiş Bölgesi (`2300 \le Re \le 4000`):** Akış kararsızdır; küçük bir yüzey pürüzü veya vana sarsıntısı laminer akışı aniden türbülansa dönüştürebilir.
+- **Geçiş Bölgesi (`2300 ≤ Re ≤ 4000`):** Akış kararsızdır; küçük bir yüzey pürüzü veya vana sarsıntısı laminer akışı aniden türbülansa dönüştürebilir.
 - **Türbülanslı Rejim (`Re > 4000`):** Atalet kuvvetleri viskoziteyi bastırır. Güçlü üç boyutlu girdaplar oluşur, sürtünme artar, ısı ve kütle transferi hızlanır.
 
 ## Sayılarla Çözümlü Uygulama Örneği
@@ -37,10 +37,10 @@ Denklemdeki değişkenler ve birimleri:
 `ρ = 983.2 kg/m³`, `μ = 0.467 × 10⁻³ Pa·s` (`ν = 0.475 × 10⁻⁶ m²/s`).
 
 1. **Boru İçi Ortalama Akış Hızı:**
-   `A = (\pi × 0.050²) / 4 = 0.0019635 m²`
-   `v = Q / A = 0.00393 / 0.0019635 \approx 2.0 m/s`
+   `A = (π × 0.050²) / 4 = 0.0019635 m²`
+   `v = Q / A = 0.00393 / 0.0019635 ≈ 2.0 m/s`
 2. **Reynolds Sayısı Hesabı:**
-   `Re = (v · D) / ν = (2.0 × 0.050) / (0.475 × 10⁻⁶) = 0.10 / (0.475 × 10⁻⁶) \approx 210,526`
+   `Re = (v · D) / ν = (2.0 × 0.050) / (0.475 × 10⁻⁶) = 0.10 / (0.475 × 10⁻⁶) ≈ 210,526`
 3. **Mühendislik Yorumu:**
    Hesaplanan `Re = 210,526` değeri `4000` kritik eşiğinin çok üzerindedir. Akış tam türbülanslı rejimdedir. Boru hattının basınç kaybı hesaplanırken düz boru laminer formülü kesinlikle kullanılamaz; Colebrook-Haaland bağıntısı ile yüzey pürüzlülüğü (`ε = 0.015 mm` paslanmaz çelik) dikkate alınarak Darcy sürtünme faktörü belirlenmelidir.
 
@@ -48,7 +48,7 @@ Denklemdeki değişkenler ve birimleri:
 
 - **Sıcaklıkla Viskozite Değişimini Yok Saymak:** Sıvıların viskozitesi sıcaklıkla logaritmik olarak düşer. Örneğin su 20 °C'den 80 °C'ye ısıtıldığında dinamik viskozitesi `1.002 × 10⁻³ Pa·s`'den `0.355 × 10⁻³ Pa·s`'ye geriler; bu da akış hız ve boru çapı sabitken Reynolds sayısını neredeyse 3 katına çıkarır.
 - **Dairesel Olmayan Kanallarda Dış Boyut Kullanmak:** Dikdörtgen kanallarda kenarlardan birini formüldeki `D` yerine yazmak büyük hatadır; mutlaka `D_h = (2ab)/(a+b)` eşdeğer hidrolik çapı kullanılmalıdır.
-- **Kritik Eşiklerin Geometriye Bağımlılığını Unutmak:** Boru içinde kritik Reynolds sayısı 2300 iken, düz plaka üzerinden dış akışta laminerden türbülansa geçiş sınırı `Re_kritik \approx 5 × 10⁵`, küre etrafındaki akışta ise `Re \approx 2 × 10⁵` mertebesindedir.
+- **Kritik Eşiklerin Geometriye Bağımlılığını Unutmak:** Boru içinde kritik Reynolds sayısı 2300 iken, düz plaka üzerinden dış akışta laminerden türbülansa geçiş sınırı `Re_kritik ≈ 5 × 10⁵`, küre etrafındaki akışta ise `Re ≈ 2 × 10⁵` mertebesindedir.
 
 ## İlgili Araçlar ve Rehberler
 

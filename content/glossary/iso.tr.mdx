@@ -19,17 +19,17 @@ Mekanik tasarım ve imalat projelerinde en sık kullanılan temel ISO normları 
 Delik ve mil sistemlerinde temel tolerans faktörü (`i`), anma çapı geometrik ortalaması (`D`) üzerinden mikrometre cinsinden hesaplanır:
 
 ```text
-i = 0.45 · \sqrt[3]{D} + 0.001 · D  [\mu m]
+i = 0.45 · ∛(D) + 0.001 · D [μ m]
 ```
 
 Bu temel değer `IT01` ile `IT18` arasındaki kalite sınıflarıyla (`IT7 = 16i`, `IT6 = 10i`) çarpılarak izin verilen boyutsal tolerans bandını belirler.
 
-### 2. ISO 281 (Döner Rulman $L_{10}$ Ömür Hesabı)
+### 2. ISO 281 (Döner Rulman L_{10} Ömür Hesabı)
 
 Dinamik eşdeğer yük (`P`) ve dinamik yük sayısı (`C`) ile milyon devir cinsinden anma ömrü:
 
 ```text
-L_10 = (C / P)^p  [milyon devir]
+L_10 = (C / P)^p [milyon devir]
 ```
 
 Burada üs değeri bilyalı rulmanlar için `p = 3`, makaralı rulmanlar için `p = 10/3` olarak tanımlanmıştır.
@@ -43,21 +43,21 @@ Cıvata mukavemet sınıflarındaki iki basamaklı kod (8.8, 10.9, 12.9):
 ## Sayılarla Çözümlü Geçme Hesabı Örneği
 
 `50 mm` nominal çapa sahip bir mil ve bronz burç deliği için teknik resimde **50 H7/h6** kaygan geçme toleransı verilmiştir. ISO 286-2 cetvelinden `D = 50 mm` için sapma değerleri:
-- **Burç Deliği (50 H7):** Alt sapma `EI = 0 \mu m`, Üst sapma `ES = +25 \mu m` (`D_delik = 50.000 mm` ila `50.025 mm`),
-- **Çelik Mil (50 h6):** Üst sapma `es = 0 \mu m`, Alt sapma `ei = -16 \mu m` (`d_mil = 49.984 mm` ila `50.000 mm`).
+- **Burç Deliği (50 H7):** Alt sapma `EI = 0 μ m`, Üst sapma `ES = +25 μ m` (`D_delik = 50.000 mm` ila `50.025 mm`),
+- **Çelik Mil (50 h6):** Üst sapma `es = 0 μ m`, Alt sapma `ei = -16 μ m` (`d_mil = 49.984 mm` ila `50.000 mm`).
 
 1. **Maksimum Boşluk (`S_max`):**
-   `S_max = D_delik,max - d_mil,min = 50.025 - 49.984 = +0.041 mm = 41 \mu m`
+   `S_max = D_delik,max - d_mil,min = 50.025 - 49.984 = +0.041 mm = 41 μ m`
 2. **Minimum Boşluk (`S_min`):**
-   `S_min = D_delik,min - d_mil,max = 50.000 - 50.000 = 0.000 mm = 0 \mu m`
+   `S_min = D_delik,min - d_mil,max = 50.000 - 50.000 = 0.000 mm = 0 μ m`
 3. **Mühendislik Yorumu:**
-   Sistemde negatif boşluk (girişim) olasılığı sıfırdır; montaj hiçbir zaman zorlanmaz veya sıkışmaz. Yağlama filmi için en dar toleransta sıfır, en geniş toleransta `41 \mu m` çalışma boşluğu elde edilir; hassas döner burçlar için ideal geçmedir.
+   Sistemde negatif boşluk (girişim) olasılığı sıfırdır; montaj hiçbir zaman zorlanmaz veya sıkışmaz. Yağlama filmi için en dar toleransta sıfır, en geniş toleransta `41 μ m` çalışma boşluğu elde edilir; hassas döner burçlar için ideal geçmedir.
 
 ## Tasarım ve Satınalmada En Sık Yapılan Hatalar
 
 - **Eski DIN Normları ile Güncel ISO Normlarını Karıştırmak:** DIN 931 / DIN 933 cıvata standartlarının yerini alan ISO 4014 / ISO 4017 standartlarında M10, M12, M14 ve M22 cıvataların anahtar ağız ölçüleri (AF) değiştirilmiştir (örneğin M10 cıvatada DIN standardı 17 mm anahtar isterken, güncel ISO normu 16 mm anahtar ister; dar hacimli makine montajlarında takım uyumsuzluğuna yol açar).
 - **Her Yere Aşırı Sıkı ISO Toleransı Koymak:** Gereksiz yere kaba parçalara IT6 veya IT7 toleransı yazmak parça taşlama ve tel erozyon maliyetini 3 ila 5 kat artırır. Fonksiyonun gerektirdiği en kaba ISO sınıfı tercih edilmelidir.
-- **Rulman Hesabında Yağlama Düzeltmesini (ISO 281 / a_iso) Atlamak:** Standart $L_{10}$ hesabı temiz ve ideal yağlama varsayar; kirli ortamda viskozite oranı $\kappa < 1$ ise gerçek ömür teorik ömrün beşte birine düşebilir.
+- **Rulman Hesabında Yağlama Düzeltmesini (ISO 281 / a_iso) Atlamak:** Standart L_{10} hesabı temiz ve ideal yağlama varsayar; kirli ortamda viskozite oranı κ < 1 ise gerçek ömür teorik ömrün beşte birine düşebilir.
 
 ## İlgili Araçlar ve Rehberler
 

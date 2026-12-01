@@ -1,7 +1,7 @@
 ---
 title: Hidrolik çap (hydraulic diameter)
 description: >-
-  Dairesel olmayan boru, kanal ve ısı değiştiricilerde hidrolik çap ($D_h$), ıslak çevre formülü,
+  Dairesel olmayan boru, kanal ve ısı değiştiricilerde hidrolik çap (D_h), ıslak çevre formülü,
   HVAC kanalı çözümlü örneği ve Reynolds eşdeğerliği.
 date: '2026-05-09'
 tags:
@@ -34,14 +34,14 @@ Farklı enkesit geometrileri için pratik açılımlar şöyledir:
   `A = a · b` ve `P_islak = 2(a + b)` olduğundan:
   `D_h = (4 · a · b) / [2(a + b)] = (2 · a · b) / (a + b)`
 - **Eşmerkezli Boru Boşluğu (Annulus - `D_o` dış boru iç çapı, `d_i` iç boru dış çapı):**
-  `A = (\pi / 4) · (D_o² - d_i²)` ve `P_islak = \pi · (D_o + d_i)` olduğundan:
+  `A = (π / 4) · (D_o² - d_i²)` ve `P_islak = π · (D_o + d_i)` olduğundan:
   `D_h = D_o - d_i`
 - **Kare Kanal (`a × a`):**
   `D_h = (2 · a · a) / (a + a) = a` (Kare kesitin hidrolik çapı doğrudan kenar uzunluğuna eşittir).
 
 ## Sayılarla Çözümlü Uygulama Örneği
 
-Bir fabrika binasının iklimlendirme santralinde `a = 600 mm` (`0.60 m`) genişliğinde ve `b = 300 mm` (`0.30 m`) yüksekliğinde sac havalandırma kanalı kullanılmaktadır. Kanaldan geçen hava debisi `Q = 1.08 m³/s` (`3888 m³/h`) olup 20 °C havanın kinematik viskozitesi `\nu = 1.51 × 10⁻⁵ m²/s` olarak alınmıştır.
+Bir fabrika binasının iklimlendirme santralinde `a = 600 mm` (`0.60 m`) genişliğinde ve `b = 300 mm` (`0.30 m`) yüksekliğinde sac havalandırma kanalı kullanılmaktadır. Kanaldan geçen hava debisi `Q = 1.08 m³/s` (`3888 m³/h`) olup 20 °C havanın kinematik viskozitesi `ν = 1.51 × 10⁻⁵ m²/s` olarak alınmıştır.
 
 1. **Net Kesit Alanı:**
    `A = 0.60 × 0.30 = 0.18 m²`
@@ -52,7 +52,7 @@ Bir fabrika binasının iklimlendirme santralinde `a = 600 mm` (`0.60 m`) geniş
 4. **Ortalama Akış Hızı:**
    `v = Q / A = 1.08 / 0.18 = 6.0 m/s`
 5. **Eşdeğer Reynolds Sayısı:**
-   `Re = (v · D_h) / \nu = (6.0 × 0.40) / (1.51 × 10⁻⁵) = 2.40 / (1.51 × 10⁻⁵) \approx 158,940`
+   `Re = (v · D_h) / ν = (6.0 × 0.40) / (1.51 × 10⁻⁵) = 2.40 / (1.51 × 10⁻⁵) ≈ 158,940`
 
 Elde edilen Reynolds sayısı 4000 değerinin çok üzerinde olduğu için kanal içindeki hava akışının tam türbülanslı olduğu kesinleşir; Moody diyagramında bağıl pürüzlülük kontrolü için doğrudan `D_h = 400 mm` değeri kullanılır.
 

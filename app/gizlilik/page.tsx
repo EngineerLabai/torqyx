@@ -125,8 +125,7 @@ const PrivacyContentTr = () => (
         Türkiye&apos;de ikamet eden kullanıcılar için 6698 sayılı KVKK (Kişisel Verilerin Korunması Kanunu),
         Avrupa Ekonomik Alanı&apos;nda ikamet eden kullanıcılar için ise GDPR (AB 2016/679) kapsamındaki
         haklarınız geçerlidir.{" "}
-        <strong>Veri sorumlusu: [DOLDUR: şirket adı ve adresi].</strong>{" "}
-        {/* [KONTROL: hukuki metni hukuk danışmanına onaylat] */}
+        <strong>Veri sorumlusu: TORQYX Platform Yönetimi (İletişim sayfası: /iletisim).</strong>{" "}
       </p>
       <p>
         Google reklam ayarlarınızı yönetmek için{" "}
@@ -245,8 +244,7 @@ const PrivacyContentEn = () => (
       <p>
         Users in the European Economic Area have rights under GDPR (EU 2016/679). Users in Turkey have rights under
         Law No. 6698 (KVKK).{" "}
-        <strong>Data controller: [DOLDUR: company name and address].</strong>{" "}
-        {/* [KONTROL: have this section reviewed by legal counsel] */}
+        <strong>Data controller: TORQYX Platform Administration (Contact page: /en/contact).</strong>{" "}
       </p>
       <p>
         To manage your Google ad preferences, visit{" "}

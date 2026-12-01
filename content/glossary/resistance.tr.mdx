@@ -1,6 +1,6 @@
 ---
 title: Elektriksel direnç (resistance)
-description: "Ohm yasası ($V=IR$), iletken direnci formülü ($R = \rho L / A$), sıcaklık katsayısı ve kablo gerilim düşümü hesabı."
+description: "Ohm yasası (V=IR), iletken direnci formülü (R = ρ L / A), sıcaklık katsayısı ve kablo gerilim düşümü hesabı."
 date: '2026-05-09'
 tags:
   - direnç
@@ -17,27 +17,27 @@ Elektriksel direnç (`R`), bir elektrik devresinde veya iletkende serbest elektr
 
 ## Neden önemli?
 
-Kablo kesiti yetersiz seçildiğinde direnç sebebiyle kabloda gerilim düşümü (`Delta V = I  *  R`) ve Joule ısınması (`P = I^2  *  R`) oluşur. Bu durum motor klemensinde düşük voltaja, yangın tehlikesine ve enerji kaybına yol açar.
+Kablo kesiti yetersiz seçildiğinde direnç sebebiyle kabloda gerilim düşümü (`Delta V = I * R`) ve Joule ısınması (`P = I^2 * R`) oluşur. Bu durum motor klemensinde düşük voltaja, yangın tehlikesine ve enerji kaybına yol açar.
 
 ## Mühendislik uygulaması ve standartlar
 
-- **İletken Direnci Formülü:** Malzemenin özdirenci (`ho_e`), boyu (`L`) ve kesit alanı (`A`):
+- **İletken Direnci Formülü:** Malzemenin özdirenci (`ρ_e`), boyu (`L`) ve kesit alanı (`A`):
   
-`R = ho_e  *  (L / A)`
+`R = ho_e * (L / A)`
 
-  *(Örn: Standart bakır için `ho_e approx 0.0175 Omega * 	extmm^2	ext/m`).*
+  *(Örn: Standart bakır için `ρ_e ≈ 0.0175 Omega * mm^2 /m`).*
 - **Sıcaklıkla Direnç Değişimi:** Metallerde sıcaklık arttıkça direnç artar:
   
-`R_T = R_0  *  [1 + alpha  *  (T - T_0)]`
+`R_T = R_0 * [1 + alpha * (T - T_0)]`
 
 - **Gerilim Düşümü Sınırı:** Endüstriyel tesislerde ana panodan motora giden hatlarda gerilim düşümü %3'ü, aydınlatma hatlarında %1.5'i aşmamalıdır (IEC 60364).
 
 <Callout type="info" title="Kablo Hesabı Örneği">
-`50	ext m` mesafedeki motora `2.5	ext mm^2` bakır kablo çekildiğinde gidiş-dönüş (`100	ext m`) hat direnci:
+`50 m` mesafedeki motora `2.5 mm^2` bakır kablo çekildiğinde gidiş-dönüş (`100 m`) hat direnci:
 
-`R = 0.0175 	imes (100 / 2.5) = mathbf0.70 Omega`
+`R = 0.0175 × (100 / 2.5) = 0.70 Omega`
 
-16 A akım geçtiğinde kabloda `11.2	ext V` gerilim düşümü ve `179	ext W` ısı kaybı oluşur.
+16 A akım geçtiğinde kabloda `11.2 V` gerilim düşümü ve `179 W` ısı kaybı oluşur.
 </Callout>
 
 ## İlgili hesaplayıcılar ve kaynaklar

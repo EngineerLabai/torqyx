@@ -14,35 +14,35 @@ Salgı (Runout), dönel geometriye sahip mekanik elemanların (tahrik milleri, d
 
 **ASME Y14.5** ve **ISO 1101** Geometrik Boyutlandırma ve Toleranslandırma standartlarında iki temel salgı sınıfı tanımlanır:
 
-### 1. Dairesel Salgı (Circular Runout - Sembolü: `\nearrow`)
+### 1. Dairesel Salgı (Circular Runout - Sembolü: `↗`)
 
 Komparatör saatinin ölçüm ucu parça ekseni boyunca hareket ettirilmeksizin sabit tek bir radyal enkesitte tutulur ve parça bir tam tur döndürülür:
 
 ```text
-TIR_dairesel = R_max - R_min \le t_salgı
+TIR_dairesel = R_max - R_min ≤ t_salgı
 ```
 
 Dairesel salgı, o kesitteki dairesellik (ovallik) ve datum eksenine göre eksenel kaçıklık (eşmerkezlilik) sapmalarının kümülatif bileşkesini tek bir değerle sınırlar.
 
-### 2. Toplam Salgı (Total Runout - Sembolü: `\unicode{x2330}`)
+### 2. Toplam Salgı (Total Runout - Sembolü: `⌰`)
 
 Komparatör saati, parça sürekli dönerken dönme ekseni boyunca boydan boya doğrusal olarak taranır. Bu denetim yüzeydeki dairesellik, eşmerkezlilik, silindiriklik ve doğrusallık hatalarının tamamını tek bir silindirik tolerans bölgesine hapseden en katı geometrik denetimdir.
 
-Alın yüzeylerinde yapılan eksenel salgı denetimi ise faturanın dönme eksenine dikliğini ve düzlemselliğini garanti eder (`TIR_eksenel = Z_max - Z_min \le t_alın`).
+Alın yüzeylerinde yapılan eksenel salgı denetimi ise faturanın dönme eksenine dikliğini ve düzlemselliğini garanti eder (`TIR_eksenel = Z_max - Z_min ≤ t_alın`).
 
 ## Sayılarla Çözümlü Uygulama Örneği
 
-`3000 rpm` devirle çalışan yüksek basınçlı bir santrifüj pompa milinde çark oturma faturası için teknik resimde `\nearrow | 0.015 | A-B` dairesel salgı toleransı verilmiştir (Datum A ve B rulman yataklama çaplarıdır).
+`3000 rpm` devirle çalışan yüksek basınçlı bir santrifüj pompa milinde çark oturma faturası için teknik resimde `↗ | 0.015 | A-B` dairesel salgı toleransı verilmiştir (Datum A ve B rulman yataklama çaplarıdır).
 
 Muayene atölyesinde mil V yataklar üzerine yerleştirilmiş, komparatör probu çark oturma faturasına temas ettirilerek 360° döndürülmüştür:
 1. Komparatör saatinin ibresi en yüksek noktada `+0.018 mm`, en düşük noktada `-0.005 mm` değerlerini göstermiştir.
 2. **Ölçülen Toplam Gösterge Hareketi (TIR):**
-   `TIR = (+0.018) - (-0.005) = 0.023 mm = 23 \mu m`
+   `TIR = (+0.018) - (-0.005) = 0.023 mm = 23 μ m`
 3. **Uygunluk Değerlendirmesi:**
-   İzin verilen tolerans: `t_izin = 0.015 mm = 15 \mu m`
-   `TIR = 23 \mu m > t_izin = 15 \mu m` olduğundan parça **RED** edilir.
+   İzin verilen tolerans: `t_izin = 0.015 mm = 15 μ m`
+   `TIR = 23 μ m > t_izin = 15 μ m` olduğundan parça **RED** edilir.
 4. **Mühendislik Düzeltmesi:**
-   Mil taşlama tezgahında merkezleme delikleri üzerinden yeniden taşlanmış ve ikinci ölçümde `TIR = 0.009 mm = 9 \mu m` elde edilerek parça şartnameye uygun bulunmuştur. Bu hassasiyet sağlanmasaydı `3000 rpm` devirde çark merkezkaç kuvveti nedeniyle ISO 1940 balans sınırları aşılacak ve rulmanlar 500 saat içinde dağılacaktı.
+   Mil taşlama tezgahında merkezleme delikleri üzerinden yeniden taşlanmış ve ikinci ölçümde `TIR = 0.009 mm = 9 μ m` elde edilerek parça şartnameye uygun bulunmuştur. Bu hassasiyet sağlanmasaydı `3000 rpm` devirde çark merkezkaç kuvveti nedeniyle ISO 1940 balans sınırları aşılacak ve rulmanlar 500 saat içinde dağılacaktı.
 
 ## İmalatta En Sık Yapılan Yanılgılar
 
@@ -53,5 +53,5 @@ Muayene atölyesinde mil V yataklar üzerine yerleştirilmiş, komparatör probu
 ## İlgili Araçlar ve Rehberler
 
 - [Tolerans Yığılması ve GD&T Laboratuvarı](/tr/tools/tolerance-lab) — Dairesel ve toplam salgı tolerans zinciri ve montaj boşluğu analizi.
-- [Rulman Ömrü Hesaplayıcı](/tr/tools/bearing-life) — Salgı kaynaklı ek dinamik radyal yüklerin rulman $L_{10}$ ömrüne etkisi.
+- [Rulman Ömrü Hesaplayıcı](/tr/tools/bearing-life) — Salgı kaynaklı ek dinamik radyal yüklerin rulman L_{10} ömrüne etkisi.
 - [Döner Ekipman Dengeleme ve Titreşim Rehberi](/tr/guides/doner-ekipman-dengeleme-titresim-kontrolu) — ISO 1940 balans sınıfları ve şaft salgısı titreşim sınırları.

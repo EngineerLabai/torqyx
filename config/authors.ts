@@ -3,46 +3,36 @@ export type AuthorProfile = {
   name: string;
   title: string;
   titleEn: string;
-  education: string;
-  educationEn: string;
-  experienceYears: string;
   specialties: string[];
   specialtiesEn: string[];
-  sectors: string[];
-  sectorsEn: string[];
+  scopeNote: string;
+  scopeNoteEn: string;
   bio: string;
   bioEn: string;
-  /** [DOLDUR: LinkedIn URL] */
-  linkedinUrl?: string;
-  /** [DOLDUR: fotoğraf yolu – public/authors/<slug>.jpg] */
-  avatarUrl?: string;
 };
 
 export const authors: AuthorProfile[] = [
   {
     slug: "torqyx-muhendislik",
-    name: "[DOLDUR: Yazar Adı Soyadı]",
-    title: "Makine Mühendisi / Platform Geliştiricisi",
-    titleEn: "Mechanical Engineer / Platform Developer",
-    education: "[DOLDUR: Üniversite, Bölüm ve Mezuniyet Yılı]",
-    educationEn: "[DOLDUR: University, Department, Graduation Year]",
-    experienceYears: "[DOLDUR: Deneyim Yılı]",
+    name: "TORQYX Mühendislik",
+    title: "Bağımsız Makine Mühendisi & Platform Geliştiricisi",
+    titleEn: "Independent Mechanical Engineer & Platform Developer",
     specialties: [
       "Makine Elemanları ve Güç Aktarma",
       "ISO Tolerans Sistemleri ve Bağlantı Elemanları",
       "Akışkanlar ve Boru Basınç Kaybı Hesapları",
+      "Sayısal Doğrulama ve Birim Testleri",
     ],
     specialtiesEn: [
       "Machine Elements & Power Transmission",
       "ISO Tolerances & Bolted Joints",
       "Fluid Mechanics & Pipe Pressure Loss",
+      "Numerical Validation & Automated Testing",
     ],
-    sectors: ["[DOLDUR: Çalışılan Sektörler — örn. Makine İmalat, Otomasyon]"],
-    sectorsEn: ["[DOLDUR: Industry Sectors — e.g. Machine Design, Automation]"],
-    bio: "[DOLDUR: Türkçe biyografi – eğitim, uzmanlık alanları, deneyim yılı, varsa yayınlar]",
-    bioEn: "[DOLDUR: English biography – education, areas of expertise, years of experience, publications if any]",
-    linkedinUrl: "[DOLDUR: https://www.linkedin.com/in/...]",
-    avatarUrl: "/authors/torqyx-muhendislik.jpg",
+    scopeNote: "Ön tasarım, formül doğrulama ve standart referans tabloları",
+    scopeNoteEn: "Preliminary sizing, formula verification, and standard reference tables",
+    bio: "TORQYX içerikleri ve hesaplama modülleri bağımsız bir makine mühendisi/geliştirici tarafından hazırlanır; her formül uluslararası standartlar ve çözümlü mühendislik örnekleriyle test edilir.",
+    bioEn: "TORQYX calculators and technical documentation are authored and maintained by an independent mechanical engineer and software developer, cross-checked against governing standards and automated unit tests.",
   },
 ];
 

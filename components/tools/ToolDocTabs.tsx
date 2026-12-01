@@ -117,14 +117,14 @@ export default function ToolDocTabs({ slug, children, initialDocs = null }: Tool
     if (docs.metaInfo.version) {
       segments.push(formatMessage(copy.metaDocVersion, { value: docs.metaInfo.version }));
     }
-    if (docs.metaInfo.lastUpdated) {
+    if (docs.metaInfo.lastUpdated && !documentation.isSpecific) {
       segments.push(formatMessage(copy.metaUpdated, { value: docs.metaInfo.lastUpdated }));
     }
     if (docs.metaInfo.lastTranslatedAt && docs.docsLocale && docs.docsLocale !== "tr") {
       segments.push(formatMessage(copy.metaTranslated, { value: docs.metaInfo.lastTranslatedAt }));
     }
     return segments.length ? segments.join(" | ") : null;
-  }, [copy.metaDocVersion, copy.metaTranslated, copy.metaUpdated, docs, shouldSuppressDocs]);
+  }, [copy.metaDocVersion, copy.metaTranslated, copy.metaUpdated, docs, documentation.isSpecific, shouldSuppressDocs]);
 
   const availableTabs = useMemo(() => {
     const calculatorTab = allTabs.find((tab) => tab.id === "calculator");
