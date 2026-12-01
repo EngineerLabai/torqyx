@@ -6,6 +6,7 @@ import Table from "./Table";
 import MdxImage from "./Image";
 import ToolLink from "./ToolLink";
 import Confidence from "./Confidence";
+import GuideDiagram, { type GuideDiagramVariant } from "@/components/content/diagrams/GuideDiagram";
 import type { Locale } from "@/utils/locale";
 import { localePath } from "@/utils/locale-path";
 
@@ -93,6 +94,7 @@ export const getMdxComponents = (locale?: Locale) => ({
   Table,
   ToolLink,
   Confidence,
+  GuideDiagram: ({ variant }: { variant: GuideDiagramVariant }) => <GuideDiagram variant={variant} locale={locale} />,
   Image: MdxImage,
   img: MdxImage,
   table: Table,

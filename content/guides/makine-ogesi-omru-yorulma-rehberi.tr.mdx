@@ -40,7 +40,7 @@ Mekanik arızaların %80'inden fazlası statik aşırı yükten değil, malzeme 
 1. **Dinamik Gerilme Bileşenlerini Belirleyin:**
    Tekrarlı gerilme döngüsünde maksimum (`σ_max`) ve minimum (`σ_min`) değerlerden genlik (`σ_a`) ve ortalama gerilme (`σ_m`):
    
-`σ_a = fracσ_max - σ_min2,   σ_m = fracσ_max + σ_min2`
+`σ_a = (σ_max - σ_min) / 2,   σ_m = (σ_max + σ_min) / 2`
 
    Gerilme oranı: `R = σ_min / σ_max` *(Tam tersinir yükte `R = -1`, sıfırdan başlayan tekrarlı yükte `R = 0`)*.
 
@@ -60,6 +60,8 @@ Mekanik arızaların %80'inden fazlası statik aşırı yükten değil, malzeme 
 `(σ_a / S_e) + (σ_m / S_ut) = 1 / n_f ⇒ n_f = 1 / ((σ_a / S_e) + (σ_m / S_ut))`
 
    `n_f ≥ 1.3–2.0` koşulu sağlandığında parça sonsuz ömre (`N ≥ 10⁶–10⁷` çevrim) sahiptir.
+
+<GuideDiagram variant="goodman-fatigue-envelope" />
 
 4. **Kademeli Yüklerde Miner Kuralı ile Ömür Tüketimini Hesaplayın:**
    Farklı gerilme bloklarında harcanan çevrimler (`n_i`) ve o seviyedeki kırılma ömrü (`N_i`) için:
@@ -108,6 +110,8 @@ Makroskobik olarak "deniz dalgası" (beach mark) izleri olarak görülür; kırm
 **3. Ani kırılma (Final fracture):** Kalan kesit yeterli statik yükü taşıyamadığında ani veya gevrek kırılma ile tamamlanır.
 
 ## Yorulma Testleri ve S-N Eğrisi Yorumu
+
+<GuideDiagram variant="fatigue-sn-curve" />
 
 **Wöhler (S-N) Eğrisi Bölgeleri:**
 

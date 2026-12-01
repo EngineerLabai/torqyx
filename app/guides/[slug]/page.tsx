@@ -312,7 +312,7 @@ function GuideRelatedLinks({
                 key={item.slug}
                 title={item.title}
                 description={item.description}
-                href={`/glossary/${item.slug}`}
+                href={withLocalePrefix(`/glossary/${item.slug}`, locale)}
                 badge={item.category}
                 ctaLabel={copy.read}
               />

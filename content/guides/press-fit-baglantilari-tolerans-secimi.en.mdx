@@ -50,7 +50,7 @@ Interference fits provide keyless, backlash-free, and high-fatigue-strength mech
 3. **Determine Interface Contact Pressure (`p`) via Lamé Equations:**
    For a solid steel shaft (`d_i = 0`, `d`) and outer steel hub (`d, D_o`) with identical elastic modulus (`E = 210,000  MPa`, `ν = 0.3`):
    
-`p = fracΔ_effd  *  (E / 2)  *  ( 1 - (d^2 / D_o^2) )   [ MPa ]`
+`p = (Δ_eff / d) * (E / 2) * (1 - (d^2 / D_o^2))   [MPa]`
 
 
 4. **Verify Transmissible Torque (`T`) and Axial Retention Force (`F_ax`):**
@@ -69,13 +69,14 @@ Interference fits provide keyless, backlash-free, and high-fatigue-strength mech
 
    von Mises equivalent stress check:
    
-`σ_vm = sqrtσ_t,max^2 + σ_t,max  *  p_max + p_max^2  <=  (S_y / S_f)`
+`σ_vm = sqrt(σ_t,max^2 + σ_t,max * p_max + p_max^2) <= (S_y / S_f)`
 
+<GuideDiagram variant="lame-shrink-fit-stress" />
 
 6. **Compute Thermal Shrink-Fit Heating Requirements:**
    To assemble without hydraulic press force, the hub expansion must clear the maximum interference plus assembly clearance (`delta_a  ≈  0.001  *  d`):
    
-`Δ T = fracΔ_max + delta_aα  *  d`
+`ΔT = (Δ_max + delta_a) / (α * d)`
 
 
 7. **Industrial Worked Example:**
@@ -114,6 +115,8 @@ Interference fits provide keyless, backlash-free, and high-fatigue-strength mech
 
 
 ## ISO 286 Standard Tolerance Pairs Summary
+
+<GuideDiagram variant="press-fit-iso-zones" />
 
 ISO 286 defines the fundamental deviation (position of tolerance zone) and IT grade (width of tolerance zone). For interference fits, the following pairs are most commonly specified:
 

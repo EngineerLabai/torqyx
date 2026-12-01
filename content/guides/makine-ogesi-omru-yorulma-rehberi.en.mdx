@@ -40,7 +40,7 @@ Over 80% of mechanical component failures occur not from monotonic static overlo
 1. **Calculate Alternating and Mean Stress Components:**
    From peak cyclical stress levels (`σ_max` and `σ_min`):
    
-`σ_a = fracσ_max - σ_min2,   σ_m = fracσ_max + σ_min2`
+`σ_a = (σ_max - σ_min) / 2,   σ_m = (σ_max + σ_min) / 2`
 
    Stress ratio: `R = σ_min / σ_max` *(Fully reversed: `R = -1`; zero-to-tension: `R = 0`)*.
 
@@ -60,6 +60,8 @@ Over 80% of mechanical component failures occur not from monotonic static overlo
 `(σ_a / S_e) + (σ_m / S_ut) = 1 / n_f ⇒ n_f = 1 / ((σ_a / S_e) + (σ_m / S_ut))`
 
    Achieving `n_f ≥ 1.3–2.0` guarantees infinite life (`N ≥ 10⁶–10⁷` cycles) under uninterrupted constant amplitude cycling.
+
+<GuideDiagram variant="goodman-fatigue-envelope" />
 
 4. **Evaluate Cumulative Damage via Miner's Rule:**
    For multi-stage spectrum loading with applied cycles `n_i` at stress amplitude `i` having fatigue life `N_i`:
@@ -110,6 +112,8 @@ Where:
 **Stage 3 — Fracture:** When the remaining cross-section can no longer support peak load, sudden overload fracture occurs. On the fracture surface, beach marks (visible concentric arcs) mark each crack front position during propagation — a definitive indicator of fatigue failure in post-fracture analysis.
 
 ## S-N Curve Interpretation
+
+<GuideDiagram variant="fatigue-sn-curve" />
 
 The S-N (Wöhler) diagram plots alternating stress amplitude vs. cycles to failure. Three regions:
 

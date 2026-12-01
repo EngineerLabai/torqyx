@@ -50,7 +50,7 @@ Sıkı geçme (press fit / shrink fit), parça üzerinde kama yuvası veya cıva
 3. **Lamé Kalın Cidarlı Silindir Denklemiyle Temas Basıncını (`p`) Bulun:**
    Mil (`d_i, d`) ve göbek (`d, D_o`) aynı çelik malzemeden (`E = 210,000  MPa`, `ν = 0.3`) imal edilmişse ve mil dolu ise (`d_i = 0`):
    
-`p = fracΔ_effd  *  (E / 2)  *  ( 1 - (d^2 / D_o^2) )   [ MPa ]`
+`p = (Δ_eff / d) * (E / 2) * (1 - (d^2 / D_o^2))   [MPa]`
 
 
 4. **İletilebilecek Tork (`T`) ve Eksenel Tutma Kuvvetini (`F_ax`) Kontrol Edin:**
@@ -69,13 +69,14 @@ Sıkı geçme (press fit / shrink fit), parça üzerinde kama yuvası veya cıva
 
    von Mises eşdeğer gerilmesi:
    
-`σ_vm = sqrtσ_t,max^2 + σ_t,max  *  p_max + p_max^2  <=  (R_e / S_g)`
+`σ_vm = sqrt(σ_t,max^2 + σ_t,max * p_max + p_max^2) <= (R_e / S_g)`
 
+<GuideDiagram variant="lame-shrink-fit-stress" />
 
 6. **Isıl Montaj (Shrink Fit) Isıtma Sıcaklığını Hesaplayın:**
    Pres kullanmadan montaj boşluğu (`delta_m  ≈  0.001  *  d`) sağlayarak montaj için gereken sıcaklık artışı:
    
-`Δ T = fracΔ_max + delta_mα  *  d`
+`ΔT = (Δ_max + delta_m) / (α * d)`
 
 
 7. **Çözümlü Endüstriyel Sıkı Geçme Örneği:**
@@ -113,6 +114,8 @@ Sıkı geçme (press fit / shrink fit), parça üzerinde kama yuvası veya cıva
 - [Basit Gerilme Hesaplayıcı](/tr/tools/simple-stress)
 
 ## Sıkı Geçme Standardı Tolerans Çiftleri — ISO 286 Özeti
+
+<GuideDiagram variant="press-fit-iso-zones" />
 
 ISO 286-1 tolerans çiftleri, sıkı geçme (interference fit) ve kaymalı geçme (clearance fit) için standart kombinasyonlar tanımlar. Delik bazlı sistem (hole-basis) en yaygın uygulamadır:
 
