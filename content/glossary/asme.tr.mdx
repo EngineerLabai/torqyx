@@ -31,6 +31,19 @@ Yüksek basınç altında patlama riski taşıyan depolama tankları, buhar kaza
 ASME B31.3'e göre et kalınlığı hesabı: `t = (P * D / 2(S * E + P * Y)) + c` formülüyle yapılır (`S`: izin verilen gerilme, `E`: kaynak dikiş katsayısı, `c`: korozyon payı).
 </Callout>
 
+## Çözümlü Mühendislik Örneği
+
+ASME B31.3 proses borulama koduna göre `D = 219.1 mm` (DN200) dış çaplı dikişsiz ASTM A106 Grade B karbon çelik hat `P = 4.0 MPa` (40 bar) iç basınç ve `150 °C` işletme sıcaklığı altında boyutlandırılacaktır. İzin verilen temel gerilme `S = 138 MPa`, dikişsiz boru kalite katsayısı `E = 1.0`, sıcaklık katsayısı `Y = 0.4` ve korozyon payı `c = 1.5 mm` kabul edilir:
+- **Basınç et kalınlığı (`t_p`):** `t_p = (4.0 × 219.1) / (2 × (138 × 1.0 + 4.0 × 0.4)) = 876.4 / 279.2 = 3.14 mm`.
+- **Korozyon ekli minimum kalınlık:** `t_min = 3.14 + 1.50 = 4.64 mm`.
+- **Standart boru seçimi:** İmalat toleransı (`-%12.5` hadde alt toleransı) hesaba katıldığında `4.64 / 0.875 = 5.30 mm` gerekir; `DN200 Schedule 40` (`8.18 mm`) veya en yakın `Schedule 30` (`7.04 mm`) güvenle seçilir.
+
+## Sık Tasarım ve Uygulama Hataları
+
+- **Hadde alt toleransını (`%12.5`) hesaba katmamak:** Hesaplanan `t_min` doğrudan katalog nominal kalınlığı ile kıyaslanırsa et kalınlığı sınırın altına inebilir.
+- **ASME B31.3 ile EN 13480 güvenlik katsayılarını karıştırmak:** Her kodun izin verilen gerilme (`S`) tablosu farklı test tabanına göre tanımlanır; iki standardın formülü ve gerilme değeri karıştırılmamalıdır.
+- **Korozyon ve erozyon payını ihmal etmek:** Akışkanın kimyasal aşındırıcılığı yoksa bile 10–15 yıllık servis ömrü için `c` payı tanımlanmalıdır.
+
 ## İlgili hesaplayıcılar ve kaynaklar
 
 - [Tolerans Yığılması ve GD&T Laboratuvarı](/tr/tools/tolerance-lab)

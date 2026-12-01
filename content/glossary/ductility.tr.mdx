@@ -27,6 +27,19 @@ ASTM E8 ve ISO 6892 çekme testlerinde süneklik iki parametre ile ölçülür:
 Darbe, patlama veya deprem riski olan yapılarda gerilme yığılmalarını plastik akmayla sönümleyebilmek için kopma uzaması minimum %15'in üzerinde olan sünek çelikler şart koşulur.
 </Callout>
 
+## Çözümlü Çekme Deneyi Örneği
+
+ISO 6892-1 çekme testinde `L_0 = 50.0 mm` ölçü boylu ve `d_0 = 10.0 mm` çaplı (`S_0 = 78.54 mm²`) bir S355 yapı çeliği numunesi kopana kadar çekilmiştir. Kopma sonrası parçalar birleştirildiğinde son boy `L_u = 61.5 mm` ve boyun verme bölgesindeki en dar çap `d_u = 6.2 mm` ölçülmüştür:
+- **Kopma uzaması (`A%`):** `((61.5 − 50.0) / 50.0) × 100 = %23.0` (`S355` için minimum `%20–22` şartını sağlar).
+- **Son kesit alanı (`S_u`):** `π × 6.2² / 4 = 30.19 mm²`.
+- **Kesit daralması (`Z%`):** `((78.54 − 30.19) / 78.54) × 100 = %61.6` — belirgin boyun verme, yüksek süneklik ve tokluk göstergesidir.
+
+## Sık Tasarım ve Uygulama Hataları
+
+- **Yüksek sertlik ile yüksek dayanımı her zaman iyi sanmak:** Soğuk şekillendirilmiş veya aşırı sertleştirilmiş çeliklerin çekme dayanımı artsa da `A%` değeri `%5`'in altına düşüp gevrek kırılmaya yatkınlaşır.
+- **Düşük sıcaklıktaki sünek-gevrek geçişini (DBTT) unutmak:** Oda sıcaklığında `%22` uzama veren standart karbon çeliği `-30 °C` altında aniden gevrek davranabilir; düşük sıcaklık için `J2`/`K2` kaliteleri seçilmelidir.
+- **Farklı standartların ölçü boyunu (`5d` vs `2 inch`) karıştırmak:** Uzama yüzdesi `L_0` uzunluğuna duyarlı olduğu için `A₅` (`L_0 = 5.65√S_0`) ile `ASTM 2 in` doğrudan eşit değildir.
+
 ## İlgili hesaplayıcılar ve kaynaklar
 
 - [Malzeme Kütüphanesi ve Dayanım Değerleri](/tr/materials)

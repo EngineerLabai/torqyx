@@ -40,6 +40,20 @@ Fourier 1 boyutlu ısı iletim yasası:
 `k = 0.04 W/(m * K)` taş yünü ile yalıtılmış `s = 50 mm` (`0.05 m`) kalınlığındaki bir boruda `Delta T = 100 °C` sıcaklık farkında birim alandan geçen ısı kaybı `q = (0.04 / 0.05) × 100 = 80 W/m^2` seviyesine düşer.
 </Callout>
 
+## Çözümlü Kompozit Duvar Isı İletimi Örneği
+
+Bir kurutma fırınının duvarı `s_1 = 6 mm` (`0.006 m`) karbon çeliği (`k_1 = 50 W/(m·K)`) ve `s_2 = 100 mm` (`0.10 m`) seramik elyaf yalıtımdan (`k_2 = 0.05 W/(m·K)`) oluşmaktadır. İç yüzey `260 °C`, dış sac yüzey `40 °C` (`ΔT = 220 K`) ve duvar alanı `A = 4.0 m²` olsun:
+- **Birim alan ısıl direnci (`R_th''`):**
+  - Çelik katman: `0.006 / 50 = 0.00012 m²·K/W` (ihmal edilebilir!).
+  - Yalıtım katmanı: `0.10 / 0.05 = 2.00 m²·K/W`.
+- **Toplam ısı kaybı (`Q`):** `Q = (A · ΔT) / R_top'' = (4.0 × 220) / 2.00012 ≈ 440 W`.
+- **Yorum:** Isı akısını belirleyen neredeyse tamamen düşük `k` değerine sahip yalıtım tabakasıdır; ancak yalıtımı delen cıvata veya çelik takviye köprüsü (`k = 50`) toplam kaybı katlayabilir.
+
+## Sık Tasarım ve Uygulama Hataları
+
+- **Kalınlık birimini mm alıp `k [W/(m·K)]` ile bölmek:** Fourier formülünde kalınlık `s` mutlaka metre (`m`) cinsinden girilmelidir.
+- **Termal köprüleri (bağlantı saplamaları / flanşlar) yok saymak:** Yalıtım ceketini kesen metal braketler yüksek lokal ısı kaçağı ve terleme/yanık noktası oluşturur.
+
 ## İlgili hesaplayıcılar ve kaynaklar
 
 - [Isı Yalıtımı ve Termal Genleşme Rehberi](/tr/guides/isi-yalitimi-termal-genlesme-rehberi)

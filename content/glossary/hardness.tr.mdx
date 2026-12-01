@@ -27,6 +27,19 @@ ISO 6506, ISO 6508 ve ASTM E18 standartlarına göre sertlik test yöntemleri:
 Bir dişli çark gövdesinde 30 HRC ıslah sertliği tokluk sağlarken, diş yanaklarında indüksiyon veya sementasyon ile 58 - 62 HRC yüzey sertliği temin edilerek aşınma direnci maksimize edilir.
 </Callout>
 
+## Çözümlü Sertlik ve Dayanım Dönüşüm Örneği
+
+Atölyede gelen C45 ıslah çeliği mil üzerinde Brinell sertlik ölçümünde `280 HBW` değeri okunmuştur (`ASTM A370 / ISO 18265` dönüşüm yaklaşımı uygulanır):
+- **Yaklaşık çekme dayanımı (`Rm`):** `R_m ≈ 3.35 × 280 ≈ 938 MPa` (yüzeyde `~30 HRC` değerine denk gelir).
+- **Dişli ve kam temas dayanımı açısından karşılaştırma:** Eğer parça `220 HBW` (`~730 MPa`) teslim edilmiş olsaydı çekme/ezilme kapasitesi `%22` daha düşük kalırdı.
+- **Ölçüm seçimi:** Sertleşmiş `60 HRC` bir rulman bileziği üzerinde kesinlikle çelik bilyalı `HBW` testi yapılmaz — tungsten karbür veya elmas koni `HRC`/`HV` kullanılmalıdır.
+
+## Sık Tasarım ve Uygulama Hataları
+
+- **İnce kaplama veya nitrasyon tabakasını yüksek yük `HRC` (`150 kgf`) ile ölçmek:** Elmas uç `0.15 mm` sert tabakayı delip yumuşak çekirdeğe batar ve hatalı düşük sonuç verir; mikro sertlik (`HV 0.1–HV 0.5`) kullanılmalıdır.
+- **Sertlik dönüşüm tablolarını paslanmaz çelik veya alüminyumda kullanmak:** `Rm ≈ 3.4 × HB` kuralı yalnızca ferritik/perlitik karbon ve düşük alaşımlı çelikler için geçerlidir.
+- **Ölçüm öncesi tufal/kaplamayı temizlememek:** Yüzeydeki oksit veya pürüzlü tabaka sertlik okumasını yapay olarak düşürür.
+
 ## İlgili hesaplayıcılar ve kaynaklar
 
 - [Malzeme Kütüphanesi ve Dayanım Değerleri](/tr/materials)

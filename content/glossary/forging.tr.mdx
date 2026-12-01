@@ -24,6 +24,19 @@ Döküm veya talaşlı imalat parçalarından farklı olarak, dövme işlemi met
 Dolu çubuktan frezelenerek işlenen bir dişlide talaş kaldırma sırasında tane lifleri kesilir; oysa dövülmüş dişli taslağında lifler diş kökünü sararak eğilme yorulması mukavemetini %30 artırır.
 </Callout>
 
+## Çözümlü Mühendislik Örneği
+
+`42CrMo4` alaşımlı çelikten `Ø70 mm` başlangıç kütüğü (`A_0 = 3,848 mm²`) açık/kapalı kalıpta sıcak dövülerek `Ø45 mm` mil gövdesine (`A_1 = 1,590 mm²`) şekillendirilecektir:
+- **Dövme oranı (forging ratio):** `R_f = A_0 / A_1 = 3,848 / 1,590 = 2.42` (yapısal parçalarda döküm iç yapısının kırılması için genellikle `R_f ≥ 2.5–3.0` hedeflenir; `Ø75 mm` kütükle `R_f = 2.78` sağlanır).
+- **Dövme çekme açısı ve radyuslar:** `1,100–1,200 °C` dövme sıcaklığında kalıptan sorunsuz çıkma için dış duvarlara `5°`, iç boşluklara `7°` draft açısı verilir; soğuma büzülmesi (`~%1.2–1.5`) kalıp ölçüsüne eklenir.
+- **Son işlem:** Dövme sonrası normalize + ıslah işlemi ile uniform temperlenmiş martenzit elde edilir ve yalnızca rulman yatakları taşlanır.
+
+## Sık Tasarım ve Uygulama Hataları
+
+- **Yetersiz dövme oranıyla merkezi gözenekleri açık bırakmak:** `R_f < 2.0` olduğunda kütüğün merkezindeki porozite tam kapanmaz.
+- **Kalıp ayırma hattını (parting line) kritik sızdırmazlık veya dişli yüzeyine koymak:** Çapak kesme izi bu yüzeyde gerilme yığılması ve sızıntı yaratır.
+- **Aşırı yüksek dövme sıcaklığında bekleterek tane kabalaşmasına yol açmak:** `1,250 °C` üzeri aşırı ısıtma tane sınırlarını yakar ve darbe tokluğunu düşürür.
+
 ## İlgili hesaplayıcılar ve kaynaklar
 
 - [Malzeme Kütüphanesi ve Dayanım Değerleri](/tr/materials)

@@ -35,10 +35,22 @@ Gerilme doğrudan gözle görülemez veya ölçülemez; fiziksel olarak ölçül
 <Callout type="info" title="Pratik Dönüşüm">
 `1000 mm` boyundaki bir çelik kolon `1 mm` kısaldığında birim şekil değiştirme:
 
-`ε = (1 / 1000) = 0.001 = 1000 με ( mikrostrain)`
+`ε = (1 / 1000) = 0.001 = 1000 με (mikrostrain)`
 
 Oluşan basma gerilmesi: `σ = E × ε = 210,000 × 0.001 = 210 MPa`'dır.
 </Callout>
+
+## Çözümlü Gerinim Ölçer (Strain Gauge) ve Poisson Örneği
+
+`L_0 = 800 mm` uzunluğunda `Ø30 mm` dolu alüminyum (`E = 70 GPa`, `ν = 0.33`) bir gergi çubuğuna eksenel çekme yükü altında yapıştırılan strain gauge `ε_eksenel = +1,200 µε` (`0.0012`) değeri okumuştur:
+- **Çekme gerilmesi:** `σ = E × ε_eksenel = 70,000 MPa × 0.0012 = 84.0 MPa`.
+- **Toplam eksenel uzama (`ΔL`):** `800 mm × 0.0012 = 0.96 mm`.
+- **Enine daralma (Poisson etkisi):** `ε_enine = -ν × ε_eksenel = -0.33 × 0.0012 = -0.000396` → `Ø30 mm` çapı `30 × 0.000396 = 0.0119 mm` (`11.9 µm`) incelir.
+
+## Sık Tasarım ve Uygulama Hataları
+
+- **Sıcaklık kaynaklı termal genleşmeyi mekanik gerinimle karıştırmak:** Yük altında olmasa bile serbest uzayan çelik `ΔT = 50 K` ısındığında `ε_th = 12 × 10⁻⁶ × 50 = 600 µε` gösterir; bu yüzden aktif ölçüm yarım/tam köprü ile sıcaklık kompanze edilmelidir.
+- **`ε > 0.002` plastik bölgede Hooke yasası (`σ = E · ε`) uygulamak:** Akma sonrası gerilme-gerinim doğrusal değildir; yalnızca plastik akma eğrisi geçerlidir.
 
 ## İlgili hesaplayıcılar ve kaynaklar
 

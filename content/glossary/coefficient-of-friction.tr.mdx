@@ -26,6 +26,20 @@ Coulomb sürtünme modeline göre:
 Yağsız montaj için hesaplanan tork ile yağlı bir cıvatayı sıkarsanız sürtünme düşeceği için aynı torkta cıvataya %40 daha fazla ön gerilme biner ve cıvata kopabilir.
 </Callout>
 
+## Çözümlü Mühendislik Örneği
+
+`m = 1,200 kg` ağırlığında bir makine gövdesi yatay dökme demir kızak üzerinde durmaktadır. Kuru çelik-dökme demir statik sürtünme katsayısı `μ_s = 0.25`, dinamik sürtünme katsayısı `μ_k = 0.18` kabul edilir (`g = 9.81 m/s²`):
+- **Normal kuvvet (`F_n`):** `1,200 × 9.81 = 11,772 N`.
+- **Hareketi başlatma kuvveti (statik eşik):** `F_s = 0.25 × 11,772 = 2,943 N` (`~2.94 kN`).
+- **Sabit hızda hareket ettirme kuvveti (kinetik):** `F_k = 0.18 × 11,772 = 2,119 N` (`~2.12 kN`).
+- **Eğik düzlem kontrolü:** Kızak `α` açısına eğildiğinde kendi kendine kayma sınırı `tan(α) > μ_s ⇒ α > arctan(0.25) = 14.0°` olarak bulunur; fren veya takoz tasarımında emniyet için genellikle `α ≤ 6°` seçilir.
+
+## Sık Tasarım ve Uygulama Hataları
+
+- **Cıvata hesabında tek bir evrensel `K` katsayısı varsaymak:** MoS₂ macun (`K ≈ 0.10`), yağlı siyah oksit (`K ≈ 0.15`) ve kuru çinko (`K ≈ 0.22`) arasında aynı torkta 2 kata yakın ön yük farkı doğar.
+- **Sürtünme katsayısını hızdan ve sıcaklıktan bağımsız sanmak:** Fren balatalarında `250 °C` üzerinde zayıflama (fade) yaşanır ve `μ` hızla düşer.
+- **Güvenlik hesaplarında sürtünmeye %100 bel bağlamak:** Titreşim ve yağ bulaşması ihtimali varsa sürtünmeli bağlantılar pim veya kama ile desteklenmelidir.
+
 ## İlgili hesaplayıcılar ve kaynaklar
 
 - [Cıvata Mukavemeti ve Tork Hesabı](/tr/tools/bolt-calculator)

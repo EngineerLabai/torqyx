@@ -25,6 +25,20 @@ ASME Y14.5 ve ISO 5459 standartlarına göre **Datum Referans Çerçevesi (DRF -
 Teknik resimdeki datum harflerinin sırası ([A|B|C]) montaj sırasını temsil eder. Birincil datum daima parçanın montajda fiziksel olarak ilk temas ettiği en geniş ve rijit yüzey olmalıdır.
 </Callout>
 
+## Çözümlü Mühendislik Örneği
+
+Bir pompa gövde kapağının teknik resminde yağ portu delik eksenleri için `[⊕ | ⌀0.4 | A | B | C]` konum toleransı verilmiştir:
+- **Datum A (Birincil — 3 nokta):** Gövdeyle birleşen taşlanmış conta yüzeyi (`Ø180 mm` flanş yüzeyi). 3 serbestlik derecesini (Z öteleme, X ve Y dönme) sıfırlar.
+- **Datum B (İkincil — 2 nokta):** Kapağın gövdeye oturan merkezleme fatura çapı (`Ø90 H7`). A düzlemine dik ekseni kurarak X ve Y ötelemeyi kilitler.
+- **Datum C (Üçüncül — 1 nokta):** Kama veya dowel pim deliği (`Ø10 H7`). Eksen etrafındaki dönmeyi (`θ_z`) sabitler.
+- **Ölçüm tutarlılığı:** CNC işleme merkezindeki sıfırlama pimleri ve CMM ölçüm programı aynı `A-B-C` sırasını kullandığında işlenen parça ile kontrol raporu birebir örtüşür.
+
+## Sık Tasarım ve Uygulama Hataları
+
+- **Kısa veya kararsız yüzeyi Birincil Datum (A) seçmek:** Kısa bir eksene A verip geniş flanş yüzeyini B yapmak açısal ölçüm hatasını katlar.
+- **İmalat ve muayenede erişilemeyen yüzeyi datum göstermek:** Ham döküm yüzeyini veya montaj sonrası kapanan iç pahı datum seçmek fikstür kurulumunu imkansız kılar.
+- **Oryantasyon toleranslarını datumsız bırakmak:** Paralellik (`//`), diklik (`⊥`) ve açısallık (`∠`) mutlaka en az bir datum harfine bağlanmalıdır.
+
 ## İlgili hesaplayıcılar ve kaynaklar
 
 - [Tolerans Yığılması ve GD&T Laboratuvarı](/tr/tools/tolerance-lab)

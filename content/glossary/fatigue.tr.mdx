@@ -26,6 +26,20 @@ DIN 50100 ve FKM Kılavuzu standartlarına göre yorulma analizi:
 Yorulma dayanımını artırmak için kesit geçişlerinde çentik yarıçapı büyütülmeli, taşlama kalitesi artırılmalı ve basma gerilmesi oluşturan bilyeli dövme (shot peening) uygulanmalıdır.
 </Callout>
 
+## Çözümlü Mühendislik Örneği
+
+`42CrMo4` ıslah çeliğinden (`R_m = 950 MPa`, `R_e = 700 MPa`, Marin faktörleri uygulanmış yorulma dayanım limiti `S_e = 340 MPa`) imal edilen bir dişli şaftta çalışma gerilmeleri `σ_max = +240 MPa` ve `σ_min = -100 MPa` arasında değişmektedir:
+- **Gerilme genliği (`σ_a`):** `(240 − (−100)) / 2 = 170 MPa`.
+- **Ortalama gerilme (`σ_m`):** `(240 + (−100)) / 2 = 70 MPa`.
+- **Goodman yorulma güvenlik katsayısı (`n_f`):** `1 / n_f = (170 / 340) + (70 / 950) = 0.5000 + 0.0737 = 0.5737 ⇒ n_f = 1.74`.
+- **Karar:** `n_f = 1.74 ≥ 1.50` olduğundan şaft sonsuz ömür bölgesinde (`> 10⁷` çevrim) güvenle çalışır; eğer geçiş radyusu dar bırakılıp `K_f = 1.6` çentik etkisi girerse `S_e` düşeceği için `n_f` emniyet sınırının altına iner.
+
+## Sık Tasarım ve Uygulama Hataları
+
+- **Alüminyum alaşımlarında çelikteki gibi sonsuz yorulma sınırı (`S_e`) aramak:** Alüminyumun S-N eğrisi yatay platoya oturmaz; `5 × 10⁸` çevrimdeki yorulma dayanım değeri esas alınmalıdır.
+- **Kaynaklı birleşimlerde ana malzeme yorulma sınırını kullanmak:** Kaynaklı bölgelerde yorulma ömrünü ana çeliğin akması değil `FAT` sınıfı (Eurocode 3 / IIW) belirler.
+- **Yüzey kalitesinin etkisini yok saymak:** Kaba tornalanmış bir mil taşlanmış mile göre `%20–35` daha düşük yorulma limitine sahiptir.
+
 ## İlgili hesaplayıcılar ve kaynaklar
 
 - [Makine Öğesi Ömrü ve Yorulma Rehberi](/tr/guides/makine-ogesi-omru-yorulma-rehberi)

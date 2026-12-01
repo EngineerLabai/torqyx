@@ -24,6 +24,19 @@ ISO 21771 ve DIN 3967 standartlarına göre dişli boşluğu modüle (m) ve ekse
 Genel sanayi dişlilerinde normal diş boşluğu genellikle j_n ≈ 0.03 – 0.05 · m (burada m modüldür) formülüyle tayin edilir. Modül 4 dişli için tavsiye edilen boşluk 0.12 - 0.20 mm aralığındadır.
 </Callout>
 
+## Çözümlü Mühendislik Örneği
+
+`m = 3 mm` modüllü bir düz dişli çiftinde pinyon `z_1 = 20`, çark `z_2 = 60` dişe sahip olup eksenler arası mesafe `a = 120 mm`'dir. Dişliler çelikten (`α_dişli = 11.5 × 10⁻⁶ 1/K`), redüktör gövdesi ise dökme alüminyumdan (`α_gövde = 23 × 10⁻⁶ 1/K`) üretilmiştir. Çalışma sıcaklığı ortamdan `ΔT = +50 K` yukarıda olduğu durumda:
+- **Gövde genleşmesi:** `Δa_gövde = 120 × 50 × 23 × 10⁻⁶ = +0.138 mm` (alüminyum gövde dişliden daha fazla genişler, boşluk artar).
+- **Tam tersi senaryoda** alüminyum gövde soğuk odada (`ΔT = -40 K`) çalıştırılırsa `Δa_gövde - Δa_dişli = 120 × (-40) × (23 - 11.5) × 10⁻⁶ = -0.055 mm` eksen yaklaşması yaşanır.
+- `20°` kavrama açısında bu yaklaşma diş boşluğunu `Δj_n = 2 × |-0.055| × sin(20°) ≈ 0.038 mm` azaltır; dolayısıyla montajda en az `0.09–0.12 mm` başlangıç boşluğu bırakılmadan soğukta sıkışma önlenemez.
+
+## Sık Tasarım ve Uygulama Hataları
+
+- **Alüminyum gövdeli redüktörleri yalnızca `+20 °C`'de kontrol etmek:** Kışın veya soğuk depoda gövdenin dişliden daha hızlı büzülmesi sıfır boşluklu sistemleri kilitler.
+- **Açısal boşluk ile çizgisel diş boşluğunu karıştırmak:** Çıkış milindeki açısal boşluk (arcminute) yarıçapa bağlıdır (`Δθ = j_n / r`); büyük çapta aynı `j_n` daha küçük açısal hata verir.
+- **Sadece diş kalınlığını incelterek yüksek yük kapasitesini düşürmek:** Aşırı boşluk açmak diş dibini zayıflatır ve darbe yükü altında erken pitting oluşturur.
+
 ## İlgili hesaplayıcılar ve kaynaklar
 
 - [Dişli Modülü ve Geometrisi Hesaplayıcı](/tr/tools/gear-design/calculators/module-calculator)

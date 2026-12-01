@@ -24,6 +24,19 @@ Kuzey Amerika pazarına veya Amerikan normlarına (ASME B1.1 inç dişler, ASME 
 1/2"-13 UNC cıvata tanımında "1/2"" anma dış çapını (12.7 mm), "13" ise bir inç boyundaki diş sayısını ifade eder. Metrik hatve karşılığı P = 25.4 / 13 ≈ 1.954 mm'dir.
 </Callout>
 
+## Çözümlü Mühendislik Örneği
+
+Kuzey Amerika ihracatlı bir hidrolik güç ünitesinde pompa emiş flanşı `3/4"-10 UNC` Grade 5 cıvata ile bağlanmaktadır. Eşdeğer metrik stokta `M20 × 2.5` (ISO 261) bulunması durumunda çap ve hatve uyumu kontrol edilir:
+- **Anma çapı dönüşümü:** `0.75 in × 25.4 mm/in = 19.05 mm` (M20'den `0.95 mm` daha incedir; flanş deliği dar ise M20 geçmez).
+- **Hatve farkı:** `P = 25.4 / 10 = 2.54 mm` (`M20` standart hatvesi `2.50 mm` ile yalnızca `0.04 mm` farklı olsa da çap farkı ve diş profili nedeniyle birbirinin yerine takılamaz).
+- **Çekme gerilme alanı:** ASME B1.1'e göre `3/4"-10 UNC` için `A_t = 0.334 in² ≈ 215.5 mm²` iken `M20` için `244.8 mm²`'dir; doğrudan yedekleme yapılırsa tork/ön yük hesabı yenilenmelidir.
+
+## Sık Tasarım ve Uygulama Hataları
+
+- **ANSI inç diş ile ISO metrik dişi yakınsayarak değiştirmek:** `1/4"-20 UNC` (`P = 1.27 mm`) ile `M6 × 1.0` ilk bir-iki tur dönebilir, ardından alüminyum gövde dişini sıyırır.
+- **Basınç sınıfı ile bar değerini karıştırmak:** ANSI/ASME B16.5 `Class 150` ifadesi 150 bar değil `150 psi` sınıfı sıcaklığa bağlı basınç eğrisini ifade eder.
+- **NPT ve BSPP boru dişlerini karıştırmak:** Amerikan `NPT` (`60°` konik) ile İngiliz `BSPP` (`55°` paralel) diş açıları farklıdır ve sızdırmazlık sağlamaz.
+
 ## İlgili hesaplayıcılar ve kaynaklar
 
 - [Birim Dönüştürücü (İnç - Metrik)](/tr/tools/unit-converter)

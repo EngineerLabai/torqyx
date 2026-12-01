@@ -39,6 +39,19 @@ R_e = 360 MPa akma sınırına sahip bir C45 mil üzerinde von Mises eşdeğer g
 Tasarım 2 kat statik emniyete sahiptir.
 </Callout>
 
+## Çözümlü Dinamik vs. Statik Emniyet Örneği
+
+Yukarıdaki C45 çelik şaftın (`R_e = 360 MPa`, `R_m = 600 MPa`, düzeltilmiş yorulma sınırı `S_e = 210 MPa`) kesitinde bir fatura çentiği bulunuyor ve değişken yükte `σ_a = 140 MPa` gerilme genliği, `σ_m = 40 MPa` ortalama gerilme (`σ_max = 180 MPa`) oluşuyor olsun:
+- **Statik akma kontrolü:** `S_statik = 360 / 180 = 2.00` — görünürde gayet güvenli.
+- **Goodman yorulma güvenlik katsayısı:** `1 / n_f = (140 / 210) + (40 / 600) = 0.6667 + 0.0667 = 0.7333 ⇒ n_f = 1.36`.
+- **Darbe ve yük belirsizliği (`K_A = 1.5`):** Şok yük devredeyse efektif `n_f` değeri `1.36 / 1.5 = 0.91`'e düşer ve parça yorulmadan kırılır; bu yüzden yük tipine uygun güvenlik katsayısı seçilmelidir.
+
+## Sık Tasarım ve Uygulama Hataları
+
+- **Güvenlik katsayısını kütlesel aşırı kalınlaştırmaya çevirmek:** `S_f = 8–10` gibi gereksiz büyük değerler ağırlığı, ataleti ve kaynak çarpılmasını artırır; doğruluk yük belirsizliğini ölçerek `1.5–2.5` bandında kalmaktır.
+- **Gevrek döküm malzemede akma yerine çekme sınırıyla küçük faktör kullanmak:** Gri dökme demir için `S_f ≥ 3.5–5.0` alınmalıdır.
+- **Yorulma ve burkulma kontrollerini tek bir akma emniyetine indirgemek:** Stabilite ve çevrimsel yükler ayrı emniyet kriterleri gerektirir.
+
 ## İlgili hesaplayıcılar ve kaynaklar
 
 - [Basit Gerilme ve Güvenlik Faktörü](/tr/tools/simple-stress)

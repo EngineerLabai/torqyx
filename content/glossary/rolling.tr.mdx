@@ -31,6 +31,20 @@ Dünya genelinde üretilen tüm metallerin %80'inden fazlası son formuna getiri
 Sac parçalarda büküm yaparken büküm çizgisi haddeleme yönüne paralel olursa dış kavis bölgesinde çatlama meydana gelir; büküm ekseni hadde liflerine 90° dik olmalıdır.
 </Callout>
 
+## Çözümlü Haddeleme Ezme Oranı Örneği
+
+`h_0 = 4.0 mm` kalınlığındaki soğuk haddelenmiş DC01 çelik sac, tek pasoda iki `R = 150 mm` yarıçaplı merdane arasından geçirilerek `h_f = 3.2 mm` kalınlığa indirilecektir:
+- **Kalınlık azalması (draft, `Δh`):** `4.0 − 3.2 = 0.8 mm`.
+- **İndirgeme oranı (`r`):** `(4.0 − 3.2) / 4.0 = %20.0`.
+- **Maksimum kavrama şartı (`Δh_max = μ² · R`):** Yağlı soğuk haddelemede sürtünme katsayısı `μ = 0.08` alındığında `Δh_max = 0.08² × 150 = 0.96 mm > 0.80 mm` olduğundan merdaneler sacı kaymadan kavrayıp çekebilir.
+- **Mekanik etki:** `%20` soğuk indirgeme sacın akma dayanımını belirgin biçimde yükseltirken kopma uzamasını azaltır; derin çekme gerekiyorsa ara tavlamaya (`~650–700 °C`) ihtiyaç duyulur.
+
+## Sık Tasarım ve Uygulama Hataları
+
+- **Büküm yerleşiminde sac yönünü (grain direction) belirtmemek:** Laser kesim yerleşiminde (nesting) dar bükümlü braketler farklı açılarda yerleştirilirse yarısı bükümde çatlar, yarısı sağlam çıkar.
+- **Sıcak haddelenmiş sac tufalını (scale) boya veya kaynak öncesi temizlememek:** Oksit tabakası boyanın kabarmasına ve kaynak gözenekliliğine neden olur.
+- **Soğuk çekilmiş (parlak) mildeki kalıntı iç gerilmeyi unutmak:** Soğuk çekilmiş lama/mil üzerine uzun kama kanalı açıldığında iç gerilme serbest kalarak mili bir miktar eğebilir.
+
 ## İlgili hesaplayıcılar ve kaynaklar
 
 - [Malzeme Kütüphanesi ve Dayanım Değerleri](/tr/materials)

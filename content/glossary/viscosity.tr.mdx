@@ -38,6 +38,18 @@ Rulmanların ve dişlilerin yağlanmasında doğru viskoziteye sahip yağ seçil
 - Bal: μ ≈ 10,000 cP
 </Callout>
 
+## Çözümlü Kinematik-Dinamik Dönüşüm ve Re Örneği
+
+ISO VG 46 hidrolik yağının `40 °C`'de katalog kinematik viskozitesi `ν = 46 cSt` (`46 × 10⁻⁶ m²/s`) ve yoğunluğu `ρ = 870 kg/m³` olarak verilmiştir. İç çapı `D = 25 mm` (`0.025 m`) olan basınç hattından `v = 2.0 m/s` hızla akmaktadır:
+- **Dinamik viskozite (`μ = ν × ρ`):** `46 × 10⁻⁶ × 870 = 0.0400 Pa·s` (`40.0 cP`).
+- **Reynolds sayısı (`Re = v·D / ν`):** `(2.0 × 0.025) / (46 × 10⁻⁶) = 0.050 / 0.000046 = 1,087 < 2,300` → akış tam laminer bölgededir!
+- **Soğuk kış başlangıcı etkisi:** Aynı yağ `0 °C`'de `~450 cSt`'ye yükselir (`Re ≈ 111`) ve Hagen-Poiseuille'e göre basınç kaybı tam **10 kat** artar.
+
+## Sık Tasarım ve Uygulama Hataları
+
+- **Viskozite ölçüm sıcaklığını belirtmeden `cSt` karşılaştırmak:** ISO VG sınıfı `40 °C` içindir; otomotiv SAE değerleri ise `100 °C` referansına göredir.
+- **Formülde yoğunluğu unutarak `cP` ile `cSt`'yi eşit yazmak:** Su için `ρ ≈ 1 g/cm³` olduğundan sayısal olarak yakındır; ancak yağda (`0.87`) ve glikolde (`1.1`) dönüşüm yapılmalıdır (`μ [cP] = ν [cSt] × ρ [g/cm³]`).
+
 ## İlgili hesaplayıcılar ve kaynaklar
 
 - [Boru Basınç Kaybı Hesaplayıcı](/tr/tools/pipe-pressure-loss)

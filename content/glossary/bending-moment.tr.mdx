@@ -40,6 +40,19 @@ Euler-Bernoulli kiriş teorisine (Navier formülü) göre eğilme gerilmesi:
 Bu gerilme izin verilen dinamik eğilme yorulma sınırıyla karşılaştırılır.
 </Callout>
 
+## Çözümlü Mühendislik Örneği
+
+`L = 400 mm` uzunluğunda bir ankastre (konsol) taşıyıcı kol, ucunda `F = 2.5 kN` (`2,500 N`) düşey yük taşımaktadır. Kol kesiti `b = 40 mm` genişliğinde ve `h = 80 mm` yüksekliğinde dikdörtgen dolu S355 çeliktir (`Rp0.2 = 355 MPa`):
+- **Mesnette maksimum eğilme momenti:** `M_max = F × L = 2,500 N × 400 mm = 1,000,000 N·mm` (`1.0 kN·m`).
+- **Dikdörtgen kesit mukavemet momenti:** `W_b = (b × h²) / 6 = (40 × 80²) / 6 = 42,667 mm³`.
+- **Maksimum eğilme gerilmesi:** `σ_b = 1,000,000 / 42,667 = 23.4 MPa`. Statik emniyet katsayısı `S = 355 / 23.4 ≈ 15.2` olup sehim ve kaynak bağlantı detayı belirleyici olur.
+
+## Sık Tasarım ve Uygulama Hataları
+
+- **Kesit yüksekliği ile genişliğini formülde yer değiştirmek:** `W_b = b·h²/6` formülünde kuvvet yönündeki kenar `h` karesiyle girer; profili yatay (`40` mm dik) koymak gerilmeyi 2 kat artırır.
+- **Dönen millerde eğilme gerilmesini statik kabul etmek:** Sabit eğilme momentine maruz her dönen mil tam tersinir yorulma yükü (`R = -1`) görür; hesap `S_e` yorulma sınırına göre yapılmalıdır.
+- **Basit mesnet ile ankastre mesnedi karıştırmak:** Ortadan yüklü basit kirişte `M_max = F·L/4` iken aynı açıklıkta konsol uç yükünde `M_max = F·L`'dir (4 kat fark).
+
 ## İlgili hesaplayıcılar ve kaynaklar
 
 - [Eğilme Gerilmesi ve Kiriş Hesaplayıcı](/tr/tools/bending-stress)

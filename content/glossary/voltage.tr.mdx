@@ -28,6 +28,18 @@ Elektrik motorlarının mil torku şebeke geriliminin karesiyle orantılıdır (
 Güç sabitken (P = V · I) gerilim yükseltildiğinde akım düşer. Bu nedenle endüstriyel tesislerde kablo kesitlerini ve ısı kayıplarını düşürmek için 230V yerine 400V üç fazlı besleme tercih edilir.
 </Callout>
 
+## Çözümlü Üç Fazlı Motor Akımı ve Gerilim Düşümü Örneği
+
+`P_mil = 15 kW` mekanik çıkışlı bir pompa motoru `400 V` üç fazlı şebekeden beslenmektedir. Motor tam yük verimi `η = 0.91` ve güç faktörü `cos φ = 0.85` verilmiştir:
+- **Şebekeden çekilen elektrik gücü:** `P_el = 15 / 0.91 = 16.48 kW` (`16,484 W`).
+- **Hat akımı (`I`):** `I = P_el / (√3 · V · cos φ) = 16,484 / (1.732 × 400 × 0.85) = 16,484 / 588.9 = 28.0 A`.
+- **Düşük gerilim etkisi:** Eğer besleme hattı zayıfsa ve motor klemensindeki voltaj `%10` düşerek `360 V`'a inerse, motorun üretebildiği kalkış/devrilme torku `(0.90)² = 0.81` oranında **`%19` azalır** ve akım artarak termik röleyi attırır.
+
+## Sık Tasarım ve Uygulama Hataları
+
+- **Üç faz hesabında mekanik mil gücünü verime bölmeden doğrudan akım hesaplamak:** `η` ihmal edilirse motor akımı ve sigorta/kablo seçimi `%8–15` eksik kalır.
+- **Yıldız (Y) ve Üçgen (Δ) sargı etiketini karıştırmak:** `230/400 V` etiketli bir motoru `400 V` şebekede üçgen bağlamak sargılara `√3` kat fazla voltaj verip motoru saniyeler içinde yakar.
+
 ## İlgili hesaplayıcılar ve kaynaklar
 
 - [Güç - Tork - Devir Hesaplayıcı](/tr/tools/torque-power)

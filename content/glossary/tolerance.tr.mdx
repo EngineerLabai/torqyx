@@ -36,6 +36,18 @@ ISO 286-1 standardına göre tolerans sistemi:
 Toleransı yarıya indirmek (örneğin ± 0.1 mm'den ± 0.05 mm'ye) tezgah işleme süresini ve kalite kontrol maliyetini yaklaşık **2 ila 3 kat** artırır.
 </Callout>
 
+## Çözümlü En Kötü Durum (Worst-Case) Tolerans Yığılması Örneği
+
+Üç parçalı bir mil yatağı montajında toplam gövde iç mesafesi `L_gövde = 100.00 ± 0.10 mm`, içine sırasıyla dizilen iki rulman genişliği `B_1 = 24.00 +0/-0.12 mm` (`23.88–24.00 mm`), `B_2 = 24.00 +0/-0.12 mm` ve ara burç boyu `L_burç = 51.60 ± 0.05 mm` olarak verilmiştir:
+- **Nominal eksenel boşluk:** `100.00 − (24.00 + 24.00 + 51.60) = +0.40 mm`.
+- **En dar boşluk (`C_min`):** En kısa gövde (`99.90`) ve en geniş iç elemanlar (`24.00 + 24.00 + 51.65 = 99.65`) → `99.90 − 99.65 = +0.25 mm` (segman sıkışması olmaz).
+- **En geniş boşluk (`C_max`):** `100.10 − (23.88 + 23.88 + 51.55) = +0.79 mm` — eğer segman kanalı en fazla `0.60 mm` boşluğa izin veriyorsa şim (shim) pulu gerekir veya burç toleransı daraltılır.
+
+## Sık Tasarım ve Uygulama Hataları
+
+- **Bireysel toleransların toplamını hesaplamadan tek parçaya dar IT vermek:** Yığılma hesabı (stack-up) yapılmadan konulan `±0.01 mm` değerleri maliyetli hurda doğurur.
+- **Genel tolerans standardını (`ISO 2768-mK` vb.) teknik resim başlığında belirtmemek:** Toleranssız bırakılan ölçülerde atölye hangi kabul sınırıyla çalışacağını bilemez.
+
 ## İlgili hesaplayıcılar ve kaynaklar
 
 - [Tolerans Yığılması ve GD&T Laboratuvarı](/tr/tools/tolerance-lab)

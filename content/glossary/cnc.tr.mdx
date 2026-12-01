@@ -25,24 +25,37 @@ Mikron seviyesinde boyutsal tekrarlanabilirlik (`IT6 - IT7`), karmaşık serbest
 
 - **Kesme Hızı (`v_c` [`m/dak`]):** Takım çapı (`D_c`) ve fener mili devri (`n`) ilişkisi:
   
-`v_c = (pi * D_c * n / 1000) ⇒ n = (1000 * v_c / pi * D_c)`
+`v_c = (π × D_c × n) / 1000 ⇒ n = (1000 × v_c) / (π × D_c)`
 
 - **Tabla İlerleme Hızı (`v_f` [`mm/dak`]):** Kesici diş sayısı (`z`) ve diş başına ilerleme (`f_z`):
   
-`v_f = n * z * f_z`
+`v_f = n × z × f_z`
 
 - **Talaş Hacmi Kaldırma Oranı (MRR):**
   
-`MRR = (a_p * a_e * v_f / 1000) [ cm^3 /dak]`
+`MRR = (a_p × a_e × v_f) / 1000 [cm³/dak]`
 
   *(burada `a_p` eksenel kesme derinliği, `a_e` radyal kesme genişliğidir).*
 
 <Callout type="info" title="İmalat Örneği">
 `D_c = 10 mm` 4 ağızlı karbür freze ile çelik işlerken (`v_c = 120 m/dak`, `f_z = 0.05 mm/diş`):
 
-`n = (1000 × 120 / pi × 10) ≈ 3820 rpm, v_f = 3820 × 4 × 0.05 ≈ 764 mm/dak`
+`n = (1000 × 120) / (π × 10) ≈ 3820 rpm, v_f = 3820 × 4 × 0.05 ≈ 764 mm/dak`
 
 </Callout>
+
+## Çözümlü Talaş Kaldırma ve Güç Kontrolü Örneği
+
+C45 çelik blokta `a_p = 4.0 mm` eksenel derinlik, `a_e = 6.0 mm` yanal adımla yukarıdaki `Ø10 mm` parmak freze (`v_f = 764 mm/dak`, spesifik kesme kuvveti `k_c ≈ 2,100 N/mm²`, tezgah fener mili verimi `η = 0.80`) çalıştırıldığında:
+- **Talaş kaldırma debisi (`MRR`):** `(4.0 × 6.0 × 764) / 1000 = 18.34 cm³/dak`.
+- **Gereken kesme gücü (`P_c`):** `(MRR × k_c) / (60,000 × η) = (18.34 × 2,100) / (60,000 × 0.80) ≈ 0.80 kW`.
+- **İşleme süresi:** `240 mm` boyunda bir cep paso geçişi `240 / 764 = 0.314 dak` (`~19 s`) sürer; `L/D = 3` takım çıkma boyunda yanal adımı `0.6 × D_c` altında tutmak tırlamayı önler.
+
+## Sık Tasarım ve Uygulama Hataları
+
+- **Küçük iç köşe yarıçapı tanımlamak:** `R1 mm` köşeler için `Ø2 mm` kırılgan freze gerekir ve işleme süresi katlanır; köşe radyusunu cep derinliğinin en az `1/6`'sı seçin.
+- **Kesici çıkma boyunu (`L/D > 4`) zorlamak:** Uzun ince frezeler kesme kuvvetiyle esner ve duvarlarda koniklik ile yüzey dalgalanması yaratır.
+- **Takım tutucu dengesizliğini yüksek devirde ihmal etmek:** `> 10,000 rpm` devirlerde `G2.5` balanssız tutucu fener mili rulmanını hızla aşındırır.
 
 ## İlgili hesaplayıcılar ve kaynaklar
 

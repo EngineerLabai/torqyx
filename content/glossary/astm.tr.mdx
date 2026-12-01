@@ -31,6 +31,19 @@ Bir malzemenin sertifikasında "ASTM A36" veya "ASTM A193 B7" ibaresi bulunması
 ASTM A36 yapısal çeliğinin minimum akma mukavemeti 36 ksi ≈ 250 MPa'dır. Avrupa normundaki EN 10025 S235JR veya S275JR kalitelerine yakın mekanik eşdeğerlik gösterir.
 </Callout>
 
+## Çözümlü Mühendislik Örneği
+
+Bir şase taşıyıcı kiriş projesinde Avrupa normu `S355J2` (`Rp0.2 = 355 MPa`) yerine Kuzey Amerika tedarikli `ASTM A572 Grade 50` levha önerilmiştir. Mekanik uygunluk ve birim dönüşümü kontrol edilir:
+- **ASTM A572 Gr. 50 minimum akma dayanımı:** `50 ksi × 6.89476 MPa/ksi = 344.7 MPa` (`≈ 345 MPa`).
+- **Minimum çekme dayanımı (`Rm`):** `65 ksi × 6.89476 = 448.2 MPa` (`S355J2` için standart aralık `470–630 MPa` olup `448 MPa` biraz altındadır).
+- **Tasarım kararı:** Mevcut emniyet katsayısı `S_f = 1.60` ise `345 / 355 = 0.972` oranı akma dayanımında `%2.8` azalma yaratır; kaynaklı dinamik yapılarda darbe tokluğu (`Charpy V-notch`, örn. `-20 °C` için `A572` ek şartı) mutlaka satın alma şartnamesine eklenmelidir.
+
+## Sık Tasarım ve Uygulama Hataları
+
+- **Yalnızca akma değerine bakıp darbe tokluğunu atlamak:** Standart ASTM A36 levha düşük sıcaklık (`-20 °C`) Charpy darbe testi garantisi vermez; soğuk iklim yapılarında ek test şartı gerekir.
+- **`ksi` değerini `MPa` ile 7 yerine 10 katsayısıyla çarpmak:** `1 ksi = 6.895 MPa` olup hatalı dönüşüm dayanım hesabını `%45` saptırır.
+- **Kimyasal eşdeğerliği mekanik eşdeğerlik sanmak:** İki çeliğin karbon oranı yakın olsa da teslim durumu (normalize vs. sıcak haddelenmiş) akma ve kaynaklanabilirliği değiştirir.
+
 ## İlgili hesaplayıcılar ve kaynaklar
 
 - [Malzeme Kütüphanesi ve Dayanım Değerleri](/tr/materials)

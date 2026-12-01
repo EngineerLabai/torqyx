@@ -8,7 +8,7 @@ draft: false
 readingTime: 4
 ---
 
-Yüzey işleme ve pürüzlülük, imalat süreçleri (torna, freze, taşlama, honlama) sonrasında parçanın yüzeyinde kalan mikroskobik tepe ve vadilerin geometrik profil sapmalarıdır. ISO 4287 standardına göre aritmetik ortalama sapma (Ra [mum]) ile ifade edilir.
+Yüzey işleme ve pürüzlülük, imalat süreçleri (torna, freze, taşlama, honlama) sonrasında parçanın yüzeyinde kalan mikroskobik tepe ve vadilerin geometrik profil sapmalarıdır. ISO 4287 standardına göre aritmetik ortalama sapma (`Ra [µm]`) ile ifade edilir.
 
 ## Neden önemli?
 
@@ -18,16 +18,27 @@ Yüzey pürüzlülüğü yorulma mukavemetini, hidrodinamik sürtünmeyi, sızd�
 
 - **Aritmetik Ortalama Pürüzlülük (Ra):** Profil sapmalarının mutlak değer ortalamasıdır:
   `Ra = (1 / L) ∫₀ᴸ |y(x)| dx`
-- **On Nokta Yükseklik Ortalaması (Rz):** En yüksek 5 tepe ile en derin 5 vadi arasındaki farktır (Rz ≈ 4– 7 · Ra).
+- **On Nokta Yükseklik Ortalaması (Rz):** En yüksek 5 tepe ile en derin 5 vadi arasındaki farktır (`Rz ≈ 4–7 · Ra`).
 - **İmalat Yöntemleri Kabiliyeti:**
-  - Kaba Torna / Freze: Ra = 3.2 - 6.3 mum
-  - Hassas Torna / Freze: Ra = 0.8 - 1.6 mum
-  - Silindirik Taşlama: Ra = 0.2 - 0.4 mum
-  - Honlama / Parlatma: Ra ≤ 0.05 - 0.1 mum
+  - Kaba Torna / Freze: `Ra = 3.2–6.3 µm`
+  - Hassas Torna / Freze: `Ra = 0.8–1.6 µm`
+  - Silindirik Taşlama: `Ra = 0.2–0.4 µm`
+  - Honlama / Parlatma: `Ra ≤ 0.05–0.1 µm`
 
 <Callout type="info" title="Keçe Yüzeyi Kuralı">
-Döner mil radyal yağ keçelerinin (simmering) bastığı bölgelerde Ra = 0.2 - 0.5 mum ve Rz = 1.0 - 3.0 mum olmalı; ayrıca yüzeyde spiral işleme izi (lead-in) kesinlikle bulunmamalıdır.
+Döner mil radyal yağ keçelerinin (simmering) bastığı bölgelerde `Ra = 0.2–0.5 µm` ve `Rz = 1.0–3.0 µm` olmalı; ayrıca yüzeyde spiral işleme izi (lead-in) kesinlikle bulunmamalıdır.
 </Callout>
+
+## Çözümlü Sıkı Geçme Pürüzlülük Kaybı Örneği
+
+`Ø50 mm` şaft ile göbek `H7/s6` sıkı geçmesinde minimum teorik girinti `Δ_min = 43 − 25 = 18 µm` olarak hesaplanmıştır. Parçalar kaba torna (`Rz = 16 µm`) yerine silindirik taşlama (`Rz = 2.5 µm`) ile işlenirse:
+- **Kaba torna yüzeyi ezilme kaybı:** `Δ_ezilme ≈ 1.2 × (16 + 16) = 38.4 µm > 18 µm` — yüzey tepeleri presleme sırasında ezilince tüm sıkılık kaybolur ve göbek milde döner!
+- **Taşlanmış yüzey ezilme kaybı:** `Δ_ezilme ≈ 1.2 × (2.5 + 2.5) = 6.0 µm` → net efektif girinti `18 − 6 = 12 µm` olarak korunur ve tork güvenli şekilde iletilir.
+
+## Sık Tasarım ve Uygulama Hataları
+
+- **Tüm teknik resme gereksiz yere `Ra 0.4` yazmak:** Maliyeti 3–5 kat artırır; yataklama ve sızdırmazlık dışındaki serbest yüzeyler `Ra 3.2` bırakılmalıdır.
+- **Yağ keçesi yüzeyini ayna gibi (`Ra < 0.1 µm`) parlatmak:** Aşırı pürüzsüz yüzey yağ filmini tutamadığından keçe dudağı kuru sürtünmeyle yanar.
 
 ## İlgili hesaplayıcılar ve kaynaklar
 

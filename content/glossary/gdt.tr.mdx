@@ -25,7 +25,7 @@ Klasik artı-eksi (`±`) toleransları delik merkezlerinde kare tolerans bölges
 
 ASME Y14.5-2018 ve ISO 1101 (GPS) standartlarında GD&T 5 temel kategoriye ayrılır:
 - **Biçim Toleransları:** Düzlemsellik (`▱`), Doğrusallık (`-`), Dairesellik (`○`), Silindiriklik (`⌭`). (Datum gerektirmez).
-- **Yönelim Toleransları:** Diklik (`⊥`), Paralellik (`//`), Açısallık (`angle`).
+- **Yönelim Toleransları:** Diklik (`⊥`), Paralellik (`//`), Açısallık (`∠`).
 - **Konum Toleransları:** Konum / Pozisyon (`⊕`).
 - **Salgı Toleransları:** Dairesel Salgı (`↗`), Toplam Salgı (`⌰`).
 - **Profil Toleransları:** Yüzey Profili (`⌒`).
@@ -33,6 +33,19 @@ ASME Y14.5-2018 ve ISO 1101 (GPS) standartlarında GD&T 5 temel kategoriye ayrı
 <Callout type="info" title="Örnek Gösterim">
 Bir delik ekseninde `[⊕ | ⌀ 0.2 (M) | A | B | C]` kontrol çerçevesi; deliğin A, B ve C datumlarına göre `0.2 mm` silindirik bölge içinde kalması gerektiğini ve Maksimum Malzeme Koşulunda (MMC) bonus tolerans kazanacağını belirtir.
 </Callout>
+
+## Çözümlü MMC Bonus Tolerans Örneği
+
+Bir flanştaki `Ø12.0–12.4 mm` (`Ø12.2 ± 0.2 mm`) geçiş deliğinin konum toleransı `[⊕ | ⌀0.20 (M) | A | B | C]` olarak verilmiştir:
+- **MMC (Maksimum Malzeme Durumu — en küçük delik):** Delik `Ø12.0 mm` işlendiğinde izin verilen konum çapı `0.20 mm`'dir.
+- **LMC (En küçük malzeme durumu — en büyük delik):** Delik `Ø12.35 mm` ölçüldüğünde delik MMC'den `12.35 − 12.00 = 0.35 mm` daha büyüktür.
+- **Toplam izin verilen konum toleransı:** `0.20 + 0.35 = 0.55 mm`! Bu bonus sayesinde montaj cıvatasıyla geçiş uyumu bozulmadan gereksiz hurda ret oranı düşürülür.
+
+## Sık Tasarım ve Uygulama Hataları
+
+- **Sıkı geçme pim deliklerine `(M)` MMC modifiyeri yazmak:** Pres veya konum piminde boşluk artışı istenmediği için `(M)` değil `(RFS — bağımsız)` kullanılmalıdır.
+- **Biçim toleransına (`▱`, `○`, `⌭`) datum harfi eklemek:** Biçim kontrolleri parçanın kendi geometrisine göredir ve datum almaz.
+- **Koordinat toleransıyla delik ekseni kontrolü yapıp GD&T konum bölge geometrisini atlamak:** Kare tolerans bölgesi köşe yönlerinde `%41` ek sapma yaratırken eksenlerde dairesel bölge kadar verimli değildir.
 
 ## İlgili hesaplayıcılar ve kaynaklar
 

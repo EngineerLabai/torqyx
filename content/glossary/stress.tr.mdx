@@ -42,6 +42,18 @@ Bir parçanın kırılıp kırılmayacağını toplam kuvvet değil, gerilmenin 
 Bu gerilme seçilen malzemenin emniyetli akma dayanımıyla (`R_e / S_f`) karşılaştırılır.
 </Callout>
 
+## Çözümlü Bileşik Yükleme (von Mises) Örneği
+
+`S355` çeliğinden (`Rp0.2 = 355 MPa`) imal edilmiş silindirik bir şaft kesitinde eksenel çekme + eğilme kaynaklı toplam normal gerilme `σ_x = 140 MPa` (`σ_y = 0`) ve burulma kaynaklı kayma gerilmesi `τ_xy = 90 MPa` hesaplanmıştır:
+- **von Mises eşdeğer gerilmesi:** `σ_vm = √(140² + 3 × 90²) = √(19,600 + 24,300) = √43,900 = 209.5 MPa`.
+- **Akma emniyet katsayısı:** `S_f = 355 / 209.5 = 1.69` (Tresca kriteriyle kıyaslanırsa `σ_Tresca = √(140² + 4 × 90²) = 228.0 MPa`, biraz daha tutucu).
+- **Tasarımda dikkat:** Kesitte kama kanalı veya ani fatura varsa nominal gerilmeler `K_t` çentik faktörüyle çarpılmadan gerçek pik gerilme bulunamaz.
+
+## Sık Tasarım ve Uygulama Hataları
+
+- **Mühendislik gerilmesi ile gerçek gerilmeyi (true stress) karıştırmak:** Çekme eğrisinde boyun verme başladıktan sonra anlık kesit alanı küçüldüğü için gerçek gerilme `F / A_anlık` çok daha yüksektir.
+- **Birleşik yüklerde sadece `σ` ve `τ` değerlerini ayrı ayrı kontrol etmek:** İkisi ayrı ayrı sınırın altında kalırken birlikte etkidiklerinde von Mises sınırını aşabilir.
+
 ## İlgili hesaplayıcılar ve kaynaklar
 
 - [Basit Gerilme ve Güvenlik Faktörü](/tr/tools/simple-stress)

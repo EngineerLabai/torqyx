@@ -25,6 +25,19 @@ Güç üçgeni ilişkisi:
 Bir motoru gereğinden çok büyük seçmek motorun sürekli yüksüz çalışmasına ve tesisin güç faktörünü aşağı çekerek reaktif enerji cezası üretmesine neden olur.
 </Callout>
 
+## Çözümlü Kompanzasyon Hesabı Örneği
+
+Bir pompa istasyonunda `400 V` üç fazlı şebekeden beslenen sistem tam yükte `P = 45 kW` aktif güç çekmekte ve güç faktörü `cos φ₁ = 0.75` ölçülmektedir. Hedeflenen düzeltilmiş güç faktörü `cos φ₂ = 0.96`'dır:
+- **Başlangıç açısı ve reaktif güç:** `φ₁ = arccos(0.75) = 41.41° ⇒ tan(φ₁) = 0.882`, `Q₁ = 45 × 0.882 = 39.69 kVAr`.
+- **Hedef açı ve reaktif güç:** `φ₂ = arccos(0.96) = 16.26° ⇒ tan(φ₂) = 0.292`, `Q₂ = 45 × 0.292 = 13.14 kVAr`.
+- **Gereken kondansatör bataryası gücü (`Q_c`):** `39.69 − 13.14 = 26.55 kVAr` (pratikte `30 kVAr` kademeli kompanzasyon seçilir).
+- **Hat akımı kazancı:** `cos φ` `0.75`'ten `0.96`'ya yükseldiğinde şebekeden çekilen akım `(45 / (√3 × 400 × 0.75)) = 86.6 A`'dan `67.7 A`'e düşer (`%21.8` akım azalması ve `%39` kablo kaybı düşüşü).
+
+## Sık Tasarım ve Uygulama Hataları
+
+- **Harmonik yüklü (VFD / redresör) panoda detuned reaktörsüz kondansatör kullanmak:** 5. ve 7. harmonikler kondansatörleri rezonansa sokarak aşırı ısınmaya ve sigorta atmasına yol açar.
+- **Kompanzasyonu sadece fatura cezası için yapmak:** Kablo ve trafo kapasitesi sınırda olan tesislerde akımı düşürerek ek yatırım maliyetini önler.
+
 ## İlgili hesaplayıcılar ve kaynaklar
 
 - [Güç - Tork - Devir Hesaplayıcı](/tr/tools/torque-power)

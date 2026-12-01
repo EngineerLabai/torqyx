@@ -28,20 +28,32 @@ Pimler, perçinler, kama gövdeleri ve cıvatalı mafsal bağlantıları doğrud
   Çift tesirli pim bağlantılarında kesilen yüzey iki katına çıkar: `τ = (F / 2 * A)`.
 - **Şaft Burulma Kayma Gerilmesi:**
   
-`τ_tork = (T * r / I_p) = (T / W_p) = (16 * T / pi * d^3)`
+`τ_tork = (T · r) / I_p = T / W_p = (16 · T) / (π · d³)`
 
 - **Kayma Akma Dayanımı:** von Mises akma kriterine göre çeliklerin kayma akma sınırı çekme akma sınırının %57.7'sidir:
   
-`τ_y ≈ 0.577 * R_e`
+`τ_y ≈ 0.577 · R_e`
 
 
 <Callout type="info" title="Hesaplama Örneği">
 `10 mm` çapında 8.8 kalite bir pim (`R_e = 640 MPa`, `τ_y ≈ 370 MPa`) tek tesirli olarak `20 kN` kesme kuvveti taşıyorsa:
 
-`A = (pi × 10^2 / 4) ≈ 78.5 mm^2 ⇒ τ = (20,000 / 78.5) ≈ 254.8 MPa ≤ 370 MPa`
+`A = (π × 10² / 4) ≈ 78.5 mm² ⇒ τ = 20,000 / 78.5 ≈ 254.8 MPa ≤ 370 MPa`
 
 Pim emniyetlidir.
 </Callout>
+
+## Çözümlü Çift Tesirli Mafsal Pimi ve Emniyet Örneği
+
+Bir hidrolik silindirin `F = 50 kN` (`50,000 N`) eksenel kuvveti çift tesirli çatal mafsal üzerinden `Ø16 mm` çapında sertleştirilmiş `42CrMo4` pime (`τ_y ≈ 520 MPa`, hedef emniyet `S_f ≥ 2.0 ⇒ τ_em = 260 MPa`) aktarılmaktadır:
+- **İki kesme düzlemi toplam alanı:** `A_top = 2 × (π × 16² / 4) = 402.1 mm²`.
+- **Ortalama kayma gerilmesi:** `τ = 50,000 / 402.1 = 124.3 MPa`.
+- **Emniyet kontrolü:** `S_f = 520 / 124.3 = 4.18` (çatal kulaklardaki ezilme basıncı `p = F / (d · 2t)` ayrıca kontrol edilmelidir).
+
+## Sık Tasarım ve Uygulama Hataları
+
+- **Tek tesir ile çift tesir alanını karıştırmak:** Çatal bağlantıda iki kesme yüzeyi oluştuğu için tek kesit alanıyla hesap yapmak pimi gereksiz iki kat büyük seçtirir; tersi ise tehlikeli kırılmaya yol açar.
+- **Cıvatanın dişli bölgesini kesme düzlemine denk getirmek:** Dişli kısım `A_s` alanı tam gövde `A` alanından `%20–25` küçük olduğundan kesme bağlantılarında yarım dişli (şaftlı) cıvata seçilmelidir.
 
 ## İlgili hesaplayıcılar ve kaynaklar
 

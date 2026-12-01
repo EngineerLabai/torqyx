@@ -29,11 +29,24 @@ Döküm veya dövme parçaların montaj yüzeyleri, rulman yuvaları ve vida di�
 `v_c · T^n = C`
 
   *(Kesme hızının %20 artırılması takım ömrünü %50'den fazla düşürebilir).*
-- **Kesme Kuvveti ve Güç:** Kienzle formülüyle talaş kesme kuvveti (`F_c = k_c1.1 · b · h^1-m_c`) ve tezgah motor gücü (`P_c = F_c · v_c / 60,000`) hesaplanır.
+- **Kesme Kuvveti ve Güç:** Kienzle formülüyle talaş kesme kuvveti (`F_c = k_c1.1 · b · h^(1-m_c)`) ve tezgah motor gücü (`P_c = F_c · v_c / 60,000`) hesaplanır.
 
 <Callout type="info" title="İmalat Kuralı">
 İşleme maliyetini düşürmek için parçada yalnızca çalışan yatak ve montaj yüzeylerine dar tolerans (IT6 - IT7) verilmeli; serbest yüzeyler kaba işleme toleransında (IT11 - IT13) bırakılmalıdır.
 </Callout>
+
+## Çözümlü Taylor Takım Ömrü Örneği
+
+Karbür kesici uç ile C45 çelik tornalanırken referans Taylor sabiti `C = 320` ve üs `n = 0.25` olarak ölçülmüştür. Mevcut kesme hızı `v_c1 = 160 m/dak` iken tezgah operatörü çevrim süresini kısaltmak için hızı `%25` artırarak `v_c2 = 200 m/dak` yaptığında:
+- **İlk takım ömrü (`T_1`):** `(320 / 160)^(1 / 0.25) = 2⁴ = 16 dakika`.
+- **Yeni takım ömrü (`T_2`):** `(320 / 200)⁴ = 1.6⁴ = 6.55 dakika`.
+- **Sonuç:** Kesme hızındaki yalnızca `%25`'lik artış, takım ömrünü `%59` oranında düşürür ve uç değiştirme duruşlarıyla toplam maliyeti artırabilir.
+
+## Sık Tasarım ve Uygulama Hataları
+
+- **Tüm parça genel toleransını IT7 verip işleme fiyatını katlamak:** Montaj dışı yüzeyler `ISO 2768-m` genel toleransında bırakılmalıdır.
+- **Derin deliklerde (`L/D > 5`) standart matkapla tek dalış yapmak:** Talaş sıkışması matkap kırar; gagalamalı delme (peck drilling) veya içten soğutmalı karbür matkap gereklidir.
+- **İnce cidarlı parçaları bağlama çenesiyle aşırı sıkmak:** İşleme sırasında yuvarlak işlenen ince halka, çene gevşetildiğinde üçgenimsi yaylanarak tolerans dışına çıkar.
 
 ## İlgili hesaplayıcılar ve kaynaklar
 

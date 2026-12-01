@@ -13,7 +13,7 @@ draft: false
 readingTime: 4
 ---
 
-Özgül kütle veya yoğunluk (ρ), homojen bir malzemenin birim hacmindeki kütle miktarıdır (ρ = m / V`). SI birim sisteminde kilogram bölü metreküp [`kg/m^3`] veya gram bölü santimetreküp [`g/cm^3`] olarak ifade edilir.
+Özgül kütle veya yoğunluk (`ρ`), homojen bir malzemenin birim hacmindeki kütle miktarıdır (`ρ = m / V`). SI birim sisteminde kilogram bölü metreküp [`kg/m^3`] veya gram bölü santimetreküp [`g/cm^3`] olarak ifade edilir.
 
 ## Neden önemli?
 
@@ -32,11 +32,23 @@ Mekanik tasarımda sık kullanılan metallerin tipik yoğunlukları:
 <Callout type="info" title="Hesaplama Örneği">
 `D = 60 mm` çapında ve `L = 500 mm` uzunluğunda dolu bir milin kütlesi:
 
-`V = (pi * 0.06^2 / 4) × 0.50 ≈ 0.001414 m^3`
+`V = (π × 0.06² / 4) × 0.50 ≈ 0.001414 m³`
 
 - Çelik ise: `m = 0.001414 × 7850 = 11.1 kg`
 - Alüminyum ise: `m = 0.001414 × 2700 = 3.8 kg`
 </Callout>
+
+## Çözümlü Eylemsizlik Momenti (Dinamik) Karşılaştırması
+
+Yüksek devirli bir paketleme makinesinde `D = 160 mm` dış çaplı, `d = 40 mm` iç delikli ve `b = 35 mm` kalınlıklı bir aktarma tamburu Çelik (`7,850 kg/m³`) yerine Alüminyum 7075-T6 (`2,810 kg/m³`) olarak tasarlanırsa:
+- **Hacim:** `V = (π / 4) × (0.16² − 0.04²) × 0.035 = 6.60 × 10⁻⁴ m³`.
+- **Kütle:** Çelik tambur `5.18 kg` iken Alüminyum tambur `1.85 kg` gelir (`%64.3` hafifler).
+- **Atalet momenti (`I = 0.5 · m · (R² + r²)`):** Çelik `0.0176 kg·m²` vs. Alüminyum `0.0063 kg·m²` — motorun hızlanma torku neredeyse üçte birine iner.
+
+## Sık Tasarım ve Uygulama Hataları
+
+- **Birim dönüşümünde `g/cm³` ile `kg/m³` arasında 1000 katsayısını unutmak:** `7.85 g/cm³ = 7,850 kg/m³ = 7.85 × 10⁻⁶ kg/mm³` olarak tutarlı tutulmalıdır.
+- **Sıcaklıkla sıvı yoğunluğu değişimini ihmal etmek:** `20 °C` su `998 kg/m³` iken `90 °C` su `965 kg/m³`'tür ve pompa/debi hesabını etkiler.
 
 ## İlgili hesaplayıcılar ve kaynaklar
 

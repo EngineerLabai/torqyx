@@ -25,6 +25,18 @@ ASME Y14.5 ve ISO 1101 standartlarında:
 Paralellik toleransı daima parçanın kalınlık veya boy ölçü toleransından daha dar olmalıdır (t_{paralellik} ≤ T_{boyut}); aksi halde boyutsal sınır zaten paralelliği kontrol eder.
 </Callout>
 
+## Çözümlü Lineer Kızak Paralellik Örneği
+
+`L = 1,000 mm` boyunda iki adet doğrusal ray bir işlenmiş şase plakasına monte edilecektir. Ray üreticisinin izin verdiği azami yükseklik paralellik hatası `1,000 mm` boyda `0.030 mm` (`30 µm`) ve plaka kalınlığı `40.0 ± 0.15 mm` olarak verilmiştir:
+- **Boyutsal tolerans tek başına yetersizdir:** `40 ± 0.15 mm` (`0.30 mm` bant) ray boyunca `0.30 mm` eğim veya bükülme oluşmasına izin verir; bu da lineer arabaları ilk turda kilitler.
+- **Gereken geometrik kontrol:** Üst montaj yüzeyine `[ // | 0.03 | A ]` (Datum A alt oturma yüzeyi) eklenerek toplam boy boyunca `30 µm` paralellik şart koşulur.
+- **İmalat ve ölçüm:** Plaka stres giderme sonrası taşlanır; granit pleyt üzerinde saatli komparatör ile `1,000 mm` boy tarandığında ibre toplam sapması `≤ 0.030 mm` kalmalıdır.
+
+## Sık Tasarım ve Uygulama Hataları
+
+- **Paralellik toleransının otomatik olarak düzlemselliği sağladığını unutmak:** `[ // | 0.03 | A ]` yazıldığında ilgili yüzey kendi içinde `0.03 mm` düzlemselliği de garanti eder; gereksiz ikinci bir düzlemsellik çerçevesi çizilmez.
+- **Eksen paralelliğinde çap (`⌀`) işaretini unutmak:** Silindirik bir pim ekseni datum eksenine göre denetleniyorsa silindirik bölge için `⌀0.05` yazılmalıdır; `⌀` yazılmazsa yalnızca komparatör tarama yönünde tek eksen kontrol edilir.
+
 ## İlgili hesaplayıcılar ve kaynaklar
 
 - [Tolerans Yığılması ve GD&T Laboratuvarı](/tr/tools/tolerance-lab)

@@ -31,6 +31,19 @@ Talaşlı imalatla boşaltılması imkansız veya çok pahalı olan karmaşık i
 Döküm parçalarda et kalınlığının aniden değiştiği bölgelerde sıcak nokta (hot spot) ve çekme boşluğu oluşur; kesit geçişleri daima `R ≥ et kalınlığı` radyusları ile yumuşatılmalıdır.
 </Callout>
 
+## Çözümlü Mühendislik Örneği
+
+EN-GJS-400-15 (GGG-40) sfero dökme demirden üretilecek bir konveyör redüktör gövdesinin iki rulman yatağı arası nominal merkez mesafesi `L_nominal = 400.0 mm`, sonradan işlenecek rulman yuvası duvar kalınlığı `t = 18 mm` ve döküm yüksekliği `H = 220 mm`'dir:
+- **Döküm modeli büzülme payı:** Sfero döküm için tipik doğrusal çekme katsayısı `%1.0` (`0.010`) alındığında model eksen mesafesi `L_model = 400.0 × 1.010 = 404.0 mm` olarak tasarlanır.
+- **Talaş payı (machining allowance):** Kum dökümde (ISO 8062 CT10–11) işlenecek yatak yüzeylerine tek taraflı `3.0 mm` işleme payı bırakılır; ham döküm deliği `Ø120 − 6 = Ø114 mm` çıkacak şekilde maça ölçülendirilir.
+- **Kalıptan çıkarma açısı:** `220 mm` yüksekliğindeki yan duvara `1.5°` draft açısı verildiğinde taban-tepe kalınlık farkı `220 × tan(1.5°) ≈ +5.76 mm` artar ve cıvata kulaklarında yer kontrolü buna göre yapılır.
+
+## Sık Tasarım ve Uygulama Hataları
+
+- **Et kalınlıklarını bir noktada kalın yığmak:** Kalın bir göbek ile ince kaburga arasında besleyici (riser) olmadan katılaşma yapılırsa göbek içinde çekinti boşluğu oluşur.
+- **Talaş payını işlenmemiş kritik yüzeylere vermemek:** Döküm yüzeyi toleransları (`±1.0–2.5 mm`) rulman ve conta oturtmaya uygun değildir.
+- **Gri dökme demiri yüksek çekme gerilmesiyle zorlamak:** EN-GJL-250 çekmeye karşı kırılgandır; çekme ve darbe yüklerinde sfero döküm (EN-GJS) veya çelik döküm seçilmelidir.
+
 ## İlgili hesaplayıcılar ve kaynaklar
 
 - [Malzeme Kütüphanesi ve Dayanım Değerleri](/tr/materials)

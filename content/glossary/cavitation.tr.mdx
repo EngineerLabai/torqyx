@@ -34,6 +34,19 @@ Kavitasyonu engellemek için sistemin net pozitif emme yüksekliği (`NPSH_A`) p
 Pompa içinde sanki çakıl taşları veya bilyalar dönüyormuş gibi çatırtılı bir ses geliyorsa ve debi aniden dalgalanıyorsa pompa kavitasyondadır.
 </Callout>
 
+## Çözümlü Mühendislik Örneği
+
+Açık emiş tankından (`P_ortam = 101.3 kPa`) sıcak su (`70 °C`, `ρ = 977.8 kg/m³`, doymuş buhar basıncı `P_v = 31.18 kPa`) çeken bir santrifüj pompada statik emiş yüksekliği `h_s = -1.5 m` (pompa tank su seviyesinin `1.5 m` yukarısında) ve emiş hattı sürtünme kaybı `h_f,emiş = 0.8 m`'dir. Pompa kataloğundaki `NPSH_R = 3.2 m` için güvenlik kontrolü yapılır:
+- **Atmosferik basınç yüksekliği:** `(101,300 − 31,180) / (977.8 × 9.81) = 70,120 / 9,592 = 7.31 m`.
+- **Mevcut `NPSH_A`:** `7.31 − 1.50 − 0.80 = 5.01 m`.
+- **Emniyet kontrolü:** `NPSH_A = 5.01 m > NPSH_R + 0.5 = 3.70 m` (güvenli bölgede). Ancak su sıcaklığı `85 °C`'ye çıkarsa (`P_v = 57.8 kPa`) ilk terim `4.63 m`'ye düşer ve `NPSH_A = 2.33 m < 3.2 m` olarak şiddetli kavitasyon başlar.
+
+## Sık Tasarım ve Uygulama Hataları
+
+- **Emiş hattını kısarak debi ayarlamak:** Debi kontrolü daima basma hattındaki vana veya frekans invertörüyle yapılır; emiş vanasını kısmak doğrudan `h_f,emiş` kaybını artırıp pompayı kavitasyona sokar.
+- **Sıcak su ve düşük viskoziteli solventlerde `20 °C` su değerini kullanmak:** Buhar basıncı `P_v` hesaba katılmadan yapılan hesap sıcak sistemlerde ilk çalışmada çarkı aşındırır.
+- **Emiş borusunda konsantrik redüksiyon kullanmak:** Üst kısımda hava cebi oluşmasını engellemek için pompa emiş ağzında düz üstlü eksantrik redüksiyon kullanılmalıdır.
+
 ## İlgili hesaplayıcılar ve kaynaklar
 
 - [Boru Basınç Kaybı Hesaplayıcı](/tr/tools/pipe-pressure-loss)

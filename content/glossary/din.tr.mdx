@@ -25,6 +25,19 @@ Avrupa ve küresel makine imalatında kullanılan teknik resimlerin, cıvata ve 
 DIN 931 cıvatalar ISO 4014'e dönüştürülürken M10, M12 ve M14 cıvataların anahtar ağız (AF) ölçülerinde 1 mm'lik değişiklikler yapılmıştır (örn: M10 cıvatada DIN anahtarı 17 mm iken ISO anahtarı 16 mm'dir).
 </Callout>
 
+## Çözümlü Standart Seçim Örneği
+
+`d = 40 mm` çaplı bir elektrik motoru milinde göbek kalınlığı `L_göbek = 55 mm` olan kaplin bağlantısı `DIN 6885-1 Form A` paralel kama ile bağlanacaktır:
+- **Standart kesit tablosundan (`38 < d ≤ 44 mm`):** Kama genişliği `b = 12 mm`, yüksekliği `h = 8 mm`, mil kanalı derinliği `t_1 = 5.0 mm`, göbek kanalı derinliği `t_2 = 3.3 mm`.
+- **Boy seçimi:** Standart boylardan `l = 50 mm` seçilir; Form A yarım dairesel uçlar düşüldüğünde aktif boy `l_k = 50 − 12 = 38 mm` kalır.
+- **Tolerans:** Mil kama kanalı genişliği normal montaj için `N9` (`0 / -43 µm`), sürgülü bağlantı için `H9`, kama kendisi `h9` olarak işlenir.
+
+## Sık Tasarım ve Uygulama Hataları
+
+- **Eski DIN cıvata anahtar ağzı ile yeni ISO ölçüsünü karıştırmak:** Montaj boşluklarını `M10` için `16 mm` lokmaya göre çizip sahada `DIN 933` (`17 mm` kafa) takıldığında lokma deliğe sığmaz.
+- **DIN 127 yaylı rondelayı yüksek sınıf (`10.9` / `12.9`) cıvatada kullanmak:** Yüksek ön yük altında yaylı rondela tamamen düzleşip gevşeme koruması sağlamaz; `DIN 6923` tırtıllı flanş veya `DIN 25201` kama kilitlemeli rondela gerekir.
+- **İptal edilmiş DIN numarasını güncel DIN EN ISO yerine yazmak:** Malzeme ve kaynak normlarında güncel `DIN EN ISO` eşdeğeri referans verilmelidir.
+
 ## İlgili hesaplayıcılar ve kaynaklar
 
 - [Cıvata Mukavemeti ve Tork Hesabı](/tr/tools/bolt-calculator)

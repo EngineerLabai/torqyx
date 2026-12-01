@@ -37,6 +37,18 @@ ISO 6892 ve ASTM E8 çekme testlerinde:
 - Yüksek Mukavemetli Alaşımlı Çelik (42CrMo4): R_e ≥ 650 - 900 MPa
 </Callout>
 
+## Çözümlü Mil Akma Çapı Seçimi Örneği
+
+`F = 120 kN` (`120,000 N`) eksenel statik çekme kuvveti taşıyacak bir hidrolik gergi rotunda minimum güvenlik faktörü `S_f = 2.0` istenmektedir:
+- **S235JR (`R_e = 235 MPa`) ile:** İzin verilen gerilme `σ_em = 235 / 2.0 = 117.5 MPa` → gereken alan `A = 120,000 / 117.5 = 1,021 mm²` → çap `d = √(4 × 1,021 / π) = 36.1 mm` (en yakın standart `Ø38–40 mm`).
+- **42CrMo4 QT (`R_p0.2 = 750 MPa`) ile:** `σ_em = 750 / 2.0 = 375 MPa` → gereken alan `A = 120,000 / 375 = 320 mm²` → çap `d = 20.2 mm` (`Ø22 mm`).
+- **Önemli not:** `42CrMo4` çapı belirgin biçimde düşürse de eksenel elastik uzama `ΔL = F·L/(E·A)` alanı küçüldüğü için `3.2 kat` artar; rijitlik kısıtı ayrıca doğrulanmalıdır.
+
+## Sık Tasarım ve Uygulama Hataları
+
+- **Kalın kesitlerde ince sac/çubuk katalog akma değerini kullanmak:** `EN 10083` ve `EN 10025`'te parça çapı/kalınlığı büyüdükçe garanti edilen minimum akma dayanımı düşer (örneğin `42CrMo4` `Ø16 mm` altında `900 MPa` iken `Ø100 mm`'de `650 MPa`'dır).
+- **Kaynaklı bölgede akma dayanımını ana malzemeyle aynı varsaymak:** Isı tesiri altındaki bölgede (HAZ) ıslahlı çeliğin akma dayanımı düşebilir.
+
 ## İlgili hesaplayıcılar ve kaynaklar
 
 - [Basit Gerilme ve Güvenlik Faktörü](/tr/tools/simple-stress)

@@ -36,6 +36,22 @@ ISO 286-1 geçme sisteminde boşluklu geçmeler (Clearance fits):
 Hidrodinamik kaymalı yataklarda tavsiye edilen radyal boşluk oranı genellikle mil çapının binde biri mertebesindedir: `psi = (Delta d / d) ≈ 0.001 – 0.0015`.
 </Callout>
 
+## Çözümlü Mühendislik Örneği
+
+`Ø40 mm` nominal çaplı bir mil ve bronz burç montajında ISO 286-2 `40 H7/g6` boşluklu geçme seçilmiştir:
+- **Delik (`40 H7`):** Alt sapma `EI = 0 µm`, üst sapma `ES = +25 µm` → `40.000–40.025 mm`.
+- **Mil (`40 g6`):** Üst sapma `es = -9 µm`, alt sapma `ei = -25 µm` → `39.975–39.991 mm`.
+- **Çalışma boşluğu aralığı:**
+  - `C_min = 40.000 − 39.991 = 0.009 mm` (`9 µm` — en sıkı durumda bile sıfırın altında sıkışma olmaz).
+  - `C_max = 40.025 − 39.975 = 0.050 mm` (`50 µm`).
+- **Termal genleşme kontrolü:** Çelik mil bronz burca göre aynı sıcaklıkta daha az genişler; ancak mil bronz yatağa göre `+35 °C` daha sıcak çalışırsa çelik milin bağıl büyümesi `40 × 12 × 10⁻⁶ × 35 = 16.8 µm` olup `C_min = 9 µm` sınırını aşar — bu yüzden sıcak çalışan millerde `H7/f7` daha güvenli olur.
+
+## Sık Tasarım ve Uygulama Hataları
+
+- **Kaplama kalınlığını geçme boşluğundan düşmemek:** Mil üzerine `15 µm` akımsız nikel veya sert krom atılırsa çap `+30 µm` büyür ve `H7/g6` geçme anında sıkı geçmeye dönüşür.
+- **Sıcaklık farkını yok saymak:** Yataklama mili gövdeden sıcak çalıştığında soğukta ölçülen minimum boşluk çalışma esnasında kapanabilir.
+- **Gereğinden dar IT sınıfı istemek:** Boşluk kritik olmayan pim veya kapağa `H6/g5` yazmak imalat maliyetini gereksiz yere yükseltir.
+
 ## İlgili hesaplayıcılar ve kaynaklar
 
 - [Tolerans Yığılması ve GD&T Laboratuvarı](/tr/tools/tolerance-lab)

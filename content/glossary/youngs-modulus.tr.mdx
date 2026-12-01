@@ -40,6 +40,18 @@ Isıl işlem veya alaşımlama çeliğin akma dayanımını 3 kat artırabilir; 
 Çelik bir mili aynı geometriye sahip alüminyum bir mil ile değiştirirseniz, aynı yük altında alüminyum mil tam **3 kat daha fazla sehim** yapar!
 </Callout>
 
+## Çözümlü Kiriş Sehimi Karşılaştırması
+
+`L = 500 mm` açıklıklı bir konsol makine kolu, ucunda `F = 1,000 N` yük altında çalışmaktadır. Kesit genişliği `b = 20 mm`, yüksekliği `h = 40 mm` (`I = b·h³/12 = 20 × 40³ / 12 = 106,667 mm⁴`) olsun:
+- **Çelik (`E = 210,000 MPa`):** `f_çelik = (1,000 × 500³) / (3 × 210,000 × 106,667) = 1.25 × 10¹¹ / 6.72 × 10¹⁰ = 1.86 mm`.
+- **Alüminyum 6061 (`E = 69,000 MPa`):** `f_Al = 1.86 × (210 / 69) = 5.66 mm` (`3.04 kat` fazla sehim).
+- **Çözüm:** Alüminyum kolu aynı `1.86 mm` sehimde tutmak için akma dayanımını artırmak işe yaramaz; kesit yüksekliğini `h = 40 × ∛(210 / 69) = 58.0 mm`'ye çıkarmak gerekir.
+
+## Sık Tasarım ve Uygulama Hataları
+
+- **Sehim sorununu `S235` yerine `42CrMo4` seçerek çözmeye çalışmak:** Neredeyse tüm karbon ve alaşımlı çeliklerin `E` modülü `205–210 GPa` civarında aynıdır; sehim sadece geometri (`I`) ile azalır.
+- **Yüksek sıcaklıkta `E` modülü düşüşünü unutmak:** `400 °C` üzerinde çeliğin `E` modülü `~%15–20` azalarak sıcak boru/kazan elemanlarında esnemeyi artırır.
+
 ## İlgili hesaplayıcılar ve kaynaklar
 
 - [Eğilme Gerilmesi ve Kiriş Sehimi](/tr/tools/bending-stress)

@@ -13,32 +13,44 @@ draft: false
 readingTime: 4
 ---
 
-Elektriksel direnç (`R`), bir elektrik devresinde veya iletkende serbest elektronların akışına (elektrik akımına) karşı gösterilen zorluk derecesidir. SI birim sisteminde birimi Ohm [`Omega`]'dur.
+Elektriksel direnç (`R`), bir elektrik devresinde veya iletkende serbest elektronların akışına (elektrik akımına) karşı gösterilen zorluk derecesidir. SI birim sisteminde birimi Ohm [`Ω`]'dur.
 
 ## Neden önemli?
 
-Kablo kesiti yetersiz seçildiğinde direnç sebebiyle kabloda gerilim düşümü (`Delta V = I * R`) ve Joule ısınması (`P = I^2 * R`) oluşur. Bu durum motor klemensinde düşük voltaja, yangın tehlikesine ve enerji kaybına yol açar.
+Kablo kesiti yetersiz seçildiğinde direnç sebebiyle kabloda gerilim düşümü (`ΔV = I · R`) ve Joule ısınması (`P = I² · R`) oluşur. Bu durum motor klemensinde düşük voltaja, yangın tehlikesine ve enerji kaybına yol açar.
 
 ## Mühendislik uygulaması ve standartlar
 
 - **İletken Direnci Formülü:** Malzemenin özdirenci (`ρ_e`), boyu (`L`) ve kesit alanı (`A`):
   
-`R = ho_e * (L / A)`
+`R = ρ_e × (L / A)`
 
-  *(Örn: Standart bakır için `ρ_e ≈ 0.0175 Omega * mm^2 /m`).*
+  *(Örn: Standart bakır için `ρ_e ≈ 0.0175 Ω·mm²/m`).*
 - **Sıcaklıkla Direnç Değişimi:** Metallerde sıcaklık arttıkça direnç artar:
   
-`R_T = R_0 * [1 + alpha * (T - T_0)]`
+`R_T = R_0 × [1 + α × (T - T_0)]`
 
 - **Gerilim Düşümü Sınırı:** Endüstriyel tesislerde ana panodan motora giden hatlarda gerilim düşümü %3'ü, aydınlatma hatlarında %1.5'i aşmamalıdır (IEC 60364).
 
 <Callout type="info" title="Kablo Hesabı Örneği">
-`50 m` mesafedeki motora `2.5 mm^2` bakır kablo çekildiğinde gidiş-dönüş (`100 m`) hat direnci:
+`50 m` mesafedeki motora `2.5 mm²` bakır kablo çekildiğinde gidiş-dönüş (`100 m`) hat direnci:
 
-`R = 0.0175 × (100 / 2.5) = 0.70 Omega`
+`R = 0.0175 × (100 / 2.5) = 0.70 Ω`
 
 16 A akım geçtiğinde kabloda `11.2 V` gerilim düşümü ve `179 W` ısı kaybı oluşur.
 </Callout>
+
+## Çözümlü Sıcaklık Düzeltmeli Kesit Kontrolü
+
+Yukarıdaki `50 m` (`2 × 50 = 100 m` devre boyu) hat `400 V` yerine `24 V DC` kontrol veya aktüatör beslemesi taşıyor olsaydı ve kablo sıcaklığı `60 °C`'ye çıksaydı (`α_Cu = 0.00393 1/K`, `T_0 = 20 °C`):
+- **Sıcaklık düzeltilmiş direnç:** `R_60 = 0.70 × [1 + 0.00393 × (60 − 20)] = 0.70 × 1.157 = 0.81 Ω`.
+- **`10 A` akımda gerilim düşümü:** `ΔV = 10 × 0.81 = 8.1 V` (`24 V` kaynağın `%33.8`'i — aktüatör veya PLC bobini `15.9 V`'da çekmez!).
+- **Çözüm:** Kesiti `2.5 mm²` yerine `16 mm²`'ye çıkarmak direnci `0.127 Ω`'a, gerilim düşümünü `1.27 V`'a (`%5.3`) indirir.
+
+## Sık Tasarım ve Uygulama Hataları
+
+- **Gerilim düşümünde kablonun sadece gidiş uzunluğunu almak:** Tek faz veya DC devrede akım gidip döndüğü için `2 × L` kullanılmalıdır (üç fazlı simetrik sistemde `√3 × L`).
+- **Kablo kesitini sadece akım taşıma kapasitesine göre seçmek:** Uzun mesafelerde `2.5 mm²` kablo ısınmasa bile gerilim düşümü limiti (%3) yüzünden `6 mm²` veya `10 mm²` gerekebilir.
 
 ## İlgili hesaplayıcılar ve kaynaklar
 

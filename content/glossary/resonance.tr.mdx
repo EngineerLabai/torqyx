@@ -38,6 +38,18 @@ Rezonans durumunda çok küçük bir döner dengesizlik kuvveti dahi devasa meka
 Rezonansa giren bir makine şasesini kurtarmak için ya kütle (m) artırılarak frekans düşürülür ya da takviye kaburgaları ile rijitlik (k) artırılarak doğal frekans çalışma devrinin üzerine taşınır.
 </Callout>
 
+## Çözümlü Titreşim İzolasyon Örneği
+
+`m = 400 kg` kütleli bir santrifüj fan ünitesi `1,450 rpm` (`f_tahrik = 1,450 / 60 = 24.17 Hz`) devirle çalışmaktadır. Fanı zeminden yalıtmak için toplam düşey rijitliği `k = 180,000 N/m` olan 4 adet kauçuk/yaylı takoz seçilmiştir:
+- **Doğal frekans (`f_n`):** `f_n = (1 / (2π)) × √(180,000 / 400) = (1 / 6.283) × √450 = 21.21 / 6.283 = 3.38 Hz` (`203 rpm`).
+- **Frekans oranı (`r = f_tahrik / f_n`):** `24.17 / 3.38 = 7.15 > 1.414` (`√2`) — sistem süperkritik izolasyon bölgesindedir.
+- **İletilebilirlik (transmissibility, sönüm ihmal edildiğinde):** `T_r = 1 / (r² − 1) = 1 / (7.15² − 1) = 0.020` (`%98` titreşim yalıtımı). Ancak `k = 9,000,000 N/m` gibi çok sert takoz seçilseydi `f_n = 23.9 Hz ≈ 24.17 Hz` olup sistem tam rezonansa girerdi!
+
+## Sık Tasarım ve Uygulama Hataları
+
+- **Tahrik frekansı sadece 1X (devir frekansı) sanmak:** Dişli geçme frekansı (`z × f`) veya kanat geçme frekansı (`N_kanat × f`) da yapının yüksek harmonik doğal modlarını uyarabilir.
+- **Kritik hız geçişinde aşırı yavaş ivmelenmek:** Süperkritik sistemler çalıştırma/durdurma sırasında `f_n` üzerinden geçerken hızla tırmanmalı ve elastik takoz sönümü (`ζ`) yeterli seçilmelidir.
+
 ## İlgili hesaplayıcılar ve kaynaklar
 
 - [Döner Ekipmanda Dengeleme ve Titreşim Rehberi](/tr/guides/doner-ekipman-dengeleme-titresim-kontrolu)

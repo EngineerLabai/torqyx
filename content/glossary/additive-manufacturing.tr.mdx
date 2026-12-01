@@ -25,6 +25,19 @@ ISO/ASTM 52900 standardına göre sınıflandırılan eklemeli imalat yöntemler
 Bir havacılık yakıt nozulu 20 farklı döküm ve kaynaklı parçanın birleşiminden oluşurken, DMLS eklemeli imalat ile tek parça (monoblok) olarak üretilmiş; parça ağırlığı %25 azalırken dayanıklılığı 5 kat artırılmıştır.
 </Callout>
 
+## Çözümlü Mühendislik Örneği
+
+AlSi10Mg alaşımından lazer toz yataklı füzyon (LPBF) ile üretilecek bir robot tutucu braket `180 cm³` net parça hacmine sahiptir (`ρ ≈ 2.67 g/cm³`). Geleneksel CNC işlemede aynı geometri `950 cm³` kütük bloktan işlenmektedir:
+- **Eklemeli imalat parça kütlesi:** `m = 180 × 2.67 = 480.6 g` (destek yapıları için +%12 pay ile toplam `~538 g` toz tüketimi).
+- **Geleneksel talaşlı imalat kütük kütlesi:** `950 × 2.67 = 2,536 g` — hurdaya giden talaş oranı `~%81` iken LPBF'de `buy-to-fly` oranı `~1.12`'ye düşer.
+- **Z ekseni tasarımı:** Parçanın kritik çekme yükü `X-Y` katman düzlemine paralel yerleştirilerek anizotropi kaybı (`~%15` dayanım düşüşü) minimize edilir; tabladan ayırma sonrası `300 °C` 2 saat gerilim giderme tavlaması uygulanır.
+
+## Sık Tasarım ve Uygulama Hataları
+
+- **45° altında desteksiz çıkıntı (overhang) bırakmak:** Yatay yüzeyler desteklenmezse termal çarpılma nedeniyle kavlar ve kaplama bıçağına (recoater) çarpar.
+- **Kapalı hacimlerde toz tahliye deliği açmamak:** Kafes veya içi boş odacıklarda sinterlenmemiş toz sıkışır; minimum `Ø4–6 mm` tahliye portu şarttır.
+- **Ham basılmış yüzeyi rulman yatağı saymak:** DMLS/SLM yüzey pürüzlülüğü (`Ra ≈ 6–12 µm`) hassas geçmeler için yetersizdir; kritik delikler CNC ile sonradan işlenmelidir.
+
 ## İlgili hesaplayıcılar ve kaynaklar
 
 - [Malzeme Kütüphanesi ve Dayanım Değerleri](/tr/materials)

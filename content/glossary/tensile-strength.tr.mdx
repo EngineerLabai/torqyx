@@ -41,6 +41,21 @@ M16 (8.8 kalite) bir cıvatanın gerilme kesit alanı `A_s = 157 mm^2`'dir. Bu c
 
 </Callout>
 
+## Çözümlü Cıvata Sınıfı ve Akma/Çekme Oranı Örneği
+
+ISO 898-1'e göre iki M12 cıvata (`A_s = 84.3 mm²`) eksenel çekme yükü için karşılaştırılır:
+- **8.8 kalite (`Rm = 800 MPa`, ikinci rakam `0.8` → akma `Rp0.2 = 640 MPa`):**
+  - Kopma yükü: `800 × 84.3 = 67.4 kN`.
+  - Akma yükü: `640 × 84.3 = 54.0 kN`.
+- **10.9 kalite (`Rm = 1,000 MPa`, ikinci rakam `0.9` → akma `Rp0.2 = 900 MPa`):**
+  - Kopma yükü: `1,000 × 84.3 = 84.3 kN` (`%25` artış).
+  - Akma yükü: `900 × 84.3 = 75.9 kN` (`%40.5` artış — montaj ön yükünde belirleyici olan akmadır!).
+
+## Sık Tasarım ve Uygulama Hataları
+
+- **Tasarım gerilmesini akma (`Rp0.2`) yerine çekme dayanımına (`Rm`) göre seçmek:** `Rm` aşımında bağlantı zaten kalıcı uzayıp gevşemiştir; sünek bağlantı elemanlarında limit akma veya proof load olmalıdır.
+- **12.9 sınıf cıvatayı standart asitle temizlenmiş elektro-çinko kaplamayla kullanmak:** `Rm ≥ 1000 MPa` cıvatalarda hidrojen gevrekliği için fırınlama yapılmazsa montaj sonrası gecikmeli kopma yaşanır.
+
 ## İlgili hesaplayıcılar ve kaynaklar
 
 - [Cıvata Mukavemeti ve Tork Hesabı](/tr/tools/bolt-calculator)

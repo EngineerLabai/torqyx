@@ -41,6 +41,19 @@ Narinlik oranı `λ = (K × L) / r_gyr` kritik narinlik sınırından (`λ_c ≈
 16.3 kN üzerindeki eksenel basma yükünde çubuk anında burkulur.
 </Callout>
 
+## Çözümlü Tasarım Karşılaştırması: Dolu Mil vs. Boru Kesit
+
+Yukarıdaki `16.3 kN` kritik yükü taşıyan `20 mm` dolu çelik çubuğun kesit alanı `314.2 mm²` ve `1 m` uzunluktaki kütlesi `2.47 kg`'dır. Eğer aynı kütle yerine `D_dış = 30 mm`, `et kalınlığı t = 3 mm` (`D_iç = 24 mm`) dikişsiz çelik boru seçilirse:
+- **Kesit alanı ve kütle:** `A = π × (30² − 24²) / 4 = 254.5 mm²` (`~2.00 kg` — `%19` daha hafif).
+- **Atalet momenti:** `I = π × (30⁴ − 24⁴) / 64 = 23,475 mm⁴` (`3.0 kat` daha rijit!).
+- **Yeni kritik burkulma yükü:** `P_cr = π² × 210,000 × 23,475 / 1000² ≈ 48.6 kN` (`%19` daha az çelikle `3 kat` burkulma dayanımı).
+
+## Sık Tasarım ve Uygulama Hataları
+
+- **Hidrolik silindirlerde bağlantı tipini (`K` faktörünü) yanlış almak:** Ön flanş + arka çatal bağlantıda `K = 1.0–1.5`, arka çatal + serbest yüke bağlı piston ucunda ise `K = 2.0` olup `L_eff = 2L` kritik yükü 4 kat düşürür.
+- **Basma kuvveti yerine akma gerilmesini tek kriter saymak:** Narinlik oranı `λ > λ_c` bölgesinde yüksek mukavemetli `42CrMo4` çeliğe geçmek `E ≈ 210 GPa` sabit olduğu için Euler burkulma yükünü artırmaz.
+- **İlk eğriliği ve eksantrik yüklemeyi ihmal etmek:** Montajda 1–2 mm eksen kaçıklığı pratik burkulma kapasitesini teorik Euler sınırının `%20–30` altına çeker.
+
 ## İlgili hesaplayıcılar ve kaynaklar
 
 - [Hidrolik Silindir Kuvvet ve Hız](/tr/tools/hydraulic-cylinder)
