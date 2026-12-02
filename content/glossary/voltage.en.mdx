@@ -1,6 +1,6 @@
-﻿---
+---
 title: "Voltage"
-description: "Voltage (V) is electrical potential difference â€” the energy per unit charge that drives current through a circuit. Industrial three-phase systems use 400 V line-to-line (230 V phase-to-neutral), and motor torque is proportional to VÂ², making supply voltage stability critical for motor-driven machinery."
+description: "Voltage (V) is electrical potential difference — the energy per unit charge that drives current through a circuit. Industrial three-phase systems use 400 V line-to-line (230 V phase-to-neutral), and motor torque is proportional to V², making supply voltage stability critical for motor-driven machinery."
 date: "2026-05-09"
 tags: ["voltage", "electrical", "power", "Ohm's law", "three-phase", "motor"]
 category: "Standards"
@@ -8,74 +8,74 @@ draft: false
 readingTime: 4
 ---
 
-Voltage, also called electrical potential difference (`V` or `U`), is the energy per unit charge required to move electric charge between two points in a circuit. Measured in Volts [V], it is the driving force that pushes current through resistance â€” analogous to pressure in a hydraulic system. For mechanical engineers, voltage is not merely an electrical detail: because electric motor torque scales with the square of supply voltage, even a modest voltage sag at the motor terminals can cause significant torque loss and thermal overload.
+Voltage, also called electrical potential difference (`V` or `U`), is the energy per unit charge required to move electric charge between two points in a circuit. Measured in Volts [V], it is the driving force that pushes current through resistance — analogous to pressure in a hydraulic system. For mechanical engineers, voltage is not merely an electrical detail: because electric motor torque scales with the square of supply voltage, even a modest voltage sag at the motor terminals can cause significant torque loss and thermal overload.
 
 ## Why it matters
 
-Industrial electric motors are designed for a rated voltage with a typical tolerance of Â±10%. A 10% under-voltage at rated load reduces available torque by approximately 19% (since `T âˆ VÂ²`), causing the motor to draw more current to maintain output â€” increasing winding temperature and shortening insulation life. At the system level, voltage drop across undersized supply cables is the most common cause of chronic under-voltage at motor terminals. Selecting the correct supply voltage level (230 V single-phase vs. 400 V three-phase) also determines cable cross-section requirements and energy efficiency for the same delivered power.
+Industrial electric motors are designed for a rated voltage with a typical tolerance of ±10%. A 10% under-voltage at rated load reduces available torque by approximately 19% (since `T ∝ V²`), causing the motor to draw more current to maintain output — increasing winding temperature and shortening insulation life. At the system level, voltage drop across undersized supply cables is the most common cause of chronic under-voltage at motor terminals. Selecting the correct supply voltage level (230 V single-phase vs. 400 V three-phase) also determines cable cross-section requirements and energy efficiency for the same delivered power.
 
 ## Formulas and Standards
 
 ### Ohm's Law
 
 ```
-V = I Â· R    [V]
+V = I · R    [V]
 ```
 
-Where `I` = current [A] and `R` = circuit resistance [Î©].
+Where `I` = current [A] and `R` = circuit resistance [Ω].
 
 ### Three-Phase Industrial Supply (Standard: IEC 60038)
 
 European standard industrial voltage levels:
 - Phase-to-neutral voltage: `V_fn = 230 V`
-- Line-to-line (phase-to-phase) voltage: `V_ff = âˆš3 Ã— 230 V â‰ˆ 400 V`
+- Line-to-line (phase-to-phase) voltage: `V_ff = √3 × 230 V ≈ 400 V`
 
 ### Three-Phase Electrical Power
 
 ```
-P_elec = âˆš3 Â· V_ff Â· I Â· cos Ï†    [W]
+P_elec = √3 · V_ff · I · cos φ    [W]
 ```
 
-Where `cos Ï†` is the power factor of the load. For motors at full load, `cos Ï† â‰ˆ 0.80â€“0.90`.
+Where `cos φ` is the power factor of the load. For motors at full load, `cos φ ≈ 0.80–0.90`.
 
 ### Motor Torque vs. Voltage Relationship
 
 ```
-T âˆ VÂ²
+T ∝ V²
 ```
 
-A 10% voltage drop (`V_actual = 0.9 Â· V_rated`) reduces available torque to `(0.9)Â² = 0.81` â€” an 19% torque reduction.
+A 10% voltage drop (`V_actual = 0.9 · V_rated`) reduces available torque to `(0.9)² = 0.81` — an 19% torque reduction.
 
 ## Worked Example
 
-A three-phase induction motor is rated 15 kW at 400 V, `cos Ï† = 0.86`, efficiency `Î· = 0.92`. Calculate the rated line current:
+A three-phase induction motor is rated 15 kW at 400 V, `cos φ = 0.86`, efficiency `η = 0.92`. Calculate the rated line current:
 
 ```
-P_elec = P_shaft / Î· = 15,000 / 0.92 = 16,304 W
+P_elec = P_shaft / η = 15,000 / 0.92 = 16,304 W
 
-I = P_elec / (âˆš3 Â· V_ff Â· cos Ï†)
-I = 16,304 / (1.732 Ã— 400 Ã— 0.86)
+I = P_elec / (√3 · V_ff · cos φ)
+I = 16,304 / (1.732 × 400 × 0.86)
 I = 16,304 / 596.2
-I â‰ˆ 27.3 A
+I ≈ 27.3 A
 ```
 
-Now check: if supply voltage drops to 360 V (âˆ’10%), the available torque factor:
+Now check: if supply voltage drops to 360 V (−10%), the available torque factor:
 ```
-T_ratio = (360 / 400)Â² = 0.81  â†’  only 81% of rated torque available
+T_ratio = (360 / 400)² = 0.81  →  only 81% of rated torque available
 ```
 
 <Callout type="info" title="Why Use 400 V Instead of 230 V?">
-For the same shaft power, a 400 V three-phase motor draws approximately half the current of a 230 V single-phase motor. Because cable power loss scales with IÂ² Ã— R, reducing current by half cuts cable losses to one-quarter â€” allowing smaller cable cross-sections and significantly lower installation cost over long cable runs in industrial plants.
+For the same shaft power, a 400 V three-phase motor draws approximately half the current of a 230 V single-phase motor. Because cable power loss scales with I² × R, reducing current by half cuts cable losses to one-quarter — allowing smaller cable cross-sections and significantly lower installation cost over long cable runs in industrial plants.
 </Callout>
 
 ## Common Design Mistakes
 
-- **Sizing cables for no-load voltage instead of full-load terminal voltage:** Voltage drop is load-dependent. A cable must maintain adequate terminal voltage under the highest sustained current â€” not just at startup or partial load. Always calculate `Î”V = I_rated Ã— R_cable` at full motor current.
-- **Ignoring power factor when calculating motor current:** Using `P = V Ã— I` (true only for unity power factor) underestimates actual line current. For inductive motor loads, the correct formula is `I = P / (âˆš3 Ã— V Ã— cos Ï†)`, which gives significantly higher current than the simplified calculation.
-- **Connecting a 230 V single-phase motor to a 400 V line:** Line-to-line voltage in a three-phase system is 400 V, but phase-to-neutral is 230 V. A 230 V motor must connect between phase and neutral â€” not between two phases. Reversing this connection immediately destroys the motor winding.
+- **Sizing cables for no-load voltage instead of full-load terminal voltage:** Voltage drop is load-dependent. A cable must maintain adequate terminal voltage under the highest sustained current — not just at startup or partial load. Always calculate `ΔV = I_rated × R_cable` at full motor current.
+- **Ignoring power factor when calculating motor current:** Using `P = V × I` (true only for unity power factor) underestimates actual line current. For inductive motor loads, the correct formula is `I = P / (√3 × V × cos φ)`, which gives significantly higher current than the simplified calculation.
+- **Connecting a 230 V single-phase motor to a 400 V line:** Line-to-line voltage in a three-phase system is 400 V, but phase-to-neutral is 230 V. A 230 V motor must connect between phase and neutral — not between two phases. Reversing this connection immediately destroys the motor winding.
 
 ## Related calculators and resources
 
-- [Power â€“ Torque â€“ RPM Calculator](/en/tools/torque-power) â€” Motor shaft power, electrical input power, current, and efficiency calculation.
-- [Unit Converter](/en/tools/unit-converter) â€” Voltage, current, power, and energy unit conversions.
-- [Basic Engineering Tools](/en/tools/basic-engineering) â€” Ohm's Law solver, three-phase power triangle, and motor sizing reference.
+- [Power – Torque – RPM Calculator](/en/tools/torque-power) — Motor shaft power, electrical input power, current, and efficiency calculation.
+- [Unit Converter](/en/tools/unit-converter) — Voltage, current, power, and energy unit conversions.
+- [Basic Engineering Tools](/en/tools/basic-engineering) — Ohm's Law solver, three-phase power triangle, and motor sizing reference.

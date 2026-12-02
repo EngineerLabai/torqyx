@@ -1,6 +1,6 @@
-﻿---
+---
 title: "Power Factor"
-description: "Power factor (cos Ï† = P/S) in AC electrical systems â€” active, reactive, and apparent power triangle, induction motor behaviour, capacitor bank correction, and a worked compensation example."
+description: "Power factor (cos φ = P/S) in AC electrical systems — active, reactive, and apparent power triangle, induction motor behaviour, capacitor bank correction, and a worked compensation example."
 date: "2026-05-09"
 tags: ["power factor", "motor", "AC", "reactive power", "cos phi"]
 category: "Standards"
@@ -8,35 +8,35 @@ draft: false
 readingTime: 4
 ---
 
-Power factor (PF or cos Ï†) is the dimensionless ratio of real (active) power P [kW] â€” the power that performs actual work â€” to apparent power S [kVA] drawn from the AC grid: PF = P / S. It measures how efficiently a facility converts the electrical energy drawn from the supply into useful mechanical, thermal, or chemical output. A power factor of 1.0 means every volt-ampere from the grid performs useful work; a power factor of 0.7 means 30 % of the drawn current generates no useful work but still heats cables and transformer windings.
+Power factor (PF or cos φ) is the dimensionless ratio of real (active) power P [kW] — the power that performs actual work — to apparent power S [kVA] drawn from the AC grid: PF = P / S. It measures how efficiently a facility converts the electrical energy drawn from the supply into useful mechanical, thermal, or chemical output. A power factor of 1.0 means every volt-ampere from the grid performs useful work; a power factor of 0.7 means 30 % of the drawn current generates no useful work but still heats cables and transformer windings.
 
 ## Why It Matters
 
-Induction motors and welding machines draw inductive reactive power (Q [kVAr]) to establish their magnetic fields. This reactive current flows through cables, transformers, and switchgear, causing resistive heating losses (IÂ²R) and voltage drops â€” without contributing to real work. Utilities typically penalise industrial consumers whose site power factor falls below 0.90â€“0.95, adding a reactive energy tariff to electricity bills. Beyond billing, low power factor forces larger cable cross-sections and transformer ratings, increasing capital cost.
+Induction motors and welding machines draw inductive reactive power (Q [kVAr]) to establish their magnetic fields. This reactive current flows through cables, transformers, and switchgear, causing resistive heating losses (I²R) and voltage drops — without contributing to real work. Utilities typically penalise industrial consumers whose site power factor falls below 0.90–0.95, adding a reactive energy tariff to electricity bills. Beyond billing, low power factor forces larger cable cross-sections and transformer ratings, increasing capital cost.
 
 ## Formulas and Standards
 
 **Power triangle relationship:**
 
 ```
-SÂ² = PÂ² + QÂ²
+S² = P² + Q²
 
-cos Ï† = P / S      (power factor)
-sin Ï† = Q / S      (reactive factor)
-tan Ï† = Q / P
+cos φ = P / S      (power factor)
+sin φ = Q / S      (reactive factor)
+tan φ = Q / P
 ```
 
-**Required capacitor bank reactive power to correct from cos Ï†â‚ to cos Ï†â‚‚:**
+**Required capacitor bank reactive power to correct from cos φ₁ to cos φ₂:**
 
 ```
-Q_C = P Â· (tan Ï†â‚ âˆ’ tan Ï†â‚‚)      [kVAr]
+Q_C = P · (tan φ₁ − tan φ₂)      [kVAr]
 ```
 
 **Apparent power and line current in three-phase systems:**
 
 ```
-S = âˆš3 Â· U_L Â· I_L      [VA]
-I_L = P / (âˆš3 Â· U_L Â· cos Ï†)      [A]
+S = √3 · U_L · I_L      [VA]
+I_L = P / (√3 · U_L · cos φ)      [A]
 ```
 
 <Callout type="info" title="Part-load motor trap">
@@ -45,34 +45,34 @@ An induction motor running at 25 % of rated load draws nearly the same magnetisi
 
 ## Worked Example
 
-A factory draws P = 500 kW at cos Ï†â‚ = 0.72. The utility requires a minimum power factor of cos Ï†â‚‚ = 0.95 or a reactive energy penalty applies.
+A factory draws P = 500 kW at cos φ₁ = 0.72. The utility requires a minimum power factor of cos φ₂ = 0.95 or a reactive energy penalty applies.
 
 ```
-tan Ï†â‚ = tan(arccos 0.72) = 0.9638
-tan Ï†â‚‚ = tan(arccos 0.95) = 0.3287
+tan φ₁ = tan(arccos 0.72) = 0.9638
+tan φ₂ = tan(arccos 0.95) = 0.3287
 
-Q_C = 500 Ã— (0.9638 âˆ’ 0.3287) = 500 Ã— 0.6351 = 317.6 kVAr
+Q_C = 500 × (0.9638 − 0.3287) = 500 × 0.6351 = 317.6 kVAr
 ```
 
-A 320 kVAr capacitor bank (next standard size) will correct the power factor to â‰¥ 0.95.
+A 320 kVAr capacitor bank (next standard size) will correct the power factor to ≥ 0.95.
 
 The line current reduction at U_L = 400 V (three-phase):
 
 ```
-I_before = 500 000 / (âˆš3 Ã— 400 Ã— 0.72) = 1 003 A
-I_after  = 500 000 / (âˆš3 Ã— 400 Ã— 0.95) =  761 A
+I_before = 500 000 / (√3 × 400 × 0.72) = 1 003 A
+I_after  = 500 000 / (√3 × 400 × 0.95) =  761 A
 ```
 
-A 24 % reduction in line current reduces cable heating losses by approximately 42 % (IÂ² relationship).
+A 24 % reduction in line current reduces cable heating losses by approximately 42 % (I² relationship).
 
 ## Common Design Mistakes
 
-- **Oversizing motors:** A motor selected 2Ã— larger than needed runs permanently at low load with PF < 0.50, penalising the entire facility's power quality.
-- **Neglecting harmonic distortion:** Variable-frequency drives and switched-mode power supplies inject harmonic currents that reduce the displacement power factor. Standard capacitor banks can resonate with harmonics â€” detuned (filtered) banks are required in VFD-heavy installations.
+- **Oversizing motors:** A motor selected 2× larger than needed runs permanently at low load with PF < 0.50, penalising the entire facility's power quality.
+- **Neglecting harmonic distortion:** Variable-frequency drives and switched-mode power supplies inject harmonic currents that reduce the displacement power factor. Standard capacitor banks can resonate with harmonics — detuned (filtered) banks are required in VFD-heavy installations.
 - **Fixed capacitor banks in variable-load plants:** A fixed bank sized for full production overcorrects at night, causing leading power factor and potential voltage rise. Automatic power-factor correction (APFC) panels switch capacitor steps in response to real-time load.
 
 ## Related Calculators and Resources
 
-- [Power â€“ Torque â€“ Speed Calculator](/en/tools/torque-power)
+- [Power – Torque – Speed Calculator](/en/tools/torque-power)
 - [Unit Converter](/en/tools/unit-converter)
 - [Electrical Engineering Calculators](/en/tools/basic-engineering)
