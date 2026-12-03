@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { IS_INDEXING_ENABLED, SITE_URL, buildCanonical } from "@/utils/seo";
+import { IS_INDEXING_ENABLED, buildCanonical } from "@/utils/seo";
 
 export default async function robots(): Promise<MetadataRoute.Robots> {
   if (!IS_INDEXING_ENABLED) {

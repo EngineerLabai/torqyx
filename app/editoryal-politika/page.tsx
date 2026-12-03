@@ -4,7 +4,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import { getBrandCopy } from "@/config/brand";
 import { getHeroImageSrc } from "@/lib/assets";
 import { getLocaleFromCookies } from "@/utils/locale-server";
-import { buildPageMetadata, NOINDEX_FOLLOW_ROBOTS } from "@/utils/metadata";
+import { buildPageMetadata } from "@/utils/metadata";
 import { buildBreadcrumbJsonLd } from "@/utils/seo";
 
 const pageCopyTr = {

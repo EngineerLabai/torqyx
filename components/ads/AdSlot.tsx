@@ -24,7 +24,7 @@ const FORMAT_HEIGHTS: Record<AdFormat, number> = {
 };
 
 export interface AdSlotProps {
-  /** AdSense ad-slot id (data-ad-slot). [DOLDUR: gerçek slot ID] */
+  /** AdSense ad-slot id (`data-ad-slot`), supplied when an active ad unit is configured. */
   slotId?: string;
   format?: AdFormat;
   className?: string;
@@ -37,7 +37,6 @@ export interface AdSlotProps {
  * When `enabled` is false (default) renders an invisible spacer — no layout shift.
  */
 export default function AdSlot({
-  slotId: _slotId,
   format = "horizontal",
   className = "",
   enabled = false,
