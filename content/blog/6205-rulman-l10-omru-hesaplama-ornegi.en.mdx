@@ -1,0 +1,88 @@
+---
+title: "6205 Bearing L10 Life Calculation: Step-by-Step ISO 281 Example"
+description: "Complete ISO 281 basic rating life (L10 and L10h) worked example for a 6205 deep groove ball bearing under radial load, with load sensitivity table."
+date: "2026-12-01"
+dateModified: "2026-12-03"
+tags: ["bearing", "L10 life", "6205", "ISO 281", "fatigue life"]
+category: "Power & Drivetrain"
+draft: false
+readingTime: 5
+canonical: "https://torqyx.com/en/blog/6205-bearing-l10-life-calculation-example"
+---
+
+The `6205` single-row deep groove ball bearing is a staple component across electric motors, centrifugal fans, small pumps, and conveyor rollers. Reliable selection requires more than matching the `25 mm` bore—it depends on confirming that the basic `L10h` operating life meets target service hours under real applied loads.
+
+## 6205 Bearing Specification Summary
+
+| Parameter | Value | Note |
+|---|---|---|
+| Bearing designation | `6205` | Single-row deep groove ball bearing |
+| Bore diameter (`d`) | `25 mm` | Typical shaft fit: `k5` (rotating inner ring) |
+| Outside diameter (`D`) | `52 mm` | Typical housing fit: `H7` (stationary outer ring) |
+| Width (`B`) | `15 mm` | Standard series width |
+| Dynamic load rating (`C`) | `14.0 kN` | Typical baseline catalog rating |
+| Static load rating (`C₀`) | `7.8 kN` | Permanent raceway deformation limit |
+
+## Worked Example: Fan Motor Shaft
+
+**Scenario:** An industrial fan shaft runs at `n = 1450 rpm` carrying a purely radial belt-and-rotor load of `F_r = 1.2 kN` (`F_a = 0 N`). Target minimum `L10h` service life is `20,000 hours`.
+
+### Step 1 — Equivalent Dynamic Load (`P`)
+
+With zero axial thrust (`F_a = 0`), radial factor `X = 1` and axial factor `Y = 0`:
+
+```text
+P = F_r = 1200 N = 1.2 kN
+```
+
+### Step 2 — Basic Life in Millions of Revolutions (`L10`)
+
+Using the ball bearing life exponent `p = 3` per ISO 281:
+
+```text
+L10 = (C / P)^p
+L10 = (14.0 / 1.2)^3 = (11.67)^3
+L10 ≈ 1,588 million revolutions
+```
+
+### Step 3 — Operating Hours (`L10h`)
+
+```text
+L10h = (L10 × 10⁶) / (60 × n)
+L10h = (1,588 × 10⁶) / (60 × 1450)
+L10h ≈ 18,250 hours
+```
+
+**Verdict:** At **18,250 hours**, the `6205` bearing falls roughly **9% short** of the `20,000-hour` target.
+
+### Step 4 — Meeting the 20,000-Hour Target
+
+Solving for maximum allowable equivalent load:
+
+```text
+C / P = (20,000 × 60 × 1450 / 10⁶)^(1/3) = (1,740)^(1/3) ≈ 12.03
+P_max = 14.0 / 12.03 ≈ 1.16 kN
+```
+
+Either reducing belt tension slightly to keep `P ≤ 1.16 kN` or upgrading on the same `25 mm` shaft to a **`6305` bearing** (`C ≈ 21.2 kN`) delivers well over `60,000 hours`.
+
+## Load Sensitivity Table for 6205 (`1450 rpm`)
+
+| Radial Load `F_r` (kN) | Ratio `C / P` | `L10` (Million Rev) | `L10h` (Hours) |
+|---|---|---|---|
+| `0.8` | `17.50` | `5,359` | `61,600` |
+| `1.0` | `14.00` | `2,744` | `31,540` |
+| `1.2` | `11.67` | `1,588` | `18,250` |
+| `1.5` | `9.33` | `813` | `9,345` |
+| `2.0` | `7.00` | `343` | `3,943` |
+
+Because of the cubic relationship `(C/P)³`, trimming radial load by just `20%` nearly doubles bearing fatigue life.
+
+## Related Calculators and Guides
+
+<ToolLink href="/en/tools/bearing-life" title="Bearing Life (L10) Calculator" description="Compute ISO 281 L10 and L10h operating hours directly from dynamic load C, equivalent load P, and speed." badge="Calculator" />
+
+- [Quick Reference Guide to Bearing Selection](/en/guides/quick-bearing-selection-guide)
+- [Bearing Life (L10) Calculation and ISO 281](/en/blog/bearing-life-l10-iso-281)
+- [Bearing Fits and ISO 286 Shaft/Housing Tolerances](/en/blog/bearing-tolerances-iso-286-system)
+- **ISO 281** — Rolling bearings — Dynamic load ratings and rating life.

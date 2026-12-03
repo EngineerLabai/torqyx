@@ -1,0 +1,67 @@
+---
+title: "Bükme Gerilmesi Hesabı: Konsol Kirişte Maksimum Moment ve Sehim"
+description: "Konsol kiriş tasarımında kesit mukavemet momenti W_b, atalet momenti I, maksimum eğilme gerilmesi σ_b ve uç sehimi hesabı ile yük-uzunluk hassasiyet tablosu."
+date: "2026-12-01"
+dateModified: "2026-12-03"
+tags: ["bükme gerilmesi", "konsol kiriş", "eğilme momenti", "sehim", "mukavemet"]
+category: "Bağlantı Elemanları ve Mukavemet"
+draft: false
+readingTime: 5
+canonical: "https://torqyx.com/tr/blog/bukme-gerilmesi-konsol-kiris-hesabi"
+---
+
+Makine gövdelerinde taşıyıcı kollar, sensör braketleri, forklift çatalları ve tek taraflı desteklenen akslar doğrudan **konsol kiriş (cantilever)** olarak çalışır. Ankastre mesnet kökünde hem en büyük eğilme momenti doğar hem de uç noktadaki elastik sehim açıklığın küpüyle büyüdüğü için rijitlik sıklıkla mukavemetten önce sınır koşulu oluşturur.
+
+## Temel Formüller (Uç Yükü `F`)
+
+```text
+M_max = F × L                     [N·mm]
+σ_b   = M_max / W_b               [MPa]
+W_b   = (b × h²) / 6              (dikdörtgen kesit [mm³])
+I     = (b × h³) / 12             (atalet momenti [mm⁴])
+f_max = (F × L³) / (3 × E × I)    (uç sehimi [mm])
+```
+
+## Çözümlü Örnek: Dikdörtgen Kesit Çelik Konsol Kol
+
+**Senaryo:** Genişlik `b = 30 mm`, yükseklik `h = 50 mm`, konsol açıklığı `L = 400 mm`, uç yükü `F = 5 kN = 5.000 N`, malzeme C45 ıslah çeliği (`R_e = 490 MPa`, `E = 210.000 MPa`).
+
+### Adım 1 — Kesit Değerleri
+
+```text
+W_b = (30 × 50²) / 6  = 12.500 mm³
+I   = (30 × 50³) / 12 = 312.500 mm⁴
+```
+
+### Adım 2 — Eğilme Gerilmesi ve Akma Güvenliği
+
+```text
+M_max = 5.000 × 400 = 2.000.000 N·mm
+σ_b   = 2.000.000 / 12.500 = 160,0 MPa
+
+Güvenlik katsayısı: S = R_e / σ_b = 490 / 160 = 3,06
+```
+
+### Adım 3 — Uç Noktası Sehimi (`f_max`)
+
+```text
+f_max = (5.000 × 400³) / (3 × 210.000 × 312.500)
+f_max = 320.000.000.000 / 196.875.000.000 ≈ 1,63 mm
+```
+
+## Aynı Kesitte (`30×50 mm`) Yük ve Açıklık Hassasiyeti
+
+| Uç Yükü `F` (kN) | Açıklık `L` (mm) | Eğilme Gerilmesi `σ_b` (MPa) | Uç Sehimi `f_max` (mm) |
+|---|---|---|---|
+| `2` | `300` | `48,0` | `0,27` |
+| `5` | `400` | `160,0` | `1,63` |
+| `8` | `500` | `320,0` | `5,08` |
+
+*Tasarım notu:* `L = 500 mm`, `F = 8 kN` durumunda `320 MPa` gerilme C45 için emniyetli (`S = 1,53`) kalmaya devam etse bile **`5,08 mm` sehim** hassas bir fikstür veya makine kızak sistemi için kabul edilemez düzeydedir; çözümü yükseklik `h` ölçüsünü artırmak verir (`I ∝ h³`).
+
+## İlgili Araçlar ve Rehberler
+
+<ToolLink href="/tr/tools/bending-stress" title="Kiriş Eğilme Gerilmesi ve Sehim Hesaplayıcı" description="Konsol ve basit mesnetli kirişlerde moment, kesit gerilmesi ve elastik sehimi doğrulayın." badge="Hesaplayıcı" />
+
+- [Kiriş Eğilme ve Sehim Hesabı (Euler-Bernoulli) Rehberi](/tr/guides/kiris-egilme-ve-sehim-hesabi-euler-bernoulli)
+- [Basit Gerilme ve Güvenlik Faktörü Hesaplayıcı](/tr/tools/simple-stress)

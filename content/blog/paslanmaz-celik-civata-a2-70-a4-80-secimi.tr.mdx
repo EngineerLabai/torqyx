@@ -1,0 +1,57 @@
+---
+title: "Paslanmaz Çelik Cıvata Seçimi: A2-70 ile A4-80 Karşılaştırması"
+description: "ISO 3506-1 kapsamında A2-70 (304) ve A4-80 (316) paslanmaz cıvataların akma dayanımı, klorür korozyon direnci, galling riski ve M12 sıkma torku."
+date: "2026-12-01"
+dateModified: "2026-12-03"
+tags: ["paslanmaz cıvata", "A2-70", "A4-80", "ISO 3506", "korozyon"]
+category: "Bağlantı Elemanları ve Mukavemet"
+draft: false
+readingTime: 5
+canonical: "https://torqyx.com/tr/blog/paslanmaz-celik-civata-a2-70-a4-80-secimi"
+---
+
+Gıda proses hatları, kimyasal tesisler ve kıyı/denizcilik ekipmanlarında karbon çelik cıvatalar kısa sürede korozyona uğrar. ISO 3506-1 kapsamındaki östenitik paslanmaz cıvata sınıflarından **A2-70** (AISI 304 ailesi) ile **A4-80** (AISI 316 ailesi) arasındaki temel ayrım hem çekme-akma dayanımında hem de klorür çukurcuk korozyonuna karşı `%2–3 molibden (Mo)` içeriğinde yatar.
+
+## Mekanik Özellikler (ISO 3506-1)
+
+| Özellik | A2-70 | A4-80 | Fark |
+|---|---|---|---|
+| Çekme dayanımı `R_m` min. (MPa) | `700` | `800` | +%14 |
+| Akma dayanımı `R_p0.2` min. (MPa) | `450` | `640` *(kısa/standart seri: ≥600)* | ~%33–42 daha yüksek |
+| Kopma uzaması (tipik, mm referans) | `0,4d` | `0,3d` | A2 daha sünek |
+| Korozyon direnci (Klorür / Asit) | Orta | Yüksek (`%2–3 Mo`) | Deniz suyuna dayanım |
+
+*Not:* A4-80 akma dayanımı bakımından karbon çelik `8.8` sınıfına (`640 MPa`) çok yaklaşır; A2-70 ise `450 MPa` akma sınırı ile hafif–orta yüklerde ekonomiktir.
+
+## Ortama Göre Korozyon Karşılaştırması
+
+| Çalışma Ortamı | A2-70 (`304`) | A4-80 (`316`) |
+|---|---|---|
+| Kapalı mekan, normal nem | ✅ Uygun | Gereksiz maliyet |
+| Gıda / CIP asidik-alkali yıkama | Sınırlı | ✅ Tercih edilir |
+| Klorlu havuz veya arıtma tesisi | Çukurcuk (pitting) riski | ✅ Uygun |
+| Deniz suyu ve kıyı atmosferi | ❌ Hızlı korozyon | ✅ Uygun (ağır daldırmada Dubleks) |
+
+## M12 Cıvata Ön Yük ve Sıkma Torku Karşılaştırması
+
+Östenitik paslanmaz çelikte diş sürtünmesi yüksek olduğu ve **soğuk kaynama (galling)** riski bulunduğu için montajda genellikle anti-seize veya PTFE bazlı yağlayıcı (`K ≈ 0,16`–`0,18`) kullanılır ve kullanım faktörü karbon çeliğe göre daha temkinli (`ν = 0,70–0,80`) seçilir (`A_s = 84,3 mm²`, `R_p0.2(A4-80) = 600 MPa` alt sınırı ile güvenli örnek):
+
+```text
+F_M = 0,75 × A_s × R_p0.2
+A2-70 (450 MPa) → F_M = 0,75 × 84,3 × 450 ≈ 28,5 kN
+A4-80 (600 MPa) → F_M = 0,75 × 84,3 × 600 ≈ 37,9 kN
+
+M_A = K × d × F_M   (K = 0,16 yağlanmış paslanmaz diş)
+M_A (A2-70) ≈ 0,16 × 0,012 × 28.500 ≈ 55 N·m
+M_A (A4-80) ≈ 0,16 × 0,012 × 37.900 ≈ 73 N·m
+```
+
+Östenitik paslanmaz somun-cıvata çiftlerinde asla kuru halde yüksek devirli darbeli somun sıkma kullanılmamalıdır; yüksek sürtünme ısısı oksit tabakasını yırtarak somunu mil üzerinde kilitleyebilir (thread seizing).
+
+## İlgili Araçlar ve Rehberler
+
+<ToolLink href="/tr/tools/bolt-database" title="Cıvata Veritabanı ve Standartlar" description="Metrik cıvata çapları, diş adımları ve mukavemet verilerini karşılaştırın." badge="Veritabanı" />
+
+- [Paslanmaz Çelik Cıvata mı Galvanizli mi?](/tr/blog/paslanmaz-celik-civata-mi-galvanizli-mi)
+- [Korozyon Direnci ve Paslanmaz Çelik Seçimi Rehberi](/tr/guides/korozyon-direnci-paslanmaz-celik-secimi)
+- [Cıvata Boyut ve Ön Yük Hesaplayıcı](/tr/tools/bolt-calculator)

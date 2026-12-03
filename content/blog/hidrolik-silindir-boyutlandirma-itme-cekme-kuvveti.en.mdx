@@ -1,0 +1,67 @@
+---
+title: "Hydraulic Cylinder Sizing: Push & Pull Force Worked Example"
+description: "How to select a standard ISO 6020-1 hydraulic bore and rod diameter from system pressure, calculating full-bore push and annulus pull forces at 160 bar."
+date: "2026-12-01"
+dateModified: "2026-12-03"
+tags: ["hydraulic cylinder", "piston force", "sizing", "ISO 6020", "160 bar"]
+category: "Fluids & Thermal"
+draft: false
+readingTime: 5
+canonical: "https://torqyx.com/en/blog/hydraulic-cylinder-sizing-push-pull-force"
+---
+
+Sizing a double-acting single-rod hydraulic cylinder requires checking both directions of travel: full piston area generates maximum push force, while the rod cross-section subtracts effective area on the retraction (pull) stroke and lowers retract capacity proportionally.
+
+## Governing Force Equations
+
+```text
+F_push = P × A_piston               [N]
+F_pull = P × (A_piston − A_rod)     [N]
+A_piston = (π × D²) / 4             [mm²]
+A_rod    = (π × d²) / 4             [mm²]
+```
+
+Unit shortcut: `1 bar = 0.1 N/mm²`, so `F[N] = 0.1 × P[bar] × A[mm²]`.
+
+## Worked Example: 25 kN Push Load at 160 bar
+
+**Scenario:** Target static push force `F = 25 kN = 25,000 N`, operating hydraulic pressure `P = 160 bar` (`16 MPa`).
+
+### Step 1 — Minimum Required Piston Area and Bore
+
+```text
+A_min = 25,000 / (0.1 × 160) = 25,000 / 16 = 1,562.5 mm²
+D_min = √(4 × 1,562.5 / π) = √(1,989.4) ≈ 44.6 mm
+```
+
+From ISO 6020 / ISO 3320 preferred bore series (`25 / 32 / 40 / 50 / 63 / 80 mm`), select **`D = 50 mm` bore with a `d = 36 mm` heavy rod**.
+
+### Step 2 — Actual Push and Retract Forces (`50 / 36 mm`)
+
+```text
+A_piston  = π × 50² / 4 = 1,963.5 mm²
+A_rod     = π × 36² / 4 = 1,017.9 mm²
+A_annulus = 1,963.5 − 1,017.9 = 945.6 mm²
+
+F_push = 0.1 × 160 × 1,963.5 ≈ 31,416 N ≈ 31.4 kN  (~25% seal friction margin)
+F_pull = 0.1 × 160 × 945.6   ≈ 15,130 N ≈ 15.1 kN
+```
+
+## Theoretical Forces Across Standard Bore Sizes (`160 bar`)
+
+| Bore `D` (mm) | Rod `d` (mm) | Push Force `F_push` (kN) | Pull Force `F_pull` (kN) |
+|---|---|---|---|
+| `40` | `28` | `20.1` | `10.3` |
+| `50` | `36` | `31.4` | `15.1` |
+| `63` | `45` | `49.9` | `24.0` |
+| `80` | `56` | `80.4` | `41.0` |
+
+For long-stroke cylinders (`> 500 mm`), always run an Euler column buckling check on the extended piston rod—elastic rod bow rapidly destroys gland seals.
+
+## Related Calculators and Guides
+
+<ToolLink href="/en/tools/hydraulic-cylinder" title="Hydraulic Cylinder Sizing Calculator" description="Calculate push/pull force, pump flow speed, and Euler rod buckling safety factor." badge="Calculator" />
+
+- [How to Calculate Hydraulic Cylinder Force](/en/blog/how-to-calculate-hydraulic-cylinder-force)
+- [Pipe Pressure Loss Calculator](/en/tools/pipe-pressure-loss)
+- **ISO 6020-1** — Hydraulic fluid power — Mounting dimensions for single rod cylinders, 160 bar medium series.

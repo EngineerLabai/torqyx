@@ -1,0 +1,67 @@
+---
+title: "Cantilever Beam Bending Stress & Deflection: Worked Engineering Example"
+description: "Step-by-step cantilever beam calculation for section modulus W_b, second moment of area I, maximum root bending stress, and tip deflection."
+date: "2026-12-01"
+dateModified: "2026-12-03"
+tags: ["bending stress", "cantilever beam", "moment", "deflection", "strength"]
+category: "Fasteners & Strength"
+draft: false
+readingTime: 5
+canonical: "https://torqyx.com/en/blog/cantilever-beam-bending-stress-deflection"
+---
+
+Support brackets, sensor mounts, fork arms, and overhung machine frames all behave structurally as **cantilever beams**. Because peak bending stress occurs right at the clamped root while tip deflection scales with the **cube** of span length (`L³`), stiffness frequently becomes critical well before material yield.
+
+## Governing Equations (Tip Point Load `F`)
+
+```text
+M_max = F × L                     [N·mm]
+σ_b   = M_max / W_b               [MPa]
+W_b   = (b × h²) / 6              (rectangular bar [mm³])
+I     = (b × h³) / 12             (moment of inertia [mm⁴])
+f_max = (F × L³) / (3 × E × I)    (tip deflection [mm])
+```
+
+## Worked Example: Rectangular Steel Cantilever Arm
+
+**Scenario:** Width `b = 30 mm`, height `h = 50 mm`, cantilever span `L = 400 mm`, end force `F = 5 kN = 5,000 N`, quenched & tempered C45 steel (`R_e = 490 MPa`, `E = 210,000 MPa`).
+
+### Step 1 — Cross-Section Properties
+
+```text
+W_b = (30 × 50²) / 6  = 12,500 mm³
+I   = (30 × 50³) / 12 = 312,500 mm⁴
+```
+
+### Step 2 — Peak Bending Stress & Yield Safety Factor
+
+```text
+M_max = 5,000 × 400 = 2,000,000 N·mm
+σ_b   = 2,000,000 / 12,500 = 160.0 MPa
+
+Safety factor: S = R_e / σ_b = 490 / 160 = 3.06
+```
+
+### Step 3 — Elastic Tip Deflection (`f_max`)
+
+```text
+f_max = (5,000 × 400³) / (3 × 210,000 × 312,500)
+f_max = 320,000,000,000 / 196,875,000,000 ≈ 1.63 mm
+```
+
+## Load & Span Sensitivity (`30×50 mm` Section)
+
+| End Load `F` (kN) | Span `L` (mm) | Root Stress `σ_b` (MPa) | Tip Deflection `f_max` (mm) |
+|---|---|---|---|
+| `2` | `300` | `48.0` | `0.27` |
+| `5` | `400` | `160.0` | `1.63` |
+| `8` | `500` | `320.0` | `5.08` |
+
+Notice the key lesson at `8 kN / 500 mm`: stress stays below yield (`S = 1.53`), yet **`5.08 mm` elastic tip droop** violates alignment limits on almost any fixture or conveyor track—increasing vertical section height `h` resolves deflection far faster than upgrading steel strength (`I ∝ h³`).
+
+## Related Calculators and Guides
+
+<ToolLink href="/en/tools/bending-stress" title="Beam Bending Stress & Deflection Calculator" description="Evaluate maximum bending moment, section stress, and elastic beam deflection." badge="Calculator" />
+
+- [Beam Bending and Deflection Guide (Euler-Bernoulli)](/en/guides/beam-bending-deflection-euler-bernoulli)
+- [Simple Stress and Factor of Safety Calculator](/en/tools/simple-stress)

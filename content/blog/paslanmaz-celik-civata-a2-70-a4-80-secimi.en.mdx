@@ -1,0 +1,57 @@
+---
+title: "Stainless Steel Fasteners: A2-70 vs A4-80 Property & Corrosion Guide"
+description: "Engineering comparison of ISO 3506-1 A2-70 (304) and A4-80 (316) stainless steel bolts: yield strength, molybdenum chloride resistance, thread galling, and M12 torque."
+date: "2026-12-01"
+dateModified: "2026-12-03"
+tags: ["stainless steel bolt", "A2-70", "A4-80", "ISO 3506", "corrosion"]
+category: "Fasteners & Strength"
+draft: false
+readingTime: 5
+canonical: "https://torqyx.com/en/blog/stainless-steel-bolts-a2-70-vs-a4-80"
+---
+
+In chemical processing, food manufacturing, and marine equipment, standard carbon steel fasteners corrode rapidly. Within ISO 3506-1 austenitic stainless grades, choosing between **A2-70** (`304`-series alloy) and **A4-80** (`316`-series alloy) hinges on both `0.2%` yield strength and `2%–3%` molybdenum protection against chloride pitting.
+
+## Mechanical Property Comparison (ISO 3506-1)
+
+| Property | A2-70 | A4-80 | Difference |
+|---|---|---|---|
+| Minimum tensile strength `R_m` (MPa) | `700` | `800` | +14% higher UTS |
+| Minimum yield strength `R_p0.2` (MPa) | `450` | `600 – 640` | ~33–42% higher yield |
+| Elongation at fracture | `0.4d` | `0.3d` | A2 offers more ductility |
+| Corrosion protection (Chlorides / Acids) | Moderate | High (`2–3% Mo`) | Marine / washdown safe |
+
+Note how `A4-80` approaches carbon steel class `8.8` (`640 MPa` yield), whereas `A2-70` sits noticeably lower and cannot drop straight into a `8.8` bolt joint without downsizing preload checks.
+
+## Service Environment Suitability Matrix
+
+| Environment | A2-70 (`304`) | A4-80 (`316`) |
+|---|---|---|
+| Indoor machine frame | ✅ Economical | Over-specified |
+| Food / CIP caustic-acid washdown | Marginal | ✅ Preferred |
+| Chlorinated water / treatment plant | Pitting risk | ✅ Safe choice |
+| Seawater splash / coastal outdoor | ❌ Rapid pitting | ✅ Reliable (Duplex if submerged) |
+
+## M12 Preload & Anti-Galling Tightening Comparison
+
+Because austenitic stainless threads exhibit high cold-welding (**galling**) sensitivity, assembly engineers specify anti-seize paste (`K ≈ 0.16`) and apply a conservative `75%` yield utilization factor (`ν = 0.75`, `A_s = 84.3 mm²`):
+
+```text
+F_M = 0.75 × A_s × R_p0.2
+A2-70 (450 MPa) → F_M = 0.75 × 84.3 × 450 ≈ 28.5 kN
+A4-80 (600 MPa) → F_M = 0.75 × 84.3 × 600 ≈ 37.9 kN
+
+M_A = K × d × F_M   (K = 0.16 lubricated stainless thread)
+M_A (A2-70) ≈ 0.16 × 0.012 × 28,500 ≈ 55 N·m
+M_A (A4-80) ≈ 0.16 × 0.012 × 37,900 ≈ 73 N·m
+```
+
+Never drive dry stainless nuts onto stainless bolts with high-speed impact wrenches—frictional heat tears the passive oxide layer and welds the threads permanently.
+
+## Related Calculators and Guides
+
+<ToolLink href="/en/tools/bolt-database" title="Metric Bolt Specification Database" description="Compare metric thread dimensions, stress areas, and material strength ratings side by side." badge="Database" />
+
+- [Stainless Steel vs. Galvanized Bolts](/en/blog/stainless-steel-vs-galvanized-bolts)
+- [Corrosion Resistance and Stainless Steel Selection Guide](/en/guides/corrosion-resistance-stainless-steel-selection)
+- [Bolt Strength and Preload Calculator](/en/tools/bolt-calculator)

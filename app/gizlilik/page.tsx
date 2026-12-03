@@ -150,7 +150,7 @@ const PrivacyContentTr = () => (
       </p>
     </section>
 
-    <p className="text-xs text-slate-500">Son güncelleme: 2026-11-30 {/* [KONTROL: yayın tarihi] */}</p>
+    <p className="text-xs text-slate-500">Son güncelleme: 2026-11-30</p>
   </>
 );
 
@@ -269,7 +269,7 @@ const PrivacyContentEn = () => (
       </p>
     </section>
 
-    <p className="text-xs text-slate-500">Last updated: 2026-11-30 {/* [KONTROL: publication date] */}</p>
+    <p className="text-xs text-slate-500">Last updated: 2026-11-30</p>
   </>
 );
 

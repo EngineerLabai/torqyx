@@ -1,0 +1,62 @@
+---
+title: "H7/p6 Interference Fit: Press Force, Contact Pressure & Removal Sizing"
+description: "Complete ISO 286-1 H7/p6 interference fit calculation for a 50 mm shaft-hub assembly using thick-wall Lamé contact pressure and axial press/removal force."
+date: "2026-12-01"
+dateModified: "2026-12-03"
+tags: ["tolerance", "H7/p6", "interference fit", "ISO 286", "press fit"]
+category: "General / Standards"
+draft: false
+readingTime: 5
+canonical: "https://torqyx.com/en/blog/h7-p6-interference-fit-removal-force"
+---
+
+`H7/p6` is a classic light-to-medium **interference (press) fit** used to locate gears, pulleys, couplings, and bushings rigidly onto shafts. Under ISO 286-1, every tolerance extreme guarantees positive radial interference, though high-torque drives require checking surface asperity flattening and hub hoop stress.
+
+## ISO 286 Deviations at Ø50 mm (`H7/p6`)
+
+| Dimension / Deviation | Bore `H7` (`50 mm`) | Shaft `p6` (`50 mm`) |
+|---|---|---|
+| Upper deviation (`ES / es`) | `+25 µm` | `+42 µm` |
+| Lower deviation (`EI / ei`) | `0 µm` | `+26 µm` |
+| Size tolerance band | `50.000 – 50.025 mm` | `50.026 – 50.042 mm` |
+
+```text
+Minimum interference (δ_min) = ei_shaft − ES_bore = 26 − 25 = +1 µm
+Maximum interference (δ_max) = es_shaft − EI_bore = 42 − 0  = +42 µm
+Nominal mean interference    ≈ 21.5 µm
+```
+
+Asperity flattening during pressing (`Δ_flat ≈ 1.2 × (R_z,shaft + R_z,bore)`) consumes roughly `6–8 µm` on precision ground parts. Therefore, `H7/p6` relies on a parallel key when high shock torque exists, whereas pure friction drives move up to `H7/r6` or `H7/s6`.
+
+## Lamé Contact Pressure and Axial Force Calculation
+
+**Design inputs:** Solid steel shaft (`d = 50 mm`), outer steel hub `D_o = 100 mm` (`D_o / d = 2`), length `L = 60 mm`, `E = 210 GPa`, clean dry friction `μ = 0.12`, effective interference `δ_eff = 20 µm = 0.020 mm`:
+
+```text
+p = (δ_eff / d) × (E / 2) × (1 − (d / D_o)²)
+p = (0.020 / 50) × 105,000 × (1 − 0.5²)
+p = 0.0004 × 105,000 × 0.75 = 31.5 MPa
+
+F_press = F_removal = μ × p × π × d × L
+F_removal = 0.12 × 31.5 × π × 50 × 60 ≈ 35,600 N ≈ 35.6 kN
+```
+
+| Effective Interference `δ_eff` (µm) | Contact Pressure `p` (MPa) | Press / Removal Force (kN) |
+|---|---|---|
+| `5` (lower band) | `7.9` | `8.9` |
+| `20` (nominal mean) | `31.5` | `35.6` |
+| `35` (upper band) | `55.1` | `62.3` |
+
+## Practical Design Safeguards
+
+- **Check hub hoop stress:** At maximum interference, verify tangential tensile stress at the hub bore (`σ_t = p_max · (D_o² + d²) / (D_o² − d²)`) remains safely below the hub material yield strength (`R_p0.2`).
+- **Lead-in chamfers:** Specify a `15°–20°` chamfer on both shaft nose and bore entry to prevent metal shaving and galling during hydraulic pressing.
+- **Avoid uncontrolled assembly greases:** Heavy anti-seize lubricants halve the hydraulic press force (`μ` drops toward `0.06`), yet cut transmissible torque capacity by the same 50%. Use clean thermal shrink-fitting instead when clean dry friction is mandatory.
+
+## Related Calculators and Guides
+
+<ToolLink href="/en/tools/tolerance-lab" title="ISO 286 Fit & Tolerance Calculator" description="Verify exact interference ranges and tolerance zones for H7/p6, H7/r6, and H7/s6 assemblies." badge="Calculator" />
+
+- [Press-Fit Joints and Tolerance Selection Guide](/en/guides/press-fit-joints-tolerance-selection)
+- [H7/g6 Clearance Fit Calculation](/en/blog/h7-g6-clearance-fit-tolerance-calculation)
+- [Shaft-Hub Connections: Keyed, Flanged, and Shrink Fits](/en/blog/shaft-hub-connections-keyed-flanged-shrink)

@@ -1,0 +1,81 @@
+---
+title: "DN50 Pipe Pressure Loss Example: Step-by-Step Darcy-Weisbach Calculation"
+description: "Complete Darcy-Weisbach pressure drop example for 25 m of DN50 steel water piping including flow velocity, Reynolds number, friction factor, and flow sensitivity table."
+date: "2026-12-01"
+dateModified: "2026-12-03"
+tags: ["pipe", "pressure loss", "DN50", "Darcy-Weisbach", "Reynolds number"]
+category: "Fluids & Thermal"
+draft: false
+readingTime: 5
+canonical: "https://torqyx.com/en/blog/dn50-pipe-pressure-loss-calculation-example"
+---
+
+`DN50` steel piping (`50.8 mm` nominal internal diameter) is a workhorse size across industrial cooling water, process transfer, and plant utility headers. Undersizing by even one nominal step multiplies friction head loss roughly fourfold, making a transparent Darcy-Weisbach check essential before ordering pumps and valves.
+
+## Line Design Parameters
+
+| Parameter | Value | Reference Note |
+|---|---|---|
+| Pipe specification | EN 10255 / Schedule 40 | Commercial steel pipe |
+| Nominal size | `DN50` | Actual inside diameter `d = 50.8 mm = 0.0508 m` |
+| Straight run length (`L`) | `25 m` | Horizontal supply leg |
+| Fluid | Water (`20 °C`) | `ρ = 998 kg/m³`, `ν = 1.004 × 10⁻⁶ m²/s` |
+| Flow rate (`Q`) | `10 m³/h` | `0.002778 m³/s` |
+| Absolute roughness (`ε`) | `0.046 mm` | New commercial steel |
+
+## Worked Calculation Steps
+
+### Step 1 — Mean Flow Velocity (`v`)
+
+```text
+A = (π / 4) × d² = (π / 4) × 0.0508² = 0.002027 m²
+v = Q / A = 0.002778 / 0.002027 = 1.37 m/s
+```
+
+At `1.37 m/s`, the line stays right in the middle of the recommended `1.0–2.5 m/s` economic water-velocity band.
+
+### Step 2 — Reynolds Number (`Re`)
+
+```text
+Re = (v × d) / ν = (1.37 × 0.0508) / (1.004 × 10⁻⁶)
+Re ≈ 69,320  → Fully turbulent flow (Re > 4000)
+```
+
+### Step 3 — Friction Factor (`f`)
+
+With relative roughness `ε / d = 0.046 / 50.8 = 9.06 × 10⁻⁴`, Swamee-Jain gives an explicit match close to Colebrook-White iteration:
+
+```text
+f = 0.25 / [log10( ε/(3.7×d) + 5.74/Re^0.9 )]²
+f ≈ 0.0217
+```
+
+### Step 4 — Darcy-Weisbach Pressure Drop (`ΔP`)
+
+```text
+ΔP = f × (L / d) × (ρ × v² / 2)
+ΔP = 0.0217 × (25 / 0.0508) × (998 × 1.37² / 2)
+ΔP = 0.0217 × 492.1 × 936.6
+ΔP ≈ 10,000 Pa ≈ 10.0 kPa ≈ 0.10 bar
+```
+
+**Result:** Straight-run friction loss for `10 m³/h` of water across `25 m` of `DN50` steel pipe is roughly **0.10 bar (`1.02 m` head)**.
+
+## DN50 Pressure Drop Sensitivity by Flow Rate
+
+| Flow `Q` (m³/h) | Velocity `v` (m/s) | Reynolds `Re` | Friction `f` | Unit Loss `ΔP/L` (Pa/m) |
+|---|---|---|---|---|
+| `5` | `0.69` | `34,700` | `0.024` | `112` |
+| `10` | `1.37` | `69,320` | `0.022` | `400` |
+| `15` | `2.06` | `104,000` | `0.021` | `860` |
+| `20` | `2.74` | `138,600` | `0.020` | `1,450` |
+
+Doubling flow from `10` to `20 m³/h` raises straight-pipe pressure drop nearly **3.6×**. In compact equipment skids, always add minor fitting losses (`ΔP_minor = Σξ · ρ·v²/2`) for elbows, valves, and strainers.
+
+## Related Calculators and Guides
+
+<ToolLink href="/en/tools/pipe-pressure-loss" title="Pipe Pressure Loss Calculator" description="Solve iterative Colebrook-White friction factors and total line loss across standard pipe schedules." badge="Calculator" />
+
+- [Fluid Dynamics Fundamentals: Pipe and Duct Flow](/en/guides/fluid-dynamics-pipe-duct-flow)
+- [Darcy-Weisbach Pipe Pressure Loss Guide](/en/blog/darcy-weisbach-pipe-pressure-loss)
+- [Pipe Sizing: Speed and Pressure Balance](/en/blog/pipe-sizing-velocity-pressure-balance)

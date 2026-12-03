@@ -6,7 +6,7 @@ tags: ["CNC machining", "cutting speed", "Taylor tool life", "machining", "grind
 category: "Manufacturing"
 draft: false
 readingTime: 12
-canonical: "https://torqyx.com/en/guides/cnc-makineleme-malzeme-secimi"
+canonical: "https://torqyx.com/en/guides/cnc-machining-material-selection"
 ---
 
 <Callout type="info" title="Engineering Practice Note">
@@ -61,10 +61,12 @@ Engineering optimization mathematically balances Material Removal Rate (MRR) aga
 - [Material Library and Machining Recommendations](/en/tools/material-cards)
 - [Simple Stress and Safety Factor](/en/tools/simple-stress)
 - [Shaft Torsion Calculator](/en/tools/shaft-torsion)
-- [Materials Selection Guide](/en/guides/malzeme-secimi-rehberi)
+- [Materials Selection Guide](/en/guides/material-selection-guide)
 
 
 ## Cutting Tool Materials and Coatings
+
+<GuideDiagram variant="machinability-tool-coatings" />
 
 Selecting the correct cutting tool material is as important as selecting the workpiece material. Tool hardness must exceed workpiece hardness at operating temperature — not only at room temperature.
 
@@ -98,6 +100,8 @@ Coolant choice directly affects tool life, surface quality, and chip evacuation.
 **High-Pressure Coolant (HPC, 70–200 bar):** Directs coolant at high velocity through the tool spindle directly to the cutting edge. Breaks long, stringy chips in titanium and Inconel machining. Reduces built-up edge formation. Required for Ti-6Al-4V above 60 m/min cutting speed.
 
 ## Surface Roughness Estimation
+
+<GuideDiagram variant="cutting-speed-surface-ra" />
 
 Surface roughness is not purely a quality metric — it affects fatigue life, sealing effectiveness, and bearing contact pressure. For turning operations with a sharp tool, theoretical peak-to-valley roughness is:
 

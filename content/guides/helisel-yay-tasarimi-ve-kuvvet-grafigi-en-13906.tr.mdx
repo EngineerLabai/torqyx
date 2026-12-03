@@ -28,6 +28,8 @@ Kalıp veya mekanizma tasarımcısı genellikle yer darlığı sebebiyle yuvaya 
 
 ## Adım adım yöntem
 
+<GuideDiagram variant="helical-spring-geometry" />
+
 1. **Yay Rijitliğini (k) ve Kuvvet-Strok Bağıntısını Belirleyin:**
    Lineer bölgede yay kuvveti ile strok ilişkisi `F = k * s` bağıntısıyla hesaplanır. Yay rijitliği:
    `k = (G * d^4) / (8 * D^3 * n)`
@@ -51,6 +53,8 @@ Kalıp veya mekanizma tasarımcısı genellikle yer darlığı sebebiyle yuvaya 
    - `k = 81.5 N/mm`, `F_2 = 3260 N`, `C = 5` için `k_w = 1.31`.
    - Oluşan gerilme: `tau_2 = 1510 MPa`. Malzemenin dinamik yorulma limiti `tau_zul = 963 MPa` aşıldığı için yaylar 18.000 vuruşta kırılmıştır.
    - Tasarım revizyonu: `D = 36 mm`, `d = 7 mm`, `n = 8.5` yapılarak gerilme 875 MPa seviyesine çekilmiş ve kalıp 1.5 milyon vuruşu hasarsız tamamlamıştır.
+
+<GuideDiagram variant="spring-force-deflection" />
 
 ## Sık hatalar
 

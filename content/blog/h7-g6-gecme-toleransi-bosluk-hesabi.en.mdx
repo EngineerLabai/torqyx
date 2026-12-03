@@ -1,0 +1,69 @@
+---
+title: "H7/g6 Clearance Fit Explained: Tolerance Zones & Worked Calculation"
+description: "Complete ISO 286-1 clearance fit calculation for a 50 mm H7/g6 shaft-hole pair, including IT grade deviations, multi-diameter table, and real applications."
+date: "2026-12-01"
+dateModified: "2026-12-03"
+tags: ["tolerance", "H7/g6", "clearance fit", "ISO 286", "hole basis"]
+category: "General / Standards"
+draft: false
+readingTime: 5
+canonical: "https://torqyx.com/en/blog/h7-g6-clearance-fit-tolerance-calculation"
+---
+
+The `H7/g6` fit is one of the cornerstone **close-sliding clearance fits** in mechanical engineering. Designers specify it wherever smooth axial movement or light oil-film rotation is needed without radial play opening up excessively.
+
+## ISO 286-1 Fit Components
+
+| Symbol | Meaning | Manufacturing Role |
+|---|---|---|
+| `H` | Hole fundamental deviation | Zero lower deviation (`EI = 0`) |
+| `g` | Shaft fundamental deviation | Small negative upper allowance (`es < 0`) |
+| `7` | Hole tolerance grade (`IT7`) | Standard reaming or precision boring |
+| `6` | Shaft tolerance grade (`IT6`) | Precision cylindrical grinding |
+
+Because `H7/g6` follows the **hole-basis system**, shops keep standard reamers fixed for the `H7` bore while adjusting shaft grinding limits (`g6`, `h6`, `k6`, `p6`) to achieve the desired fit class.
+
+## Worked Example: Ø50 H7/g6
+
+For nominal diameters above `30` up to `50 mm` per ISO 286-1:
+- `IT6 = 16 µm`, `IT7 = 25 µm`
+- Fundamental shaft deviation for `g`: `es = −9 µm`
+
+### 1. Bore and Shaft Limit Dimensions
+
+```text
+Hole Ø50 H7: EI = 0 µm,  ES = +25 µm        →  50.000 – 50.025 mm
+Shaft Ø50 g6: es = −9 µm, ei = −9 − 16 = −25 µm →  49.975 – 49.991 mm
+```
+
+### 2. Minimum and Maximum Clearance
+
+```text
+Minimum clearance = EI − es = 0 − (−9) = +9 µm
+Maximum clearance = ES − ei = +25 − (−25) = +50 µm
+```
+
+Every part combination stays strictly positive (**+9 µm to +50 µm**), guaranteeing zero interference even at extreme material limits.
+
+## Standard H7/g6 Clearance Values Across Diameters
+
+| Nominal Dia. `d` (mm) | Hole `H7` (µm) | Shaft `g6` (µm) | Min Clearance (µm) | Max Clearance (µm) |
+|---|---|---|---|---|
+| `18` (`10–18`) | `+21 / 0` | `−6 / −17` | `6` | `38` |
+| `30` (`18–30`) | `+21 / 0` | `−7 / −20` | `7` | `41` |
+| `50` (`30–50`) | `+25 / 0` | `−9 / −25` | `9` | `50` |
+| `80` (`50–80`) | `+30 / 0` | `−10 / −29` | `10` | `59` |
+
+## Typical Engineering Applications
+
+- **Journal sleeves and bronze bushings:** Provides space for a thin hydrodynamic lubricant film without severe shaft wobble.
+- **Guide pins, spool valves, and sliding couplings:** Enables smooth low-friction axial indexing during thermal expansion cycles.
+- **Stationary outer bearing rings in removable housings:** Allows slide-in assembly and axial float compensation on non-locating bearings.
+
+## Related Calculators and Guides
+
+<ToolLink href="/en/tools/tolerance-lab" title="ISO 286 Fit & Tolerance Calculator" description="Inspect upper/lower deviations and clearance vs. interference envelopes across any diameter band." badge="Calculator" />
+
+- [Tolerance Stacks and GD&T Guide](/en/guides/tolerance-stack-and-gdt-guide)
+- [Press-Fit Joints and Tolerance Selection](/en/guides/press-fit-joints-tolerance-selection)
+- [Bearing Fits and ISO 286 Tolerances](/en/blog/bearing-tolerances-iso-286-system)

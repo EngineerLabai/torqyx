@@ -1,0 +1,70 @@
+---
+title: "Shaft Torsional Stress & Diameter Sizing from Power and Speed"
+description: "Step-by-step shaft diameter calculation from kW power and rpm speed using torque conversion, von Mises allowable shear stress, and standard shaft size table."
+date: "2026-12-01"
+dateModified: "2026-12-03"
+tags: ["shaft", "torsion", "torque", "diameter sizing", "safety factor"]
+category: "Power & Drivetrain"
+draft: false
+readingTime: 5
+canonical: "https://torqyx.com/en/blog/shaft-torsional-stress-diameter-sizing"
+---
+
+Sizing a power-transmission shaft starts by converting transmitted power (`P`) and rotational speed (`n`) into torque (`T`), then finding the minimum circular diameter that keeps torsional shear stress safely below the material's allowable limit.
+
+## Governing Torsion Equations
+
+For a solid circular shaft under steady torque:
+
+```text
+T = (9550 × P[kW]) / n[rpm]     [N·m]
+W_p = (π × d³) / 16             [mm³]
+τ_max = (16 × T) / (π × d³)     [MPa]
+```
+
+Under distortion-energy (von Mises) yield theory, allowable pure shear is `τ_allow = R_e / (√3 · S)`.
+
+## Worked Example: 15 kW Motor Drive Shaft
+
+**Scenario:** Transmitted power `P = 15 kW`, rotational speed `n = 960 rpm`, C45 quenched & tempered steel (`R_e = 490 MPa`), service safety factor `S = 3.0`.
+
+### Step 1 — Calculate Applied Torque (`T`)
+
+```text
+T = (9550 × 15) / 960 ≈ 149.2 N·m = 149,200 N·mm
+```
+
+### Step 2 — Allowable Shear Stress (`τ_allow`)
+
+```text
+τ_allow = 490 / (1.732 × 3.0) ≈ 94.3 MPa
+```
+
+### Step 3 — Minimum Theoretical Shaft Diameter (`d_min`)
+
+```text
+d_min = [ (16 × 149,200) / (π × 94.3) ]^(1/3)
+d_min = [ 2,387,200 / 296.25 ]^(1/3) = (8,058)^(1/3) ≈ 20.05 mm
+```
+
+Because real shafts include keyway stress concentrations and radial belt/gear bending moments, select **Ø25 mm or Ø28 mm** standard stock rather than running right at the bare torsional limit.
+
+## Pure Torsion Minimum Shaft Table (C45 QT, `S = 3`)
+
+| Power `P` (kW) | Speed `n` (rpm) | Torque `T` (N·m) | `d_min` (mm) | Recommended Stock (w/ Keyway) |
+|---|---|---|---|---|
+| `7.5` | `1450` | `49.4` | `13.9` | `Ø20 mm` |
+| `11` | `960` | `109.4` | `18.1` | `Ø25 mm` |
+| `15` | `960` | `149.2` | `20.1` | `Ø25 – Ø28 mm` |
+| `22` | `1450` | `144.9` | `19.9` | `Ø25 – Ø28 mm` |
+| `37` | `960` | `368.1` | `27.1` | `Ø32 – Ø35 mm` |
+
+Notice how higher torque at lower rpm drives shaft size: `22 kW` at `1450 rpm` requires almost the exact same shaft diameter as `15 kW` at `960 rpm`.
+
+## Related Calculators and Guides
+
+<ToolLink href="/en/tools/shaft-torsion" title="Shaft Sizing & Torsional Stress Calculator" description="Compute minimum shaft diameter, twist angle, and equivalent stress safety factor." badge="Calculator" />
+
+- [Shaft Sizing: Torque & Torsional Stress Guide](/en/blog/shaft-sizing-torque-torsional-stress)
+- [Parallel Key Design 101](/en/guides/parallel-key-design-101)
+- [Difference Between Torque and Power](/en/blog/difference-between-torque-and-power)

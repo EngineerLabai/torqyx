@@ -1,0 +1,69 @@
+---
+title: "Hidrolik Silindir Boyutlandırma: İtme ve Çekme Kuvveti Hesabı"
+description: "ISO 6020-1 standart hidrolik silindirlerde sistem basıncından piston çapı belirleme, halka alanı çekme kuvveti hesabı ve 160 bar kuvvet tablosu."
+date: "2026-12-01"
+dateModified: "2026-12-03"
+tags: ["hidrolik", "silindir", "piston", "basınç", "kuvvet"]
+category: "Akışkanlar ve Isı"
+draft: false
+readingTime: 5
+canonical: "https://torqyx.com/tr/blog/hidrolik-silindir-boyutlandirma-itme-cekme-kuvveti"
+---
+
+Hidrolik silindir boyutlandırmasında yalnızca itme kuvvetini karşılayacak piston çapını bulmak yeterli değildir; mil kesiti nedeniyle dönüş (çekme) strokunda etkin basınç alanı küçülür ve ayrıca uzun stroklarda piston kolu burkulma tahkiki gerekir.
+
+## Temel Kuvvet Denklemleri
+
+Tek milli çift etkili bir hidrolik silindirde:
+
+```text
+F_itme  = P × A_piston                  [N]
+F_çekme = P × (A_piston − A_mil)        [N]
+A_piston = (π × D²) / 4                 [mm²]
+A_mil    = (π × d²) / 4                 [mm²]
+```
+
+Birim pratik kuralı: `1 bar = 0,1 N/mm²`. Dolayısıyla alanı `mm²`, basıncı `bar` girerek sonucu doğrudan `Newton` cinsinden elde edersiniz (`F[N] = 0,1 × P[bar] × A[mm²]`).
+
+## Çözümlü Örnek: 160 bar Sistemde 25 kN İtme Yükü
+
+**Senaryo:** Gereken minimum itme kuvveti `F = 25 kN = 25.000 N`, işletme basıncı `P = 160 bar` (`16 MPa`), mekanik sürtünme ve karşı basınç payı hariç ön seçim (`η ≈ 0,90` verimle efektif basıncı ayrıca düşmek gerekir; burada saf hidrolik kuvvet baz alınmıştır).
+
+### Adım 1 — Minimum Piston Alanı ve Çapı
+
+```text
+A_min = F / (0,1 × P) = 25.000 / (0,1 × 160) = 25.000 / 16 = 1.562,5 mm²
+D_min = √(4 × 1.562,5 / π) = √(1.989,4) ≈ 44,6 mm
+```
+
+ISO 6020 / ISO 3320 standart piston serisinden (`25 / 32 / 40 / 50 / 63 / 80 / 100 mm`) **`D = 50 mm` ve eşleşen standart mil çapı `d = 36 mm`** seçilir.
+
+### Adım 2 — Seçilen Silindirin Gerçek İtme ve Çekme Kuvveti
+
+```text
+A_piston = π × 50² / 4 = 1.963,5 mm²
+A_mil    = π × 36² / 4 = 1.017,9 mm²
+A_halka  = 1.963,5 − 1.017,9 = 945,6 mm²
+
+F_itme  = 0,1 × 160 × 1.963,5 ≈ 31.416 N ≈ 31,4 kN  (%25 verim/sürtünme emniyeti sağlar)
+F_çekme = 0,1 × 160 × 945,6   ≈ 15.130 N ≈ 15,1 kN
+```
+
+## Standart Silindir Çaplarında Teorik Kuvvet Tablosu (`160 bar`)
+
+| Piston `D` (mm) | Mil `d` (mm) | `F_itme` (kN) | `F_çekme` (kN) |
+|---|---|---|---|
+| `40` | `28` | `20,1` | `10,3` |
+| `50` | `36` | `31,4` | `15,1` |
+| `63` | `45` | `49,9` | `24,0` |
+| `80` | `56` | `80,4` | `41,0` |
+
+*Uyarı:* Uzun stroklarda (`L > 500 mm`) tam açılmış itme konumunda Euler burkulma kontrolü yapılmadan mil çapı kesinleştirilmemelidir; ince mil burkulursa keçe sızdırmazlığı bozulur.
+
+## İlgili Araçlar ve Rehberler
+
+<ToolLink href="/tr/tools/hydraulic-cylinder" title="Hidrolik Silindir Hesaplayıcı" description="İtme-çekme kuvveti, debiye bağlı piston hızı ve Euler burkulma güvenliğini hesaplayın." badge="Hesaplayıcı" />
+
+- [Hidrolik Silindir Kuvveti Nasıl Hesaplanır?](/tr/blog/hidrolik-silindir-kuvveti-nasil-hesaplanir)
+- [Boru Basınç Kaybı Hesaplayıcı](/tr/tools/pipe-pressure-loss)
+- **ISO 6020-1** — Hidrolik akışkan gücü — Montaj boyutları (160 bar orta seri silindirler).

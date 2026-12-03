@@ -6,7 +6,7 @@ tags: ["beam deflection", "bending stress", "Euler-Bernoulli", "moment of inerti
 category: "Structural Analysis"
 draft: false
 readingTime: 10
-canonical: "https://torqyx.com/en/guides/kiris-egilme-ve-sehim-hesabi-euler-bernoulli"
+canonical: "https://torqyx.com/en/guides/beam-bending-deflection-euler-bernoulli"
 ---
 
 <Callout type="info" title="Engineering Practice Note">
@@ -27,6 +27,8 @@ For example, excessive deflection across an overhead crane runway girder forces 
 - Lateral-torsional buckling (LTB) is prevented through proper compressive flange bracing.
 
 ## Step by step method
+
+<GuideDiagram variant="beam-bending-shear-moment" />
 
 1. **Calculate Bending Stress (Navier's Formula):**
    Maximum normal stress in the cross-section is:
@@ -63,7 +65,7 @@ For example, excessive deflection across an overhead crane runway girder forces 
 - [Beam Bending and Deflection Calculator](/en/tools/bending-stress)
 - [Simple Stress and Safety Factor](/en/tools/simple-stress)
 - [Shaft Torsion Calculator](/en/tools/shaft-torsion)
-- [Tolerance Stack-up Analysis Tool](/en/guides/tolerans-zinciri-analizi-kotu-durum-ve-rss)
+- [Tolerance Stack-up Analysis Tool](/en/guides/tolerance-stack-analysis-worst-case-rss)
 
 ## Relevant standards
 
@@ -75,6 +77,8 @@ For example, excessive deflection across an overhead crane runway girder forces 
 
 
 ## Section Selection: I-Beam, HEB, IPE, and Box Section
+
+<GuideDiagram variant="beam-profile-inertia" />
 
 Selecting the correct beam cross-section involves balancing flexural stiffness (I), section modulus (W), weight, and fabrication cost. European standard sections are governed by EN 10365.
 

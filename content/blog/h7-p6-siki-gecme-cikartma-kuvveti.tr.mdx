@@ -1,0 +1,62 @@
+---
+title: "H7/p6 Sıkı Geçme Toleransı: Girinti Hesabı ve Çıkarma Kuvveti"
+description: "ISO 286-1 H7/p6 pres geçme bağlantılarında Ø50 mm için sıkılık aralığı, Lamé temas basıncı, montaj/çıkarma kuvveti ve göbek gerilme kontrolü."
+date: "2026-12-01"
+dateModified: "2026-12-03"
+tags: ["tolerans", "H7/p6", "sıkı geçme", "ISO 286", "Lamé denklemi"]
+category: "Genel / Standartlar"
+draft: false
+readingTime: 5
+canonical: "https://torqyx.com/tr/blog/h7-p6-siki-gecme-cikartma-kuvveti"
+---
+
+`H7/p6` tolerans çifti, kamasız veya kamalı göbek bağlantılarında dişlilerin, kasnakların ve kaplinlerin mile güvenli şekilde sabitlenmesi için seçilen hafif–orta sıkılıklı standart pres geçmedir. ISO 286-1 kapsamında her koşulda pozitif sıkılık (girinti) üretir.
+
+## ISO 286: Ø50 H7/p6 Sapma Değerleri
+
+| Ölçü / Parametre | Delik `H7` (`50 mm`) | Mil `p6` (`50 mm`) |
+|---|---|---|
+| Üst sapma (`ES / es`) | `+25 µm` | `+42 µm` |
+| Alt sapma (`EI / ei`) | `0 µm` | `+26 µm` |
+| Gerçek ölçü aralığı | `50,000 – 50,025 mm` | `50,026 – 50,042 mm` |
+
+```text
+Minimum girinti (δ_min)  = ei_mil − ES_delik = 26 − 25 = +1 µm
+Maksimum girinti (δ_maks) = es_mil − EI_delik = 42 − 0  = +42 µm
+Ortalama girinti (δ_ort)  ≈ 21,5 µm
+```
+
+Yüzey pürüzlülüğü ezilmesi (`Δ_ezilme ≈ 1,2 × (R_z,mil + R_z,delik)`) taşlanmış yüzeyde `~6–8 µm` girinti kaybına yol açar. Bu nedenle `δ_min = 1 µm` olan H7/p6, yüksek darbeli tork taşıyacaksa genellikle `H7/r6` veya ısıl montajlı `H7/s6` ile birlikte değerlendirilir.
+
+## Lamé Bağıntısıyla Temas Basıncı ve Çıkarma Kuvveti
+
+**Parametreler:** Dolu çelik mil (`d = 50 mm`), dış çapı `D_o = 100 mm` çelik göbek (`D_o / d = 2`), geçme boyu `L = 60 mm`, `E = 210 GPa`, kuru çelik sürtünme katsayısı `μ = 0,12`, efektif girinti `δ_eff = 20 µm = 0,020 mm`:
+
+```text
+p = (δ_eff / d) × (E / 2) × (1 − (d / D_o)²)
+p = (0,020 / 50) × 105.000 × (1 − 0,5²)
+p = 0,0004 × 105.000 × 0,75 = 31,5 MPa
+
+F_çakma = F_çıkarma = μ × p × π × d × L
+F_çıkarma = 0,12 × 31,5 × π × 50 × 60 ≈ 35.600 N ≈ 35,6 kN
+```
+
+| Efektif Girinti `δ_eff` (µm) | Temas Basıncı `p` (MPa) | Montaj / Çıkarma Kuvveti (kN) |
+|---|---|---|
+| `5` (düşük sınır) | `7,9` | `8,9` |
+| `20` (ortalama) | `31,5` | `35,6` |
+| `35` (yüksek sınır) | `55,1` | `62,3` |
+
+## Tasarım ve Montaj Kontrolleri
+
+- **Göbek akma tahkiki:** Maksimum girinti (`δ_maks`) altında göbek iç yüzeyindeki teğetsel çekme gerilmesi (`σ_t = p_maks · (D_o² + d²) / (D_o² − d²)`) göbek malzemesinin `R_p0.2` akma sınırını aşmamalıdır.
+- **Montaj pahı zorunluluğu:** Presle çakmada metal sıvanmasını (galling) önlemek için mil ve göbek girişine `15°–20°` montaj pahı açılmalıdır.
+- **Yağlama etkisi:** Pres sırasında montaj kolaylığı için sürülen molibden disülfür gresi sürtünme katsayısını yarıya düşürür ancak aynı oranda tork tutma kapasitesini de azaltır; kalıcı sürtünme bağlantılarında kuru/temiz yüzey veya yalnızca ısıl büzme (shrink fit) tercih edilmelidir.
+
+## İlgili Araçlar ve Rehberler
+
+<ToolLink href="/tr/tools/tolerance-lab" title="ISO 286 Geçme ve Tolerans Hesaplayıcı" description="Pres geçmelerde min/maks girişim değerlerini ve ISO 286-1 sapma sınırlarını kontrol edin." badge="Hesaplayıcı" />
+
+- [Press-fit Bağlantıları ve Tolerans Seçimi Rehberi](/tr/guides/press-fit-baglantilari-tolerans-secimi)
+- [H7/g6 Geçme Toleransı ve Boşluk Hesabı](/tr/blog/h7-g6-gecme-toleransi-bosluk-hesabi)
+- [Mil–Göbek Bağlantıları: Kamalı, Flanşlı, Sıkı Geçme](/tr/blog/mil-gobek-baglantisi-kamali-flansli-gecme-cakma)

@@ -1,0 +1,69 @@
+---
+title: "H7/g6 Geçme Toleransı Nedir? Boşluk Hesabı ve Uygulama Tablosu"
+description: "ISO 286-1 sistemine göre H7/g6 kayıcı geçme toleransında Ø50 mm için mil-delik sapmaları, min-maks boşluk hesabı ve çap aralığı tablosu."
+date: "2026-12-01"
+dateModified: "2026-12-03"
+tags: ["tolerans", "H7/g6", "geçme", "ISO 286", "mil-delik sistemi"]
+category: "Genel / Standartlar"
+draft: false
+readingTime: 5
+canonical: "https://torqyx.com/tr/blog/h7-g6-gecme-toleransi-bosluk-hesabi"
+---
+
+`H7/g6` geçmesi, makine mühendisliğinde ince yağ filmi veya elle sökülebilir hassas kılavuzlama gereken yerde seçilen klasik bir **hassas boşluklu (kayıcı) geçme** çiftidir. Sürtünmesiz eksenel hareket sağlarken radyal boşluğu sıkı biçimde kontrol altında tutar.
+
+## ISO 286-1 Temel Tanımlar
+
+| Sembol | Anlam | Görevi |
+|---|---|---|
+| `H` | Delik temel sapması | Alt sapma sıfırdır (`EI = 0`) |
+| `g` | Mil temel sapması | Sıfır çizgisinin altında negatif (`es < 0`) |
+| `7` | Delik IT sınıfı (`IT7`) | Standart rayba / ince delik işleme |
+| `6` | Mil IT sınıfı (`IT6`) | Silindirik taşlama hassasiyeti |
+
+Delik bazlı sistemde (hole-basis) delik `H7` sabit tutulur, istenen boşluk veya sıkılık mil tarafındaki harf (`g`, `h`, `k`, `p`) değiştirilerek ayarlanır.
+
+## Çözümlü Örnek: Ø50 H7/g6
+
+`30–50 mm` nominal çap bandı (50 mm dahil) için ISO 286-1 standart değerleri:
+- `IT6 = 16 µm`, `IT7 = 25 µm`
+- `g` mili için üst sapma `es = −9 µm`
+
+### 1. Delik Ø50 H7 ve Mil Ø50 g6 Sınır Ölçüleri
+
+```text
+Delik: EI = 0 µm, ES = +25 µm  →  50,000 – 50,025 mm
+Mil:   es = −9 µm, ei = −9 − 16 = −25 µm  →  49,975 – 49,991 mm
+```
+
+### 2. Minimum ve Maksimum Boşluk
+
+```text
+Minimum boşluk = EI − es = 0 − (−9) = +9 µm
+Maksimum boşluk = ES − ei = +25 − (−25) = +50 µm
+```
+
+Her iki uçta da pozitif boşluk oluşur (**+9 µm ile +50 µm**); mil delik içinde hiçbir üretim senaryosunda sıkışmaz.
+
+## Farklı Çaplar İçin H7/g6 Boşluk Tablosu
+
+| Nominal Çap `d` (mm) | Delik `H7` (µm) | Mil `g6` (µm) | Min. Boşluk (µm) | Maks. Boşluk (µm) |
+|---|---|---|---|---|
+| `18` (`10–18`) | `+21 / 0` | `−6 / −17` | `6` | `38` |
+| `30` (`18–30`) | `+21 / 0` | `−7 / −20` | `7` | `41` |
+| `50` (`30–50`) | `+25 / 0` | `−9 / −25` | `9` | `50` |
+| `80` (`50–80`) | `+30 / 0` | `−10 / −29` | `10` | `59` |
+
+## Tipik Kullanım Yerleri
+
+- **Sabit yüklü dış bilezik / kayar yatak burçları:** Bronz veya kompozit burç içinde ince hidrodinamik yağ filmi oluşturmak için,
+- **Kılavuz milleri ve piston gömlekleri:** Tutukluk yapmadan merkezleme gerektiren hidrolik valf makaraları ve doğrusal kızak pimleri,
+- **Sökülebilir kaplin ve dişli hub'ları:** Sıcaklık farkı altında dahi eksenel ayarı kolayca yapılabilen montajlar.
+
+## İlgili Araçlar ve Rehberler
+
+<ToolLink href="/tr/tools/tolerance-lab" title="ISO 286 Geçme ve Tolerans Hesaplayıcı" description="Her çap ve ISO tolerans harfi için min/maks boşluk ve sıkılık sınırlarını anında görün." badge="Hesaplayıcı" />
+
+- [Tolerans Zinciri ve GD&T Rehberi](/tr/guides/tolerans-zinciri-ve-gdt-rehberi)
+- [Press-fit Bağlantıları ve Tolerans Seçimi](/tr/guides/press-fit-baglantilari-tolerans-secimi)
+- [Rulman Toleransları ve ISO 286 Sistemi](/tr/blog/rulman-toleranslari-iso-286-sistemi)

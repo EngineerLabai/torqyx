@@ -1,0 +1,74 @@
+---
+title: "M12 10.9 Cıvata Sıkma Torku: VDI 2230 Hesaplama Yöntemi ve Pratik Değerler"
+description: "ISO 898-1 ve VDI 2230'a göre M12 10.9 cıvata için montaj ön yükü, farklı yağlama ve kaplama durumlarında sıkma torku tablosu ve çözümlü örnek."
+date: "2026-12-01"
+dateModified: "2026-12-03"
+tags: ["cıvata", "sıkma torku", "M12", "10.9", "VDI 2230"]
+category: "Bağlantı Elemanları ve Mukavemet"
+draft: false
+readingTime: 5
+canonical: "https://torqyx.com/tr/blog/m12-10-9-civata-sikma-torku-hesaplama"
+---
+
+M12 metrik cıvata, makine tasarımında gövde bağlantılarından motor ayaklarına ve kaplin flanşlarına kadar en sık kullanılan standart bağlantı elemanlarından biridir. Özellikle `10.9` mukavemet sınıfı yüksek ön yük ve yorulma direnci gerektiren yapısal bağlantılarda seçilir; ancak doğru sıkma torku `K` sürtünme faktörüne doğrudan bağlı olduğu için tek bir ezber rakam her kaplamada geçerli değildir.
+
+## Temel Parametreler (ISO 898-1)
+
+| Parametre | Değer | Açıklama |
+|---|---|---|
+| Cıvata standardı | ISO 898-1 | Karbon ve alaşımlı çelik cıvatalar |
+| Nominal çap | M12 (`d = 12 mm`) | Kaba diş adımı `p = 1,75 mm` |
+| Mukavemet sınıfı | 10.9 | `R_m = 1040 MPa` nominal çekme |
+| Gerilme kesit alanı (`A_s`) | `84,3 mm²` | ISO 898-1 standart alanı |
+| Akma sınırı (`R_p0.2`) | `940 MPa` | Minimum akma dayanımı (`d ≤ 16 mm`) |
+
+## Çözümlü Örnek: VDI 2230 Sıkma Torku Hesabı
+
+### 1. Montaj Ön Yükü (`F_M`)
+
+VDI 2230-1 tasarım metodolojisinde elastik sıkma aralığında kullanım faktörü tipik olarak `ν = 0,90` kabul edilir (tork anahtarı sıkma toleransı dikkate alınarak):
+
+```text
+F_M = ν × A_s × R_p0.2
+F_M = 0,90 × 84,3 mm² × 940 N/mm²
+F_M = 71.318 N ≈ 71,3 kN
+```
+
+### 2. Sıkma Torku (`M_A`)
+
+Kuru veya hafif koruyucu yağlı standart galvaniz yüzeylerde toplam tork katsayısı ortalama `K ≈ 0,20` değerindedir:
+
+```text
+M_A = K × d × F_M
+M_A = 0,20 × 0,012 m × 71.318 N
+M_A ≈ 171 N·m
+```
+
+Sürtünme katsayısı kontrol altında tutulduğunda **M12 10.9 kuru/hafif yağlı bağlantı için hedef sıkma torku 165–175 N·m** bandındadır.
+
+### 3. Yüzey ve Yağlama Durumuna Göre Karşılaştırma
+
+| Yüzey / Yağlama Durumu | Tipik K Faktörü | Sıkma Torku `M_A` (N·m) | Not |
+|---|---|---|---|
+| Kuru, siyah fosfat + koruyucu yağ | `0,16` | `137` | Kontrollü seri montaj |
+| Kuru, çinko elektro kaplama | `0,19 – 0,21` | `162 – 180` | Geniş sürtünme saçılımı |
+| Makine yağı ile yağlanmış | `0,13 – 0,15` | `111 – 128` | Aşırı sıkma riskine dikkat |
+| Çinko lamel (Geomet / Dacromet) | `0,10 – 0,12` | `86 – 103` | Hidrojen kırılganlığı riski yok |
+
+Çinko lamel kaplı veya MoS₂ katkılı yağlanmış bir cıvataya kuru tork değeri olan `171 N·m` uygulanırsa ön yük akma sınırını aşarak cıvata boyun vermeye (plastik uzamaya) başlar.
+
+## Uygulamada Sık Yapılan Hatalar
+
+1. **K faktörü belirtmeden tork tablosu kullanmak:** Kuru ve çinko lamel kaplı iki cıvata arasında sıkma torku yaklaşık %40 değişir; teknik resimde mutlaka yağlama/kaplama koşulu tanımlanmalıdır.
+2. **10.9 cıvatada elektro-kaplama seçmek:** Asit temizlemeli elektrolitik çinko kaplama yüksek mukavemetli çeliklerde hidrojen kırılganlığına yol açabilir; M12 10.9 bağlantılarda çinko lamel veya fosfat+yağ tercih edilmelidir.
+3. **Somun kalitesini düşük seçmek:** 10.9 cıvata mutlaka sınıf 10 somun (ISO 898-2) ile eşleştirilmelidir; sınıf 8 somun diş sıyırılmasına neden olur.
+
+## İlgili Araçlar ve Kaynaklar
+
+<ToolLink href="/tr/tools/bolt-calculator" title="Cıvata Boyut ve Ön Yük Hesaplayıcı" description="M3–M36 cıvatalar için VDI 2230 ön yük, sıkma torku ve diş sıyırma emniyetini hesaplayın." badge="Hesaplayıcı" />
+
+- [M3–M36 Metrik Cıvata Sıkma Torku Referans Tablosu](/tr/referans/civata-sikma-torku-tablosu)
+- [Tork Katsayısı K Faktörü Nedir?](/tr/blog/tork-katsayisi-k-faktoru-nedir)
+- [Cıvata Mukavemet Sınıfları: 8.8, 10.9 ve 12.9](/tr/blog/civata-mukavemet-siniflari-8-8-10-9-12-9)
+- **ISO 898-1** — Karbon ve alaşımlı çelik bağlantı elemanlarının mekanik özellikleri.
+- **VDI 2230 Blatt 1** — Yüksek yüklü silindirik cıvata bağlantılarının sistematik hesabı.

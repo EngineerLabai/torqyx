@@ -126,7 +126,8 @@ export default function proxy(request: NextRequest) {
       const segmentCandidate = normalizedPathname.split("/")[1];
       const targetLocale = isLocale(segmentCandidate) ? segmentCandidate : DEFAULT_LOCALE;
       const targetUrl = request.nextUrl.clone();
-      targetUrl.pathname = toLocalePath(targetLocale, `/blog/${redirectTargetSlug}`);
+      const targetPublicPath = resolveLocalePublicPath(targetLocale, `/blog/${redirectTargetSlug}`);
+      targetUrl.pathname = toLocalePath(targetLocale, targetPublicPath);
       return NextResponse.redirect(targetUrl, 301);
     }
   }
@@ -175,7 +176,9 @@ export default function proxy(request: NextRequest) {
       const canonicalUrl = request.nextUrl.clone();
       canonicalUrl.pathname = toLocalePath(segment, canonicalPublicPath);
       canonicalUrl.search = request.nextUrl.search;
-      const response = NextResponse.redirect(canonicalUrl, 308);
+      const redirectStatus =
+        canonicalPublicPath.startsWith("/guides/") || canonicalPublicPath.startsWith("/blog/") ? 301 : 308;
+      const response = NextResponse.redirect(canonicalUrl, redirectStatus);
       response.cookies.set(LOCALE_COOKIE, segment, { path: "/", maxAge: ONE_YEAR });
       return response;
     }

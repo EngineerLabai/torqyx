@@ -6,7 +6,7 @@ tags: ["thermal expansion", "thermal stress", "Joule heating", "busbar sizing", 
 category: "Thermal"
 draft: false
 readingTime: 12
-canonical: "https://torqyx.com/en/guides/isi-yalitimi-termal-genlesme-rehberi"
+canonical: "https://torqyx.com/en/guides/thermal-insulation-expansion-guide"
 ---
 
 <Callout type="info" title="Engineering Practice Note">
@@ -27,6 +27,8 @@ The most catastrophic engineering mistake is erecting **rigidly constrained stru
 - Joule heating analysis neglects connection contact resistances and AC skin effect.
 
 ## Step by step method
+
+<GuideDiagram variant="insulation-heat-loss-profile" />
 
 1. **Calculate Free Linear Thermal Elongation:**
    `Delta L = alpha * L_0 * Delta T`
@@ -64,7 +66,7 @@ The most catastrophic engineering mistake is erecting **rigidly constrained stru
 
 - [Heat Energy Calculator](/en/tools/heat-energy)
 - [Pipe Pressure Loss and Flow Analysis](/en/tools/pipe-pressure-loss)
-- [Fluid Mechanics and Pipe Flow Guide](/en/guides/akiskan-dinamigi-temelleri-boru-kanal-akisi)
+- [Fluid Mechanics and Pipe Flow Guide](/en/guides/fluid-dynamics-pipe-duct-flow)
 - [Simple Stress and Safety Factor](/en/tools/simple-stress)
 
 ## Relevant standards
@@ -110,6 +112,8 @@ For piping below ambient temperature (chilled water, cryogenic), condensation on
 - Specify minimum insulation thickness to maintain surface temperature above dew point under ASHRAE 90.1 or EN ISO 12241.
 
 ## Expansion Joint Types and Selection
+
+<GuideDiagram variant="pipe-thermal-expansion-loop" />
 
 Piping systems exposed to temperature changes develop thermal stress if movement is restrained. The fundamental expansion formula:
 

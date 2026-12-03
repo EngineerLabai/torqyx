@@ -88,7 +88,6 @@ const ContentTr = () => (
       <h2 className="text-lg font-semibold text-slate-900">4. Yazar ve sorumluluk</h2>
       <p>
         TORQYX, bağımsız bir makine mühendisi/geliştirici tarafından hazırlanır ve sürdürülür.{" "}
-        {/* [DOLDUR: yazar adı ve LinkedIn bağlantısı] */}
         Tüm modüller tek elden geliştirilir; dış kaynak veya yapay zeka üretimi içerik doğrulanmadan
         yayınlanmaz.
       </p>
@@ -103,7 +102,7 @@ const ContentTr = () => (
       </p>
     </section>
 
-    <p className="text-xs text-slate-500">Son güncelleme: 2026-11-30 {/* [KONTROL: yayın tarihi] */}</p>
+    <p className="text-xs text-slate-500">Son güncelleme: 2026-11-30</p>
   </>
 );
 
@@ -161,7 +160,6 @@ const ContentEn = () => (
       <h2 className="text-lg font-semibold text-slate-900">4. Authorship and responsibility</h2>
       <p>
         TORQYX is prepared and maintained by an independent mechanical engineer and developer.{" "}
-        {/* [DOLDUR: author name and LinkedIn link] */}
         All modules are developed in-house; externally sourced or AI-generated content is not published
         without manual verification.
       </p>
@@ -176,7 +174,7 @@ const ContentEn = () => (
       </p>
     </section>
 
-    <p className="text-xs text-slate-500">Last updated: 2026-11-30 {/* [KONTROL: publication date] */}</p>
+    <p className="text-xs text-slate-500">Last updated: 2026-11-30</p>
   </>
 );
 

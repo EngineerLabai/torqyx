@@ -1,0 +1,57 @@
+---
+title: "42CrMo4 vs C45 Steel for Shaft Design: Strength, Heat Treatment & Cost"
+description: "Technical comparison between unalloyed C45 (1045) and alloyed 42CrMo4 (4140) quenched & tempered steels for shaft strength, hardenability, fatigue life, and deflection."
+date: "2026-12-01"
+dateModified: "2026-12-03"
+tags: ["material selection", "42CrMo4", "C45", "shaft steel", "heat treatment"]
+category: "Power & Drivetrain"
+draft: false
+readingTime: 5
+canonical: "https://torqyx.com/en/blog/42crmo4-vs-c45-shaft-material-selection"
+---
+
+Selecting between plain carbon **C45 (`1.0503` / AISI 1045)** and chromium-molybdenum alloy **42CrMo4 (`1.7225` / AISI 4140)** is one of the most frequent trade-offs in drivetrain engineering. While C45 wins on raw material cost and machinability, heavy shock loads, large bar diameters, and rotating-bending fatigue quickly expose its hardenability limits.
+
+## Mechanical Property Comparison (EN 10083, 40–100 mm Bar)
+
+| Property | C45 (Normalized) | C45 (Q&T) | 42CrMo4 (Q&T) |
+|---|---|---|---|
+| Tensile strength `R_m` (MPa) | `580 – 750` | `700 – 850` | `900 – 1100` |
+| Minimum yield strength `R_p0.2` (MPa) | `305` | `490` | `650 – 750` |
+| Elongation `A` (%) | `16` | `14` | `11 – 12` |
+| Impact energy `KV` (J) | `~25 – 35` | `~40` | `≥ 35 – 50` |
+| Typical Brinell hardness (HB) | `170 – 200` | `200 – 250` | `260 – 320` |
+
+## Heat Treatment & Section-Size Effects
+
+- **C45 Unalloyed Carbon Steel:** Excellent machinability and economical for shafts up to `~Ø40 mm`. Its shallow hardenability means through-hardening core strength drops significantly in bars larger than `60 mm`, though induction case hardening (`~55 HRC`) works well for bearing journals.
+- **42CrMo4 Alloyed Q&T Steel:** Chromium and molybdenum additions push hardenability deep into `80–150 mm` sections, giving uniform toughness and high rotating-bending endurance limits throughout the cross-section. It also responds cleanly to gas nitriding (`>700 HV` wear layer).
+
+*Design check:* Both grades share virtually identical Young's modulus (`E ≈ 210 GPa`). Upgrading from C45 to 42CrMo4 **will not reduce shaft deflection or twist angle**—only diameter or bearing span changes stiffness.
+
+## Worked Shaft Selection Example
+
+**Scenario:** Gearbox output shaft, `d = 60 mm`, steady torque `T = 500 N·m` at `1500 rpm` with cyclic belt overhung bending.
+
+1. **Nominal torsional shear stress:**
+```text
+τ = (16 × T) / (π × d³) = (16 × 500,000 N·mm) / (π × 60³) ≈ 11.8 MPa
+```
+2. **Engineering decision:** Under pure static torsion C45 handles this effortlessly. However, once keyway stress concentration (`K_f ≈ 2.2`), shock overloads, and `>10⁸` reversed bending cycles combine on a `Ø60 mm` section, `42CrMo4 Q&T` provides a substantially higher corrected fatigue margin (`S_e' ≈ 450–500 MPa`).
+
+## Summary Decision Matrix
+
+| Selection Criterion | C45 (1045) | 42CrMo4 (4140) |
+|---|---|---|
+| Light-to-medium duty (`≤ Ø40 mm`) | ✅ Economical choice | Over-specified |
+| Severe shock & reversed fatigue | Limited notch toughness | ✅ Recommended |
+| Heavy bar sizes (`> Ø60 mm` Q&T) | Shallow core hardening | ✅ Uniform through-strength |
+| CNC turning speed | ✅ Higher Vc | Moderate |
+
+## Related Calculators and Guides
+
+<ToolLink href="/en/tools/shaft-torsion" title="Shaft Torsion & Equivalent Stress Calculator" description="Check torsional shear, combined von Mises stress, and safety factor against yield limits." badge="Calculator" />
+
+- [Steel Mechanical Properties Reference Table](/en/reference/steel-mechanical-properties-table)
+- [Material Selection Guide](/en/guides/material-selection-guide)
+- [Machine Element Life and Fatigue Guide](/en/guides/machine-element-life-fatigue-guide)

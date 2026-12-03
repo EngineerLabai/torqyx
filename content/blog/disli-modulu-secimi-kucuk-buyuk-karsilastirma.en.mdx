@@ -1,0 +1,63 @@
+---
+title: "Gear Module Selection: Small vs Large Module Trade-Offs & ISO 54 Sizing"
+description: "How ISO 54 gear module size controls root bending strength, contact ratio, acoustic noise, and center distance, with a complete Lewis preliminary sizing example."
+date: "2026-12-01"
+dateModified: "2026-12-03"
+tags: ["gear", "module", "gear design", "ISO 54", "Lewis equation"]
+category: "Power & Drivetrain"
+draft: false
+readingTime: 5
+canonical: "https://torqyx.com/en/blog/gear-module-selection-small-vs-large"
+---
+
+In metric cylindrical gearing, the module (`m`) sets tooth size—directly dictating gearbox center distance, tooth-root bending strength, noise emission, and machining time. Choosing an undersized module invites tooth fracture, while choosing an unnecessarily coarse module produces noisy, oversized housings.
+
+## Module Definition & ISO 54 Standard Series
+
+Pitch diameter (`d`) equals module times tooth count (`d = m · z`, or `m = p / π`):
+
+| Module `m` (mm) | Scale | Typical Mechanical Application |
+|---|---|---|
+| `0.5 – 1.0` | Fine pitch | Instrumentation, low-noise servo drives |
+| `1.25 – 3.0` | Medium | General industrial machinery, compact gearboxes |
+| `4.0 – 8.0` | Coarse | Heavy-duty mixers, conveyor reducers |
+| `10.0+` | Extra coarse | Rolling mills, cranes, quarry crushers |
+
+## Fine Pitch vs. Coarse Pitch Trade-Offs
+
+For a fixed pitch diameter (`d = const`):
+- **Smaller module (more teeth `z`):** Higher transverse contact ratio (`ε_α`), smoother load sharing, lower acoustic noise, and reduced pinion undercut risk.
+- **Larger module (fewer teeth `z`):** Thicker tooth root (`s ∝ m`), higher beam bending resistance (`σ_F`), and better shock-overload tolerance, at the expense of noisier mesh impact.
+
+## Worked Lewis Sizing Example
+
+**Scenario:** Pinion torque `T₁ = 200 N·m`, pinion teeth `z₁ = 20`, gear ratio `i = 3.0` (`z₂ = 60`), facewidth factor `ψ_m = b / m = 10`, C45 Q&T steel (`σ_F,allow = 180 MPa`), combined dynamic & application factor `K = 1.6`, Lewis form factor `Y_F ≈ 0.32` (`z = 20`).
+
+### Step 1 — Minimum Required Module
+
+```text
+m ≥ [ (2 × K × T₁) / (z₁ × ψ_m × Y_F × σ_F,allow) ]^(1/3)
+m ≥ [ (2 × 1.6 × 200,000) / (20 × 10 × 0.32 × 180) ]^(1/3)
+m ≥ [ 640,000 / 11,520 ]^(1/3) = (55.56)^(1/3) ≈ 3.82 mm
+```
+
+### Step 2 — Select Next ISO 54 Standard Module
+
+From ISO 54 preferred sizes (`1 / 1.25 / 1.5 / 2 / 2.5 / 3 / 4 / 5 / 6...`), choose **`m = 4 mm`** cleanly above `3.82 mm` (or move to case-hardened `16MnCr5` if envelope forces `m = 3 mm`).
+
+### Step 3 — Pinion & Gear Geometry (`m = 4 mm`)
+
+```text
+d₁ = m × z₁ = 4 × 20 = 80 mm
+d₂ = m × z₂ = 4 × 60 = 240 mm
+Center distance: a = (d₁ + d₂) / 2 = (80 + 240) / 2 = 160 mm
+Facewidth:       b = 10 × 4 = 40 mm
+```
+
+## Related Calculators and Guides
+
+<ToolLink href="/en/tools/gear-design" title="Gear Design Calculator Suite" description="Verify module, center distance, contact ratio, and tooth bending loads across spur and helical pairs." badge="Calculator" />
+
+- [What Is Gear Module and How to Select It?](/en/blog/what-is-gear-module-how-to-select)
+- [Gear Ratio Calculation Guide](/en/blog/gear-ratio-calculation)
+- [Spur Gear vs. Helical Gear](/en/blog/spur-gear-vs-helical-gear)

@@ -1,0 +1,70 @@
+---
+title: "Mil Burulma Gerilmesi Hesabı: Güç ve Devirden Şaft Çapı Belirleme"
+description: "Güç (kW) ve devir sayısından (d/dak) tork, von Mises izin verilen burulma gerilmesi, minimum şaft çapı ve standart mil seçim tablosu."
+date: "2026-12-01"
+dateModified: "2026-12-03"
+tags: ["mil", "burulma", "tork", "şaft tasarımı", "güvenlik katsayısı"]
+category: "Güç ve Aktarma"
+draft: false
+readingTime: 5
+canonical: "https://torqyx.com/tr/blog/mil-burulma-gerilmesi-saft-capi-belirleme"
+---
+
+Elektrik motoru veya redüktör tahrik sistemlerinde mil tasarımının başlangıç adımı, iletilecek mekanik güç (`P`) ve dönme hızından (`n`) minimum burulma çapını hesaplamaktır. Doğru kesit hesabı, gereksiz ağır şaft maliyetini önlerken ani kalkış ve darbe momentlerine karşı yeterli emniyet payı bırakır.
+
+## Temel Formüller
+
+Dönen bir milden iletilen tork ve dolu dairesel kesitte maksimum burulma kayma gerilmesi:
+
+```text
+T = (9550 × P[kW]) / n[d/dak]   [N·m]
+W_p = (π × d³) / 16             [mm³]
+τ_max = (16 × T) / (π × d³)     [MPa]
+```
+
+von Mises kayma akma kriterine göre izin verilen burulma gerilmesi (`τ_izin = R_e / (√3 · S)`).
+
+## Çözümlü Örnek: 15 kW Motor Çıkış Mili
+
+**Senaryo:** Güç `P = 15 kW`, devir `n = 960 d/dak`, malzeme C45 ıslah çeliği (`R_e = 490 MPa`), darbeli çalışma için güvenlik katsayısı `S = 3,0`.
+
+### Adım 1 — İletilen Tork (`T`)
+
+```text
+T = (9550 × 15) / 960 ≈ 149,2 N·m = 149.200 N·mm
+```
+
+### Adım 2 — İzin Verilen Burulma Gerilmesi (`τ_izin`)
+
+```text
+τ_izin = 490 / (1,732 × 3,0) ≈ 94,3 MPa
+```
+
+### Adım 3 — Teorik Minimum Şaft Çapı (`d_min`)
+
+```text
+d_min = [ (16 × 149.200) / (π × 94,3) ]^(1/3)
+d_min = [ 2.387.200 / 296,25 ]^(1/3) = (8.058)^(1/3) ≈ 20,05 mm
+```
+
+*(Not: Pratikte kama kanalı gerilme yığılması ve kayış/dişli radyal yükleri de eklendiğinden teorik saf burulma çapının üzerine en az 1–2 standart kademe çıkılarak **Ø25 mm** veya **Ø28 mm** tercih edilmelidir; kademe ve kama kaybı olmadığında dahi Ø20 mm kritik sınırda kalır.)*
+
+## Farklı Güç ve Devirlerde Saf Burulma Çapları (C45, `S = 3`)
+
+| Güç `P` (kW) | Devir `n` (d/dak) | Tork `T` (N·m) | `d_min` (mm) | Önerilen Kademe (Kama Paylı) |
+|---|---|---|---|---|
+| `7,5` | `1450` | `49,4` | `13,9` | `Ø20 mm` |
+| `11` | `960` | `109,4` | `18,1` | `Ø25 mm` |
+| `15` | `960` | `149,2` | `20,1` | `Ø25 – Ø28 mm` |
+| `22` | `1450` | `144,9` | `19,9` | `Ø25 – Ø28 mm` |
+| `37` | `960` | `368,1` | `27,1` | `Ø32 – Ø35 mm` |
+
+Görüldüğü üzere devir düştükçe tork yükselir (`22 kW / 1450 d/dak` ile `15 kW / 960 d/dak` neredeyse aynı şaft çapına ihtiyaç duyar).
+
+## İlgili Araçlar ve Rehberler
+
+<ToolLink href="/tr/tools/shaft-torsion" title="Şaft Boyutlandırma ve Burulma Hesaplayıcı" description="Tork, güç, malzeme akma dayanımı ve güvenlik faktörüyle güvenli şaft çapını hesaplayın." badge="Hesaplayıcı" />
+
+- [Şaft Boyutlandırmada Tork ve Burulma Gerilmesi](/tr/blog/saft-boyutlandirma-tork-burulma-gerilmesi)
+- [Kama Tasarımı 101 Rehberi](/tr/guides/kama-tasarimi-101)
+- [Tork ve Güç Arasındaki Fark](/tr/blog/tork-ve-guc-arasindaki-fark)

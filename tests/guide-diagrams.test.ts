@@ -16,12 +16,23 @@ const EXPECTED_GUIDE_DIAGRAMS: Record<string, [GuideDiagramVariant, GuideDiagram
   "viskozite-siniflandirmasi-rehberi": ["couette-viscosity-shear", "iso-vg-temperature-curve"],
   "malzeme-secimi-rehberi": ["stress-strain-curves", "ashby-strength-density"],
   "press-fit-baglantilari-tolerans-secimi": ["press-fit-iso-zones", "lame-shrink-fit-stress"],
+  "kama-tasarimi-101": ["keyway-shear-bearing", "keyway-notch-concentration"],
+  "helisel-yay-tasarimi-ve-kuvvet-grafigi-en-13906": ["helical-spring-geometry", "spring-force-deflection"],
+  "kiris-egilme-ve-sehim-hesabi-euler-bernoulli": ["beam-bending-shear-moment", "beam-profile-inertia"],
+  "tolerans-zinciri-analizi-kotu-durum-ve-rss": ["tolerance-worstcase-vs-rss", "process-capability-cp-cpk"],
+  "cnc-makineleme-malzeme-secimi": ["machinability-tool-coatings", "cutting-speed-surface-ra"],
+  "kaynakli-tasarim-guvenlik-maliyet": ["fillet-weld-throat-stress", "weld-cost-leg-size"],
+  "korozyon-direnci-paslanmaz-celik-secimi": ["galvanic-corrosion-series", "pitting-pren-stainless"],
+  "yuzey-isleme-yontemleri-rehberi": ["coating-thickness-stack", "surface-treatment-comparison"],
+  "pompa-turleri-secim-rehberi": ["pump-type-head-flow", "pump-system-operating-point"],
+  "isi-yalitimi-termal-genlesme-rehberi": ["insulation-heat-loss-profile", "pipe-thermal-expansion-loop"],
+  "titanyum-alasimlari-rehberi": ["titanium-strength-temperature", "titanium-heat-zone-shielding"],
 };
 
 describe("guide SVG diagrams", () => {
-  it("renders all 20 diagram variants with valid SVG markup in TR and EN", () => {
+  it("renders all 42 diagram variants with valid SVG markup in TR and EN", () => {
     const allVariants = Object.values(EXPECTED_GUIDE_DIAGRAMS).flat();
-    expect(new Set(allVariants).size).toBe(20);
+    expect(new Set(allVariants).size).toBe(42);
 
     for (const locale of ["tr", "en"] as const) {
       const mdxComponents = getMdxComponents(locale);
@@ -39,7 +50,7 @@ describe("guide SVG diagrams", () => {
     }
   });
 
-  it("embeds two matching diagrams in every priority TR and EN guide", () => {
+  it("embeds two matching diagrams in all 21 TR and EN guides", () => {
     const guidesDir = path.join(process.cwd(), "content", "guides");
 
     for (const [slug, variants] of Object.entries(EXPECTED_GUIDE_DIAGRAMS)) {

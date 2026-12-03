@@ -6,7 +6,7 @@ tags: ["tolerance stack-up", "worst-case", "RSS", "tolerance analysis", "ASME Y1
 category: "Tolerances"
 draft: false
 readingTime: 10
-canonical: "https://torqyx.com/en/guides/tolerans-zinciri-analizi-kotu-durum-ve-rss"
+canonical: "https://torqyx.com/en/guides/tolerance-stack-analysis-worst-case-rss"
 ---
 
 <Callout type="info" title="Engineering Practice Note">
@@ -29,6 +29,8 @@ Design engineers routinely fall into two counterproductive traps:
 - Thermal expansion effects are neglected at standard reference temperature (20 °C).
 
 ## Step by step method
+
+<GuideDiagram variant="tolerance-worstcase-vs-rss" />
 
 1. **Identify the Critical Functional Gap (Closure Dimension):**
    The assembly's operational clearance is the loop closure target:
@@ -58,9 +60,9 @@ Design engineers routinely fall into two counterproductive traps:
 
 ## Related calculators
 
-- [Tolerance Stack-up and GD&T Guide](/en/guides/tolerans-zinciri-ve-gdt-rehberi)
-- [Bearing Life and Tolerance Selection](/en/blog/rulman-omru-l10-iso-281)
-- [Bolt Preload and Tightening Torque](/en/blog/civata-on-yuku-vdi-2230)
+- [Tolerance Stack-up and GD&T Guide](/en/guides/tolerance-stack-and-gdt-guide)
+- [Bearing Life and Tolerance Selection](/en/blog/bearing-life-l10-iso-281)
+- [Bolt Preload and Tightening Torque](/en/blog/bolt-preload-vdi-2230)
 - [Simple Stress Calculator](/en/tools/simple-stress)
 
 ## Relevant standards
@@ -74,6 +76,8 @@ Design engineers routinely fall into two counterproductive traps:
 
 
 ## Six Sigma and Process Capability Indices
+
+<GuideDiagram variant="process-capability-cp-cpk" />
 
 The statistical methods for tolerance stack analysis are inseparable from process capability. The process capability index Cp and Cpk define how well a manufacturing process fits within its tolerance band:
 

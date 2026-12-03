@@ -6,7 +6,7 @@ tags: ["spring design", "EN 13906-1", "spring rate", "Wahl factor", "mechanical 
 category: "Machine Elements"
 draft: false
 readingTime: 9
-canonical: "https://torqyx.com/en/guides/helisel-yay-tasarimi-ve-kuvvet-grafigi-en-13906"
+canonical: "https://torqyx.com/en/guides/helical-spring-design-en-13906"
 ---
 
 <Callout type="info" title="Engineering Practice Note">
@@ -27,6 +27,8 @@ Machine designers frequently select the stiffest spring capable of fitting into 
 - Operating temperature remains within normal ambient boundaries (-20 °C to +80 °C), maintaining constant shear modulus (G).
 
 ## Step by step method
+
+<GuideDiagram variant="helical-spring-geometry" />
 
 1. **Calculate Spring Stiffness (k) and Working Load:**
    Under Hooke's Law, `F = k * s`. Basic spring rate is:
@@ -52,6 +54,8 @@ Machine designers frequently select the stiffest spring capable of fitting into 
    - Developed stress `tau_2 = 1510 MPa` exceeded the permissible fatigue limit (`963 MPa`), causing fracture after 18,000 strokes.
    - Redesign: `D = 36 mm`, `d = 7 mm`, `n = 8.5` dropped stress to 875 MPa, operating beyond 1.5 million strokes without failure.
 
+<GuideDiagram variant="spring-force-deflection" />
+
 ## Common mistakes
 
 - **Confusing Total Coils with Active Coils:** Inactive ground end coils do not deflect. Using total coils underestimates spring rate by 25 to 30 percent.
@@ -64,7 +68,7 @@ Machine designers frequently select the stiffest spring capable of fitting into 
 - [Spring Force and Parametric Chart Tool](/en/tools/param-chart)
 - [Simple Stress and Safety Factor](/en/tools/simple-stress)
 - [Shaft Torsion Calculator](/en/tools/shaft-torsion)
-- [Tolerance Stack-up and GD&T Guide](/en/guides/tolerans-zinciri-ve-gdt-rehberi)
+- [Tolerance Stack-up and GD&T Guide](/en/guides/tolerance-stack-and-gdt-guide)
 
 ## Relevant standards
 

@@ -1,0 +1,67 @@
+---
+title: "Dişli Modülü Seçimi: Küçük Modül mü Büyük Modül mü?"
+description: "ISO 54 standart dişli modülünün yük taşıma kapasitesi, diş sayısı, gürültü ve merkez mesafesi üzerindeki etkisi ile çözümlü redüktör modül hesabı."
+date: "2026-12-01"
+dateModified: "2026-12-03"
+tags: ["dişli", "modül", "dişli tasarımı", "ISO 54", "diş profili"]
+category: "Güç ve Aktarma"
+draft: false
+readingTime: 5
+canonical: "https://torqyx.com/tr/blog/disli-modulu-secimi-kucuk-buyuk-karsilastirma"
+---
+
+Dişli çark tasarımında modül (`m`), tek bir dişin büyüklüğünü ve dolayısıyla tüm dişli kutusunun merkez mesafesini, diş dibi bükülme mukavemetini, akustik ses seviyesini ve imalat maliyetini belirleyen ana ölçüdür. Küçük modül ile büyük modül arasındaki denge doğru kurulmazsa diş ya erken kırılır ya da gürültülü ve hacimli bir redüktör ortaya çıkar.
+
+## Modül Tanımı ve ISO 54 Standart Serisi
+
+Metrik silindirik dişlilerde modül, bölüm çapının (`d`) diş sayısına (`z`) oranıdır (`m = d / z = p / π`):
+
+| Modül `m` (mm) | Ölçek | Tipik Endüstriyel Uygulama |
+|---|---|---|
+| `0,5 – 1,0` | Küçük | Hassas enstrüman, servo konumlandırma, düşük gürültü |
+| `1,25 – 3,0` | Orta | Genel makine imalatı, kompakt redüktörler |
+| `4,0 – 8,0` | Büyük | Ağır sanayi tahrikleri, mikserler, konveyör şanzımanları |
+| `10,0+` | Çok büyük | Haddehaneler, vinç tamburları, çimento değirmenleri |
+
+## Küçük Modül ve Büyük Modül Karşılaştırması
+
+Aynı bölüm çapında (`d = sabit`):
+- **Küçük modül (fazla diş `z`):** Aynı anda temasta kalan diş sayısı (**kavrama oranı `ε_α`**) artar, hız dalgalanması ve çalışma gürültüsü belirgin biçimde düşer, diş dibi kesilmesi (undercut) riski azalır.
+- **Büyük modül (az diş `z`):** Tek bir dişin kesit kalınlığı (`s ∝ m`) büyüdüğü için diş dibi bükülme mukavemeti (`σ_F`) ve ani darbe yükü kapasitesi yükselir; ancak kavrama darbesi ve gürültü artar.
+
+## Çözümlü Seçim Örneği
+
+**Senaryo:** Giriş torku `T₁ = 200 N·m`, pinyon diş sayısı `z₁ = 20`, çevrim oranı `i = 3,0` (`z₂ = 60`), diş genişliği `b = 10·m`, malzeme normalize/ıslah C45 (`σ_F,izin = 180 MPa`), darbe ve yük dağılım faktörü `K = K_A · K_v · K_F = 1,6`, Lewis form faktörü (`z = 20` için `Y_F ≈ 0,32`).
+
+### Adım 1 — Lewis Bükülme Yaklaşımıyla Minimum Modül
+
+Diş dibi bükülme gerilmesinden türetilen ön boyutlandırma bağıntısı:
+
+```text
+m ≥ [ (2 × K × T₁) / (z₁ × ψ_m × Y_F × σ_F,izin) ]^(1/3)
+   (burada ψ_m = b / m = 10)
+
+m ≥ [ (2 × 1,6 × 200.000) / (20 × 10 × 0,32 × 180) ]^(1/3)
+m ≥ [ 640.000 / 11.520 ]^(1/3) = (55,56)^(1/3) ≈ 3,82 mm
+```
+
+### Adım 2 — ISO 54 Standart Modül Seçimi
+
+ISO 54 birinci tercih serisinden (`1 / 1,25 / 1,5 / 2 / 2,5 / 3 / 4 / 5 / 6 / 8...`) **`3,82 mm` üzerinde kalan en yakın standart modül olan `m = 4 mm`** seçilir (düşük devirli darbesiz uygulamada veya sementasyon çeliğiyle `m = 3 mm` denenebilir; ancak C45 ile `m = 4 mm` güvenli seçimdir).
+
+### Adım 3 — Geometrik Boyutlar (`m = 4 mm`)
+
+```text
+d₁ = m × z₁ = 4 × 20 = 80 mm
+d₂ = m × z₂ = 4 × 60 = 240 mm
+Merkez mesafesi: a = (d₁ + d₂) / 2 = (80 + 240) / 2 = 160 mm
+Diş genişliği:   b = 10 × 4 = 40 mm
+```
+
+## İlgili Araçlar ve Kaynaklar
+
+<ToolLink href="/tr/tools/gear-design" title="Dişli Tasarım Hesaplayıcı Modülleri" description="ISO/Lewis yaklaşımıyla modül, oran, eksenel kuvvet ve kavrama oranını hesaplayın." badge="Hesaplayıcı" />
+
+- [Dişli Modülü Nedir, Nasıl Seçilir?](/tr/blog/disli-modulu-nedir-nasil-secilir)
+- [Dişli Oranı Hesabı](/tr/blog/disli-orani-hesabi)
+- [Düz Dişli mi Helisel Dişli mi?](/tr/blog/duz-disli-mi-helisel-disli-mi)
