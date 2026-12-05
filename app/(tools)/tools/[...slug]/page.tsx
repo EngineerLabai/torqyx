@@ -1,7 +1,7 @@
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import type { Metadata } from "next";
-import { notFound, redirect } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import PageShell from "@/components/layout/PageShell";
 import JsonLd from "@/components/seo/JsonLd";
 import MDXRenderer from "@/components/mdx/MDXRenderer";
@@ -240,7 +240,7 @@ export default async function ToolReportRoute({ params, searchParams }: PageProp
     const canonical = buildLocalizedCanonical(`/tools/${guide.slug}/guide`, locale);
     const toolHref = withLocalePrefix(guide.tool.href, locale);
     if (guide.source === "fallback") {
-      redirect(toolHref);
+      permanentRedirect(toolHref);
     }
     const listHref = withLocalePrefix("/tools", locale);
     const brand = getBrandCopy(locale);

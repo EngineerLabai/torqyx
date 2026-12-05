@@ -7,12 +7,27 @@ import { resolveApiRateLimitRule } from "@/utils/api-rate-limit-policy";
 
 const PUBLIC_FILE = /\.(.*)$/;
 const ONE_YEAR = 60 * 60 * 24 * 365;
+const GONE_EXACT_PATHS = new Set(["/&", "/$", "/%26", "/%24"]);
 const GONE_BLOG_SLUGS = new Set([
   "haftalik-blog-planlama",
   "teknik-icerik-basliklari",
   "icerik-altyapisina-hizli-giris",
   "muhendislik-hesaplama-surecleri",
 ]);
+const REDIRECT_TAG_DESTINATIONS: Record<string, string> = {
+  paslanmaz: "/guides/korozyon-direnci-paslanmaz-celik-secimi",
+  "sekil-degistirme": "/glossary/strain",
+};
+
+const createGoneResponse = () =>
+  new NextResponse("410 Gone", {
+    status: 410,
+    headers: {
+      "Content-Type": "text/plain; charset=utf-8",
+      "X-Robots-Tag": "noindex",
+      "Cache-Control": "public, max-age=86400",
+    },
+  });
 const REDIRECT_BLOG_SLUGS: Record<string, string> = {
   "darcy-weisbach-denklemi-boru-basinc-kaybi": "darcy-weisbach-boru-basinc-kaybi",
   "l10-rulman-omru-nedir-nasil-hesaplanir": "rulman-omru-l10-iso-281",
@@ -109,17 +124,25 @@ export default function proxy(request: NextRequest) {
 
   const normalizedPathname = pathname.replace(/\/+$/, "") || "/";
   const baseForGone = stripLocaleFromPath(normalizedPathname);
+  if (GONE_EXACT_PATHS.has(normalizedPathname) || GONE_EXACT_PATHS.has(baseForGone)) {
+    return createGoneResponse();
+  }
+  if (baseForGone.startsWith("/tags/")) {
+    const tagSlug = baseForGone.slice("/tags/".length);
+    const tagTarget = REDIRECT_TAG_DESTINATIONS[tagSlug];
+    if (tagTarget) {
+      const segmentCandidate = normalizedPathname.split("/")[1];
+      const targetLocale = isLocale(segmentCandidate) ? segmentCandidate : DEFAULT_LOCALE;
+      const targetUrl = request.nextUrl.clone();
+      const targetPublicPath = resolveLocalePublicPath(targetLocale, tagTarget);
+      targetUrl.pathname = toLocalePath(targetLocale, targetPublicPath);
+      return NextResponse.redirect(targetUrl, 301);
+    }
+  }
   if (baseForGone.startsWith("/blog/")) {
     const blogSlug = baseForGone.slice("/blog/".length);
     if (GONE_BLOG_SLUGS.has(blogSlug)) {
-      return new NextResponse("410 Gone", {
-        status: 410,
-        headers: {
-          "Content-Type": "text/plain; charset=utf-8",
-          "X-Robots-Tag": "noindex",
-          "Cache-Control": "public, max-age=86400",
-        },
-      });
+      return createGoneResponse();
     }
     const redirectTargetSlug = REDIRECT_BLOG_SLUGS[blogSlug];
     if (redirectTargetSlug) {

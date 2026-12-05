@@ -83,4 +83,29 @@ describe("EN guide and blog slug localization", () => {
       "https://torqyx.com/guides/kama-tasarimi-101",
     );
   });
+
+  it("eliminates GSC 404 artifacts via 410 Gone and 301 tag/feed redirects", () => {
+    expect(proxy(new NextRequest("https://torqyx.com/&")).status).toBe(410);
+    expect(proxy(new NextRequest("https://torqyx.com/$")).status).toBe(410);
+
+    const stainlessTagRes = proxy(new NextRequest("https://torqyx.com/tr/tags/paslanmaz"));
+    expect(stainlessTagRes.status).toBe(301);
+    expect(new URL(stainlessTagRes.headers.get("location") ?? "").pathname).toBe(
+      "/tr/guides/korozyon-direnci-paslanmaz-celik-secimi",
+    );
+
+    const strainTagRes = proxy(new NextRequest("https://torqyx.com/tr/tags/sekil-degistirme"));
+    expect(strainTagRes.status).toBe(301);
+    expect(new URL(strainTagRes.headers.get("location") ?? "").pathname).toBe(
+      "/tr/glossary/strain",
+    );
+
+    const feedRes = proxy(new NextRequest("https://torqyx.com/tr/changelog/feed.xml"));
+    expect(feedRes.status).toBe(308);
+    expect(new URL(feedRes.headers.get("location") ?? "").pathname).toBe("/changelog/feed.xml");
+
+    const bingRes = proxy(new NextRequest("https://torqyx.com/BingSiteAuth.xml"));
+    expect(bingRes.status).toBe(200);
+    expect(fs.existsSync(path.join(process.cwd(), "public", "BingSiteAuth.xml"))).toBe(true);
+  });
 });
