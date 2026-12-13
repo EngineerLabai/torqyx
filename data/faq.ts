@@ -91,6 +91,13 @@ export function getFaqPageData(locale: Locale): FaqPageData {
               answerTemplate: `Currently, ${FORMULA_DISPLAY_TOOL_COUNT} tool pages show the active calculation formulas, while structured documentation combining formulas, assumptions, and verification examples is available on ${DETAILED_TOOL_DOCUMENTATION_COUNT} calculators. Conversions between SI metric and US Customary units run bidirectionally with standard factors, and values convert cleanly via the {link} page.`,
               link: { label: "Unit Converter", href: withLocalePrefix("/tools/unit-converter", "en") },
             },
+            {
+              id: "pdf-download-report",
+              question: "Can I download calculation results as a PDF?",
+              answerTemplate:
+                "Yes, you can download a PDF without signing in using the Download PDF Report button displayed directly below the calculation results on calculator pages. Each generated report includes the tool name, unit system, input parameters, formulas, results, calculation steps, and reference standards. During export, data is processed transiently on the server and not retained afterward; review details in our {link}.",
+              link: { label: "Privacy Policy", href: withLocalePrefix("/gizlilik", "en") },
+            },
           ],
         },
         {
@@ -115,14 +122,14 @@ export function getFaqPageData(locale: Locale): FaqPageData {
               id: "shared-links-retention",
               question: "How long are shared calculation links kept?",
               answerTemplate:
-                "When a signed-in user creates a shared calculation link, the short code along with input and output data are saved in PostgreSQL. For free accounts, shared short links expire 7 days after creation by default. You can inspect all data fields handled for sharing inside the {link}.",
+                "When a signed-in user creates a short share link, the 6-character code along with calculator inputs and outputs are stored in PostgreSQL. These shared short links expire automatically 7 days after creation. Sharing via URL query parameters stores no data on our servers; review full details in our {link}.",
               link: { label: "Privacy Policy", href: withLocalePrefix("/gizlilik", "en") },
             },
             {
               id: "sign-in-data-scope",
               question: "What account data is processed when I sign in?",
               answerTemplate:
-                "Sign-in is handled through NextAuth or Firebase Authentication with Google sign-in, processing only your name, email address, password hash or auth token, and session identifiers needed to operate login functionality. This data is used solely to run account features rather than ad targeting. Full details live in our {link}.",
+                "When you sign in with your Google account, only your name, email address, account identifiers, and session tokens needed for authentication and session management are processed. Account sign-in data is used solely to operate preferences, recent-tool sync, and saved calculations rather than advertising targeting. Full service details live in our {link}.",
               link: { label: "Privacy Policy", href: withLocalePrefix("/gizlilik", "en") },
             },
           ],
@@ -151,13 +158,6 @@ export function getFaqPageData(locale: Locale): FaqPageData {
               answerTemplate:
                 "Necessary preference and consent cookies remain stored for 12 months, while analytics measurement data is retained for up to 14 months. Browser local storage keys for favorites, recent tools, and calculation history stay on your device until you clear your browser data. Inspect every category in our {link}.",
               link: { label: "Cookie Policy", href: withLocalePrefix("/cerez-politikasi", "en") },
-            },
-            {
-              id: "public-comments-disabled",
-              question: "Why are public user comments currently turned off?",
-              answerTemplate:
-                "Public user commenting is disabled because user-generated threads require active moderation queues, spam filtering, and reporting workflows before publication. Calculators, guides, and reference pages currently published on TORQYX contain only editorial content without unmoderated public posts. To ask a question or share feedback directly, use the {link} page.",
-              link: { label: "Contact", href: withLocalePrefix("/iletisim", "en") },
             },
           ],
         },
@@ -236,6 +236,13 @@ export function getFaqPageData(locale: Locale): FaqPageData {
             answerTemplate: `Araç sayfalarının ${FORMULA_DISPLAY_TOOL_COUNT} tanesinde hesapta kullanılan formüller görünür; formül, varsayım ve doğrulama örneğini birlikte içeren ayrıntılı dokümantasyon ise şu anda ${DETAILED_TOOL_DOCUMENTATION_COUNT} araçta bulunur. SI metrik ve US Customary birimleri arasında standart katsayılarla çift yönlü dönüşüm yapılır; hesaplar için {link} aracını kullanabilirsiniz.`,
             link: { label: "Birim Dönüştürücü", href: withLocalePrefix("/tools/unit-converter", "tr") },
           },
+          {
+            id: "pdf-rapor-indirme",
+            question: "Hesap sonuçlarını PDF olarak indirebilir miyim?",
+            answerTemplate:
+              "Evet, hesaplayıcı sayfalarında sonuç alanının hemen altında bulunan PDF Rapor İndir düğmesiyle giriş yapmadan PDF indirebilirsiniz. Oluşturulan raporda araç adı, birim sistemi, giriş parametreleri, formüller, sonuçlar, hesap adımları ve referans standartları yer alır. PDF üretimi sırasında bu veriler sunucuda geçici olarak işlenir ve yanıt sonrası saklanmaz; detaylar için {link} sayfasına bakabilirsiniz.",
+            link: { label: "Gizlilik Politikası", href: withLocalePrefix("/gizlilik", "tr") },
+          },
         ],
       },
       {
@@ -260,14 +267,14 @@ export function getFaqPageData(locale: Locale): FaqPageData {
             id: "paylasim-baglantisi-suresi",
             question: "Bir hesaplama bağlantısını paylaştığımda verilerim ne kadar süre saklanır?",
             answerTemplate:
-              "Oturum açmış bir kullanıcı paylaşım bağlantısı oluşturduğunda aracın kısa kodu ile girdi ve çıktı verileri PostgreSQL veritabanına kaydedilir. Ücretsiz kullanıcı hesapları için oluşturulan kısa bağlantılar varsayılan olarak oluşturma tarihinden itibaren 7 gün sonra süresini doldurur. Paylaşım kapsamını {link} sayfasında bulabilirsiniz.",
+              "Oturum açmış bir kullanıcı kısa paylaşım bağlantısı oluşturduğunda, 6 karakterlik kod ile hesaplama girdi ve çıktı verileri PostgreSQL veritabanına kaydedilir. Bu kısa paylaşım bağlantıları oluşturulduktan 7 gün sonra otomatik olarak sona erer. URL sorgusuyla yapılan paylaşımda ise sunucuda kayıt tutulmaz; tüm ayrıntıları {link} sayfasında bulabilirsiniz.",
             link: { label: "Gizlilik Politikası", href: withLocalePrefix("/gizlilik", "tr") },
           },
           {
             id: "oturum-acma-verileri",
             question: "Oturum açtığımda hangi hesap bilgileri işlenir?",
             answerTemplate:
-              "Oturum açma işlemi NextAuth veya Google ile Firebase Authentication üzerinden yürütülür; ad, e-posta adresi, parola karması veya kimlik belirteci ile oturum tanımlayıcıları yalnızca kimlik doğrulama ve oturum yönetimini çalıştırmak amacıyla işlenir. Bu bilgiler reklam hedeflemesinde kullanılmaz. Tüm hizmetleri {link} sayfasında inceleyebilirsiniz.",
+              "Google hesabınızla giriş yaptığınızda yalnızca kimlik doğrulama ve oturum yönetimi için gerekli olan ad, e-posta adresi, hesap tanımlayıcıları ve oturum bilgileri işlenir. Giriş sırasında işlenen veriler yalnızca dil tercihinizi, son kullanılan araçları ve kayıtlı hesaplama işlemlerinizi yönetmek için kullanılır; reklam hedeflemesinde kullanılmaz. Ayrıntıları {link} sayfasında inceleyebilirsiniz.",
             link: { label: "Gizlilik Politikası", href: withLocalePrefix("/gizlilik", "tr") },
           },
         ],
@@ -296,13 +303,6 @@ export function getFaqPageData(locale: Locale): FaqPageData {
             answerTemplate:
               "Rıza durumu ve dil tercihini tutan gerekli çerezler 12 ay saklanır; analitik ölçüm verileri en fazla 14 ay tutulur. Reklam tanımlayıcılarının süresi tedarikçiye göre değişir. Tarayıcıdaki favori araçlar, son kullanılanlar ve yerel hesap geçmişi siz verileri silene kadar kalır; tablo için {link} sayfasına bakın.",
             link: { label: "Çerez Politikası", href: withLocalePrefix("/cerez-politikasi", "tr") },
-          },
-          {
-            id: "yorumlar-neden-kapali",
-            question: "Sitede neden herkese açık kullanıcı yorumları bulunmuyor?",
-            answerTemplate:
-              "Onay kuyruğu, spam filtresi ve bildirim mekanizması gibi moderasyon akışları bulunmadığı için herkese açık kullanıcı yorumu özelliği şu anda devre dışı tutulmaktadır. Platformdaki hesaplayıcılar, rehberler ve referans tabloları doğrulanmamış açık yorum akışı olmadan yayımlanır. Soru veya geri bildirimlerinizi iletmek için {link} sayfasını kullanabilirsiniz.",
-            link: { label: "İletişim", href: withLocalePrefix("/iletisim", "tr") },
           },
         ],
       },

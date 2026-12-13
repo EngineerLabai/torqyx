@@ -261,4 +261,37 @@ describe("FAQ canonicalization, community cleanup, and comment gating", () => {
     expect(privacyEnHtml).not.toContain("comment stream");
     expect(privacyEnHtml).not.toContain("<code>comments</code>");
   });
+
+  it("removes plan, premium, free account, NextAuth, and Firebase terms from data/faq.ts and includes PDF FAQ", () => {
+    const faqSource = fs.readFileSync(path.join(process.cwd(), "data", "faq.ts"), "utf8");
+    const forbiddenPatterns: RegExp[] = [
+      /ücretsiz hesap/i,
+      /free account/i,
+      /\bplan(?:lar[ıiuü]?|s)?\b/i,
+      /premium/i,
+      /nextauth/i,
+      /firebase/i,
+    ];
+
+    for (const pattern of forbiddenPatterns) {
+      expect(faqSource, `data/faq.ts matched ${pattern}`).not.toMatch(pattern);
+    }
+
+    const trQuestions = getFaqPageData("tr").groups.flatMap((g) => g.items.map((i) => i.question));
+    const enQuestions = getFaqPageData("en").groups.flatMap((g) => g.items.map((i) => i.question));
+
+    expect(trQuestions).toContain("Hesap sonuçlarını PDF olarak indirebilir miyim?");
+    expect(enQuestions).toContain("Can I download calculation results as a PDF?");
+    expect(trQuestions).not.toContain("Sitede neden herkese açık kullanıcı yorumları bulunmuyor?");
+    expect(enQuestions).not.toContain("Why are public user comments currently turned off?");
+
+    for (const locale of ["tr", "en"] as const) {
+      const combined = getFaqPageData(locale)
+        .groups.flatMap((g) => g.items.map((i) => `${i.question} ${resolveFaqAnswerText(i)}`))
+        .join("\n");
+      for (const pattern of forbiddenPatterns) {
+        expect(combined, `${locale} FAQ output matched ${pattern}`).not.toMatch(pattern);
+      }
+    }
+  });
 });
