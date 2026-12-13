@@ -10,6 +10,7 @@ export type ToolInputOption = {
 export type ToolInputDefinition = {
   key: string;
   label: string;
+  labelEn?: string;
   unit?: string;
   type: ToolInputType;
   min?: number;
@@ -17,6 +18,7 @@ export type ToolInputDefinition = {
   step?: number;
   default: string | number;
   help?: string;
+  helpEn?: string;
   options?: ToolInputOption[];
 };
 
@@ -50,8 +52,8 @@ export type ToolDefinition<TInputs extends Record<string, unknown>, TResult> = {
   tags: string[];
   lastUpdated: string;
   inputs: ToolInputDefinition[];
-  calculate: (inputs: TInputs) => TResult;
-  chartConfig?: (results: TResult, inputs: TInputs) => ToolChartConfig | null;
+  calculate: (inputs: TInputs, locale?: "tr" | "en") => TResult;
+  chartConfig?: (results: TResult, inputs: TInputs, locale?: "tr" | "en") => ToolChartConfig | null;
   formulaDisplay?: string;
   formula?: LocalizedValue<string>;
   assumptions?: LocalizedValue<string[]>;
@@ -100,26 +102,31 @@ export const torquePowerTool: ToolDefinition<TorquePowerInputs, TorquePowerResul
     {
       key: "powerKw",
       label: "Güç",
+      labelEn: "Power",
       unit: "kW",
       type: "number",
       min: 0.1,
       step: 0.1,
       default: 5.5,
       help: "Kayıplardan önceki mekanik giriş gücü (kW).",
+      helpEn: "Mechanical input power before losses (kW).",
     },
     {
       key: "rpm",
       label: "Devir",
+      labelEn: "Speed",
       unit: "rpm",
       type: "number",
       min: 1,
       step: 1,
       default: 1500,
       help: "Mil devri.",
+      helpEn: "Shaft rotational speed.",
     },
     {
       key: "mechEff",
       label: "Mekanik verim",
+      labelEn: "Mechanical efficiency",
       unit: "%",
       type: "slider",
       min: 0,
@@ -127,9 +134,10 @@ export const torquePowerTool: ToolDefinition<TorquePowerInputs, TorquePowerResul
       step: 1,
       default: 95,
       help: "Giriş gücünden çıkış gücüne mekanik verim. Tipik %90–98.",
+      helpEn: "Mechanical efficiency from input to output power. Typical 90–98%.",
     },
   ],
-  calculate: (inputs) => {
+  calculate: (inputs, locale = "tr") => {
     const efficiency = inputs.mechEff / 100;
     const torqueNm = torqueFromPowerAndSpeed(inputs.powerKw, inputs.rpm);
     if (torqueNm === null || !Number.isFinite(efficiency) || efficiency < 0 || efficiency > 1) {
@@ -140,7 +148,10 @@ export const torquePowerTool: ToolDefinition<TorquePowerInputs, TorquePowerResul
         inputPowerKw: null,
         outputPowerKw: null,
         efficiency: null,
-        error: "Güç ve devir pozitif; verim %0-%100 aralığında olmalıdır.",
+        error:
+          locale === "en"
+            ? "Power and speed must be positive; efficiency must be between 0% and 100%."
+            : "Güç ve devir pozitif; verim %0-%100 aralığında olmalıdır.",
       };
     }
     const outputPowerKw = inputs.powerKw * efficiency;
@@ -155,18 +166,21 @@ export const torquePowerTool: ToolDefinition<TorquePowerInputs, TorquePowerResul
       efficiency,
     };
   },
-  chartConfig: (results) => ({
+  chartConfig: (results, _inputs, locale = "tr") => ({
     type: "bar",
-    labels: ["Giriş torku (ideal)", "Çıkış torku (verimli)", "Giriş gücü (hp)"],
+    labels:
+      locale === "en"
+        ? ["Input torque (ideal)", "Output torque (effective)", "Input power (hp)"]
+        : ["Giriş torku (ideal)", "Çıkış torku (verimli)", "Giriş gücü (hp)"],
     datasets: [
       {
-        label: "Değer",
+        label: locale === "en" ? "Value" : "Değer",
         data: [results.torqueNm, results.torqueNmEff, results.powerHp],
         backgroundColor: "rgba(16, 185, 129, 0.25)",
         borderColor: "#10b981",
       },
     ],
-    yLabel: "Değer",
+    yLabel: locale === "en" ? "Value" : "Değer",
   }),
   formulaDisplay:
     "T_in = 9550 * P_in / n | P_out = η * P_in | T_out = η * T_in | P = T * n / 9550 | n = 9550 * P / T",

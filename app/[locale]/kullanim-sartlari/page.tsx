@@ -2,7 +2,8 @@ import PageHero from "@/components/layout/PageHero";
 import PageShell from "@/components/layout/PageShell";
 import JsonLd from "@/components/seo/JsonLd";
 import { buildBreadcrumbJsonLd } from "@/utils/seo";
-import { getBrandCopy } from "@/config/brand";
+import { getBrandCopy, SITE_CONTACT_EMAIL } from "@/config/brand";
+import { withLocalePrefix } from "@/utils/locale-path";
 import { buildPageMetadata } from "@/utils/metadata";
 
 type PageProps = {
@@ -112,8 +113,7 @@ const termsSectionsTr: TermsSection[] = [
   {
     title: "İletişim",
     paragraphs: [
-      "Kullanım Şartları ile ilgili sorularınız için Platform üzerindeki destek/iletişim kanallarını kullanabilirsiniz.",
-      "Destek sayfası: /support",
+      `Kullanım Şartları ile ilgili sorularınız için ${SITE_CONTACT_EMAIL} e-posta adresinden veya İletişim sayfasından (/iletisim) bize ulaşabilirsiniz.`,
     ],
   },
 ];
@@ -203,8 +203,7 @@ const termsSectionsEn: TermsSection[] = [
   {
     title: "Contact",
     paragraphs: [
-      "For questions regarding these Terms, please use the support/contact channels available on the Platform.",
-      "Support page: /support",
+      `For questions regarding these Terms, contact us via email at ${SITE_CONTACT_EMAIL} or through our Contact page (${withLocalePrefix("/iletisim", "en")}).`,
     ],
   },
 ];

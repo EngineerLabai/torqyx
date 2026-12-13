@@ -148,6 +148,7 @@ export const buildBreadcrumbJsonLd = (
   items: Array<{ name: string; path: string }>,
   locale: Locale,
 ) => ({
+  "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: items.map((item, idx) => ({
     "@type": "ListItem",
@@ -156,3 +157,41 @@ export const buildBreadcrumbJsonLd = (
     item: buildLocalizedCanonical(item.path, locale),
   })),
 });
+
+export const SCHEMA_HEADLINE_MAX_LENGTH = 110;
+
+export const clampSchemaHeadline = (value: string, maxLength = SCHEMA_HEADLINE_MAX_LENGTH): string => {
+  const normalized = value.replace(/\s+/g, " ").trim();
+  if (normalized.length <= maxLength) return normalized;
+  const sliced = normalized.slice(0, maxLength).trimEnd();
+  const lastSpace = sliced.lastIndexOf(" ");
+  return lastSpace > maxLength * 0.6 ? sliced.slice(0, lastSpace) : sliced;
+};
+
+export const resolveArticleSchemaImageUrl = ({
+  image,
+  cover,
+  og,
+  title,
+  description,
+  locale,
+  path,
+}: {
+  image?: string;
+  cover?: string;
+  og?: string;
+  title: string;
+  description?: string;
+  locale: Locale;
+  path: string;
+}): string => {
+  const customImage = image?.trim() || cover?.trim() || og?.trim();
+  if (customImage) {
+    try {
+      return new URL(customImage, CANONICAL_SITE_URL).toString();
+    } catch {
+      // fall through to /og generator
+    }
+  }
+  return buildOgImageUrl({ title, description, locale, path });
+};

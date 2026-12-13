@@ -1,6 +1,7 @@
 ﻿import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { AI_FEATURES_ENABLED } from "@/config/features";
 import { buildFallbackToolSummaryResponse } from "@/src/lib/ai/policy";
 import {
   getConfiguredToolSummaryProviderId,
@@ -57,6 +58,10 @@ const getProviderChain = (configuredProviderId: ToolSummaryProviderId): ToolSumm
 };
 
 export async function POST(request: NextRequest) {
+  if (!AI_FEATURES_ENABLED) {
+    return NextResponse.json({ error: "not_found" }, { status: 404 });
+  }
+
   const ip = getClientIp(request);
   const rateLimit = checkToolSummaryRateLimit(ip);
 

@@ -35,44 +35,44 @@ export default function BoltTorqueContent({ locale }: BoltTorqueContentProps) {
           </div>
         </section>
 
-        {/* Section 2: K-Factor & Lubrication */}
+        {/* Section 2: K-Factor & Surface Condition */}
         <section className="space-y-4">
           <h2 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
-            Sürtünme Durumu ve K Katsayısı: Kuru vs. Yağlı Montaj
+            Yüzey Durumu ve Tork Katsayısı (K Faktörü)
           </h2>
           <p className="leading-relaxed text-sm sm:text-base">
-            Tork katsayısı (K), tek başına klasik Coulomb sürtünme katsayısı (&mu;) değildir; diş helis açısını, cıvata başı oturma geometrisini ve diş temas yüzeylerindeki mikroskobik sürtünmeleri tek bir ampirik katsayıda birleştiren bileşik bir parametredir:
+            Tork katsayısı (K), tek başına klasik Coulomb sürtünme katsayısı (&mu;) değildir; diş helis açısını, cıvata başı oturma geometrisini, kaplama tipini ve yağlama koşullarını tek bir ampirik katsayıda birleştiren bileşik bir parametredir (Shigley&apos;s Mechanical Engineering Design ve Machinery&apos;s Handbook):
           </p>
           <div className="grid gap-4 sm:grid-cols-3">
             <div className="rounded-2xl border border-amber-200 bg-amber-50/40 p-4">
               <span className="inline-block rounded-md bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-800">
-                K = 0.25 (Kuru Montaj)
+                K = 0.30 (Kaplamasız / Siyah Yüzey)
               </span>
               <p className="mt-2 text-xs text-slate-600 leading-relaxed">
-                Temizlenmiş, yağsız veya galvanizli çelik yüzeyler. Yüksek sürtünme nedeniyle aynı ön yükü oluşturmak için daha yüksek tork gerekir.
-              </p>
-            </div>
-            <div className="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-4">
-              <span className="inline-block rounded-md bg-emerald-100 px-2 py-0.5 text-xs font-bold text-emerald-800">
-                K = 0.20 (Hafif Yağlı)
-              </span>
-              <p className="mt-2 text-xs text-slate-600 leading-relaxed">
-                Makine imalatında en sık karşılaşılan durum. İnce mineral yağ veya korozyon koruyucu film içeren standart bağlantı elemanları.
+                Temizlenmiş, kaplamasız siyah oksit veya yüksek sürtünmeli çelik yüzeyler. Aynı ön yükü oluşturmak için daha yüksek sıkma torku gerektirir.
               </p>
             </div>
             <div className="rounded-2xl border border-blue-200 bg-blue-50/40 p-4">
               <span className="inline-block rounded-md bg-blue-100 px-2 py-0.5 text-xs font-bold text-blue-800">
-                K = 0.18 (Kaplamalı / Yağlayıcılı)
+                K = 0.20 (Çinko Kaplı / Bilinmiyor — Varsayılan)
               </span>
               <p className="mt-2 text-xs text-slate-600 leading-relaxed">
-                Molibden disülfit (MoS₂), PTFE, grafitli montaj pastası veya fosfat kaplı özel düşük sürtünmeli yüzeyler.
+                Elektrolitik çinko kaplı veya yüzey durumu saha ölçümüyle doğrulanmamış standart montajlar için referans başlangıç katsayısı.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-4">
+              <span className="inline-block rounded-md bg-emerald-100 px-2 py-0.5 text-xs font-bold text-emerald-800">
+                K = 0.18 (Yağlanmış)
+              </span>
+              <p className="mt-2 text-xs text-slate-600 leading-relaxed">
+                Makine yağı, gres veya montaj yağlayıcısı ile yağlanmış diş ve somun altı temas yüzeyleri. Kadmiyum kaplamalı yüzeylerde K &approx; 0.16 alınır.
               </p>
             </div>
           </div>
           <div className="rounded-xl border-l-4 border-rose-500 bg-rose-50/60 p-4 text-xs sm:text-sm text-slate-800">
-            <p className="font-bold text-rose-950">Kritik Mühendislik Uyarısı: Yağlı Cıvatada Aşırı Gerilme Riski</p>
+            <p className="font-bold text-rose-950">Kritik Mühendislik Uyarısı: Tork Katsayısı Dağılımı ve Aşırı Gerilme Riski</p>
             <p className="mt-1 leading-relaxed">
-              Kuru cıvata için belirlenmiş tork değerini (K = 0.25) yanlışlıkla yağlanmış bir cıvataya (K = 0.20) uygularsanız, sürtünme azaldığı için torkun çok daha büyük bir bölümü eksenel kuvvete dönüşür. Cıvatada <strong>%25 daha yüksek ön yük kuvveti</strong> meydana gelir. Bu durum cıvatanın akma sınırını aşmasına, vida dişlerinin sıyrılmasına veya montaj esnasında cıvatanın kopmasına yol açabilir!
+              Kaplamasız yüzey için belirlenmiş tork değerini (K = 0.30) yanlışlıkla çinko kaplı veya standart varsayılan (K = 0.20) bir cıvataya uygularsanız, cıvatada <strong>%50 daha yüksek ön yük kuvveti</strong> meydana gelir (yağlanmış K = 0.18 bağlantıda %67 artış). Ayrıca K faktörü sahada <strong>&plusmn;%25 ve üzeri</strong> belirsizlik taşıdığından kritik bağlantılarda tam VDI 2230 hesabı veya üretici verisi kullanılmalıdır.
             </p>
           </div>
         </section>
@@ -80,10 +80,10 @@ export default function BoltTorqueContent({ locale }: BoltTorqueContentProps) {
         {/* Section 3: ISO 898-1 Classes */}
         <section className="space-y-4">
           <h2 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
-            ISO 898-1 Mukavemet Sınıfları (8.8, 10.9, 12.9)
+            ISO 898-1 Mukavemet Sınıfları ve Proof Gerilmesi (S<sub>p</sub>)
           </h2>
           <p className="leading-relaxed text-sm sm:text-base">
-            Metrik cıvataların başlarında kabartma olarak basılan kalite sınıfları (8.8, 10.9, 12.9), malzemenin mekanik dayanım sınırlarını tanımlar:
+            Metrik cıvataların başlarında kabartma olarak basılan kalite sınıfları (8.8, 10.9, 12.9), ISO 898-1 kapsamındaki çekme dayanımı (R<sub>m</sub>) ve kalıcı şekil değişimi olmadan taşınabilen proof gerilmesi (S<sub>p</sub>) sınırlarını tanımlar:
           </p>
           <div className="overflow-x-auto rounded-xl border border-slate-200">
             <table className="min-w-full text-xs text-left">
@@ -91,8 +91,8 @@ export default function BoltTorqueContent({ locale }: BoltTorqueContentProps) {
                 <tr>
                   <th className="px-4 py-2.5">Kalite Sınıfı</th>
                   <th className="px-4 py-2.5">Çekme Dayanımı R<sub>m</sub> [MPa]</th>
-                  <th className="px-4 py-2.5">Akma Dayanımı R<sub>e</sub> [MPa]</th>
-                  <th className="px-4 py-2.5">%70 Ön Yük Gerilmesi [MPa]</th>
+                  <th className="px-4 py-2.5">Proof Gerilmesi S<sub>p</sub> [MPa]</th>
+                  <th className="px-4 py-2.5">%75 Ön Yük Gerilmesi (c = 0.75) [MPa]</th>
                   <th className="px-4 py-2.5">Tipik Kullanım Alanı</th>
                 </tr>
               </thead>
@@ -100,29 +100,29 @@ export default function BoltTorqueContent({ locale }: BoltTorqueContentProps) {
                 <tr>
                   <td className="px-4 py-2.5 font-bold text-blue-700">8.8</td>
                   <td className="px-4 py-2.5 font-mono">800</td>
-                  <td className="px-4 py-2.5 font-mono">640</td>
-                  <td className="px-4 py-2.5 font-mono font-semibold">448</td>
+                  <td className="px-4 py-2.5 font-mono">580 (d &le; 16) / 600 (d &gt; 16)</td>
+                  <td className="px-4 py-2.5 font-mono font-semibold">435 / 450</td>
                   <td className="px-4 py-2.5 text-slate-600">Genel makine imalatı, şaseler, flanşlar</td>
                 </tr>
                 <tr>
                   <td className="px-4 py-2.5 font-bold text-purple-700">10.9</td>
                   <td className="px-4 py-2.5 font-mono">1000</td>
-                  <td className="px-4 py-2.5 font-mono">940</td>
-                  <td className="px-4 py-2.5 font-mono font-semibold">658</td>
+                  <td className="px-4 py-2.5 font-mono">830</td>
+                  <td className="px-4 py-2.5 font-mono font-semibold">622.5</td>
                   <td className="px-4 py-2.5 text-slate-600">Otomotiv yürüyen aksam, motor blokları, ağır makineler</td>
                 </tr>
                 <tr>
                   <td className="px-4 py-2.5 font-bold text-rose-700">12.9</td>
                   <td className="px-4 py-2.5 font-mono">1200</td>
-                  <td className="px-4 py-2.5 font-mono">1100</td>
-                  <td className="px-4 py-2.5 font-mono font-semibold">770</td>
+                  <td className="px-4 py-2.5 font-mono">970</td>
+                  <td className="px-4 py-2.5 font-mono font-semibold">727.5</td>
                   <td className="px-4 py-2.5 text-slate-600">Yüksek dinamik ve darbe yükleri, presler, hidrolik kafalar</td>
                 </tr>
               </tbody>
             </table>
           </div>
           <p className="text-xs text-slate-500 leading-relaxed">
-            * Sayısal gösterimde ilk rakam (örn. 8), 100 ile çarpılarak nominal çekme dayanımını (800 MPa); ikinci rakam (0.8) ise akma dayanımının çekme dayanımına oranını (%80 &rarr; 640 MPa) verir.
+            * Sökülüp tekrar takılan bağlantılarda varsayılan ön yük oranı c = 0.75, kalıcı (yeniden kullanılmayan) bağlantılarda c = 0.90 alınır (F<sub>i</sub> = c &middot; A<sub>s</sub> &middot; S<sub>p</sub>). VDI 2230 tablolarındaki %90 oranı, çekme ile diş sürtünmesinden doğan burulmayı birleştiren eşdeğer akma gerilmesi sınırı olduğundan buradaki tek eksenli ISO 898-1 proof yük oranıyla doğrudan karşılaştırılamaz.
           </p>
         </section>
 
@@ -133,7 +133,7 @@ export default function BoltTorqueContent({ locale }: BoltTorqueContentProps) {
           </h2>
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-4">
             <p className="text-sm font-semibold text-slate-900">
-              Soru: Nominal çapı d = 12 mm, hatvesi P = 1.75 mm olan 8.8 kalite bir metrik kaba adımlı cıvatanın akma sınırının %70&apos;i ile sıkılması hedeflenmektedir. Etkin gerilme alanını (A<sub>s</sub>), hedeflenen eksenel ön yükü (F<sub>v</sub>) ve kuru (K=0.25) ile hafif yağlı (K=0.20) durumlar için gereken sıkma torklarını hesaplayınız.
+              Soru: Nominal çapı d = 12 mm, hatvesi P = 1.75 mm olan 8.8 kalite bir metrik kaba adımlı cıvatanın sökülüp tekrar takılan bağlantı için proof yükünün %75&apos;i (c = 0.75) ile sıkılması hedeflenmektedir. Etkin gerilme alanını (A<sub>s</sub>), hedeflenen eksenel ön yükü (F<sub>i</sub>) ve kaplamasız (K=0.30), çinko/bilinmiyor (K=0.20) ve yağlanmış (K=0.18) durumlar için gereken sıkma torklarını hesaplayınız.
             </p>
 
             <div className="space-y-3 text-xs sm:text-sm">
@@ -148,31 +148,34 @@ export default function BoltTorqueContent({ locale }: BoltTorqueContentProps) {
               </div>
 
               <div className="rounded-xl bg-slate-50 p-3">
-                <p className="font-semibold text-slate-900">2. Adım: Eksenel Ön Yük Kuvveti (F<sub>v</sub>) Hesabı</p>
+                <p className="font-semibold text-slate-900">2. Adım: Eksenel Ön Yük Kuvveti (F<sub>i</sub>) Hesabı</p>
                 <p className="mt-1 text-slate-600">
-                  8.8 kalite cıvata için akma dayanımı R<sub>e</sub> = 640 MPa. %70 akma hedefiyle:
+                  8.8 kalite cıvata (d &le; 16 mm) için ISO 898-1 proof gerilmesi S<sub>p</sub> = 580 MPa. c = 0.75 hedefiyle:
                 </p>
                 <p className="mt-1 font-mono text-slate-700">
-                  F<sub>v</sub> = 0.70 · R<sub>e</sub> · A<sub>s</sub> = 0.70 · 640 N/mm² · 84.27 mm² = 37,752.4 N = <strong>37.75 kN</strong>
+                  F<sub>i</sub> = 0.75 · S<sub>p</sub> · A<sub>s</sub> = 0.75 · 580 N/mm² · 84.27 mm² = 36,656.3 N = <strong>36.66 kN</strong>
                 </p>
               </div>
 
               <div className="rounded-xl bg-slate-50 p-3">
-                <p className="font-semibold text-slate-900">3. Adım: Sıkma Torku Hesabı (Kuru vs. Yağlı)</p>
-                <p className="mt-1 text-slate-600">Formül: T = K · F<sub>v</sub> · (d / 1000)</p>
+                <p className="font-semibold text-slate-900">3. Adım: Sıkma Torku Hesabı (Yüzey Durumuna Göre)</p>
+                <p className="mt-1 text-slate-600">Formül: T = K · F<sub>i</sub> · (d / 1000)</p>
                 <ul className="mt-2 space-y-1 font-mono text-slate-700 list-disc list-inside">
                   <li>
-                    <strong>Kuru Montaj (K = 0.25):</strong> T = 0.25 · 37,752.4 N · 0.012 m = <strong>113.26 N·m</strong>
+                    <strong>Kaplamasız / Siyah (K = 0.30):</strong> T = 0.30 · 36,656.3 N · 0.012 m = <strong>131.96 N·m</strong>
                   </li>
                   <li>
-                    <strong>Hafif Yağlı (K = 0.20):</strong> T = 0.20 · 37,752.4 N · 0.012 m = <strong>90.61 N·m</strong>
+                    <strong>Çinko Kaplı / Bilinmiyor (K = 0.20):</strong> T = 0.20 · 36,656.3 N · 0.012 m = <strong>87.98 N·m</strong>
+                  </li>
+                  <li>
+                    <strong>Yağlanmış (K = 0.18):</strong> T = 0.18 · 36,656.3 N · 0.012 m = <strong>79.18 N·m</strong>
                   </li>
                 </ul>
               </div>
             </div>
 
             <div className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-3 text-xs text-slate-700">
-              <strong>Mühendislik Yorumu:</strong> Yağlama sürtünmeyi düşürdüğü için, aynı 37.75 kN ön yükü elde etmek adına gereken sıkma torku 113.3 N·m&apos;den 90.6 N·m&apos;ye (%20 oranında) azalmıştır. Bu değer tablomuzdaki M12 satırıyla ve TORQYX Bolt Calculator çıktısıyla birebir örtüşmektedir.
+              <strong>Mühendislik Yorumu:</strong> Yağlama sürtünmeyi düşürdüğü için, aynı 36.66 kN ön yükü elde etmek adına gereken sıkma torku kaplamasız duruma kıyasla 131.96 N·m&apos;den 79.18 N·m&apos;ye (%40 oranında) azalmıştır. Bu değerler tablomuzdaki M12 satırıyla ve TORQYX Cıvata Hesaplayıcı çıktısıyla birebir örtüşmektedir.
             </div>
           </div>
         </section>
@@ -184,9 +187,9 @@ export default function BoltTorqueContent({ locale }: BoltTorqueContentProps) {
           </h2>
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-              <span className="text-xs font-bold text-rose-600">1. Hata: Sürtünme Durumunu Görmezden Gelmek</span>
+              <span className="text-xs font-bold text-rose-600">1. Hata: Yüzey Durumunu ve K Faktörünü Görmezden Gelmek</span>
               <p className="mt-1 text-xs text-slate-600 leading-relaxed">
-                Kuru tork değerini yağlı cıvataya veya yağlı tork değerini kuru cıvataya uygulamak. Kuru cıvataya yağlı tork verilirse ön yük yetersiz kalır ve cıvata yorulma kırılmasına uğrar; tersi durumda cıvata akar veya kopar.
+                Kaplamasız (K = 0.30) tork değerini yağlanmış cıvataya (K = 0.18) veya yağlanmış tork değerini kaplamasız cıvataya uygulamak. Kaplamasız cıvataya yağlı tork verilirse ön yük yetersiz kalır ve cıvata yorulma kırılmasına uğrar; tersi durumda cıvata akar veya kopar.
               </p>
             </div>
             <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
@@ -210,7 +213,7 @@ export default function BoltTorqueContent({ locale }: BoltTorqueContentProps) {
             <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:col-span-2">
               <span className="text-xs font-bold text-rose-600">5. Hata: Sıvı Diş Tutucuların (Loctite vb.) Yağlayıcı Etkisini Unutmak</span>
               <p className="mt-1 text-xs text-slate-600 leading-relaxed">
-                Anaerobik vida sabitleyiciler (Loctite vb.) sıvı haldeyken güçlü bir yağlayıcı gibi davranır ve tork katsayısını K &approx; 0.16 - 0.18 bandına düşürür. Diş tutucu sürülen cıvatalarda kuru tork tablosu kullanılırsa bağlantı aşırı gerilir.
+                Anaerobik vida sabitleyiciler (Loctite vb.) sıvı haldeyken yağlayıcı gibi davranır ve tork katsayısını K &approx; 0.16 - 0.18 bandına düşürür. Diş tutucu sürülen cıvatalarda kaplamasız (K = 0.30) tork tablosu kullanılırsa bağlantı aşırı gerilir.
               </p>
             </div>
           </div>
@@ -227,9 +230,9 @@ export default function BoltTorqueContent({ locale }: BoltTorqueContentProps) {
               className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-emerald-500 hover:shadow-md"
             >
               <span className="text-xs font-bold text-emerald-700">Hesaplama Aracı</span>
-              <p className="mt-1 text-sm font-semibold text-slate-900">Cıvata Boyut ve Ön Yük Hesaplayıcı</p>
+              <p className="mt-1 text-sm font-semibold text-slate-900">Cıvata Ön Yük ve Sıkma Torku Hesaplayıcı</p>
               <p className="mt-1 text-xs text-slate-500">
-                Özel hatve, malzeme sınıfı, %Re ön yük oranı ve audit trail adımlarıyla dinamik cıvata analizi.
+                Özel hatve, malzeme sınıfı, %75/%90 S<sub>p</sub> ön yük oranı ve hesap dökümü ile dinamik cıvata analizi.
               </p>
             </Link>
 
@@ -238,7 +241,7 @@ export default function BoltTorqueContent({ locale }: BoltTorqueContentProps) {
               className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-emerald-500 hover:shadow-md"
             >
               <span className="text-xs font-bold text-blue-700">Mühendislik Makalesi</span>
-              <p className="mt-1 text-sm font-semibold text-slate-900">Cıvata Ön Yükü ve VDI 2230 Standardı</p>
+              <p className="mt-1 text-sm font-semibold text-slate-900">Cıvata Ön Yükü ve Sıkma Torku: VDI 2230 Özeti</p>
               <p className="mt-1 text-xs text-slate-500">
                 Sistematik cıvata hesaplama metodolojisi, bağlantı rijitlikleri ve gömülme analizleri.
               </p>
@@ -321,44 +324,44 @@ export default function BoltTorqueContent({ locale }: BoltTorqueContentProps) {
         </div>
       </section>
 
-      {/* Section 2: K-Factor & Lubrication */}
+      {/* Section 2: K-Factor & Surface Condition */}
       <section className="space-y-4">
         <h2 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
-          Friction Conditions and the K-Factor: Dry vs. Lubricated Assembly
+          Surface Conditions and the Nut Factor (K-Factor)
         </h2>
         <p className="leading-relaxed text-sm sm:text-base">
-          The torque factor (K) is not an isolated Coulomb friction coefficient (&mu;); it is a lumped empirical constant combining thread pitch helix angle, underhead contact radius, and interface friction coefficients:
+          The torque factor (K) is not an isolated Coulomb friction coefficient (&mu;); it is a lumped empirical constant combining thread pitch helix angle, underhead contact radius, coating type, and interface lubrication (Shigley&apos;s Mechanical Engineering Design &amp; Machinery&apos;s Handbook):
         </p>
         <div className="grid gap-4 sm:grid-cols-3">
           <div className="rounded-2xl border border-amber-200 bg-amber-50/40 p-4">
             <span className="inline-block rounded-md bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-800">
-              K = 0.25 (Dry / As-Received)
+              K = 0.30 (Uncoated / Black Oxide)
             </span>
             <p className="mt-2 text-xs text-slate-600 leading-relaxed">
-              Degreased, dry, or zinc-plated steel fasteners. Higher contact friction necessitates greater tightening torque to achieve the target preload.
-            </p>
-          </div>
-          <div className="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-4">
-            <span className="inline-block rounded-md bg-emerald-100 px-2 py-0.5 text-xs font-bold text-emerald-800">
-              K = 0.20 (Lightly Oiled)
-            </span>
-            <p className="mt-2 text-xs text-slate-600 leading-relaxed">
-              The universal standard baseline for general machine manufacturing. Standard fasteners coated with rust-preventative oil film or light mineral oil.
+              Degreased, uncoated black-oxide, or plain steel fasteners. Higher contact friction requires greater tightening torque for the same preload.
             </p>
           </div>
           <div className="rounded-2xl border border-blue-200 bg-blue-50/40 p-4">
             <span className="inline-block rounded-md bg-blue-100 px-2 py-0.5 text-xs font-bold text-blue-800">
-              K = 0.18 (Coated / Anti-Seize)
+              K = 0.20 (Zinc-Plated / Unknown — Default)
             </span>
             <p className="mt-2 text-xs text-slate-600 leading-relaxed">
-              Fasteners lubricated with molybdenum disulfide (MoS₂), PTFE pastes, phosphate coatings, or anti-seize compounds.
+              The standard default baseline for electroplated zinc fasteners or joints whose exact field lubrication state is unknown.
+            </p>
+          </div>
+          <div className="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-4">
+            <span className="inline-block rounded-md bg-emerald-100 px-2 py-0.5 text-xs font-bold text-emerald-800">
+              K = 0.18 (Lubricated)
+            </span>
+            <p className="mt-2 text-xs text-slate-600 leading-relaxed">
+              Fasteners lubricated with machine oil, grease, or assembly paste. Cadmium-plated surfaces typically fall near K &approx; 0.16.
             </p>
           </div>
         </div>
         <div className="rounded-xl border-l-4 border-rose-500 bg-rose-50/60 p-4 text-xs sm:text-sm text-slate-800">
-          <p className="font-bold text-rose-950">Critical Safety Warning: Danger of Over-Torquing Lubricated Fasteners</p>
+          <p className="font-bold text-rose-950">Critical Safety Warning: K-Factor Scatter &amp; Over-Torquing Risk</p>
           <p className="mt-1 leading-relaxed">
-            Applying dry tightening torque (K = 0.25) to a lubricated bolt (K = 0.20) causes <strong>25% higher axial preload force</strong> than intended. This excessive stress frequently pushes the fastener past its proof strength into permanent plastic deformation or triggers catastrophic bolt fracture during torquing!
+            Applying uncoated tightening torque (K = 0.30) to a zinc-plated or default (K = 0.20) fastener generates <strong>50% higher axial preload force</strong> than intended (67% higher for lubricated K = 0.18). Because empirical nut factor K exhibits <strong>&plusmn;25% or more scatter</strong> in the field, use a full VDI 2230 analysis or manufacturer test data for critical joints.
           </p>
         </div>
       </section>
@@ -366,10 +369,10 @@ export default function BoltTorqueContent({ locale }: BoltTorqueContentProps) {
       {/* Section 3: ISO 898-1 Classes */}
       <section className="space-y-4">
         <h2 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
-          ISO 898-1 Property Classes (8.8, 10.9, 12.9)
+          ISO 898-1 Property Classes &amp; Proof Stress (S<sub>p</sub>)
         </h2>
         <p className="leading-relaxed text-sm sm:text-base">
-          Metric property classes stamped on bolt heads specify the metallurgical strength limits under ISO 898-1:
+          Metric property classes stamped on bolt heads define tensile strength (R<sub>m</sub>) and ISO 898-1 proof stress (S<sub>p</sub>), the stress level sustained without permanent set:
         </p>
         <div className="overflow-x-auto rounded-xl border border-slate-200">
           <table className="min-w-full text-xs text-left">
@@ -377,8 +380,8 @@ export default function BoltTorqueContent({ locale }: BoltTorqueContentProps) {
               <tr>
                 <th className="px-4 py-2.5">Property Class</th>
                 <th className="px-4 py-2.5">Tensile Strength R<sub>m</sub> [MPa]</th>
-                <th className="px-4 py-2.5">Yield Strength R<sub>e</sub> [MPa]</th>
-                <th className="px-4 py-2.5">70% Preload Stress [MPa]</th>
+                <th className="px-4 py-2.5">Proof Stress S<sub>p</sub> [MPa]</th>
+                <th className="px-4 py-2.5">75% Preload Stress (c = 0.75) [MPa]</th>
                 <th className="px-4 py-2.5">Typical Applications</th>
               </tr>
             </thead>
@@ -386,29 +389,29 @@ export default function BoltTorqueContent({ locale }: BoltTorqueContentProps) {
               <tr>
                 <td className="px-4 py-2.5 font-bold text-blue-700">8.8</td>
                 <td className="px-4 py-2.5 font-mono">800</td>
-                <td className="px-4 py-2.5 font-mono">640</td>
-                <td className="px-4 py-2.5 font-mono font-semibold">448</td>
+                <td className="px-4 py-2.5 font-mono">580 (d &le; 16) / 600 (d &gt; 16)</td>
+                <td className="px-4 py-2.5 font-mono font-semibold">435 / 450</td>
                 <td className="px-4 py-2.5 text-slate-600">General industrial machinery, structural steel frames, pipe flanges</td>
               </tr>
               <tr>
                 <td className="px-4 py-2.5 font-bold text-purple-700">10.9</td>
                 <td className="px-4 py-2.5 font-mono">1000</td>
-                <td className="px-4 py-2.5 font-mono">940</td>
-                <td className="px-4 py-2.5 font-mono font-semibold">658</td>
+                <td className="px-4 py-2.5 font-mono">830</td>
+                <td className="px-4 py-2.5 font-mono font-semibold">622.5</td>
                 <td className="px-4 py-2.5 text-slate-600">Automotive chassis, powertrain mounts, heavy construction equipment</td>
               </tr>
               <tr>
                 <td className="px-4 py-2.5 font-bold text-rose-700">12.9</td>
                 <td className="px-4 py-2.5 font-mono">1200</td>
-                <td className="px-4 py-2.5 font-mono">1100</td>
-                <td className="px-4 py-2.5 font-mono font-semibold">770</td>
+                <td className="px-4 py-2.5 font-mono">970</td>
+                <td className="px-4 py-2.5 font-mono font-semibold">727.5</td>
                 <td className="px-4 py-2.5 text-slate-600">High dynamic fatigue joints, industrial presses, hydraulic cylinder heads</td>
               </tr>
             </tbody>
           </table>
         </div>
         <p className="text-xs text-slate-500 leading-relaxed">
-          * In metric class designations, the first digit multiplied by 100 defines nominal tensile strength (8 &times; 100 = 800 MPa); the second digit defines the yield ratio (80% &rarr; 640 MPa).
+          * Preload ratio c = 0.75 is standard for reusable connections and c = 0.90 for permanent (non-reusable) connections (F<sub>i</sub> = c &middot; A<sub>s</sub> &middot; S<sub>p</sub>). Note that the 90% ratio in VDI 2230 tables represents equivalent yield utilization combining tension plus thread-friction torsion, which is not directly comparable to the uniaxial ISO 898-1 proof load ratio c used here.
         </p>
       </section>
 
@@ -419,7 +422,7 @@ export default function BoltTorqueContent({ locale }: BoltTorqueContentProps) {
         </h2>
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-4">
           <p className="text-sm font-semibold text-slate-900">
-            Problem: Calculate the tensile stress area (A<sub>s</sub>), target preload force (F<sub>v</sub> at 70% yield), and required tightening torques for dry (K=0.25) and lightly oiled (K=0.20) conditions for an M12 &times; 1.75 coarse pitch Class 8.8 metric bolt.
+            Problem: Calculate the tensile stress area (A<sub>s</sub>), target preload force (F<sub>i</sub> at 75% proof stress, c = 0.75), and required tightening torques for uncoated (K=0.30), zinc-plated/unknown (K=0.20), and lubricated (K=0.18) conditions on an M12 &times; 1.75 coarse pitch Class 8.8 bolt.
           </p>
 
           <div className="space-y-3 text-xs sm:text-sm">
@@ -434,31 +437,34 @@ export default function BoltTorqueContent({ locale }: BoltTorqueContentProps) {
             </div>
 
             <div className="rounded-xl bg-slate-50 p-3">
-              <p className="font-semibold text-slate-900">Step 2: Axial Clamp Preload Force (F<sub>v</sub>)</p>
+              <p className="font-semibold text-slate-900">Step 2: Axial Clamp Preload Force (F<sub>i</sub>)</p>
               <p className="mt-1 text-slate-600">
-                For Class 8.8 steel, yield strength R<sub>e</sub> = 640 MPa. Targeting 70% yield:
+                For Class 8.8 steel (d &le; 16 mm), ISO 898-1 proof stress S<sub>p</sub> = 580 MPa. Targeting c = 0.75:
               </p>
               <p className="mt-1 font-mono text-slate-700">
-                F<sub>v</sub> = 0.70 · R<sub>e</sub> · A<sub>s</sub> = 0.70 · 640 N/mm² · 84.27 mm² = 37,752.4 N = <strong>37.75 kN</strong>
+                F<sub>i</sub> = 0.75 · S<sub>p</sub> · A<sub>s</sub> = 0.75 · 580 N/mm² · 84.27 mm² = 36,656.3 N = <strong>36.66 kN</strong>
               </p>
             </div>
 
             <div className="rounded-xl bg-slate-50 p-3">
-              <p className="font-semibold text-slate-900">Step 3: Tightening Torque Determination (Dry vs. Oiled)</p>
-              <p className="mt-1 text-slate-600">Formula: T = K · F<sub>v</sub> · (d / 1000)</p>
+              <p className="font-semibold text-slate-900">Step 3: Tightening Torque Determination (By Surface Condition)</p>
+              <p className="mt-1 text-slate-600">Formula: T = K · F<sub>i</sub> · (d / 1000)</p>
               <ul className="mt-2 space-y-1 font-mono text-slate-700 list-disc list-inside">
                 <li>
-                  <strong>Dry Assembly (K = 0.25):</strong> T = 0.25 · 37,752.4 N · 0.012 m = <strong>113.26 N·m</strong>
+                  <strong>Uncoated / Black Oxide (K = 0.30):</strong> T = 0.30 · 36,656.3 N · 0.012 m = <strong>131.96 N·m</strong>
                 </li>
                 <li>
-                  <strong>Lightly Oiled (K = 0.20):</strong> T = 0.20 · 37,752.4 N · 0.012 m = <strong>90.61 N·m</strong>
+                  <strong>Zinc-Plated / Unknown (K = 0.20):</strong> T = 0.20 · 36,656.3 N · 0.012 m = <strong>87.98 N·m</strong>
+                </li>
+                <li>
+                  <strong>Lubricated (K = 0.18):</strong> T = 0.18 · 36,656.3 N · 0.012 m = <strong>79.18 N·m</strong>
                 </li>
               </ul>
             </div>
           </div>
 
           <div className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-3 text-xs text-slate-700">
-            <strong>Engineering Takeaway:</strong> Lubrication reduces required tightening torque from 113.3 N·m to 90.6 N·m (a 20% reduction) while achieving the exact same 37.75 kN clamping force. This matches our reference table and the TORQYX Bolt Calculator output with full mathematical precision.
+            <strong>Engineering Takeaway:</strong> Compared with an uncoated surface (131.96 N·m), lubrication reduces required tightening torque to 79.18 N·m (a 40% reduction) for the exact same 36.66 kN clamping force. These numbers match our reference table and the TORQYX Bolt Calculator engine directly.
           </div>
         </div>
       </section>
@@ -470,9 +476,9 @@ export default function BoltTorqueContent({ locale }: BoltTorqueContentProps) {
         </h2>
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-            <span className="text-xs font-bold text-rose-600">Pitfall 1: Ignoring Surface Lubrication</span>
+            <span className="text-xs font-bold text-rose-600">Pitfall 1: Ignoring Surface Condition &amp; K-Factor</span>
             <p className="mt-1 text-xs text-slate-600 leading-relaxed">
-              Applying dry torque specifications to oiled fasteners severely over-stresses threads, leading to bolt necking or stripping. Conversely, applying oiled specs to dry bolts results in insufficient clamp force and subsequent fatigue loosening.
+              Applying uncoated torque specifications (K = 0.30) to lubricated fasteners (K = 0.18) severely over-stresses threads, leading to bolt necking or stripping. Conversely, applying lubricated torque specs to uncoated bolts results in insufficient clamp force and subsequent fatigue loosening.
             </p>
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
@@ -496,7 +502,7 @@ export default function BoltTorqueContent({ locale }: BoltTorqueContentProps) {
           <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:col-span-2">
             <span className="text-xs font-bold text-rose-600">Pitfall 5: Overlooking Threadlocker Lubrication Effects</span>
             <p className="mt-1 text-xs text-slate-600 leading-relaxed">
-              Liquid anaerobic threadlockers (e.g. Loctite) act as potent lubricants before curing, lowering the effective torque factor to K &approx; 0.16 - 0.18. Using dry torque values on threadlocked fasteners will dramatically overload the joint.
+              Liquid anaerobic threadlockers (e.g. Loctite) act as lubricants before curing, lowering the effective torque factor to K &approx; 0.16 - 0.18. Using uncoated torque values (K = 0.30) on threadlocked fasteners will dramatically overload the joint.
             </p>
           </div>
         </div>
@@ -513,9 +519,9 @@ export default function BoltTorqueContent({ locale }: BoltTorqueContentProps) {
             className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-emerald-500 hover:shadow-md"
           >
             <span className="text-xs font-bold text-emerald-700">Interactive Calculator</span>
-            <p className="mt-1 text-sm font-semibold text-slate-900">Bolt Size &amp; Preload Calculator</p>
+            <p className="mt-1 text-sm font-semibold text-slate-900">Bolt Preload &amp; Tightening Torque Calculator</p>
             <p className="mt-1 text-xs text-slate-500">
-              Compute stress area, custom preload %Re, safety factors, and complete calculation audit trails.
+              Compute stress area, 75% / 90% S<sub>p</sub> proof preload ratios, safety factors, and complete calculation breakdown.
             </p>
           </Link>
 
@@ -524,7 +530,7 @@ export default function BoltTorqueContent({ locale }: BoltTorqueContentProps) {
             className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-emerald-500 hover:shadow-md"
           >
             <span className="text-xs font-bold text-blue-700">Engineering Article</span>
-            <p className="mt-1 text-sm font-semibold text-slate-900">Bolt Preload and VDI 2230 Standard</p>
+            <p className="mt-1 text-sm font-semibold text-slate-900">Bolt Preload &amp; Tightening Torque: VDI 2230 Overview</p>
             <p className="mt-1 text-xs text-slate-500">
               Systematic bolted joint calculation methodology, resilience diagrams, and embedding losses.
             </p>

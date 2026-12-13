@@ -1,24 +1,31 @@
-﻿import PageHero from "@/components/layout/PageHero";
+﻿import Link from "next/link";
+import PageHero from "@/components/layout/PageHero";
 import PageShell from "@/components/layout/PageShell";
 import JsonLd from "@/components/seo/JsonLd";
 import { buildBreadcrumbJsonLd } from "@/utils/seo";
-import { brandConfig, getBrandCopy } from "@/config/brand";
-import { VERIFIED_TEST_COUNT } from "@/config/metrics";
+import { getAuthorShortBio } from "@/config/author";
+import { getBrandCopy } from "@/config/brand";
+import {
+  DETAILED_TOOL_DOCUMENTATION_COUNT,
+  FORMULA_DISPLAY_TOOL_COUNT,
+  VERIFIED_TEST_COUNT,
+} from "@/config/metrics";
 import { getHeroImageSrc } from "@/lib/assets";
 import { getLocaleFromCookies } from "@/utils/locale-server";
+import { withLocalePrefix } from "@/utils/locale-path";
 import { buildPageMetadata } from "@/utils/metadata";
 
 const pageCopyTr = {
   title: "Hesaplama Metodolojisi ve Doğrulama",
   description:
-    `TORQYX'in mühendislik hesaplama yaklaşımı: formül kaynakları, standart referansları, ${VERIFIED_TEST_COUNT} vitest otomatik test kapsamı ve doğrulama süreci.`,
+    `TORQYX'in mühendislik hesaplama yaklaşımı: formül kaynakları, standart referansları, kod tabanındaki ${VERIFIED_TEST_COUNT} otomatik test ve hata inceleme süreci.`,
   imageAlt: "Hesaplama metodolojisi görseli",
 };
 
 const pageCopyEn = {
   title: "Calculation Methodology & Validation",
   description:
-    `TORQYX engineering calculation approach: formula sources, standard references, ${VERIFIED_TEST_COUNT} vitest automated test coverage, and validation process.`,
+    `TORQYX engineering calculation approach: formula sources, standard references, ${VERIFIED_TEST_COUNT} automated tests in the codebase, and bug report handling.`,
   imageAlt: "Calculation methodology visual",
 };
 
@@ -36,17 +43,17 @@ export async function generateMetadata() {
 }
 
 const contentTr = {
-  updated: "Son güncelleme: Kasım 2026",
+  updated: "Son güncelleme: Aralık 2026",
   intro:
-    "TORQYX, makine mühendisliği hesaplamalarında şeffaflık, tekrarlanabilirlik ve analitik doğruluk ilkeleri üzerine inşa edilmiştir. Bu sayfa, platformdaki tüm hesaplayıcıların nasıl geliştirildiğini, formüllerin hangi kaynaklara dayandığını, otomatik test altyapımızı ve doğrulama yaklaşımımızı eksiksiz ve şeffaf biçimde açıklamaktadır.",
+    "TORQYX, makine mühendisliği hesaplamalarında şeffaflık ve tekrarlanabilirlik ilkeleri üzerine inşa edilmiştir. Bu sayfa, platformdaki hesaplayıcıların nasıl çalıştığını, formüllerin ve standart referanslarının kapsamını, kod tabanındaki otomatik test sayısını ve hata bildirim sürecini açıklamaktadır.",
   sections: [
     {
       id: "approach",
       title: "1. Hesaplama Yaklaşımı ve Deterministik Mimari",
       paragraphs: [
-        "TORQYX platformundaki tüm hesaplayıcılar deterministik algoritmalarla çalışır: aynı girdi değerleri her zaman aynı fiziksel ve matematiksel çıktıyı üretir. Sistemde yapay zeka tahminleri, olasılıksal yaklaşımlar veya heuristik kestirimler kullanılmaz; her hesaplama adımı analitik fizik ve mühendislik mekaniği denklemlerine dayanır.",
-        "Formüller kapalı kutu (black box) mantığıyla saklanmaz. Hesaplamada kullanılan tüm temel denklemler, kabuller ve ara işlem basamakları araç sayfalarında ve rapor çıktılarında açık matematiksel notasyonla sunulur. Böylece mühendisler, elde edilen nihai sonucun her adımını kendi hesap tabloları veya el hesaplarıyla doğrudan denetleyebilir.",
-        "Birim tutarlılığı platform genelinde tavizsiz bir kuraldır. SI metrik (mm, N, MPa, m/s, bar) ve US Customary (inç, lbf, psi, gpm) birim sistemleri arasındaki dönüşümler ISO standart dönüşüm katsayılarıyla çift yönlü yürütülür. Yuvarlama ve kayan nokta (floating point) hassasiyeti standart sayısal yöntemlerle korunur.",
+        "TORQYX platformundaki hesaplayıcılar deterministik algoritmalarla çalışır: aynı girdi değerleri her zaman aynı sayısal çıktıyı üretir; hesap adımları analitik fizik ve mühendislik mekaniği denklemlerine dayanır.",
+        `Araç sayfalarının ${FORMULA_DISPLAY_TOOL_COUNT} tanesinde hesapta kullanılan formüller gösterilir. Formül, varsayım ve doğrulama örneğini birlikte içeren ayrıntılı dokümantasyon şu anda ${DETAILED_TOOL_DOCUMENTATION_COUNT} araçta bulunur.`,
+        "Birim tutarlılığı platform genelinde temel bir kuraldır. SI metrik (mm, N, MPa, m/s, bar) ve US Customary (inç, lbf, psi, gpm) birim sistemleri arasındaki dönüşümler ISO standart dönüşüm katsayılarıyla çift yönlü yürütülür.",
       ],
     },
     {
@@ -70,30 +77,26 @@ const contentTr = {
     },
     {
       id: "testing",
-      title: `3. Test Kapsamı (${VERIFIED_TEST_COUNT} Otomatik Vitest Birimi)`,
+      title: `3. Test Kapsamı (${VERIFIED_TEST_COUNT} Otomatik Test)`,
       paragraphs: [
-        `Hesaplama doğruluğunu garanti altına almak için platform kod tabanında Vitest çerçevesiyle çalışan ${VERIFIED_TEST_COUNT} adet otomatik birim testi bulunmaktadır. Bu testler üretim ortamına çıkan her sürümde sürekli olarak çalıştırılır.`,
-        "Test paketimizin kapsamı şu alanları içerir: (a) Yukarıda listelenen akademik ders kitaplarındaki çözümlü örnek problemlerin sayısal çıktılarıyla çapraz kontrol; (b) Sınır ve uç koşulları (sıfır çap, negatif yük, aşırı yüksek sıcaklık veya basınç gibi fiziksel sınır aşımları); (c) Giriş doğrulama ve kullanıcı hata yakalama mekanizmaları; (d) Çift yönlü birim dönüşüm matematiksel hassasiyeti; (e) Kod tabanında yapılan herhangi bir optimizasyonda geriye dönük tutarlılığın (regression) korunması.",
-        `GitHub Actions üzerinde çalışan sürekli entegrasyon (CI/CD) boru hattı sayesinde, test paketindeki ${VERIFIED_TEST_COUNT} testin tamamı geçmeden hiçbir kod değişikliği ana üretim dalına (main) birleştirilemez.`,
+        `Kod tabanında hesap motorlarını kontrol eden ${VERIFIED_TEST_COUNT} otomatik test bulunur.`,
+        "Otomatik testler; kapsanan hesaplayıcı modüllerindeki formül çıktılarını, sınır koşullarını (örneğin sıfır çap veya negatif yük gibi girdi kontrollerini) ve çift yönlü birim dönüşüm tutarlılığını denetler.",
       ],
     },
     {
       id: "validation",
-      title: "4. Doğrulama Süreci ve Sınır Koşulları",
+      title: "4. Hata İnceleme Süreci ve Sınır Koşulları",
       paragraphs: [
-        "Platformdaki tüm hesaplayıcıların doğrulama süreci doğrudan sahada uygulanan somut adımlara dayanır: Her araç kodlanırken öncelikle yayınlanmış standart örneklerine ve üniversite ders kitaplarındaki problemlere karşı elle (manuel olarak) adım adım doğrulanır.",
-        `Elle doğrulanmış sayısal benchmark senaryoları Vitest test paketine otomatik birim test olarak işlenir; her yeni dağıtımda ${VERIFIED_TEST_COUNT} otomatik test kesintisiz çalışarak matematiksel tutarlılığı kilitler.`,
-        "Araçlarımız ön boyutlandırma ve mühendislik fizibilite hesapları içindir. Hooke yasasının elastik sınırları, akış rejimleri veya malzeme akma eşikleri gibi fiziksel geçerlilik limitleri arayüzde açık uyarı ve bilgi notlarıyla kullanıcıya açıkça iletilir.",
-        "Girdiler fiziksel gerçekçilik sınırlarını aştığında veya kritik güvenlik sınırına yaklaşıldığında araçlar koruyucu hata/uyarı mesajları üretir.",
+        "Kullanıcılardan gelen hata bildirimleri incelenir; doğrulanan hatalar düzeltilir ve gerektiğinde otomatik test olarak eklenir.",
+        "Araçlarımız ön boyutlandırma ve mühendislik fizibilite hesapları içindir. Hooke yasasının elastik sınırları, akış rejimleri veya malzeme akma eşikleri gibi fiziksel geçerlilik limitleri arayüzde uyarı ve bilgi notlarıyla kullanıcıya iletilir.",
       ],
     },
     {
       id: "authorship",
-      title: "5. Kim Geliştiriyor ve Hata Bildirme Kanalı",
+      title: "5. Yazarlık ve Hata Bildirme Kanalı",
       paragraphs: [
-        "TORQYX, bağımsız bir makine mühendisi/geliştirici tarafından hazırlanır ve sürdürülür. Temel amaç, karmaşık mühendislik el kitaplarını ve formül karmaşasını mühendisler, tasarımcılar ve teknik uygulayıcılar için anlaşılır ve güvenilir bir web aracına dönüştürmektir.",
-        "Doğrulama süreci yalnızca gerçekte yapılan pratik adımlara dayanır: Yayınlanmış standart örneklerine ve ders kitabı problemlerine karşı elle doğrulama, Vitest ile otomatik testler ve hata bildirimleri için doğrudan e-posta iletişimi.",
-        `Platformda yer alan herhangi bir formülde, hesap sonucunda veya birim dönüşümünde bir tutarsızlık, hata ya da iyileştirme önerisi fark eden kullanıcılarımızın bildirimlerini önemsiyoruz. Teknik düzeltme bildirimlerinizi İletişim sayfamız (/iletisim) üzerinden veya doğrudan ${brandConfig.supportEmail} e-posta adresine iletebilirsiniz. Bildirilen her konu kaynak normlar üzerinden bizzat incelenerek gerekli güncellemeler test paketine yansıtılır.`,
+        getAuthorShortBio("tr"),
+        "Kullanıcılardan gelen hata bildirimleri incelenir; doğrulanan hatalar düzeltilir ve gerektiğinde otomatik test olarak eklenir. Bir hata veya tutarsızlık bildirmek için İletişim sayfamızı kullanabilirsiniz.",
       ],
     },
     {
@@ -101,24 +104,24 @@ const contentTr = {
       title: "6. Sürüm, Güncelleme ve İzlenebilirlik Politikası",
       paragraphs: [
         "TORQYX sürekli geliştirilen dinamik bir mühendislik kütüphanesidir. Araçlarda yapılan formül optimizasyonları, yeni eklenen hesaplayıcılar ve standart revizyonları Changelog sayfamızda sürüm numaralarıyla kayıt altına alınır.",
-        "Tüm değişiklik geçmişi, GitHub üzerindeki sürüm kontrol deposunda şeffaf ve denetlenebilir commit kayıtlarıyla takip edilebilir. Kritik bir formül güncellemesi yapıldığında değişiklik gerekçesi ve eski hesap davranışı yayın notlarında belgelenir.",
+        "Tüm değişiklik geçmişi sürüm kontrol kayıtlarında ve Changelog sayfamızda izlenebilir şekilde tutulur. Kritik bir formül güncellemesi yapıldığında değişiklik gerekçesi ve eski hesap davranışı yayın notlarında belgelenir.",
       ],
     },
   ],
 };
 
 const contentEn = {
-  updated: "Last updated: November 2026",
+  updated: "Last updated: December 2026",
   intro:
-    "TORQYX is built upon the foundational principles of transparency, repeatability, and analytical rigor in mechanical engineering calculations. This page openly documents how all calculators on the platform are developed, what literature and standards they reference, our automated testing infrastructure, and our validation practices.",
+    "TORQYX is built on principles of transparency and reproducibility in mechanical engineering calculations. This page explains how our calculators operate, the scope of published formulas and standard references, the automated test suite in the codebase, and how bug reports are handled.",
   sections: [
     {
       id: "approach",
       title: "1. Calculation Approach & Deterministic Architecture",
       paragraphs: [
-        "All calculation tools on TORQYX operate on deterministic algorithms: identical input values consistently yield the exact same physical and mathematical output. No probabilistic models, AI estimations, or heuristic guesswork are used; every computational step is rooted in analytical physics and engineering mechanics equations.",
-        "Formulas are never treated as black boxes. Governing physical equations, underlying assumptions, and intermediate calculation stages are published directly within each tool and in generated technical reports using clear mathematical notation. This empowers engineers to verify and cross-check every step against their own spreadsheets or hand calculations.",
-        "Dimensional consistency is strictly enforced across the entire platform. Conversions between SI metric units (mm, N, MPa, m/s, bar) and US Customary units (in, lbf, psi, gpm) are performed using ISO standard conversion factors with rigorous floating-point precision.",
+        "Calculators on TORQYX run on deterministic algorithms: identical input values produce the same numerical output, based on analytical physics and mechanical engineering equations.",
+        `${FORMULA_DISPLAY_TOOL_COUNT} of our calculator pages show the formulas used in the calculation. Detailed documentation combining formulas, assumptions and validation examples is currently available for ${DETAILED_TOOL_DOCUMENTATION_COUNT} calculators.`,
+        "Dimensional consistency is enforced across conversions between SI metric units (mm, N, MPa, m/s, bar) and US Customary units (in, lbf, psi, gpm) using ISO standard conversion factors.",
       ],
     },
     {
@@ -142,31 +145,26 @@ const contentEn = {
     },
     {
       id: "testing",
-      title: `3. Automated Test Coverage (${VERIFIED_TEST_COUNT} Vitest Units)`,
+      title: `3. Automated Test Coverage (${VERIFIED_TEST_COUNT} Automated Tests)`,
       paragraphs: [
-        `To guarantee numerical accuracy and prevent regressions, our codebase is safeguarded by ${VERIFIED_TEST_COUNT} automated unit tests powered by the Vitest testing framework. These tests run continuously across all production deployments.`,
-        "Our test suite systematically exercises: (a) Cross-validation against solved benchmark problems published in standard textbooks; (b) Boundary and edge conditions (zero values, negative inputs, extreme pressure or load thresholds); (c) User input validation and defensive error handling; (d) Bidirectional unit conversion mathematical accuracy; (e) Regression prevention across formula enhancements.",
-        `Integrated within our GitHub Actions continuous integration (CI/CD) pipeline, every pull request must pass all ${VERIFIED_TEST_COUNT} unit tests before any code can be merged into the production main branch.`,
+        `The codebase includes ${VERIFIED_TEST_COUNT} automated tests that check the calculation engines.`,
+        "For covered calculator modules, the automated tests verify formula outputs, boundary and edge inputs (such as zero diameter or negative loads), and bidirectional unit conversion consistency.",
       ],
     },
     {
       id: "validation",
-      title: "4. Validation Process and Application Limits",
+      title: "4. Bug Review Process and Application Limits",
       paragraphs: [
-        "The numerical validation of all calculators on TORQYX is grounded strictly in concrete engineering practices: Every newly implemented tool is first manually verified step-by-step against published standard worked examples and university textbook benchmark problems.",
-        `Once verified by hand, these benchmark numerical cases are codified into automated Vitest test specifications; ${VERIFIED_TEST_COUNT} automated unit tests execute continuously across every deployment to prevent regressions.`,
-        "Our tools are intended for preliminary sizing, screening, and design feasibility verification. The physical limits of applicability (such as the linear elastic limit of Hooke's Law, transition zones in fluid flow, or yield stress thresholds in bolted joints) are explicitly communicated through interface tooltips, status badges, and contextual warnings.",
-        "Whenever user inputs exceed recommended physical thresholds or yield safety factors below standard guidelines, protective warning notices are automatically generated.",
+        "Bug reports from users are reviewed; confirmed errors are fixed and, where appropriate, added as automated tests.",
+        "Our tools are intended for preliminary sizing, screening, and design feasibility reviews. Physical limits of applicability (such as linear elastic limits, flow regime transitions, or yield stress thresholds) are communicated through interface notes and warnings.",
       ],
     },
     {
       id: "authorship",
-      title: "5. Developer & Issue Reporting Channel",
+      title: "5. Authorship & Issue Reporting Channel",
       paragraphs: [
-        "TORQYX is developed and maintained by an independent mechanical engineer and software developer. The primary objective is to translate cumbersome engineering handbooks and calculation steps into clear, accessible, and dependable deterministic digital tools.",
-        "The validation workflow relies solely on what is actually performed: Step-by-step manual cross-validation against published standard worked examples and textbook benchmark problems, automated unit testing with Vitest, and an open email channel for technical bug reports.",
-        "We welcome technical feedback, user reviews, and discrepancy reports from engineers and academic practitioners.",
-        `If you identify a potential discrepancy, formula ambiguity, or improvement opportunity, please report it via our Contact page (/en/contact) or directly by email to ${brandConfig.supportEmail}. All technical reports are evaluated personally against standard literature and codified into the automated test suite.`,
+        getAuthorShortBio("en"),
+        "Bug reports from users are reviewed; confirmed errors are fixed and, where appropriate, added as automated tests. Use our Contact page to submit an issue report.",
       ],
     },
     {
@@ -174,7 +172,7 @@ const contentEn = {
       title: "6. Versioning, Updates, and Traceability Policy",
       paragraphs: [
         "TORQYX is a continuously improving engineering platform. All algorithm optimizations, new calculator additions, and standard references are documented with version numbers on our Changelog page.",
-        "Full revision history is maintained transparently through Git commit logs in our version control repository. Whenever a governing equation or standard edition is updated, the rationale and historical calculation behavior are preserved in release notes.",
+        "Full revision history is maintained transparently through version control records and our Changelog page. Whenever a governing equation or standard edition is updated, the rationale and historical calculation behavior are preserved in release notes.",
       ],
     },
   ],
@@ -214,6 +212,16 @@ export default async function MetodolojiPage() {
                   <li key={bullet}>{bullet}</li>
                 ))}
               </ul>
+            ) : null}
+            {section.id === "authorship" ? (
+              <div>
+                <Link
+                  href={withLocalePrefix("/iletisim", locale)}
+                  className="inline-flex items-center rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-800 transition hover:border-brand hover:text-brand"
+                >
+                  {locale === "tr" ? "İletişim Sayfası" : "Contact Page"}
+                </Link>
+              </div>
             ) : null}
           </section>
         ))}

@@ -1,8 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
 import { buildSitemapEntries, buildSitemapXml } from "@/lib/sitemap-entries";
+import { GET as getSitemapIndex } from "@/app/sitemap.xml/route";
 import { GET as getTrSitemap } from "@/app/sitemap-tr.xml/route";
 import { GET as getEnSitemap } from "@/app/sitemap-en.xml/route";
-import robots from "@/app/robots";
+import { getRobotsConfig } from "@/lib/robots";
 
 vi.mock("server-only", () => ({}));
 
@@ -33,11 +34,18 @@ describe("locale-split sitemaps", () => {
   }, 30000);
 
   it("serves valid XML responses from /sitemap-tr.xml and /sitemap-en.xml route handlers", async () => {
-    const [trRes, enRes, robotsConfig] = await Promise.all([
+    const [indexRes, trRes, enRes, robotsConfig] = await Promise.all([
+      getSitemapIndex(),
       getTrSitemap(),
       getEnSitemap(),
-      robots(),
+      Promise.resolve(getRobotsConfig()),
     ]);
+
+    expect(indexRes.headers.get("Content-Type")).toContain("application/xml");
+    const indexBody = await indexRes.text();
+    expect(indexBody).toContain("<sitemapindex");
+    expect(indexBody).toContain("https://torqyx.com/sitemap-tr.xml");
+    expect(indexBody).toContain("https://torqyx.com/sitemap-en.xml");
 
     expect(trRes.headers.get("Content-Type")).toContain("application/xml");
     expect(enRes.headers.get("Content-Type")).toContain("application/xml");

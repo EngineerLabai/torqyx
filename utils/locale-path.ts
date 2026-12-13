@@ -31,6 +31,8 @@ const LOCALE_PUBLIC_ALIASES = {
     "/satis-iade-teslimat": "/satis-iade-teslimat",
     "/iletisim": "/iletisim",
     "/editoryal-politika": "/editoryal-politika",
+    "/faq": "/sss",
+    "/reference": "/referans",
     "/reference/civata-sikma-torku-tablosu": "/referans/civata-sikma-torku-tablosu",
     "/reference/kama-olculeri-ve-tolerans-tablosu": "/referans/kama-olculeri-ve-tolerans-tablosu",
     "/reference/celik-mekanik-ozellikleri-tablosu": "/referans/celik-mekanik-ozellikleri-tablosu",
@@ -47,6 +49,8 @@ const LOCALE_PUBLIC_ALIASES = {
     "/satis-iade-teslimat": "/sales-refunds-delivery",
     "/iletisim": "/contact",
     "/editoryal-politika": "/editorial-policy",
+    "/faq": "/faq",
+    "/reference": "/reference",
     "/reference/civata-sikma-torku-tablosu": "/reference/bolt-tightening-torque-table",
     "/reference/kama-olculeri-ve-tolerans-tablosu": "/reference/parallel-key-size-and-tolerance-table",
     "/reference/celik-mekanik-ozellikleri-tablosu": "/reference/steel-mechanical-properties-table",
@@ -174,12 +178,21 @@ export const localePath = (locale: Locale, pathname: string) => {
   const trimmed = pathname.trim();
   if (!trimmed) return `/${locale}`;
   if (isExternalPath(trimmed)) return trimmed;
-  const normalized = normalizePath(trimmed);
+
+  const hashIndex = trimmed.indexOf("#");
+  const hashSuffix = hashIndex >= 0 ? trimmed.slice(hashIndex) : "";
+  const withoutHash = hashIndex >= 0 ? trimmed.slice(0, hashIndex) : trimmed;
+
+  const queryIndex = withoutHash.indexOf("?");
+  const querySuffix = queryIndex >= 0 ? withoutHash.slice(queryIndex) : "";
+  const rawPath = queryIndex >= 0 ? withoutHash.slice(0, queryIndex) : withoutHash;
+
+  const normalized = normalizePath(rawPath || "/");
   const prefixedLocale = getLocaleFromPathname(normalized);
   const targetLocale = prefixedLocale ?? locale;
   const localizedBasePath = resolveLocalePublicPath(targetLocale, normalized);
-  if (localizedBasePath === "/") return `/${targetLocale}`;
-  return `/${targetLocale}${localizedBasePath}`;
+  const resolved = localizedBasePath === "/" ? `/${targetLocale}` : `/${targetLocale}${localizedBasePath}`;
+  return `${resolved}${querySuffix}${hashSuffix}`;
 };
 
 export const withLocalePrefix = (pathname: string, locale: Locale = DEFAULT_LOCALE) => {

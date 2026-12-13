@@ -41,8 +41,8 @@ describe("indexable HTML reference tables", () => {
   });
 
   it("publishes localized URLs for the new reference tables in sitemap", async () => {
-    const { default: buildSitemap } = await import("@/app/sitemap");
-    const entries = await buildSitemap();
+    const { buildSitemapEntries } = await import("@/lib/sitemap-entries");
+    const entries = await buildSitemapEntries();
     const paths = new Set(entries.map((entry) => new URL(entry.url).pathname));
 
     expect(paths.has("/tr/referans/celik-mekanik-ozellikleri-tablosu")).toBe(true);

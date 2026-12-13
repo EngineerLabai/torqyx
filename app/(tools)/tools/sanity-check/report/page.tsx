@@ -64,7 +64,10 @@ export default async function SanityCheckReportPage({ searchParams }: ReportPage
             <ReportView session={session} />
           ) : (
             <section className="rounded-2xl border border-dashed border-slate-200 bg-white p-6 text-center text-sm text-slate-600">
-              {copy.missing}
+              <h1 className="mb-2 text-lg font-semibold text-slate-900">
+                {locale === "tr" ? "Sanity Check Raporu" : "Sanity Check Report"}
+              </h1>
+              <p>{copy.missing}</p>
             </section>
           )}
         </section>

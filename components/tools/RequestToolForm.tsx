@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { getMessages } from "@/utils/messages";
@@ -12,12 +12,6 @@ import {
   type ToolRequestData,
   type ToolRequestEntry,
 } from "@/utils/tool-requests";
-
-const GITHUB_ISSUE_URL = "https://github.com/EngineerLabai/torqyx/issues/new";
-
-type FieldKey = keyof ToolRequestData;
-
-type RequestToolCopy = ReturnType<typeof getMessages>["components"]["requestToolForm"];
 
 const buildReadableText = (data: ToolRequestData, copy: RequestToolCopy) => {
   return [
@@ -41,37 +35,9 @@ const buildReadableText = (data: ToolRequestData, copy: RequestToolCopy) => {
   ].join("\n");
 };
 
-const buildIssueBody = (data: ToolRequestData, copy: RequestToolCopy) => {
-  return [
-    `## ${copy.issueTitle}`,
-    "",
-    `### ${copy.fields.problem}`,
-    data.problem,
-    "",
-    `### ${copy.fields.inputs}`,
-    data.inputs,
-    "",
-    `### ${copy.fields.outputs}`,
-    data.outputs,
-    "",
-    `### ${copy.fields.standards}`,
-    data.standards,
-    "",
-    `### ${copy.fields.examples}`,
-    data.examples,
-  ].join("\n");
-};
+type FieldKey = keyof ToolRequestData;
 
-const buildIssueUrl = (data: ToolRequestData, copy: RequestToolCopy) => {
-  const titleBase = data.problem.trim().slice(0, 70);
-  const title = titleBase ? `${copy.issueTitlePrefix}: ${titleBase}` : copy.issueTitle;
-  const body = buildIssueBody(data, copy);
-  const params = new URLSearchParams({
-    title,
-    body,
-  });
-  return `${GITHUB_ISSUE_URL}?${params.toString()}`;
-};
+type RequestToolCopy = ReturnType<typeof getMessages>["components"]["requestToolForm"];
 
 export default function RequestToolForm() {
   const { locale } = useLocale();
@@ -156,11 +122,6 @@ export default function RequestToolForm() {
     window.setTimeout(() => setCopyStatus(""), 2000);
   };
 
-  const issueUrl = useMemo(
-    () => (lastEntry ? buildIssueUrl(lastEntry.data, copy) : ""),
-    [lastEntry, copy],
-  );
-
   return (
     <>
       <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
@@ -225,15 +186,6 @@ export default function RequestToolForm() {
           </button>
           {lastEntry ? (
             <>
-              <a
-                href={issueUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-full border border-emerald-200 bg-emerald-50 px-4 py-2 text-[11px] font-semibold text-emerald-700 transition hover:border-emerald-300"
-                aria-label={copy.github}
-              >
-                {copy.github}
-              </a>
               <button
                 type="button"
                 onClick={handleCopy}

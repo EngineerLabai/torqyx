@@ -1,0 +1,19 @@
+{
+  "enMdxTurkishCharAllowlist": [
+    "Wöhler",
+    "Deutsches Institut für Normung"
+  ],
+  "betaTechnicalPhrases": [
+    "alpha-beta",
+    "alpha+beta",
+    "beta-c",
+    "beta (metastable)",
+    "| beta |",
+    "beta = 0",
+    "beta artarsa",
+    "tan beta",
+    "tan\\beta",
+    "\\beta",
+    "\\epsilon_\\beta"
+  ]
+}

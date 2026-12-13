@@ -5,7 +5,6 @@
       "sectionTools": "Tools",
       "sectionStandards": "Standards",
       "sectionQuality": "Quality",
-      "sectionCommunity": "Community",
       "sectionContact": "Contact",
       "sectionGeneral": "General",
       "linkGearCalculators": "Gear Calculators",
@@ -16,8 +15,6 @@
       "linkFixtureTools": "Fixture Tools",
       "linkReference": "Quick Reference",
       "linkStandards": "Standards",
-      "linkCommunity": "Community",
-      "linkQa": "Q&A",
       "linkSupport": "Get in Touch",
       "linkPrivacy": "Privacy Policy",
       "linkCookies": "Cookie Policy",
@@ -48,7 +45,6 @@
       "sectionTools": "Templates, guides, and project tools.",
       "sectionStandards": "Engineering standards and quick lookup references.",
       "sectionQuality": "Quality planning and problem-solving tools.",
-      "sectionCommunity": "Community discussions and knowledge sharing.",
       "sectionContact": "Feedback and support channels.",
       "sectionFaq": "Answers to common questions.",
       "sectionReference": "Standards, glossary terms, quick reference, and quality tools.",
@@ -86,17 +82,17 @@
       "headline": "Leave Excel Behind. Traceable Mechanical Calculations.",
       "subheadline": "Review formula breakdowns, unit checks, and report-ready outputs in one mechanical calculation flow.",
       "subtitle": "Deterministic mechanical calculation flows with visible formulas, unit checks, explicit assumptions, and tool-specific references.",
-      "ctaPrimary": "Try Free — No Signup Required",
+      "ctaPrimary": "Open Calculators",
       "ctaSecondary": "Browse Calculators",
       "socialProof": "Standards-referenced mechanical calculation tools",
       "trustBadge": "Applicable references are listed in each tool's calculation notes",
-      "supportNote": "No credit card required. Browse the tools without signing up.",
+      "supportNote": "All calculators are free to use without signing up.",
       "stats": {
         "engineersCount": "Visible",
         "engineersLabel": "formulas and assumptions",
         "verifiedPrefix": "Tool-specific",
         "verifiedStrong": "references",
-        "cardPrefix": "No credit card",
+        "cardPrefix": "No signup",
         "cardStrong": "required"
       },
       "imageAlt": "Mechanical engineering calculator dashboard"
@@ -150,7 +146,7 @@
       "description": "Calculation tools with visible formulas for machine design, fasteners, power transmission, and thermal checks."
     },
     "valueProps": {
-      "kicker": "Why teams switch",
+      "kicker": "Calculation Flow",
       "title": "Replace spreadsheet guesswork with traceable calculation flows",
       "description": "Review formulas, units, and assumptions in a visible calculation flow.",
       "excel": {
@@ -443,7 +439,7 @@
         "UTS": "Ultimate tensile strength (MPa)",
         "alpha": "Thermal expansion α (µm/m-K)"
       },
-      "disclaimer": "Values are typical and for comparison only. Confirm supplier data and standards for final design.",
+      "disclaimer": "Values are typical/nominal and may vary with heat treatment, product form and supplier. Use the relevant standard or manufacturer data for design.",
       "categories": {
         "steel": "Steel",
         "stainless": "Stainless steel",
@@ -518,7 +514,6 @@
       "back": "Back to glossary",
       "definitionTitle": "Definition",
       "formulaTitle": "Formulas",
-      "formulaEmpty": "No formulas added for this term.",
       "relatedTitle": "Related resources",
       "relatedDescription": "Sources with similar tags.",
       "relatedEmpty": "No related content found.",
@@ -569,7 +564,7 @@
       "imageAlt": "Digital quality tool templates with action tracking cards",
       "typical": "Typical use",
       "free": "Free",
-      "active": "Active (Beta)",
+      "active": "Active",
       "basic": "Basic level",
       "advanced": "Advanced level",
       "openTool": "Open tool",
@@ -581,7 +576,7 @@
       "description": "Quick calculators and checklists for fixture design.",
       "imageAlt": "Fixture design cards for locating and clamping workflows",
       "focus": "Focus",
-      "active": "Active (Beta)",
+      "active": "Active",
       "openTool": "Open tool",
       "footerActive": "Interactive card available."
     },
@@ -624,72 +619,16 @@
       "prev": "Previous",
       "next": "Next"
     },
-    "community": {
-      "badge": "Community",
-      "title": "Community discussions and threads",
-      "description": "Start technical threads, share experience, and keep engineering knowledge flowing.",
-      "imageAlt": "Community discussion cards and thread highlights",
-      "sampleBadge": "Sample",
-      "authCta": {
-        "title": "Join the community",
-        "description": "Sign in to open threads and add comments.",
-        "login": "Sign in",
-        "guest": "View threads as guest"
-      },
-      "form": {
-        "title": "Start a new thread",
-        "description": "Open a topic, share context, and invite the community to help.",
-        "titleLabel": "Title",
-        "titlePlaceholder": "e.g., 3-2-1 locating for a 3-axis fixture",
-        "categoryLabel": "Category",
-        "categories": [
-          "Fixture / Tooling",
-          "Quality / Measurement",
-          "Material / Heat Treatment",
-          "Project / Process",
-          "General"
-        ],
-        "bodyLabel": "Description",
-        "bodyPlaceholder": "Add context, measurements, links, or quick sketches...",
-        "helper": "Avoid sharing sensitive data.",
-        "submit": "Open thread"
-      },
-      "stream": {
-        "kicker": "Live",
-        "title": "Community comment stream",
-        "description": "See recent comments in real time and add your own note."
-      },
-      "recent": {
-        "title": "Recent threads",
-        "countLabel": "{count} threads",
-        "replyCount": "{count} replies"
-      },
-      "thread": {
-        "backLabel": "<- Back to community",
-        "authorLabel": "Posted by {author}",
-        "repliesTitle": "Replies",
-        "replyLabel": "Your reply",
-        "replyPlaceholder": "Share your experience, calculation, or suggestion...",
-        "replyCta": "Post reply",
-        "missingTitle": "Thread not found",
-        "missingDescription": "This community thread could not be found."
-      }
-    },
-    "qa": {
-      "badge": "Q&A",
-      "title": "Q&A",
-      "description": "Get fast answers, share experience, and discuss technical topics."
-    },
     "support": {
       "badge": "Support",
       "title": "Contact Us",
       "description": "Use the form below for technical questions, feature suggestions, or bug reports. We respond to every message.",
-      "imageAlt": "Support form with request details and attachment field",
+      "imageAlt": "Technical support contact form",
       "contactTitle": "Contact details",
       "emailLabel": "Email",
       "email": "infotorqyx@gmail.com",
       "responseTitle": "Response time",
-      "responseTime": "We typically respond within 24 hours.",
+      "responseTime": "We respond to messages within 7 business days.",
       "linkedinLabel": "Legal and privacy requests",
       "linkedinUnavailable": "Use the support email for account, data, advertising preference, or legal notices.",
       "tipsTitle": "Tips for a better request",
@@ -957,156 +896,8 @@
     },
     "faq": {
       "badge": "FAQ",
-      "title": "Frequently asked questions",
-      "description": "Quick answers about calculators, reporting, standards, and safety assumptions.",
-      "categories": [
-        {
-          "title": "Tools",
-          "items": [
-            {
-              "q": "How accurate are the calculators?",
-              "a": "They follow published formulas and checks, but inputs and assumptions are yours. Verify against your standards."
-            },
-            {
-              "q": "How does the calculation engine work?",
-              "a": "The calculation engine does not make free-form guesses; it runs deterministic formulas and table logic derived from sources such as ISO, DIN, and VDI. Input checks, step explanations, and reference notes support review, while final validation remains your engineering responsibility."
-            },
-            {
-              "q": "Are the default values real?",
-              "a": "Defaults are example values to get you started. Replace them with your project data."
-            },
-            {
-              "q": "Why do I see validation warnings?",
-              "a": "Warnings flag out-of-range inputs, missing units, or inconsistent selections."
-            },
-            {
-              "q": "Can I share a calculation with my team?",
-              "a": "Use Share & Report to generate a link or download a PDF summary."
-            },
-            {
-              "q": "Do tools work offline?",
-              "a": "Most calculations run in the browser; reference content and updates need an internet connection."
-            }
-          ]
-        },
-        {
-          "title": "Reporting",
-          "items": [
-            {
-              "q": "What is included in the PDF report?",
-              "a": "Inputs, results, formula, assumptions, references, and any charts/diagrams generated by the tool."
-            },
-            {
-              "q": "Can I export diagrams as images?",
-              "a": "Yes. Use the diagram export buttons to download PNG or SVG for reports."
-            },
-            {
-              "q": "Is my report stored on your servers?",
-              "a": "No. Reports are generated locally in your browser unless explicitly shared."
-            },
-            {
-              "q": "Can I edit the report template?",
-              "a": "Not yet. We are working on customizable report layouts."
-            },
-            {
-              "q": "How do I include a report in a project?",
-              "a": "Save the calculation to a project and open the report from the project view."
-            }
-          ]
-        },
-        {
-          "title": "Standards",
-          "items": [
-            {
-              "q": "Which standards are referenced?",
-              "a": "We reference commonly used ISO/DIN/ASME tables; each tool lists sources in its notes."
-            },
-            {
-              "q": "Are standards always up to date?",
-              "a": "We update periodically, but you should verify the latest revision for critical work."
-            },
-            {
-              "q": "Do you provide full standards text?",
-              "a": "No. We only show derived tables and summaries; purchase the official standard for full detail."
-            },
-            {
-              "q": "What if a standard is missing?",
-              "a": "Send a request via Support or the tool request form."
-            },
-            {
-              "q": "How are material properties chosen?",
-              "a": "Typical room-temperature values from handbooks and standards; confirm with supplier data."
-            }
-          ]
-        },
-        {
-          "title": "Units",
-          "items": [
-            {
-              "q": "Which unit systems are supported?",
-              "a": "Metric is primary; some tools offer imperial options."
-            },
-            {
-              "q": "How does unit conversion work?",
-              "a": "Values are converted via base units with fixed factors; rounding is for display only."
-            },
-            {
-              "q": "Why do I see unit mismatch errors?",
-              "a": "The formula output unit does not match the expected unit. Check inputs and symbols."
-            },
-            {
-              "q": "Can I mix units?",
-              "a": "Use consistent units in a tool; convert first using the Unit Converter."
-            },
-            {
-              "q": "What about significant digits?",
-              "a": "We display rounded values, but calculations use full precision."
-            }
-          ]
-        },
-        {
-          "title": "Safety & Disclaimer",
-          "items": [
-            {
-              "q": "Is this a certified engineering tool?",
-              "a": "No. It is a decision aid; you remain responsible for final design."
-            },
-            {
-              "q": "Can I use results for safety-critical designs?",
-              "a": "Use as a preliminary check and validate with standards and a licensed engineer."
-            },
-            {
-              "q": "How should I cite the results?",
-              "a": "Include the tool name, version/date, inputs, assumptions, and references in your report."
-            },
-            {
-              "q": "Do you store my calculations?",
-              "a": "Saved calculations live in your browser only; use private mode for sensitive work."
-            },
-            {
-              "q": "Who is liable for design decisions?",
-              "a": "You are responsible for verifying outputs and compliance."
-            }
-          ]
-        }
-      ]
-    },
-    "communityComingSoon": {
-      "badge": "Community",
-      "title": "Community is coming soon",
-      "description": "We are preparing moderated discussions, shared notes, and Q&A.",
-      "statusTitle": "In preparation",
-      "statusBody": "We are validating content quality and moderation flows before opening publicly.",
-      "roadmapTitle": "Roadmap",
-      "roadmapIntro": "What we are building next:",
-      "roadmapItems": [
-        "Threaded discussions with tags and search",
-        "Source-backed, reviewable answers",
-        "Project-based private workspaces",
-        "Report sharing and snapshots",
-        "Moderator guidelines and safety checks"
-      ],
-      "contact": "Use the support form for questions or feedback."
+      "title": "Frequently Asked Questions",
+      "description": "Verified answers on TORQYX calculators, saving calculations, advertising, cookie preferences, privacy, and issue reporting."
     }
   },
   "components": {
@@ -1142,11 +933,6 @@
         "message": {
           "label": "Message",
           "placeholder": "Describe your question, suggestion, or bug report in at least 20 characters."
-        },
-        "attachment": {
-          "label": "Attach file (optional)",
-          "helper": "File uploads to Firebase Storage and links to the ticket.",
-          "unavailable": "Direct file upload is currently disabled. Please paste a cloud drive link (Google Drive, Dropbox, etc.) in the message field."
         }
       },
       "errors": {
@@ -1162,7 +948,7 @@
     },
     "commentStream": {
       "kicker": "Live",
-      "title": "Community stream",
+      "title": "Comment stream",
       "realtimeBadge": "Realtime",
       "demoBadge": "Demo mode",
       "authChecking": "Checking auth...",
@@ -1358,8 +1144,8 @@
         "loadMore": "Load more",
         "openAria": "Open {title}",
         "status": {
-          "verified": "Referenced",
-          "beta": "Beta",
+          "verified": "v1.0 Verified",
+          "beta": "v1.0",
           "experimental": "Experimental"
         }
       }
@@ -1669,7 +1455,6 @@
       "issueTitlePrefix": "Tool request",
       "back": "Back to Tool Library",
       "submit": "Submit request",
-      "github": "Create GitHub Issue",
       "copy": "Copy",
       "copied": "Copied to clipboard.",
       "copyFail": "Copy failed. You can copy the text manually.",
@@ -1712,102 +1497,6 @@
       "updated": "Last updated",
       "assumptions": "Assumptions",
       "references": "References"
-    },
-    "qaBoard": {
-      "badge": "Q&A",
-      "sampleBadge": "Sample",
-      "title": "Q&A board",
-      "description": "Ask a question, get short replies, and share experience.",
-      "answersTitle": "Replies",
-      "replyLabel": "Your reply",
-      "replyPlaceholder": "Share your experience, calculation, or suggestion...",
-      "replyButton": "Post reply",
-      "topicsTitle": "Active topics",
-      "topicCountLabel": "{count} topics",
-      "replyCountLabel": "{count} replies",
-      "authorLabel": "Author",
-      "topics": [
-        {
-          "slug": "m12-civata-torku",
-          "title": "M12 10.9 bolt torque and lubrication",
-          "author": "Ayşe Yılmaz",
-          "category": "Torque / Fastening",
-          "details": "There is a gap between table values and actual tightening. How do torque wrench calibration and lubrication choice affect torque?",
-          "updated": "2 hours ago",
-          "tags": [
-            "torque",
-            "bolt",
-            "lubrication"
-          ],
-          "replies": 4
-        },
-        {
-          "slug": "kaynak-sonrasi-sehim",
-          "title": "Post-weld deflection on S235 plate",
-          "author": "Mehmet A.",
-          "category": "Welding / Structure",
-          "details": "After welding a 300x500x10 mm plate with a corner weld, deflection appeared; any fixture and preheat advice?",
-          "updated": "5 hours ago",
-          "tags": [
-            "welding",
-            "deflection",
-            "fixture"
-          ],
-          "replies": 3
-        },
-        {
-          "slug": "h8d9-yuzey-puruzluluk",
-          "title": "Surface roughness for H8/d9 fit",
-          "author": "Selin K.",
-          "category": "Tolerances / GD&T",
-          "details": "I picked H8/d9 for Ø25 hole/shaft. What surface roughness should I target to avoid loosening in press fit?",
-          "updated": "1 day ago",
-          "tags": [
-            "tolerance",
-            "fit",
-            "surface"
-          ],
-          "replies": 1
-        }
-      ],
-      "answers": {
-        "m12-civata-torku": [
-          {
-            "user": "Kadir",
-            "text": "DIN table gives dry values; if you use lubrication, drop by 20-25%. Calibrate your torque wrench yearly.",
-            "time": "1s ago"
-          },
-          {
-            "user": "Elif",
-            "text": "Typical ~90 Nm for M12 10.9 (dry). With lubrication 65-70 Nm is enough. Keep surfaces clean.",
-            "time": "12s ago"
-          },
-          {
-            "user": "Selim",
-            "text": "If you use a slip washer, friction drops; reduce torque. You can verify preload with turn-of-nut.",
-            "time": "25s ago"
-          }
-        ],
-        "kaynak-sonrasi-sehim": [
-          {
-            "user": "Hakan",
-            "text": "Tack symmetrically and weld alternately, then fill in. A 120-150°C preheat helps.",
-            "time": "10m ago"
-          },
-          {
-            "user": "Derya",
-            "text": "Try welding with a reverse camber. Clamping in a fixture can also help.",
-            "time": "35m ago"
-          }
-        ],
-        "h8d9-yuzey-puruzluluk": [
-          {
-            "user": "Elif",
-            "text": "Ra 1.6-3.2 µm usually works. Cleanliness and deburring are critical.",
-            "time": "2s ago"
-          }
-        ]
-      }
     },
     "unitConverter": {
       "input": {
@@ -1925,20 +1614,54 @@
       "actionReport": "Open report"
     },
     "authModal": {
-      "badge": "Start Free",
-      "title": "Create your free engineering workspace",
-      "description": "Save calculations, track results, and unlock exports.",
-      "note": "No credit card required. Cancel anytime.",
+      "badge": "Sign in with Google",
+      "title": "Save and manage your calculations",
+      "description": "Sign in with your Google account to save calculations and revisit your saved results anytime.",
+      "note": "Optional — all calculators remain free to use without signing in.",
       "close": "Close"
+    },
+    "pdfReport": {
+      "previewButton": "Preview",
+      "previewTitle": "PDF Report Preview",
+      "downloadButton": "Download PDF Report",
+      "preparingButton": "Generating PDF...",
+      "exportSuccess": "PDF report downloaded successfully!",
+      "exportErrorPrefix": "PDF generation failed",
+      "exportUnavailable": "PDF report export is currently unavailable.",
+      "exportFailed": "PDF generation failed",
+      "unknownError": "Unknown error",
+      "dateLabel": "Date",
+      "toolIdLabel": "Tool ID",
+      "inputParameters": "Input Parameters",
+      "formulasTitle": "Calculation Formulas",
+      "resultsTitle": "Calculation Results",
+      "standardsTitle": "Reference Standards",
+      "notesTitle": "Notes",
+      "columns": {
+        "parameter": "Parameter",
+        "value": "Value",
+        "result": "Result",
+        "unit": "Unit",
+        "status": "Status"
+      },
+      "status": {
+        "pass": "Pass",
+        "fail": "Fail",
+        "warning": "Warning",
+        "info": "Info"
+      },
+      "footerNotice": "Generated by TORQYX — results are standards-based"
     }
   },
   "common": {
     "yes": "Yes",
     "no": "No",
     "general": "General",
+    "adSupportNotice": "TORQYX is free to use and supported by advertising. Ads never affect calculation results.",
+    "responseTimeSla": "within 7 business days",
     "access": {
       "free": "Free",
-      "beta": "Beta"
+      "beta": "Free"
     }
   },
   "workspace": {

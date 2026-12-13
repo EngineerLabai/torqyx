@@ -22,6 +22,28 @@
       ],
       "destination": "https://torqyx.com/$1",
       "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "torqyx.xyz"
+        }
+      ],
+      "destination": "https://torqyx.com/$1",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.torqyx.xyz"
+        }
+      ],
+      "destination": "https://torqyx.com/$1",
+      "permanent": true
     }
   ]
 }

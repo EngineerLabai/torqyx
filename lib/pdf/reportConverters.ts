@@ -8,12 +8,17 @@ export interface ToReportDataConverter<TInput, TResult> {
 }
 
 type ResultWithAuditTrail = {
-  auditTrail?: ReportCalculationStep[] | (() => ReportCalculationStep[]);
+  auditTrail?: ReportCalculationStep[] | (() => ReportCalculationStep[] | null);
 };
 
-const getCalculationSteps = (result: unknown) => {
+const getCalculationSteps = (result: unknown): ReportCalculationStep[] | undefined => {
   const auditTrail = (result as ResultWithAuditTrail | null)?.auditTrail;
-  return typeof auditTrail === "function" ? auditTrail() : auditTrail;
+  const resolved = typeof auditTrail === "function" ? auditTrail() : auditTrail;
+  if (!Array.isArray(resolved)) return undefined;
+  return resolved.filter(
+    (step): step is ReportCalculationStep =>
+      Boolean(step && typeof step.id === "string" && typeof step.name === "string" && typeof step.formula === "string" && Array.isArray(step.variables)),
+  );
 };
 
 /**
@@ -120,22 +125,94 @@ export const ReportHelpers = {
 /**
  * Bolt Calculator PDF converter
  */
+type BoltReportInput = {
+  d?: string | number;
+  P?: string | number;
+  grade?: string;
+  preloadFactor?: string;
+  preloadPercent?: string | number;
+  nutFactorPreset?: string;
+  customK?: string | number;
+  friction?: string;
+};
+
+type BoltReportResult = {
+  As?: number | null;
+  Fv?: number | null;
+  torque?: number | null;
+  torqueFactor?: number | null;
+  yieldStrength?: number | null;
+  proofStrength?: number | null;
+  proofLoad?: number | null;
+  sigma?: number | null;
+  safety?: number | null;
+  // Legacy optional fields
+  stressArea?: number | null;
+  preloadForce?: number | null;
+  safetyFactor?: number | null;
+};
+
 export const createBoltCalculatorReport: ToReportDataConverter<
-  { d: number; P: number; grade: string; friction: string; preloadPercent: number },
-  { stressArea: number; yieldStrength: number; ultimateStrength: number; preloadForce: number; torque: number; safetyFactor: number }
+  BoltReportInput,
+  BoltReportResult
 > = (input, result, toolId, toolName, unitSystem) => {
+  const parameters: ReportData["parameters"] = [
+    ReportHelpers.createParameter("Nominal Cap", input.d ?? "-", "mm"),
+    ReportHelpers.createParameter("Dis Adimi", input.P ?? "-", "mm"),
+    ReportHelpers.createParameter("Kalite Sinifi", input.grade ?? "-"),
+    ReportHelpers.createParameter(
+      "Surtunme / K Durumu",
+      input.nutFactorPreset === "custom"
+        ? `custom (${input.customK ?? "-"})`
+        : input.nutFactorPreset ?? input.friction ?? "-",
+    ),
+    ReportHelpers.createParameter(
+      "On Yuk Orani c",
+      input.preloadFactor ?? input.preloadPercent ?? "-",
+    ),
+  ];
+
+  const stressArea = result.As ?? result.stressArea ?? null;
+  const preloadKn =
+    result.Fv ?? (typeof result.preloadForce === "number" ? result.preloadForce / 1000 : null);
+  const safetyValue = result.safety ?? result.safetyFactor ?? null;
+
+  const results: ReportData["results"] = [];
+  if (typeof stressArea === "number" && Number.isFinite(stressArea)) {
+    results.push(ReportHelpers.createResult("Kesit Alani As", Number(stressArea.toFixed(2)), "mm2"));
+  }
+  if (typeof result.yieldStrength === "number" && Number.isFinite(result.yieldStrength)) {
+    results.push(ReportHelpers.createResult("Akma Dayanimi Re", result.yieldStrength, "MPa"));
+  }
+  if (typeof result.proofStrength === "number" && Number.isFinite(result.proofStrength)) {
+    results.push(ReportHelpers.createResult("Proof Gerilmesi Sp", result.proofStrength, "MPa"));
+  }
+  if (typeof preloadKn === "number" && Number.isFinite(preloadKn)) {
+    results.push(ReportHelpers.createResult("On Yuk Kuvveti Fi", Number(preloadKn.toFixed(2)), "kN"));
+  }
+  if (typeof result.torque === "number" && Number.isFinite(result.torque)) {
+    results.push(ReportHelpers.createResult("Sikma Torku T", Number(result.torque.toFixed(2)), "Nm"));
+  }
+  if (typeof result.sigma === "number" && Number.isFinite(result.sigma)) {
+    results.push(ReportHelpers.createResult("Cekme Gerilmesi", Number(result.sigma.toFixed(1)), "MPa"));
+  }
+  if (typeof safetyValue === "number" && Number.isFinite(safetyValue)) {
+    results.push(
+      ReportHelpers.createResult(
+        "Emniyet Orani",
+        Number(safetyValue.toFixed(2)),
+        "",
+        ReportHelpers.getSafetyStatus(safetyValue, 1.2),
+      ),
+    );
+  }
+
   return {
     toolId,
     toolName,
     calculationDate: new Date().toISOString(),
     unitSystem,
-    parameters: [
-      ReportHelpers.createParameter("Nominal Çap", input.d, "mm"),
-      ReportHelpers.createParameter("Diş Adımı", input.P, "mm"),
-      ReportHelpers.createParameter("Kalite Sınıfı", input.grade),
-      ReportHelpers.createParameter("Sürtünme Durumu", input.friction),
-      ReportHelpers.createParameter("Ön Yük Seviyesi", input.preloadPercent, "%"),
-    ],
+    parameters,
     formulas: [
       ReportHelpers.createFormula(
         "Kesit Alanı",
@@ -144,28 +221,16 @@ export const createBoltCalculatorReport: ToReportDataConverter<
       ),
       ReportHelpers.createFormula(
         "Ön Yük Kuvveti",
-        "F_v = 0.7 \\times A_s \\times R_e \\times \\frac{percent}{100}",
-        "Akma dayanımının %70'i alınarak ön yük hesaplanır"
+        "F_i = c \\times A_s \\times S_p",
+        "ISO 898-1 proof gerilmesi S_p üzerinden ön yük hesaplanır"
       ),
       ReportHelpers.createFormula(
         "Tork Hesabı",
-        "T = K \\times F_v \\times \\frac{d}{2}",
-        "Sürtünme katsayısı ile tork hesaplaması"
+        "T = K \\times F_i \\times d",
+        "Ampirik nut-factor katsayısı K ile tork hesaplaması"
       ),
     ],
-    results: [
-      ReportHelpers.createResult("Kesit Alanı", result.stressArea, "mm²"),
-      ReportHelpers.createResult("Akma Dayanımı", result.yieldStrength, "MPa"),
-      ReportHelpers.createResult("Kırılma Dayanımı", result.ultimateStrength, "MPa"),
-      ReportHelpers.createResult("Ön Yük Kuvveti", result.preloadForce, "N"),
-      ReportHelpers.createResult("Tork", result.torque, "Nm"),
-      ReportHelpers.createResult(
-        "Güvenlik Faktörü",
-        result.safetyFactor,
-        "",
-        ReportHelpers.getSafetyStatus(result.safetyFactor, 1.2)
-      ),
-    ],
+    results,
     calculationSteps: getCalculationSteps(result),
     standards: [
       ReportHelpers.createStandard(
@@ -178,8 +243,8 @@ export const createBoltCalculatorReport: ToReportDataConverter<
         "ISO general purpose screw threads — Basic profile — Part 1: Metric screw threads"
       ),
       ReportHelpers.createStandard(
-        "VDI 2230",
-        "Systematic calculation of high duty bolted joints"
+        "Shigley / Machinery's Handbook",
+        "Nut-factor torque method (T = K·F_i·d); use full VDI 2230 for critical joints"
       ),
     ],
   };
@@ -193,6 +258,9 @@ type AnyReportConverter = ToReportDataConverter<unknown, unknown>;
 export const toolPdfConverters: Record<string, AnyReportConverter> = {
   "bolt-calculator": createBoltCalculatorReport as AnyReportConverter,
 };
+
+const isScalarReportValue = (value: unknown): value is string | number | boolean =>
+  typeof value === "string" || (typeof value === "number" && Number.isFinite(value)) || typeof value === "boolean";
 
 /**
  * Generic PDF converter - tool-specific converter yoksa kullanılır
@@ -209,16 +277,23 @@ export const createGenericReport: ToReportDataConverter<Record<string, unknown>,
     toolName,
     calculationDate: new Date().toISOString(),
     unitSystem,
-    parameters: Object.entries(input).map(([key, value]) => ({
-      label: key,
-      value: String(value),
-    })),
+    parameters: Object.entries(input)
+      .filter((entry): entry is [string, string | number | boolean] => isScalarReportValue(entry[1]))
+      .map(([key, value]) => ({
+        label: key,
+        value: typeof value === "boolean" ? String(value) : value,
+      })),
     formulas: [],
-    results: Object.entries(result).map(([key, value]) => ({
-      label: key,
-      value: String(value),
-      status: "info" as const,
-    })),
+    results: Object.entries(result)
+      .filter(
+        (entry): entry is [string, string | number | boolean] =>
+          entry[0] !== "error" && isScalarReportValue(entry[1]),
+      )
+      .map(([key, value]) => ({
+        label: key,
+        value: typeof value === "boolean" ? String(value) : value,
+        status: "info" as const,
+      })),
     calculationSteps: getCalculationSteps(result),
     standards: [],
   };

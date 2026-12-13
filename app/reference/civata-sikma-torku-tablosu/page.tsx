@@ -4,9 +4,10 @@ import PageShell from "@/components/layout/PageShell";
 import BoltTorqueTableClient from "@/components/reference/BoltTorqueTableClient";
 import BoltTorqueContent from "@/components/reference/BoltTorqueContent";
 import JsonLd from "@/components/seo/JsonLd";
+import { getAuthorJsonLdRef, getPublisherJsonLdRef } from "@/config/author";
 import { getLocaleFromCookies } from "@/utils/locale-server";
 import { buildPageMetadata } from "@/utils/metadata";
-import { buildLocalizedCanonical, SITE_URL } from "@/utils/seo";
+import { buildLocalizedCanonical, buildOgImageUrl, clampSchemaHeadline, SITE_URL } from "@/utils/seo";
 import { withLocalePrefix } from "@/utils/locale-path";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -16,8 +17,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata({
     title: isTr ? "Cıvata Sıkma Torku Tablosu" : "Bolt Tightening Torque Table",
     description: isTr
-      ? "M3–M36 metrik kaba ve ince adımlı cıvatalar için 8.8, 10.9 ve 12.9 kalitede kuru ve yağlı sıkma torku tablosu. ISO 898-1 ve VDI 2230 hesapları."
-      : "Metric bolt tightening torque table for M3–M36 threads in classes 8.8, 10.9, and 12.9 under dry and oiled conditions. ISO 898-1 verified.",
+      ? "M3–M36 metrik cıvatalar için 8.8, 10.9 ve 12.9 kalitede ISO 898-1 proof yükü (c=0,75) ve T = K·F·d ile sıkma torku tablosu."
+      : "Metric bolt tightening torque table for M3–M36 threads in classes 8.8, 10.9, and 12.9 using ISO 898-1 proof load (c=0.75) and T = K·F·d.",
     path: "/reference/civata-sikma-torku-tablosu",
     locale,
   });
@@ -31,6 +32,7 @@ export default async function BoltTorqueTablePage() {
   const referenceHubPath = withLocalePrefix("/reference", locale);
 
   const breadcrumbsData = {
+    "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
       {
@@ -54,33 +56,33 @@ export default async function BoltTorqueTablePage() {
     ],
   };
 
-  const articleData = {
-    "@type": "TechArticle",
-    headline: isTr
+  const articleHeadline = clampSchemaHeadline(
+    isTr
       ? "Metrik Cıvata Sıkma Torku Tablosu (M3–M36, 8.8, 10.9, 12.9)"
       : "Metric Bolt Tightening Torque Table (M3–M36, Classes 8.8, 10.9, 12.9)",
-    description: isTr
-      ? "M3–M36 metrik kaba ve ince adımlı cıvatalar için 8.8, 10.9 ve 12.9 kalitede kuru ve yağlı sıkma torku tablosu. ISO 898-1 ve VDI 2230 ön yük hesapları."
-      : "Standard metric bolt tightening torque table from M3 to M36 covering coarse and fine pitches for property classes 8.8, 10.9, and 12.9 under dry and lubricated conditions.",
+  );
+  const articleDescription = isTr
+    ? "M3–M36 metrik cıvatalar için 8.8, 10.9 ve 12.9 kalitede ISO 898-1 proof yükü (c=0,75) ve nut-factor (K) tabanlı sıkma torku tablosu."
+    : "Standard metric bolt tightening torque table from M3 to M36 covering property classes 8.8, 10.9, and 12.9 using ISO 898-1 proof load (c=0.75) and nut factor K.";
+  const articleImage = buildOgImageUrl({
+    title: articleHeadline,
+    description: articleDescription,
+    locale,
+    path: "/reference/civata-sikma-torku-tablosu",
+  });
+
+  const articleData = {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    headline: articleHeadline,
+    description: articleDescription,
     url: canonicalUrl,
+    image: [articleImage],
     inLanguage: isTr ? "tr-TR" : "en-US",
     datePublished: "2026-04-15T00:00:00Z",
     dateModified: "2026-11-21T00:00:00Z",
-    author: {
-      "@type": "Person",
-      name: "Şükrü Erdem Çitil",
-      jobTitle: isTr ? "Makine Mühendisi & Kurucu" : "Mechanical Engineer & Founder",
-      url: `${SITE_URL}/${locale}/hakkinda`,
-    },
-    publisher: {
-      "@type": "Organization",
-      name: "TORQYX",
-      url: SITE_URL,
-      logo: {
-        "@type": "ImageObject",
-        url: `${SITE_URL}/logo.png`,
-      },
-    },
+    author: getAuthorJsonLdRef(),
+    publisher: getPublisherJsonLdRef(),
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": canonicalUrl,
@@ -119,7 +121,7 @@ export default async function BoltTorqueTablePage() {
           <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50/80 px-3 py-1 text-xs font-semibold text-emerald-800">
             <span>{isTr ? "Mühendislik Referans Tablosu" : "Engineering Reference Table"}</span>
             <span className="h-1 w-1 rounded-full bg-emerald-600" />
-            <span>ISO 898-1 &amp; VDI 2230</span>
+            <span>ISO 898-1 &amp; Nut-Factor K</span>
           </div>
 
           <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl">
@@ -130,8 +132,8 @@ export default async function BoltTorqueTablePage() {
 
           <p className="max-w-4xl text-sm leading-relaxed text-slate-600 sm:text-base">
             {isTr
-              ? "ISO 898-1 standardına göre 8.8, 10.9 ve 12.9 mukavemet sınıflarındaki metrik cıvataların (M3'ten M36'ya, kaba ve ince diş) kuru (K=0.25) ve hafif yağlı (K=0.20) montaj koşullarında %70 akma dayanımı (0.70·Re) ile hesaplanmış sıkma torkları, etkin gerilme alanları ve ön yük kuvvetleri. Tüm değerler TORQYX Bolt Calculator motoru ile deterministik olarak üretilmiştir."
-              : "Standard metric bolt tightening torque table from M3 to M36 covering coarse and fine pitches for property classes 8.8, 10.9, and 12.9 under dry (K=0.25) and lightly oiled (K=0.20) conditions calculated at 70% yield strength (0.70·Re) per ISO 898-1 and VDI 2230. All values are deterministically generated by the TORQYX Bolt Calculator engine."}
+              ? "ISO 898-1 proof gerilmesi S_p ve sökülüp tekrar takılan bağlantılar için varsayılan c = 0,75 oranı (F_i = 0,75·A_s·S_p) ile M3–M36 metrik cıvataların kaplamasız/siyah (K=0,30), çinko kaplı/bilinmiyor (K=0,20) ve yağlanmış (K=0,18) koşullardaki sıkma torkları. Tüm değerler TORQYX Cıvata Hesaplayıcı motoru ile üretilmiştir; kritik bağlantılarda tam VDI 2230 hesabı veya üretici verisi kullanın."
+              : "Standard metric bolt tightening torque table from M3 to M36 for property classes 8.8, 10.9, and 12.9 calculated at ISO 898-1 proof load ratio c = 0.75 (F_i = 0.75·A_s·S_p) across uncoated/black (K=0.30), zinc-plated/unknown (K=0.20), and lubricated (K=0.18) conditions. For critical joints, use a full VDI 2230 calculation or manufacturer test data."}
           </p>
         </header>
 

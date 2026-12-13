@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import AuthorByline from "@/components/content/AuthorByline";
 import PageShell from "@/components/layout/PageShell";
 import ToolSeo from "@/components/tools/ToolSeo";
 import ToleranceLabWorkspace from "@/components/tools/ToleranceLabWorkspace";
@@ -30,6 +31,7 @@ export default async function ToleranceLabPage() {
   return (
     <PageShell>
       <ToolSeo toolId="tolerance-lab" locale={locale} />
+      <AuthorByline locale={locale} className="mb-3" />
       <ToleranceLabWorkspace locale={locale} />
       {initialDocs?.deepContent ? (
         <article className="mt-6 rounded-3xl border border-slate-200 bg-white p-6 md:p-8 shadow-sm">

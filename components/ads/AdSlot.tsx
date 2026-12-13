@@ -1,19 +1,15 @@
 /**
  * AdSlot — CLS-safe placeholder for future Google AdSense ad units.
  *
- * Rules (Evre 3.7):
- *  - No ad code is inserted here yet.
- *  - Fixed-height container prevents Cumulative Layout Shift when ads load.
- *  - Only render when the user has consented to the "advertising" cookie category.
+ * Rules:
  *  - Do NOT add this component to any page until AdSense is approved.
- *
- * Usage (future):
- *   <AdSlot slotId="1234567890" format="horizontal" />
+ *  - Always enforces AdSlotWrapper placement policy, 24 px clearance, and "Reklam"/"Advertisement" label.
  */
 
 "use client";
 
 import React from "react";
+import AdSlotWrapper from "@/components/ads/AdSlotWrapper";
 
 export type AdFormat = "horizontal" | "rectangle" | "vertical";
 
@@ -30,28 +26,43 @@ export interface AdSlotProps {
   className?: string;
   /** Set true only after AdSense is approved and consent is confirmed. */
   enabled?: boolean;
+  isNotFound?: boolean;
+  hasEmptySearchResults?: boolean;
+  isThankYouScreen?: boolean;
+  insideInteractiveCard?: boolean;
 }
 
 /**
- * Renders a fixed-height CLS-safe container.
- * When `enabled` is false (default) renders an invisible spacer — no layout shift.
+ * Renders a fixed-height CLS-safe container inside AdSlotWrapper.
+ * When `enabled` is false (default) renders nothing (no ad space until approved).
  */
 export default function AdSlot({
   format = "horizontal",
   className = "",
   enabled = false,
+  isNotFound = false,
+  hasEmptySearchResults = false,
+  isThankYouScreen = false,
+  insideInteractiveCard = false,
 }: AdSlotProps) {
   const height = FORMAT_HEIGHTS[format];
 
-  // Spacer only — no ad code until AdSense approval and consent are confirmed.
   return (
-    <div
-      aria-hidden="true"
-      style={{ minHeight: height, width: "100%" }}
-      className={`ad-slot-placeholder overflow-hidden ${enabled ? "ad-slot--enabled" : "ad-slot--disabled"} ${className}`}
-      data-ad-format={format}
+    <AdSlotWrapper
+      enabled={enabled}
+      isNotFound={isNotFound}
+      hasEmptySearchResults={hasEmptySearchResults}
+      isThankYouScreen={isThankYouScreen}
+      insideInteractiveCard={insideInteractiveCard}
+      className={className}
     >
-      {/* Ad content will be injected here after AdSense approval. */}
-    </div>
+      <div
+        style={{ minHeight: height, width: "100%" }}
+        className="ad-slot-placeholder overflow-hidden"
+        data-ad-format={format}
+      >
+        {/* Ad content will be injected here after AdSense approval. */}
+      </div>
+    </AdSlotWrapper>
   );
 }

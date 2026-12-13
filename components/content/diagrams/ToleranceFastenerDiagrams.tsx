@@ -200,10 +200,10 @@ export function BoltHeadGeometriesDiagram({ locale }: DiagramProps) {
       }
     >
       {[
-        { x: 25, label: "Altıköşe / Hex", norm: "DIN 931/933", headW: 76, headH: 26, type: "hex" },
-        { x: 175, label: "İmbus / Socket", norm: "DIN 912", headW: 54, headH: 34, type: "cap" },
-        { x: 325, label: "Havşa / CSK", norm: "DIN 7991", headW: 72, headH: 24, type: "csk" },
-        { x: 475, label: "Flanşlı / Flange", norm: "DIN 6921", headW: 90, headH: 26, type: "flange" },
+        { x: 25, label: isTr ? "Altıköşe (Hex)" : "Hex Head", norm: "DIN 931/933", headW: 76, headH: 26, type: "hex" },
+        { x: 175, label: isTr ? "İmbus (Socket)" : "Socket Cap", norm: "DIN 912", headW: 54, headH: 34, type: "cap" },
+        { x: 325, label: isTr ? "Havşa (CSK)" : "Countersunk", norm: "DIN 7991", headW: 72, headH: 24, type: "csk" },
+        { x: 475, label: isTr ? "Flanşlı" : "Flange Head", norm: "DIN 6921", headW: 90, headH: 26, type: "flange" },
       ].map((b) => (
         <g key={b.norm} transform={`translate(${b.x}, 25)`}>
           <rect x="0" y="0" width="135" height="215" rx="10" fill="#f8fafc" stroke="#cbd5e1" />

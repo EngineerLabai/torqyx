@@ -2,66 +2,56 @@
 
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import type { ToolInputProps } from "@/tools/_shared/types";
-import type { BoltInput, BoltPresetId, GradeKey, FrictionKey } from "./types";
-import { BOLT_PRESETS } from "./logic";
-
-const GRADE_OPTIONS: { value: GradeKey; label: string }[] = [
-  { value: "8.8", label: "8.8" },
-  { value: "10.9", label: "10.9" },
-  { value: "12.9", label: "12.9" },
-];
+import type { BoltInput, BoltPresetId, GradeKey, NutFactorPresetKey } from "./types";
+import { BOLT_PRESETS, getTorqueFactor } from "./logic";
+import {
+  ALL_BOLT_GRADES,
+  NUT_FACTOR_PRESETS,
+  PRELOAD_FACTOR_OPTIONS,
+} from "@/data/bolt-torque-policy";
 
 const COPY = {
   tr: {
     title: "Giriş Parametreleri",
     description:
-      "Boyut, dayanım sınıfı ve ampirik tork faktörü K ön ayarına göre ön yük ile sıkma torkunu hesapla. K, tek başına sürtünme katsayısı değildir.",
+      "ISO 898-1 proof gerilmesi S_p, bağlantı kullanım oranı c ve ampirik tork katsayısı K ile montaj ön yükü ve sıkma torku hesapla.",
     presetLabel: "Standart cıvata seç (opsiyonel)",
     customPreset: "Manuel giriş",
     presetHelper: "Preset seçersen d ve P alanları otomatik dolar; istersen elle güncelleyebilirsin.",
     nominalDiameter: "Nominal çap d [mm]",
     pitch: "Diş adımı P [mm]",
-    grade: "Kalite sınıfı",
-    friction: "Tork faktörü K ön ayarı",
-    preload: "Ön yük seviyesi [%Re]",
-    exampleDiameter: "Örn. 8",
-    examplePitch: "Örn. 1.25",
-    frictionOptions: {
-      dry: "Kuru için ön ayar (K = 0,25)",
-      oiled: "Hafif yağlı için ön ayar (K = 0,20)",
-      coated: "Kaplamalı için ön ayar (K = 0,18)",
-    },
+    grade: "ISO 898-1 kalite sınıfı",
+    preloadFactor: "Bağlantı tipi / ön yük oranı (c)",
+    nutFactorPreset: "Yüzey durumu / tork katsayısı (K)",
+    customNutFactor: "Özel K değeri (elle giriş)",
+    customNutFactorLabel: "Özel K gir...",
+    exampleDiameter: "Örn. 12",
+    examplePitch: "Örn. 1.75",
+    exampleCustomK: "Örn. 0.20",
   },
   en: {
     title: "Input Parameters",
     description:
-      "Calculate preload and tightening torque from size, property class, and an empirical torque-factor K preset. K is not a standalone coefficient of friction.",
+      "Calculate assembly preload and tightening torque from ISO 898-1 proof strength S_p, preload ratio c, and empirical nut factor K.",
     presetLabel: "Select standard bolt (optional)",
     customPreset: "Manual input",
-    presetHelper: "Choosing a preset fills d and P automatically; you can still edit both fields.",
+    presetHelper: "Choosing a preset fills d and P automatically; you can edit both fields manually.",
     nominalDiameter: "Nominal diameter d [mm]",
     pitch: "Thread pitch P [mm]",
-    grade: "Property class",
-    friction: "Torque-factor K preset",
-    preload: "Preload level [%Re]",
-    exampleDiameter: "e.g. 8",
-    examplePitch: "e.g. 1.25",
-    frictionOptions: {
-      dry: "Dry preset (K = 0.25)",
-      oiled: "Lightly oiled preset (K = 0.20)",
-      coated: "Coated preset (K = 0.18)",
-    },
+    grade: "ISO 898-1 property class",
+    preloadFactor: "Joint type / preload factor (c)",
+    nutFactorPreset: "Surface condition / nut factor (K)",
+    customNutFactor: "Custom K value (manual entry)",
+    customNutFactorLabel: "Enter custom K...",
+    exampleDiameter: "e.g. 12",
+    examplePitch: "e.g. 1.75",
+    exampleCustomK: "e.g. 0.20",
   },
 } as const;
 
 export default function InputSection({ input, onChange, errors }: ToolInputProps<BoltInput>) {
   const { locale } = useLocale();
   const copy = COPY[locale];
-  const frictionOptions: { value: FrictionKey; label: string }[] = [
-    { value: "dry", label: copy.frictionOptions.dry },
-    { value: "oiled", label: copy.frictionOptions.oiled },
-    { value: "coated", label: copy.frictionOptions.coated },
-  ];
 
   const handleFieldChange = <K extends keyof BoltInput>(key: K, value: BoltInput[K]) => {
     const next: BoltInput = { ...input, [key]: value };
@@ -87,6 +77,26 @@ export default function InputSection({ input, onChange, errors }: ToolInputProps
       presetId: preset.id,
       d: preset.d.toString(),
       P: preset.P.toString(),
+    });
+  };
+
+  const handleNutFactorPresetChange = (value: NutFactorPresetKey) => {
+    if (value === "custom") {
+      const fallbackK = input.customK && input.customK.trim() !== ""
+        ? input.customK
+        : String(getTorqueFactor(input.nutFactorPreset));
+      onChange({
+        ...input,
+        nutFactorPreset: "custom",
+        customK: fallbackK,
+      });
+      return;
+    }
+
+    onChange({
+      ...input,
+      nutFactorPreset: value,
+      customK: String(getTorqueFactor(value)),
     });
   };
 
@@ -160,9 +170,9 @@ export default function InputSection({ input, onChange, errors }: ToolInputProps
               onChange={(event) => handleFieldChange("grade", event.target.value as GradeKey)}
               className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs outline-none focus:border-slate-900 focus:ring-1 focus:ring-slate-900/40"
             >
-              {GRADE_OPTIONS.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
+              {ALL_BOLT_GRADES.map((grade) => (
+                <option key={grade} value={grade}>
+                  {grade}
                 </option>
               ))}
             </select>
@@ -170,34 +180,59 @@ export default function InputSection({ input, onChange, errors }: ToolInputProps
           </div>
 
           <div className="space-y-1">
-            <label className="block text-[11px] font-medium text-slate-700">{copy.friction}</label>
+            <label className="block text-[11px] font-medium text-slate-700">{copy.nutFactorPreset}</label>
             <select
-              value={input.friction}
-              onChange={(event) => handleFieldChange("friction", event.target.value as FrictionKey)}
+              value={input.nutFactorPreset}
+              onChange={(event) => handleNutFactorPresetChange(event.target.value as NutFactorPresetKey)}
               className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs outline-none focus:border-slate-900 focus:ring-1 focus:ring-slate-900/40"
             >
-              {frictionOptions.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
+              {NUT_FACTOR_PRESETS.map((option) => (
+                <option key={option.key} value={option.key}>
+                  {option.label[locale]}
                 </option>
               ))}
+              <option value="custom">{copy.customNutFactorLabel}</option>
             </select>
-            {errors?.friction ? <p className="text-[10px] text-red-600">{errors.friction}</p> : null}
+            {errors?.nutFactorPreset ? (
+              <p className="text-[10px] text-red-600">{errors.nutFactorPreset}</p>
+            ) : null}
           </div>
         </div>
 
+        {input.nutFactorPreset === "custom" ? (
+          <div className="space-y-1">
+            <label className="block text-[11px] font-medium text-slate-700">{copy.customNutFactor}</label>
+            <input
+              type="number"
+              inputMode="decimal"
+              value={input.customK ?? ""}
+              onChange={(event) => handleFieldChange("customK", event.target.value)}
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs outline-none focus:border-slate-900 focus:ring-1 focus:ring-slate-900/40"
+              placeholder={copy.exampleCustomK}
+              step="0.01"
+              min="0.05"
+              max="1.5"
+            />
+            {errors?.customK ? <p className="text-[10px] text-red-600">{errors.customK}</p> : null}
+          </div>
+        ) : null}
+
         <div className="space-y-1">
-          <label className="block text-[11px] font-medium text-slate-700">{copy.preload}</label>
-          <input
-            type="number"
-            inputMode="decimal"
-            value={input.preloadPercent}
-            onChange={(event) => handleFieldChange("preloadPercent", event.target.value)}
+          <label className="block text-[11px] font-medium text-slate-700">{copy.preloadFactor}</label>
+          <select
+            value={input.preloadFactor}
+            onChange={(event) => handleFieldChange("preloadFactor", event.target.value)}
             className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs outline-none focus:border-slate-900 focus:ring-1 focus:ring-slate-900/40"
-            min={1}
-            max={90}
-          />
-          {errors?.preloadPercent ? <p className="text-[10px] text-red-600">{errors.preloadPercent}</p> : null}
+          >
+            {PRELOAD_FACTOR_OPTIONS.map((option) => (
+              <option key={option.key} value={option.value}>
+                {option.label[locale]}
+              </option>
+            ))}
+          </select>
+          {errors?.preloadFactor ? (
+            <p className="text-[10px] text-red-600">{errors.preloadFactor}</p>
+          ) : null}
         </div>
       </div>
     </div>

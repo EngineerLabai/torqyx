@@ -47,7 +47,7 @@ export const eightDCopy: Record<Locale, EightDCopy> = {
     badges: {
       report: "8D Raporu",
       level: "İleri seviye",
-      beta: "Beta",
+      beta: "v1.0 · Son güncelleme: 6 Aralık 2026",
     },
     title: "8D Rapor İskeleti (Etkileşimli Taslak)",
     description:
@@ -223,7 +223,7 @@ export const eightDCopy: Record<Locale, EightDCopy> = {
     badges: {
       report: "8D Report",
       level: "Advanced",
-      beta: "Beta",
+      beta: "v1.0 · Last updated: 6 Dec 2026",
     },
     title: "8D Report Skeleton (Interactive Draft)",
     description:

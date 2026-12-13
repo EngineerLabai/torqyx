@@ -18,8 +18,8 @@ export async function generateMetadata(): Promise<Metadata> {
       ? "Yapı ve Makine Çelikleri Mekanik Özellikler Tablosu"
       : "Structural & Engineering Steels Mechanical Properties Table",
     description: isTr
-      ? "S235, S355, C45, 42CrMo4, AISI 304, 316L ve alüminyum alaşımları için akma dayanımı (Re), çekme dayanımı (Rm), elastisite modülü (E), yoğunluk ve ısıl katsayılar."
-      : "Mechanical properties reference table for S235, S355, C45, 42CrMo4, AISI 304/316L, and aluminum alloys: yield strength, UTS, Young's modulus, density, and thermal constants.",
+      ? "S235, S355, C45, 42CrMo4, 304, 316L ve alüminyum alaşımları için akma (Re), çekme (Rm), elastisite modülü (E) ve yoğunluk tablosu."
+      : "Mechanical properties table for S235, S355, C45, 42CrMo4, AISI 304/316L, and aluminum alloys: yield Re, UTS Rm, modulus E, and density.",
     path: ROUTE_PATH,
     locale,
   });

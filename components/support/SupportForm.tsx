@@ -1,42 +1,27 @@
 "use client";
 
 import { useEffect, useMemo, useState, type ChangeEvent, type FormEvent } from "react";
-import useFirebaseServices from "@/components/firebase/useFirebaseServices";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { getMessages } from "@/utils/messages";
 
-type AttachmentPayload = {
-  url: string;
-  name?: string;
-  size?: number;
-  type?: string;
-};
-
 type SubjectValue = "technical" | "feature" | "bug" | "other";
-
-const MAX_ATTACHMENT_SIZE = 10 * 1024 * 1024;
 
 export default function SupportForm() {
   const { locale } = useLocale();
   const copy = getMessages(locale).components.supportForm;
-  const { services } = useFirebaseServices();
-  const storage = services?.storage ?? null;
-  const canUploadFile = Boolean(storage);
   const [form, setForm] = useState<{ name: string; email: string; subject: SubjectValue; message: string }>({
     name: "",
     email: "",
     subject: "technical",
     message: "",
   });
-  const [attachment, setAttachment] = useState<File | null>(null);
-  const [status, setStatus] = useState<"idle" | "uploading" | "submitting" | "success" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
-  const isBusy = status === "uploading" || status === "submitting";
+  const isBusy = status === "submitting";
 
   const submitLabel = useMemo(() => {
-    if (status === "uploading") return copy.submit.uploading;
     if (status === "submitting") return copy.submit.submitting;
     return copy.submit.idle;
   }, [status, copy]);
@@ -80,38 +65,6 @@ export default function SupportForm() {
       setForm((prev) => ({ ...prev, [field]: event.target.value as SubjectValue }));
     };
 
-  const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
-    if (status !== "idle") setStatus("idle");
-    const file = event.target.files?.[0] ?? null;
-    if (!file) {
-      setAttachment(null);
-      return;
-    }
-
-    if (file.size > MAX_ATTACHMENT_SIZE) {
-      setAttachment(null);
-      setErrorMessage(copy.errors.fileTooLarge);
-      return;
-    }
-
-    setErrorMessage("");
-    setAttachment(file);
-  };
-
-  const uploadAttachment = async (file: File): Promise<AttachmentPayload> => {
-    if (!storage) {
-      throw new Error(copy.errors.uploadUnavailable);
-    }
-
-    const { getDownloadURL, ref, uploadBytes } = await import("firebase/storage");
-    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-    const path = `support/${Date.now()}-${safeName}`;
-    const fileRef = ref(storage, path);
-    await uploadBytes(fileRef, file);
-    const url = await getDownloadURL(fileRef);
-    return { url, name: file.name, size: file.size, type: file.type };
-  };
-
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setErrorMessage("");
@@ -128,14 +81,7 @@ export default function SupportForm() {
       return;
     }
 
-    let attachmentPayload: AttachmentPayload | undefined;
-
     try {
-      if (attachment) {
-        setStatus("uploading");
-        attachmentPayload = await uploadAttachment(attachment);
-      }
-
       setStatus("submitting");
       const response = await fetch("/api/support", {
         method: "POST",
@@ -145,7 +91,6 @@ export default function SupportForm() {
           email: form.email.trim(),
           subject: form.subject,
           message: form.message.trim(),
-          attachment: attachmentPayload,
         }),
       });
 
@@ -159,7 +104,6 @@ export default function SupportForm() {
 
       setStatus("success");
       setForm({ name: "", email: "", subject: "technical", message: "" });
-      setAttachment(null);
     } catch (error) {
       console.error("[support] submit failed", error);
       setStatus("error");
@@ -259,25 +203,6 @@ export default function SupportForm() {
           disabled={isBusy}
           aria-label={copy.fields.message.placeholder}
         />
-      </div>
-
-      <div className="space-y-1">
-        <label className="text-xs font-semibold text-slate-700" htmlFor="attachment">
-          {copy.fields.attachment.label}
-        </label>
-        <input
-          id="attachment"
-          name="attachment"
-          type="file"
-          onChange={handleFileChange}
-          disabled={!canUploadFile || isBusy}
-          className="block w-full text-sm text-slate-700 file:mr-3 file:rounded-md file:border-0 file:bg-brand file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:brightness-90 disabled:opacity-60"
-          aria-label="attachment"
-          aria-describedby="attachment-helper"
-        />
-        <p id="attachment-helper" className="text-[11px] text-slate-600">
-          {canUploadFile ? copy.fields.attachment.helper : copy.fields.attachment.unavailable}
-        </p>
       </div>
 
       {status === "success" ? (

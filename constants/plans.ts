@@ -42,3 +42,14 @@ export type FeatureName = "daily_calculations" | "pdf_export" | "tool_access";
 
 export const resolvePlanDefinition = (planId: PlanId | null | undefined): PlanDefinition =>
   PLAN_DEFINITIONS[planId ?? DEFAULT_PLAN_ID] ?? PLAN_DEFINITIONS[DEFAULT_PLAN_ID];
+
+export const resolveEffectivePlanLimits = (
+  plan: PlanDefinition,
+  paidPlansEnabled: boolean,
+): PlanLimits =>
+  paidPlansEnabled
+    ? plan.limits
+    : {
+        ...plan.limits,
+        pdfExport: true,
+      };

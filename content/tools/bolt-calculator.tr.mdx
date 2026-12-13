@@ -1,72 +1,72 @@
 ﻿## Hesaplama Açıklaması
 
 <Callout type="info" title="Nasıl kullanılır?">
-<StepList title="Kısa adımlar" steps={["Cıvata ölçüsü ve sınıfını seç", "Ön yük yüzdesi ve sürtünmeyi gir", "Gerilme alanı, ön yük ve torku oku"]} />
+<StepList title="Kısa adımlar" steps={["Cıvata ölçüsü ve ISO 898-1 sınıfını seç", "Ön yük oranı c (0.75 veya 0.90) ile yüzey K faktörünü belirle", "Gerilme alanı, ön yük ve torku oku"]} />
 </Callout>
 
 <Formula label="Gerilme alanı, ön yük, tork">
 As = (π/4) · (d - 0.9382·P)^2
-Fv = (Ön yük % / 100) · Re · As
-T = K · Fv · (d / 1000)
+Fi = c · As · Sp
+T = K · Fi · (d / 1000)
 </Formula>
 
 **Amaç**
-ISO metrik cıvata bağlantılarında gerilme alanı, önerilen ön yük ve sıkma torkunu hızlıca tahmin etmek.
+ISO metrik cıvata bağlantılarında gerilme alanını, proof gerilmesi (S_p) bazlı montaj ön yükünü ve T = K·F_i·d ile sıkma torkunu tahmin etmek.
 
 **Varsayımlar**
 - ISO metrik diş profili (gerilme alanı formülü) kullanılır.
-- K somun faktörü sürtünmeyi tek katsayıda temsil eder.
-- Ön yük Re akma dayanımına göre hesaplanır; bağlantı rijitliği ihmal edilir.
+- K tork faktörü yağlama ve kaplama koşullarını tek ampirik sabitte temsil eder (±%25+ saha dağılımı).
+- Ön yük ISO 898-1 proof gerilmesi S_p üzerinden hesaplanır; c = 0.75 sökülüp takılan, c = 0.90 kalıcı bağlantılar içindir.
 
 **Birimler**
 - d, P: mm
-- Re: MPa (N/mm²)
+- S_p: MPa (N/mm²)
 - As: mm²
-- Fv: kN
+- F_i: kN
 - T: N·m
 
 **Kaynak/Referans**
 - [Metrik Cıvata Sıkma Torku Tablosu](/tr/referans/civata-sikma-torku-tablosu) (M3–M36 hazır tork tablosu)
-- VDI 2230 (Cıvatalı bağlantıların sistematik hesabı)
-- ISO 898-1 (Bağlantı elemanları mekanik özellikleri)
+- ISO 898-1 (Cıvata mekanik özellikleri ve proof gerilmesi S_p)
+- Shigley's Mechanical Engineering Design & Machinery's Handbook (Nut-factor yöntemi)
 - ISO 68-1 (Diş profili)
 
 <Callout type="warning" title="Kapsam dışı / Uyarı">
-Bu araç tam cıvata bağlantısı analizi değildir. Dinamik yükler, conta etkisi, gevşeme ve yağlama değişimleri için detaylı hesap gerekir.
+Tork katsayısı K sahada ±%25 ve üzeri sapma gösterir. Kritik bağlantılarda tam VDI 2230 hesabı veya üretici verisi kullanılmalıdır.
 </Callout>
 
 <Confidence
   locale="tr"
-  version="v1.0"
+  version="v1.1"
   lastUpdated="2026-02-07"
-  assumptions={["ISO metrik diş", "Tek K katsayısı", "Ön yük Re’ye göre"]}
-  references={["VDI 2230", "ISO 898-1", "ISO 68-1"]}
+  assumptions={["ISO metrik diş", "Ampirik K katsayısı", "Ön yük S_p'ye göre (c = 0.75 / 0.90)"]}
+  references={["ISO 898-1", "Shigley / Machinery's Handbook", "ISO 68-1"]}
 />
 
 ## Örnekler
 
-### Örnek 1: M8 kuru bağlantı
+### Örnek 1: M8 kaplamasız bağlantı
 
 **Girdiler**
 - d = 8 mm, P = 1.25 mm
-- Sınıf: 8.8 (Re = 640 MPa)
-- Ön yük: %70
-- Sürtünme K: 0.25 (kuru)
+- Sınıf: 8.8 (S_p = 580 MPa)
+- Ön yük oranı c: 0.75 (%75 S_p, sökülüp takılan bağlantı)
+- Tork faktörü K: 0.30 (kaplamasız / siyah yüzey)
 
 **Çıktılar**
 - As = 36.61 mm²
-- Fv = 16.40 kN
-- T = 32.8 N·m
+- F_i = 15.92 kN
+- T = 38.22 N·m
 
-### Örnek 2: M10 yağlı bağlantı
+### Örnek 2: M10 yağlanmış bağlantı
 
 **Girdiler**
 - d = 10 mm, P = 1.5 mm
-- Sınıf: 10.9 (Re = 940 MPa)
-- Ön yük: %70
-- Sürtünme K: 0.20 (yağlı)
+- Sınıf: 10.9 (S_p = 830 MPa)
+- Ön yük oranı c: 0.75 (%75 S_p, sökülüp takılan bağlantı)
+- Tork faktörü K: 0.18 (yağlanmış)
 
 **Çıktılar**
 - As = 57.99 mm²
-- Fv = 38.16 kN
-- T = 76.3 N·m
+- F_i = 36.10 kN
+- T = 64.98 N·m

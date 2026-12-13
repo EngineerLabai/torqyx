@@ -1,68 +1,68 @@
 ﻿## Calculation Explanation
 
 <Callout type="info" title="How to use?">
-<StepList title="Quick steps" steps={["Select a bolt size and grade", "Set preload percentage and friction", "Read stress area, preload, and torque"]} />
+<StepList title="Quick steps" steps={["Select bolt size and ISO 898-1 class", "Set preload ratio c (0.75 or 0.90) and surface nut factor K", "Read stress area, preload, and torque"]} />
 </Callout>
 
 <Formula label="Stress area, preload, torque">
 As = (π/4) · (d - 0.9382·P)^2
-Fv = (preload% / 100) · Re · As
-T = K · Fv · (d / 1000)
+Fi = c · As · Sp
+T = K · Fi · (d / 1000)
 </Formula>
 
 **Assumptions**
 - ISO metric thread profile is used for the stress area.
-- Nut factor K is a lumped friction factor (dry/oiled/coated).
-- Preload is based on yield strength Re; joint stiffness is neglected.
+- Empirical nut factor K lumps lubrication and coating conditions into one constant (±25%+ field scatter).
+- Preload is based on ISO 898-1 proof stress S_p; c = 0.75 for reusable joints and c = 0.90 for permanent joints.
 
 **Units**
 - d, P: mm
-- Re: MPa (N/mm²)
+- S_p: MPa (N/mm²)
 - As: mm²
-- Fv: kN
+- F_i: kN
 - T: N·m
 
 **References**
-- VDI 2230 (Systematic calculation of bolted joints)
-- ISO 898-1 (Mechanical properties of fasteners)
+- Shigley's Mechanical Engineering Design & Machinery's Handbook (Nut-factor method)
+- ISO 898-1 (Mechanical properties and proof stress S_p of fasteners)
 - ISO 68-1 (Thread profile)
 
 <Callout type="warning" title="Out of scope / Warning">
-This is not a full bolted joint analysis. Dynamic loading, gasketed joints, relaxation, and lubrication changes require a detailed joint calculation.
+Empirical nut factor K varies by ±25% or more in the field. For critical joints, perform a full VDI 2230 calculation or use manufacturer test data.
 </Callout>
 
 <Confidence
   locale="en"
-  version="v1.0"
+  version="v1.1"
   lastUpdated="2026-02-07"
-  assumptions={["ISO metric thread", "Single nut factor K", "Preload based on Re"]}
-  references={["VDI 2230", "ISO 898-1", "ISO 68-1"]}
+  assumptions={["ISO metric thread", "Empirical nut factor K", "Preload based on S_p (c = 0.75 / 0.90)"]}
+  references={["ISO 898-1", "Shigley / Machinery's Handbook", "ISO 68-1"]}
 />
 
 ## Examples
 
-### Example 1: M8 dry joint
+### Example 1: M8 uncoated joint
 
 **Inputs**
 - d = 8 mm, P = 1.25 mm
-- Grade: 8.8 (Re = 640 MPa)
-- Preload: 70%
-- Friction K: 0.25 (dry)
+- Class: 8.8 (S_p = 580 MPa)
+- Preload ratio c: 0.75 (75% S_p, reusable joint)
+- Nut factor K: 0.30 (uncoated / black oxide)
 
 **Outputs**
 - As = 36.61 mm²
-- Fv = 16.40 kN
-- T = 32.8 N·m
+- F_i = 15.92 kN
+- T = 38.22 N·m
 
-### Example 2: M10 oiled joint
+### Example 2: M10 lubricated joint
 
 **Inputs**
 - d = 10 mm, P = 1.5 mm
-- Grade: 10.9 (Re = 940 MPa)
-- Preload: 70%
-- Friction K: 0.20 (oiled)
+- Class: 10.9 (S_p = 830 MPa)
+- Preload ratio c: 0.75 (75% S_p, reusable joint)
+- Nut factor K: 0.18 (lubricated)
 
 **Outputs**
 - As = 57.99 mm²
-- Fv = 38.16 kN
-- T = 76.3 N·m
+- F_i = 36.10 kN
+- T = 64.98 N·m

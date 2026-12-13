@@ -4,9 +4,10 @@ import PageShell from "@/components/layout/PageShell";
 import KeyTableClient from "@/components/reference/KeyTableClient";
 import KeyTableContent from "@/components/reference/KeyTableContent";
 import JsonLd from "@/components/seo/JsonLd";
+import { getAuthorJsonLdRef, getPublisherJsonLdRef } from "@/config/author";
 import { getLocaleFromCookies } from "@/utils/locale-server";
 import { buildPageMetadata } from "@/utils/metadata";
-import { buildLocalizedCanonical, SITE_URL } from "@/utils/seo";
+import { buildLocalizedCanonical, buildOgImageUrl, clampSchemaHeadline, SITE_URL } from "@/utils/seo";
 import { withLocalePrefix } from "@/utils/locale-path";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -18,8 +19,8 @@ export async function generateMetadata(): Promise<Metadata> {
       ? "Paralel Kama ve Tolerans Tablosu (DIN 6885-1)"
       : "Parallel Key Size & Tolerance Table (DIN 6885-1)",
     description: isTr
-      ? "6–500 mm mil çapları için DIN 6885-1 / ISO 773 standart paralel kama ölçüleri, b×h kesitleri, t1/t2 kanal derinlikleri, P9/JS9 toleransları ve tork kapasitesi tablosu."
-      : "Standard parallel key size and tolerance table for shaft diameters 6–500 mm per DIN 6885-1 and ISO 773. Includes keyway depths, P9/JS9 fits, and torque capacities.",
+      ? "6–500 mm mil çapları için DIN 6885-1 / ISO 773 kama b×h ölçüleri, t1/t2 kanal derinlikleri, P9/JS9 toleransları ve tork kapasitesi."
+      : "DIN 6885-1 and ISO 773 parallel key table for 6–500 mm shafts: b×h sections, t1/t2 keyway depths, P9/JS9 tolerances, and torque capacity.",
     path: "/reference/kama-olculeri-ve-tolerans-tablosu",
     locale,
   });
@@ -33,6 +34,7 @@ export default async function ParallelKeyTablePage() {
   const referenceHubPath = withLocalePrefix("/reference", locale);
 
   const breadcrumbsData = {
+    "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
       {
@@ -56,33 +58,33 @@ export default async function ParallelKeyTablePage() {
     ],
   };
 
-  const articleData = {
-    "@type": "TechArticle",
-    headline: isTr
+  const articleHeadline = clampSchemaHeadline(
+    isTr
       ? "DIN 6885-1 Paralel Kama Ölçüleri, Kanal Derinlikleri ve Tolerans Tablosu"
       : "DIN 6885-1 Parallel Key Sizing, Keyway Depths, and Tolerance Table",
-    description: isTr
-      ? "6–500 mm mil çapları için DIN 6885-1 / ISO 773 standart paralel kama ölçüleri, b×h kesitleri, t1/t2 kanal derinlikleri, P9/JS9 toleransları ve tork kapasitesi tablosu."
-      : "Standard parallel key size and tolerance table for shaft diameters 6–500 mm per DIN 6885-1 and ISO 773. Includes keyway depths, P9/JS9 fits, and torque capacities.",
+  );
+  const articleDescription = isTr
+    ? "6–500 mm mil çapları için DIN 6885-1 / ISO 773 kama b×h ölçüleri, t1/t2 kanal derinlikleri, P9/JS9 toleransları ve tork kapasitesi."
+    : "DIN 6885-1 and ISO 773 parallel key table for 6–500 mm shafts: b×h sections, t1/t2 keyway depths, P9/JS9 tolerances, and torque capacity.";
+  const articleImage = buildOgImageUrl({
+    title: articleHeadline,
+    description: articleDescription,
+    locale,
+    path: "/reference/kama-olculeri-ve-tolerans-tablosu",
+  });
+
+  const articleData = {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    headline: articleHeadline,
+    description: articleDescription,
     url: canonicalUrl,
+    image: [articleImage],
     inLanguage: isTr ? "tr-TR" : "en-US",
     datePublished: "2026-05-15T00:00:00Z",
     dateModified: "2026-11-22T00:00:00Z",
-    author: {
-      "@type": "Person",
-      name: "Şükrü Erdem Çitil",
-      jobTitle: isTr ? "Makine Mühendisi & Kurucu" : "Mechanical Engineer & Founder",
-      url: `${SITE_URL}/${locale}/hakkinda`,
-    },
-    publisher: {
-      "@type": "Organization",
-      name: "TORQYX",
-      url: SITE_URL,
-      logo: {
-        "@type": "ImageObject",
-        url: `${SITE_URL}/logo.png`,
-      },
-    },
+    author: getAuthorJsonLdRef(),
+    publisher: getPublisherJsonLdRef(),
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": canonicalUrl,

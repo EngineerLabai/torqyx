@@ -58,8 +58,12 @@ const PRIMARY_SITE_URL = (() => {
   return FALLBACK_SITE_URL;
 })();
 
-const SHOULD_REDIRECT_VERCEL_APP = !isVercelAppUrl(PRIMARY_SITE_URL);
-const PRIMARY_SITE_HOST = new URL(PRIMARY_SITE_URL).host;
+const PRODUCTION_REDIRECT_HOSTS = [
+  "www.torqyx.com",
+  "torqyx.xyz",
+  "www.torqyx.xyz",
+  "torqyx.vercel.app",
+] as const;
 
 const cspReportOnlyPolicy = [
   "default-src 'self'",
@@ -186,36 +190,18 @@ const nextConfig: NextConfig = {
     ];
   },
   async redirects() {
-    const wwwRedirects = PRIMARY_SITE_HOST.startsWith("www.")
-      ? []
-      : [
-          {
+    const domainRedirects =
+      process.env.VERCEL_ENV === "production"
+        ? PRODUCTION_REDIRECT_HOSTS.map((host) => ({
             source: "/:path*",
-            has: [{ type: "host" as const, value: `www.${PRIMARY_SITE_HOST}` }],
+            has: [{ type: "host" as const, value: host }],
             destination: `${PRIMARY_SITE_URL}/:path*`,
-            statusCode: 301 as const,
-          },
-        ];
-    const vercelAppRedirects = SHOULD_REDIRECT_VERCEL_APP
-      ? [
-          {
-            source: "/:path*",
-            has: [{ type: "host" as const, value: ":subdomain.vercel.app" }],
-            destination: `${PRIMARY_SITE_URL}/:path*`,
-            statusCode: 301 as const,
-          },
-          {
-            source: "/:path*",
-            has: [{ type: "host" as const, value: "vercel.app" }],
-            destination: `${PRIMARY_SITE_URL}/:path*`,
-            statusCode: 301 as const,
-          },
-        ]
-      : [];
+            statusCode: 308 as const,
+          }))
+        : [];
 
     return [
-      ...wwwRedirects,
-      ...vercelAppRedirects,
+      ...domainRedirects,
       { source: "/en/hakkinda", destination: "/en/about", permanent: true },
       { source: "/en/gizlilik", destination: "/en/privacy", permanent: true },
       { source: "/en/cerez-politikasi", destination: "/en/cookies", permanent: true },
@@ -226,10 +212,45 @@ const nextConfig: NextConfig = {
       { source: "/tr/cookies", destination: "/tr/cerez-politikasi", permanent: true },
       { source: "/tr/terms", destination: "/tr/kullanim-sartlari", permanent: true },
       { source: "/tr/contact", destination: "/tr/iletisim", permanent: true },
+      { source: "/reference", destination: "/tr/referans", permanent: true },
+      { source: "/tr/reference", destination: "/tr/referans", permanent: true },
+      { source: "/en/referans", destination: "/en/reference", permanent: true },
+      { source: "/guides/darcy-weisbach-ve-surtunme-faktoru-rehberi", destination: "/tr/blog/darcy-weisbach-boru-basinc-kaybi", permanent: true },
+      { source: "/tr/guides/darcy-weisbach-ve-surtunme-faktoru-rehberi", destination: "/tr/blog/darcy-weisbach-boru-basinc-kaybi", permanent: true },
+      { source: "/en/guides/darcy-weisbach-ve-surtunme-faktoru-rehberi", destination: "/en/blog/darcy-weisbach-pipe-pressure-loss", permanent: true },
+      { source: "/guides/boru-capi-seciminde-hiz-ve-basinc-dengesi", destination: "/tr/blog/boru-capi-seciminde-hiz-ve-basinc-dengesi", permanent: true },
+      { source: "/tr/guides/boru-capi-seciminde-hiz-ve-basinc-dengesi", destination: "/tr/blog/boru-capi-seciminde-hiz-ve-basinc-dengesi", permanent: true },
+      { source: "/en/guides/boru-capi-seciminde-hiz-ve-basinc-dengesi", destination: "/en/blog/pipe-sizing-velocity-pressure-balance", permanent: true },
       { source: "/support", destination: "/tr/iletisim", permanent: true },
       { source: "/tr/support", destination: "/tr/iletisim", permanent: true },
       { source: "/en/support", destination: "/en/contact", permanent: true },
-      { source: "/qa", destination: "/tr/faq", permanent: true },
+      { source: "/faq", destination: "/tr/sss", permanent: true },
+      { source: "/sss", destination: "/tr/sss", permanent: true },
+      { source: "/tr/faq", destination: "/tr/sss", permanent: true },
+      { source: "/en/sss", destination: "/en/faq", permanent: true },
+      { source: "/community", destination: "/tr/sss", permanent: true },
+      { source: "/community/:slug*", destination: "/tr/sss", permanent: true },
+      { source: "/tr/community", destination: "/tr/sss", permanent: true },
+      { source: "/tr/community/:slug*", destination: "/tr/sss", permanent: true },
+      { source: "/en/community", destination: "/en/faq", permanent: true },
+      { source: "/en/community/:slug*", destination: "/en/faq", permanent: true },
+      { source: "/topluluk", destination: "/tr/sss", permanent: true },
+      { source: "/topluluk/:slug*", destination: "/tr/sss", permanent: true },
+      { source: "/tr/topluluk", destination: "/tr/sss", permanent: true },
+      { source: "/tr/topluluk/:slug*", destination: "/tr/sss", permanent: true },
+      { source: "/en/topluluk", destination: "/en/faq", permanent: true },
+      { source: "/en/topluluk/:slug*", destination: "/en/faq", permanent: true },
+      { source: "/forum", destination: "/tr/sss", permanent: true },
+      { source: "/forum/:slug*", destination: "/tr/sss", permanent: true },
+      { source: "/tr/forum", destination: "/tr/sss", permanent: true },
+      { source: "/tr/forum/:slug*", destination: "/tr/sss", permanent: true },
+      { source: "/en/forum", destination: "/en/faq", permanent: true },
+      { source: "/en/forum/:slug*", destination: "/en/faq", permanent: true },
+      { source: "/qa", destination: "/tr/sss", permanent: true },
+      { source: "/qa/:slug*", destination: "/tr/sss", permanent: true },
+      { source: "/tr/qa", destination: "/tr/sss", permanent: true },
+      { source: "/tr/qa/:slug*", destination: "/tr/sss", permanent: true },
+      { source: "/en/qa/:slug*", destination: "/en/faq", permanent: true },
       { source: "/en/qa", destination: "/en/faq", permanent: true },
       { source: "/pricing", destination: "/tr/tools", permanent: true },
       { source: "/tr/pricing", destination: "/tr/tools", permanent: true },
@@ -240,9 +261,25 @@ const nextConfig: NextConfig = {
       { source: "/tr/sitemap.xml", destination: "/sitemap.xml", permanent: true },
       { source: "/en/sitemap.xml", destination: "/sitemap.xml", permanent: true },
       { source: "/feed.xml", destination: "/changelog/feed.xml", permanent: true },
+      { source: "/logo.png", destination: "/images/logo.png", permanent: true },
       { source: "/tools/gear-module", destination: "/tr/tools/gear-design/calculators/module-calculator", permanent: true },
       { source: "/tr/tools/gear-module", destination: "/tr/tools/gear-design/calculators/module-calculator", permanent: true },
       { source: "/en/tools/gear-module", destination: "/en/tools/gear-design/calculators/module-calculator", permanent: true },
+      { source: "/tools/bolt-size-torque", destination: "/tr/tools/bolt-calculator", permanent: true },
+      { source: "/tr/tools/bolt-size-torque", destination: "/tr/tools/bolt-calculator", permanent: true },
+      { source: "/en/tools/bolt-size-torque", destination: "/en/tools/bolt-calculator", permanent: true },
+      { source: "/yazar", destination: "/tr/hakkinda", permanent: true },
+      { source: "/yazar/:slug*", destination: "/tr/hakkinda", permanent: true },
+      { source: "/tr/yazar", destination: "/tr/hakkinda", permanent: true },
+      { source: "/tr/yazar/:slug*", destination: "/tr/hakkinda", permanent: true },
+      { source: "/author", destination: "/tr/hakkinda", permanent: true },
+      { source: "/author/:slug*", destination: "/tr/hakkinda", permanent: true },
+      { source: "/tr/author", destination: "/tr/hakkinda", permanent: true },
+      { source: "/tr/author/:slug*", destination: "/tr/hakkinda", permanent: true },
+      { source: "/en/yazar", destination: "/en/about", permanent: true },
+      { source: "/en/yazar/:slug*", destination: "/en/about", permanent: true },
+      { source: "/en/author", destination: "/en/about", permanent: true },
+      { source: "/en/author/:slug*", destination: "/en/about", permanent: true },
     ];
   },
 };

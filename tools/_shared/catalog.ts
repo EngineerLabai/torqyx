@@ -1,4 +1,5 @@
 import type { Locale } from "@/utils/locale";
+import { getToolVersionInfo } from "@/data/tool-documentation";
 
 export const toolCategories = ["Mechanical", "Automotive", "General Engineering"] as const;
 export type ToolCategory = (typeof toolCategories)[number];
@@ -20,7 +21,7 @@ export const toolTypes = ["calculator", "bundle", "guide"] as const;
 export type ToolType = (typeof toolTypes)[number];
 
 export type ToolAccess = "free" | "beta";
-export const toolStatuses = ["verified", "beta", "experimental"] as const;
+export const toolStatuses = ["verified", "experimental"] as const;
 export type ToolStatus = (typeof toolStatuses)[number];
 
 export type ToolCatalogItem = {
@@ -31,28 +32,69 @@ export type ToolCatalogItem = {
   validationStandard?: string;
   featured?: boolean;
   title: string;
+  seoTitle?: string;
+  seoDescription?: string;
   description: string;
   titleEn?: string;
+  seoTitleEn?: string;
+  seoDescriptionEn?: string;
   descriptionEn?: string;
   href: string;
   category?: ToolCategory;
   tags?: ToolTag[];
+  version?: string;
+  verifiedAt?: string;
   lastUpdated?: string;
+  hasAutomatedTests?: boolean;
+  showsFormula?: boolean;
 };
 
-type ToolCatalogBaseItem = Omit<ToolCatalogItem, "access" | "status" | "validationStandard">;
+type ToolCatalogBaseItem = Omit<
+  ToolCatalogItem,
+  "access" | "status" | "validationStandard" | "hasAutomatedTests" | "showsFormula"
+>;
 
-const toolAccessById: Partial<Record<string, ToolAccess>> = {
-  "sanity-check": "beta",
-  "gear-simulations": "beta",
-};
+const TOOLS_WITH_AUTOMATED_TESTS = new Set<string>([
+  "bolt-calculator",
+  "unit-converter",
+  "sanity-check",
+  "basic-engineering",
+  "tolerance-lab",
+  "param-chart",
+  "compressor-cc",
+  "belt-length",
+  "torque-power",
+  "bearing-life",
+  "shaft-torsion",
+  "fillet-weld",
+  "pipe-pressure-loss",
+  "hydraulic-cylinder",
+  "gear-module",
+  "gear-backlash",
+  "gear-contact-ratio",
+  "gear-force-torque",
+  "gear-helix-axial",
+  "gear-ratio",
+  "gear-viscosity",
+  "gear-weight",
+]);
+
+const TOOLS_WITHOUT_FORMULAS = new Set<string>([
+  "coating-guide",
+  "heat-treatment",
+  "material-cards",
+  "reference",
+  "gear-calculators",
+]);
+
+const toolAccessById: Partial<Record<string, ToolAccess>> = {};
 
 const toolStatusById: Partial<Record<string, ToolStatus>> = {
-  "sanity-check": "beta",
+  "sanity-check": "verified",
   "gear-simulations": "experimental",
   "gear-weight": "experimental",
-  "production-project": "beta",
-  "coating-guide": "beta",
+  "production-project": "verified",
+  "coating-guide": "verified",
 };
 
 const toolValidationStandardById: Partial<Record<string, string>> = {
@@ -67,10 +109,10 @@ const toolCatalogBase: ToolCatalogBaseItem[] = [
     id: "bolt-calculator",
     type: "calculator",
     featured: true,
-    title: "Cıvata Boyut ve Ön Yük Hesabı",
-    description: "Nominal çap, adım ve 8.8-12.9 cıvata kalitesine göre VDI 2230 standardında gerilme alanı, montaj ön yükü ve sıkma torku hesabı.",
-    titleEn: "Bolt Size, Preload & Torque",
-    descriptionEn: "Calculate tensile stress area, tightening torque, and clamp preload for metric bolts based on ISO 898-1 and VDI 2230 standards.",
+    title: "Cıvata Ön Yük ve Sıkma Torku Hesaplayıcı",
+    description: "ISO 898-1 değerleriyle gerilme alanı, montaj ön yükü ve T = K·F·d ile sıkma torku. K, yağlama ve kaplamayı kapsayan ampirik tork faktörüdür.",
+    titleEn: "Bolt Preload and Tightening Torque Calculator",
+    descriptionEn: "Tensile stress area from ISO 898-1, assembly preload, and tightening torque via T = K·F·d, where K is an empirical nut factor covering lubrication and coating.",
     href: "/tools/bolt-calculator",
     category: "Mechanical",
     tags: ["torque"],
@@ -266,7 +308,7 @@ const toolCatalogBase: ToolCatalogBaseItem[] = [
     id: "strength-statics",
     type: "bundle",
     title: "Mukavemet ve Statik Hesaplama Araçları",
-    description: "Çekme gerilmesi, kiriş eğilmesi, burulma ve Euler burkulma analizleri için doğrulanmış mekanik mukavemet hesaplayıcıları koleksiyonu.",
+    description: "Çekme gerilmesi, kiriş eğilmesi, burulma ve Euler burkulma analizleri için mekanik mukavemet hesaplayıcıları koleksiyonu.",
     titleEn: "Strength & Statics Engineering Tools",
     descriptionEn: "Engineering calculation tools for axial stress, beam bending, shaft torsion, and column buckling based on standard mechanics principles.",
     href: "/tools/strength-statics",
@@ -491,20 +533,34 @@ const toolCatalogBase: ToolCatalogBaseItem[] = [
   },
 ];
 
-export const toolCatalog: ToolCatalogItem[] = toolCatalogBase.map((tool) => ({
-  ...tool,
-  access: toolAccessById[tool.id] ?? "free",
-  status: toolStatusById[tool.id] ?? "beta",
-  validationStandard: toolValidationStandardById[tool.id],
-}));
+export const toolCatalog: ToolCatalogItem[] = toolCatalogBase.map((tool) => {
+  const versionInfo = getToolVersionInfo(tool.id);
+  return {
+    ...tool,
+    access: toolAccessById[tool.id] ?? "free",
+    status: toolStatusById[tool.id] ?? "verified",
+    version: versionInfo.version,
+    verifiedAt: versionInfo.verifiedAt,
+    validationStandard: toolValidationStandardById[tool.id],
+    hasAutomatedTests: TOOLS_WITH_AUTOMATED_TESTS.has(tool.id),
+    showsFormula: !TOOLS_WITHOUT_FORMULAS.has(tool.id),
+  };
+});
+
+export const isToolAutomatedTested = (toolId?: string | null): boolean =>
+  Boolean(toolId && TOOLS_WITH_AUTOMATED_TESTS.has(toolId));
+
+export const FORMULA_DISPLAY_TOOL_COUNT = toolCatalog.filter((tool) => tool.showsFormula).length;
 
 export const getToolCopy = (tool: ToolCatalogItem, locale: Locale) => {
   if (locale === "en") {
     return {
       title: tool.titleEn ?? tool.title,
+      seoTitle: tool.seoTitleEn ?? tool.seoTitle,
       description: tool.descriptionEn ?? tool.description,
+      seoDescription: tool.seoDescriptionEn ?? tool.seoDescription,
     };
   }
-  return { title: tool.title, description: tool.description };
+  return { title: tool.title, seoTitle: tool.seoTitle, description: tool.description, seoDescription: tool.seoDescription };
 };
 

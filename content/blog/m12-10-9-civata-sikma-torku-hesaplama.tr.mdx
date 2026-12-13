@@ -1,16 +1,16 @@
 ---
-title: "M12 10.9 Cıvata Sıkma Torku: VDI 2230 Hesaplama Yöntemi ve Pratik Değerler"
-description: "ISO 898-1 ve VDI 2230'a göre M12 10.9 cıvata için montaj ön yükü, farklı yağlama ve kaplama durumlarında sıkma torku tablosu ve çözümlü örnek."
+title: "M12 10.9 Cıvata Sıkma Torku: Hesap ve Tablo"
+description: "ISO 898-1 proof gerilmesi (S_p = 830 MPa) ve nut-factor yöntemiyle (T = K·F_i·d) M12 10.9 cıvata için ön yük (c = 0,75 / 0,90) ve sıkma torku tablosu."
 date: "2026-12-01"
 dateModified: "2026-12-03"
-tags: ["cıvata", "sıkma torku", "M12", "10.9", "VDI 2230"]
+tags: ["cıvata", "sıkma torku", "M12", "10.9", "ISO 898-1", "nut-factor"]
 category: "Bağlantı Elemanları ve Mukavemet"
 draft: false
 readingTime: 5
 canonical: "https://torqyx.com/tr/blog/m12-10-9-civata-sikma-torku-hesaplama"
 ---
 
-M12 metrik cıvata, makine tasarımında gövde bağlantılarından motor ayaklarına ve kaplin flanşlarına kadar en sık kullanılan standart bağlantı elemanlarından biridir. Özellikle `10.9` mukavemet sınıfı yüksek ön yük ve yorulma direnci gerektiren yapısal bağlantılarda seçilir; ancak doğru sıkma torku `K` sürtünme faktörüne doğrudan bağlı olduğu için tek bir ezber rakam her kaplamada geçerli değildir.
+M12 metrik cıvata, makine tasarımında gövde bağlantılarından motor ayaklarına ve kaplin flanşlarına kadar en sık kullanılan standart bağlantı elemanlarından biridir. Özellikle `10.9` mukavemet sınıfı yüksek ön yük ve yorulma direnci gerektiren yapısal bağlantılarda seçilir; ancak doğru sıkma torku `K` (somun / tork faktörü) değerine doğrudan bağlı olduğu için her kaplama ve yağlama koşulunda aynı değer geçerli değildir.
 
 ## Temel Parametreler (ISO 898-1)
 
@@ -19,56 +19,60 @@ M12 metrik cıvata, makine tasarımında gövde bağlantılarından motor ayakla
 | Cıvata standardı | ISO 898-1 | Karbon ve alaşımlı çelik cıvatalar |
 | Nominal çap | M12 (`d = 12 mm`) | Kaba diş adımı `p = 1,75 mm` |
 | Mukavemet sınıfı | 10.9 | `R_m = 1040 MPa` nominal çekme |
-| Gerilme kesit alanı (`A_s`) | `84,3 mm²` | ISO 898-1 standart alanı |
-| Akma sınırı (`R_p0.2`) | `940 MPa` | Minimum akma dayanımı (`d ≤ 16 mm`) |
+| Gerilme kesit alanı (`A_s`) | `84,27 mm²` | ISO 898-1 standart alanı |
+| Proof gerilmesi (`S_p`) | `830 MPa` | Kalıcı uzama olmadan proof yük sınırı |
+| Akma sınırı (`R_p0.2`) | `940 MPa` | Nominal minimum akma dayanımı (`d ≤ 16 mm`) |
 
-## Çözümlü Örnek: VDI 2230 Sıkma Torku Hesabı
+## Çözümlü Örnek: Nut-Factor (Tork Katsayısı) Hesabı
 
-### 1. Montaj Ön Yükü (`F_M`)
+Shigley's Mechanical Engineering Design ve Machinery's Handbook yaklaşımında ön yük, ISO 898-1 proof gerilmesi (`S_p`) üzerinden bağlantı tipine göre belirlenir (`c = 0,75` sökülüp tekrar takılan bağlantılar için varsayılan; `c = 0,90` kalıcı bağlantılar içindir):
 
-VDI 2230-1 tasarım metodolojisinde elastik sıkma aralığında kullanım faktörü tipik olarak `ν = 0,90` kabul edilir (tork anahtarı sıkma toleransı dikkate alınarak):
-
-```text
-F_M = ν × A_s × R_p0.2
-F_M = 0,90 × 84,3 mm² × 940 N/mm²
-F_M = 71.318 N ≈ 71,3 kN
-```
-
-### 2. Sıkma Torku (`M_A`)
-
-Kuru veya hafif koruyucu yağlı standart galvaniz yüzeylerde toplam tork katsayısı ortalama `K ≈ 0,20` değerindedir:
+### 1. Montaj Ön Yükü (`F_i`)
 
 ```text
-M_A = K × d × F_M
-M_A = 0,20 × 0,012 m × 71.318 N
-M_A ≈ 171 N·m
+F_i = c × A_s × S_p
+c = 0,75 (sökülüp tekrar takılan): F_i = 0,75 × 84,27 mm² × 830 N/mm² ≈ 52.456 N ≈ 52,46 kN
+c = 0,90 (kalıcı bağlantı):        F_i = 0,90 × 84,27 mm² × 830 N/mm² ≈ 62.948 N ≈ 62,95 kN
 ```
 
-Sürtünme katsayısı kontrol altında tutulduğunda **M12 10.9 kuru/hafif yağlı bağlantı için hedef sıkma torku 165–175 N·m** bandındadır.
+*VDI 2230 notu:* VDI 2230 tablolarındaki `%90` kullanım faktörü, eksenel çekme ile diş sürtünmesinden doğan burulmayı birleştiren eşdeğer akma gerilmesi oranı olduğundan buradaki tek eksenli ISO 898-1 proof yük oranı (`c`) ile doğrudan karşılaştırılamaz; kritik bağlantılarda tam VDI 2230 hesabı veya üretici verisi kullanılmalıdır.
 
-### 3. Yüzey ve Yağlama Durumuna Göre Karşılaştırma
+### 2. Sıkma Torku (`T = K · F_i · d`)
 
-| Yüzey / Yağlama Durumu | Tipik K Faktörü | Sıkma Torku `M_A` (N·m) | Not |
+Çinko kaplı veya yüzey durumu bilinmeyen bağlantılar için varsayılan tork faktörü `K = 0,20` alındığında (`c = 0,75`):
+
+```text
+T = K × F_i × d
+T = 0,20 × 52.456 N × 0,012 m ≈ 125,89 N·m
+```
+
+Kalıcı bağlantıda (`c = 0,90`, `K = 0,20`) gereken tork ise `T = 0,20 × 62.948 × 0,012 ≈ 151,07 N·m` olur. Ampirik `K` faktörü sahada `±%25 ve üzeri` dağılım gösterebilir.
+
+### 3. Yüzey ve Kaplama Durumuna Göre Karşılaştırma (`c = 0,75`, `F_i = 52,46 kN`)
+
+| Yüzey / Yağlama Durumu | Tork Faktörü `K` | Sıkma Torku `T` (N·m) | Not |
 |---|---|---|---|
-| Kuru, siyah fosfat + koruyucu yağ | `0,16` | `137` | Kontrollü seri montaj |
-| Kuru, çinko elektro kaplama | `0,19 – 0,21` | `162 – 180` | Geniş sürtünme saçılımı |
-| Makine yağı ile yağlanmış | `0,13 – 0,15` | `111 – 128` | Aşırı sıkma riskine dikkat |
-| Çinko lamel (Geomet / Dacromet) | `0,10 – 0,12` | `86 – 103` | Hidrojen kırılganlığı riski yok |
+| Kaplamasız / siyah yüzey | `0,30` | `188,84` | Yüksek sürtünme; aşırı gerilme riski |
+| Çinko kaplı | `0,20` | `125,89` | Standart kaplama referansı |
+| Bilinmiyor (varsayılan) | `0,20` | `125,89` | Yüzey doğrulanmadığında başlangıç |
+| Yağlanmış | `0,18` | `113,30` | Makine yağı / gres ile yağlı montaj |
+| Kadmiyum kaplı | `0,16` | `100,72` | Düşük sürtünme; aynı torkta daha yüksek ön yük |
 
-Çinko lamel kaplı veya MoS₂ katkılı yağlanmış bir cıvataya kuru tork değeri olan `171 N·m` uygulanırsa ön yük akma sınırını aşarak cıvata boyun vermeye (plastik uzamaya) başlar.
+Yağlanmış (`K = 0,18`) veya kadmiyum kaplı (`K = 0,16`) bir cıvataya kaplamasız yüzey torku olan `188,8 N·m` uygulanırsa eksenel ön yük proof sınırının üzerine çıkar (`%67–%88` artış) ve cıvata boyun vermeye (plastik uzamaya) başlar.
 
 ## Uygulamada Sık Yapılan Hatalar
 
-1. **K faktörü belirtmeden tork tablosu kullanmak:** Kuru ve çinko lamel kaplı iki cıvata arasında sıkma torku yaklaşık %40 değişir; teknik resimde mutlaka yağlama/kaplama koşulu tanımlanmalıdır.
+1. **K faktörü belirtmeden tork tablosu kullanmak:** Kaplamasız (`K = 0,30`) ile yağlanmış (`K = 0,18`) iki cıvata arasında sıkma torku %40 değişir; teknik resimde mutlaka yağlama/kaplama koşulu ve hedeflenen `c` oranı tanımlanmalıdır.
 2. **10.9 cıvatada elektro-kaplama seçmek:** Asit temizlemeli elektrolitik çinko kaplama yüksek mukavemetli çeliklerde hidrojen kırılganlığına yol açabilir; M12 10.9 bağlantılarda çinko lamel veya fosfat+yağ tercih edilmelidir.
 3. **Somun kalitesini düşük seçmek:** 10.9 cıvata mutlaka sınıf 10 somun (ISO 898-2) ile eşleştirilmelidir; sınıf 8 somun diş sıyırılmasına neden olur.
 
 ## İlgili Araçlar ve Kaynaklar
 
-<ToolLink href="/tr/tools/bolt-calculator" title="Cıvata Boyut ve Ön Yük Hesaplayıcı" description="M3–M36 cıvatalar için VDI 2230 ön yük, sıkma torku ve diş sıyırma emniyetini hesaplayın." badge="Hesaplayıcı" />
+<ToolLink href="/tr/tools/bolt-calculator" title="Cıvata Ön Yük ve Sıkma Torku Hesaplayıcı" description="M3–M36 cıvatalar için ISO 898-1 proof yükünü (c = 0,75 / 0,90) ve T = K·F_i·d sıkma torkunu hesaplayın." badge="Hesaplayıcı" />
 
 - [M3–M36 Metrik Cıvata Sıkma Torku Referans Tablosu](/tr/referans/civata-sikma-torku-tablosu)
 - [Tork Katsayısı K Faktörü Nedir?](/tr/blog/tork-katsayisi-k-faktoru-nedir)
 - [Cıvata Mukavemet Sınıfları: 8.8, 10.9 ve 12.9](/tr/blog/civata-mukavemet-siniflari-8-8-10-9-12-9)
-- **ISO 898-1** — Karbon ve alaşımlı çelik bağlantı elemanlarının mekanik özellikleri.
-- **VDI 2230 Blatt 1** — Yüksek yüklü silindirik cıvata bağlantılarının sistematik hesabı.
+- **ISO 898-1** — Karbon ve alaşımlı çelik bağlantı elemanlarının mekanik özellikleri ve proof gerilmesi.
+- **Shigley's Mechanical Engineering Design & Machinery's Handbook** — Tork katsayısı (`K`) yöntemi (`±%25+` dağılım uyarısıyla).
+- **VDI 2230 Blatt 1** — Kritik bağlantılar için tam sistematik cıvata hesabı referansı.

@@ -2,9 +2,10 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import PageShell from "@/components/layout/PageShell";
 import JsonLd from "@/components/seo/JsonLd";
+import { getAuthorJsonLdRef, getPublisherJsonLdRef } from "@/config/author";
 import type { Locale } from "@/utils/locale";
 import { withLocalePrefix } from "@/utils/locale-path";
-import { buildLocalizedCanonical, SITE_URL } from "@/utils/seo";
+import { buildLocalizedCanonical, buildOgImageUrl, clampSchemaHeadline, SITE_URL } from "@/utils/seo";
 
 type ReferenceTableShellProps = {
   locale: Locale;
@@ -41,6 +42,7 @@ export default function ReferenceTableShell({
   const referenceHubPath = withLocalePrefix("/reference", locale);
 
   const breadcrumbsData = {
+    "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
       {
@@ -64,31 +66,20 @@ export default function ReferenceTableShell({
     ],
   };
 
+  const safeHeadline = clampSchemaHeadline(headline);
+  const articleImage = buildOgImageUrl({ title: safeHeadline, description, locale, path });
   const articleData = {
+    "@context": "https://schema.org",
     "@type": "TechArticle",
-    headline,
+    headline: safeHeadline,
     description,
     url: canonicalUrl,
+    image: [articleImage],
     inLanguage: isTr ? "tr-TR" : "en-US",
     datePublished,
-    dateModified,
-    author: {
-      "@type": "Person",
-      name: "TORQYX Mühendislik",
-      jobTitle: isTr
-        ? "Bağımsız Makine Mühendisi & Platform Geliştiricisi"
-        : "Independent Mechanical Engineer & Platform Developer",
-      url: buildLocalizedCanonical("/yazar/torqyx-muhendislik", locale),
-    },
-    publisher: {
-      "@type": "Organization",
-      name: "TORQYX",
-      url: SITE_URL,
-      logo: {
-        "@type": "ImageObject",
-        url: `${SITE_URL}/images/logo.png`,
-      },
-    },
+    ...(dateModified && dateModified !== datePublished ? { dateModified } : {}),
+    author: getAuthorJsonLdRef(),
+    publisher: getPublisherJsonLdRef(),
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": canonicalUrl,

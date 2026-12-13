@@ -2,12 +2,12 @@ import PageHero from "@/components/layout/PageHero";
 import PageShell from "@/components/layout/PageShell";
 import MaterialsLibraryClientLazy from "@/components/materials/MaterialsLibraryClientLazy";
 import { getBrandCopy } from "@/config/brand";
+import { MATERIALS_LIST_INDEXABLE } from "@/config/indexing";
 import { getHeroImageSrc } from "@/lib/assets";
 import { materials } from "@/src/data/materials";
 import { DEFAULT_LOCALE, isLocale, type Locale } from "@/utils/locale";
 import { getMessages } from "@/utils/messages";
-import { buildPageMetadata, NOINDEX_FOLLOW_ROBOTS } from "@/utils/metadata";
-import { INDEXING_CONFIG } from "@/config/indexing";
+import { NOINDEX_FOLLOW_ROBOTS, buildPageMetadata } from "@/utils/metadata";
 
 type PageProps = {
   params: Promise<{ locale: string }>;
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: PageProps) {
     path: "/materials",
     locale,
     useLocalizedCanonical: true,
-      robots: INDEXING_CONFIG.indexMaterialsList ? undefined : NOINDEX_FOLLOW_ROBOTS,
+    robots: MATERIALS_LIST_INDEXABLE ? undefined : NOINDEX_FOLLOW_ROBOTS,
   });
 }
 

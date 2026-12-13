@@ -1,10 +1,30 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import PageShell from "@/components/layout/PageShell";
 import ToolDocTabs from "@/components/tools/ToolDocTabs";
 import type { ToolDocsResponse } from "@/lib/toolDocs/types";
 import { useLocale } from "@/components/i18n/LocaleProvider";
+import {
+  ALL_BOLT_GRADES,
+  DEFAULT_NUT_FACTOR_PRESET,
+  DEFAULT_PRELOAD_FACTOR_VALUE,
+  getIsoGradeSpec,
+  getIsoNominalYieldStrength,
+  getIsoProofStrength,
+  getIsoTensileStrength,
+  getIsoYieldStrength,
+  NUT_FACTOR_PRESETS,
+  PRELOAD_FACTOR_OPTIONS,
+  STAINLESS_BOLT_GRADES,
+  type GradeKey,
+  type NutFactorPresetKey,
+  type StainlessBoltGradeKey,
+} from "@/data/bolt-torque-policy";
+import { calculateBolt } from "@/tools/bolt-calculator/logic";
+import { formatNumberFixed } from "@/utils/number-format";
+import { withLocalePrefix } from "@/utils/locale-path";
 
 type ThreadInfo = {
   name: string;
@@ -74,63 +94,11 @@ const THREADS: ThreadInfo[] = [
   },
 ];
 
-type BoltGrade = {
-  grade: string;
-  labelTr?: string;
-  labelEn?: string;
-  tensile: number;
-  yield: number;
-  hardness: string;
-  toughnessTr: string;
-  toughnessEn: string;
-};
+type SelectedBoltGradeKey = GradeKey | StainlessBoltGradeKey;
 
-const BOLT_GRADES: BoltGrade[] = [
-  {
-    grade: "8.8",
-    tensile: 800,
-    yield: 640,
-    hardness: "22–34 HRC",
-    toughnessTr: "Orta seviye, genel kullanım",
-    toughnessEn: "Medium strength, general structural fasteners",
-  },
-  {
-    grade: "10.9",
-    tensile: 1040,
-    yield: 940,
-    hardness: "32–39 HRC",
-    toughnessTr: "Yüksek dayanım, süspansiyon parçalarında yaygın",
-    toughnessEn: "High tensile strength, automotive & structural joints",
-  },
-  {
-    grade: "12.9",
-    tensile: 1220,
-    yield: 1100,
-    hardness: "39–44 HRC",
-    toughnessTr: "Çok yüksek dayanım, yüksek ön yük gereken yerler",
-    toughnessEn: "Very high strength, high preload & compact joints",
-  },
-  {
-    grade: "A2",
-    labelTr: "A2 Paslanmaz",
-    labelEn: "A2 Stainless",
-    tensile: 700,
-    yield: 450,
-    hardness: "~25 HRC",
-    toughnessTr: "İyi korozyon direnci, daha düşük mekanik dayanım",
-    toughnessEn: "Good corrosion resistance, lower mechanical strength",
-  },
-  {
-    grade: "A4",
-    labelTr: "A4 Paslanmaz",
-    labelEn: "A4 Stainless",
-    tensile: 800,
-    yield: 600,
-    hardness: "~29 HRC",
-    toughnessTr: "Asit/kimyasal ve deniz suyuna dayanıklı",
-    toughnessEn: "Acid/chemical & marine salt-spray resistant",
-  },
-];
+function isIsoGrade(grade: string): grade is GradeKey {
+  return (ALL_BOLT_GRADES as readonly string[]).includes(grade);
+}
 
 const COPY = {
   tr: {
@@ -141,10 +109,30 @@ const COPY = {
     pitch: "Adım / TPI:",
     drill: "Matkap çapı:",
     gradeLabel: "Cıvata Kalitesi",
-    tensile: "Çekme Dayanımı:",
-    yield: "Akma Dayanımı:",
+    isoGroup: "ISO 898-1 Karbon / Alaşımlı Çelik",
+    stainlessGroup: "ISO 3506 Paslanmaz Çelik",
+    minTensile: "min. R_m (Çekme Dayanımı):",
+    minYield: "min. R_p0.2 (Minimum Akma — Tasarım):",
+    nominalYield: "nominal R_p0.2 (Nominal Kod Akma):",
+    proofStress: "S_p (proof gerilmesi):",
+    minTensileIso3506: "min. R_m (ISO 3506 Çekme):",
+    minYieldIso3506: "min. R_p0.2 (ISO 3506 Akma):",
     hardness: "Sertlik:",
-    toughness: "Tokluk:",
+    toughness: "Tokluk / Uygulama:",
+    torqueTitle: "Ön Yük ve Sıkma Torku (Nut-Factor Politikası)",
+    torqueSubtitle:
+      "bolt-calculator ile aynı tek kaynaktan hesaplanır: F_i = c · A_s · S_p ve T = K · F_i · d.",
+    preloadRatioLabel: "Ön Yük Oranı (c):",
+    nutFactorLabel: "Yüzey / Yağlama (K):",
+    stressAreaLabel: "Gerilme Alanı (A_s):",
+    proofLoadLabel: "Proof Yükü (F_p = A_s · S_p):",
+    preloadForceLabel: "Montaj Ön Yükü (F_i):",
+    torqueOutputLabel: "Sıkma Torku (T):",
+    openInCalculator: "Cıvata Hesaplayıcıda Aç",
+    stainlessTorqueNote:
+      "ISO 898-1 S_p bazlı ön yük ve K ön ayarları karbon/alaşımlı çelik sınıfları (4.8–12.9) içindir. Paslanmaz cıvatalarda anti-seize yağlayıcı ve üretici verisi kullanın.",
+    imperialTorqueNote:
+      "İnç (UNC/UNF) serilerde metrik S_p / T = K·F_i·d otomatik tablosu yerine ilgili ASME/SAE standardını esas alın.",
     evalTitle: "Uygunluk Değerlendirmesi",
     evalIntro: "cıvatası tipik olarak şu sınıflarda bulunabilir:",
     tenNineMost: "10.9 (çoğu uygulamada)",
@@ -152,7 +140,7 @@ const COPY = {
     tenNineSpecial: "10.9 (özel tedarik)",
     stainlessNote: "A2 / A4 paslanmaz (korozyon ortamında)",
     disclaimer:
-      "Not: Değerler genel mühendislik pratiğine göredir. Kritik uygulamalarda mutlaka ilgili standartlara ve üretici kataloglarına bakınız.",
+      "Not: Tasarım hesaplarında nominal R_p0.2 yerine ISO 898-1 min. R_p0.2 ve S_p (proof) değerleri esas alınır. Kritik uygulamalarda tam VDI 2230 hesabı veya üretici kataloğu kullanın.",
   },
   en: {
     title: "Standard Bolt Database",
@@ -162,10 +150,30 @@ const COPY = {
     pitch: "Pitch / TPI:",
     drill: "Tapping Drill Size:",
     gradeLabel: "Bolt Strength Grade",
-    tensile: "Tensile Strength:",
-    yield: "Yield Strength:",
+    isoGroup: "ISO 898-1 Carbon / Alloy Steel",
+    stainlessGroup: "ISO 3506 Stainless Steel",
+    minTensile: "min. R_m (Tensile Strength):",
+    minYield: "min. R_p0.2 (Minimum Yield — Design):",
+    nominalYield: "nominal R_p0.2 (Nominal Code Yield):",
+    proofStress: "S_p (proof stress):",
+    minTensileIso3506: "min. R_m (ISO 3506 Tensile):",
+    minYieldIso3506: "min. R_p0.2 (ISO 3506 Yield):",
     hardness: "Hardness:",
     toughness: "Toughness & Application:",
+    torqueTitle: "Preload & Tightening Torque (Nut-Factor Policy)",
+    torqueSubtitle:
+      "Computed from the exact same policy as bolt-calculator: F_i = c · A_s · S_p and T = K · F_i · d.",
+    preloadRatioLabel: "Preload Ratio (c):",
+    nutFactorLabel: "Surface / Lubrication (K):",
+    stressAreaLabel: "Tensile Stress Area (A_s):",
+    proofLoadLabel: "Proof Load (F_p = A_s · S_p):",
+    preloadForceLabel: "Assembly Preload (F_i):",
+    torqueOutputLabel: "Tightening Torque (T):",
+    openInCalculator: "Open in Bolt Calculator",
+    stainlessTorqueNote:
+      "ISO 898-1 proof-preload and nut-factor presets apply to property classes 4.8–12.9. Use anti-seize paste and manufacturer data for stainless hardware.",
+    imperialTorqueNote:
+      "Metric ISO 898-1 proof-torque sizing applies to metric threads; verify ASME/SAE specifications for UNC/UNF fasteners.",
     evalTitle: "Application & Grade Suitability",
     evalIntro: "bolts are typically sourced in these property classes:",
     tenNineMost: "10.9 (most applications)",
@@ -173,7 +181,7 @@ const COPY = {
     tenNineSpecial: "10.9 (special procurement)",
     stainlessNote: "A2 / A4 Stainless (marine & corrosive environments)",
     disclaimer:
-      "Note: Data is provided for general engineering reference. Check relevant ISO/DIN/ASME standards and fastener supplier catalogs for critical engineering designs.",
+      "Note: Design calculations rely on ISO 898-1 min. R_p0.2 and S_p (proof) rather than nominal R_p0.2. For critical joints, use a full VDI 2230 calculation or manufacturer catalogs.",
   },
 } as const;
 
@@ -187,10 +195,56 @@ export default function BoltDatabasePage({ initialDocs }: BoltDatabaseClientProp
   const t = COPY[isEn ? "en" : "tr"];
 
   const [selectedThread, setSelectedThread] = useState<string>(THREADS[0].name);
-  const [selectedGrade, setSelectedGrade] = useState<string>(BOLT_GRADES[0].grade);
+  const [selectedGrade, setSelectedGrade] = useState<SelectedBoltGradeKey>("8.8");
+  const [preloadFactor, setPreloadFactor] = useState<string>(DEFAULT_PRELOAD_FACTOR_VALUE);
+  const [nutFactorPreset, setNutFactorPreset] = useState<Exclude<NutFactorPresetKey, "custom">>(
+    DEFAULT_NUT_FACTOR_PRESET,
+  );
 
   const thread = THREADS.find((item) => item.name === selectedThread) ?? THREADS[0];
-  const grade = BOLT_GRADES.find((item) => item.grade === selectedGrade) ?? BOLT_GRADES[0];
+  const isIsoSelected = isIsoGrade(selectedGrade);
+  const isoSpec = isIsoSelected ? getIsoGradeSpec(selectedGrade) : null;
+  const stainlessSpec = !isIsoSelected
+    ? (STAINLESS_BOLT_GRADES.find((item) => item.grade === selectedGrade) ?? STAINLESS_BOLT_GRADES[0])
+    : null;
+
+  const isoTensile = isIsoSelected ? getIsoTensileStrength(selectedGrade, thread.majorDia) : null;
+  const isoMinYield = isIsoSelected ? getIsoYieldStrength(selectedGrade, thread.majorDia) : null;
+  const isoNominalYield = isIsoSelected ? getIsoNominalYieldStrength(selectedGrade) : null;
+  const isoProofStress = isIsoSelected ? getIsoProofStrength(selectedGrade, thread.majorDia) : null;
+  const isoHardness = isoSpec
+    ? thread.majorDia > 16
+      ? isoSpec.hardnessLarge
+      : isoSpec.hardnessSmall
+    : null;
+  const isoNote = isoSpec ? isoSpec.note[locale] : null;
+  const diameterBandNote =
+    isIsoSelected && selectedGrade === "8.8"
+      ? thread.majorDia > 16
+        ? " (d > 16 mm)"
+        : " (d ≤ 16 mm)"
+      : "";
+
+  const torqueResult =
+    thread.category === "metric" && isIsoSelected
+      ? calculateBolt({
+          presetId: "custom",
+          d: String(thread.majorDia),
+          P: thread.pitch,
+          grade: selectedGrade,
+          preloadFactor,
+          nutFactorPreset,
+          locale,
+        })
+      : null;
+
+  const calculatorHref =
+    thread.category === "metric" && isIsoSelected
+      ? withLocalePrefix(
+          `/tools/bolt-calculator?presetId=custom&d=${thread.majorDia}&P=${thread.pitch}&grade=${selectedGrade}&preloadFactor=${preloadFactor}&nutFactorPreset=${nutFactorPreset}`,
+          locale,
+        )
+      : null;
 
   return (
     <PageShell>
@@ -256,29 +310,162 @@ export default function BoltDatabasePage({ initialDocs }: BoltDatabaseClientProp
               id="bolt-grade"
               className="mt-1 w-full rounded border p-2 text-sm"
               value={selectedGrade}
-              onChange={(e) => setSelectedGrade(e.target.value)}
+              onChange={(e) => setSelectedGrade(e.target.value as SelectedBoltGradeKey)}
             >
-              {BOLT_GRADES.map((g) => (
-                <option key={g.grade} value={g.grade}>
-                  {isEn ? (g.labelEn ?? g.grade) : (g.labelTr ?? g.grade)}
-                </option>
-              ))}
+              <optgroup label={t.isoGroup}>
+                {ALL_BOLT_GRADES.map((gradeKey) => (
+                  <option key={gradeKey} value={gradeKey}>
+                    {gradeKey}
+                  </option>
+                ))}
+              </optgroup>
+              <optgroup label={t.stainlessGroup}>
+                {STAINLESS_BOLT_GRADES.map((s) => (
+                  <option key={s.grade} value={s.grade}>
+                    {s.label[locale]}
+                  </option>
+                ))}
+              </optgroup>
             </select>
 
-            <div className="mt-3 text-sm">
-              <p>
-                <strong>{t.tensile}</strong> {grade.tensile} MPa
+            {isIsoSelected ? (
+              <div className="mt-3 space-y-1 text-sm">
+                <p>
+                  <strong>{t.minTensile}</strong> {isoTensile} MPa{diameterBandNote}
+                </p>
+                <p>
+                  <strong>{t.minYield}</strong> {isoMinYield} MPa{diameterBandNote}
+                </p>
+                <p>
+                  <strong>{t.nominalYield}</strong> {isoNominalYield} MPa
+                </p>
+                <p>
+                  <strong>{t.proofStress}</strong> {isoProofStress} MPa{diameterBandNote}
+                </p>
+                <p>
+                  <strong>{t.hardness}</strong> {isoHardness}
+                </p>
+                <p>
+                  <strong>{t.toughness}</strong> {isoNote}
+                </p>
+              </div>
+            ) : (
+              stainlessSpec && (
+                <div className="mt-3 space-y-1 text-sm">
+                  <p>
+                    <strong>{t.minTensileIso3506}</strong> {stainlessSpec.minTensileMPa} MPa
+                  </p>
+                  <p>
+                    <strong>{t.minYieldIso3506}</strong> {stainlessSpec.minYieldMPa} MPa
+                  </p>
+                  <p>
+                    <strong>{t.hardness}</strong> {stainlessSpec.hardness}
+                  </p>
+                  <p>
+                    <strong>{t.toughness}</strong> {stainlessSpec.note[locale]}
+                  </p>
+                </div>
+              )
+            )}
+          </div>
+
+          {/* Ortak politika ile Ön Yük ve Sıkma Torku Hesabı */}
+          <div className="mb-6 rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+            <h2 className="text-base font-semibold text-slate-900">{t.torqueTitle}</h2>
+            <p className="mt-1 text-xs text-slate-600">{t.torqueSubtitle}</p>
+
+            {torqueResult && !torqueResult.error ? (
+              <div className="mt-4 space-y-4">
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor="bolt-db-preload-factor"
+                      className="block text-xs font-medium text-slate-700"
+                    >
+                      {t.preloadRatioLabel}
+                    </label>
+                    <select
+                      id="bolt-db-preload-factor"
+                      className="mt-1 w-full rounded border border-slate-300 bg-white p-2 text-xs"
+                      value={preloadFactor}
+                      onChange={(e) => setPreloadFactor(e.target.value)}
+                    >
+                      {PRELOAD_FACTOR_OPTIONS.map((opt) => (
+                        <option key={opt.key} value={opt.value}>
+                          {opt.label[locale]}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="bolt-db-nut-factor"
+                      className="block text-xs font-medium text-slate-700"
+                    >
+                      {t.nutFactorLabel}
+                    </label>
+                    <select
+                      id="bolt-db-nut-factor"
+                      className="mt-1 w-full rounded border border-slate-300 bg-white p-2 text-xs"
+                      value={nutFactorPreset}
+                      onChange={(e) =>
+                        setNutFactorPreset(e.target.value as Exclude<NutFactorPresetKey, "custom">)
+                      }
+                    >
+                      {NUT_FACTOR_PRESETS.map((preset) => (
+                        <option key={preset.key} value={preset.key}>
+                          {preset.label[locale]}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <div className="grid gap-2 text-xs sm:grid-cols-2">
+                  <div className="rounded-lg border border-slate-200 bg-white px-3 py-2">
+                    <span className="text-slate-500">{t.stressAreaLabel}</span>{" "}
+                    <strong className="font-mono text-slate-900">
+                      {formatNumberFixed(torqueResult.As, locale, 2)} mm²
+                    </strong>
+                  </div>
+                  <div className="rounded-lg border border-slate-200 bg-white px-3 py-2">
+                    <span className="text-slate-500">{t.proofLoadLabel}</span>{" "}
+                    <strong className="font-mono text-slate-900">
+                      {formatNumberFixed(torqueResult.proofLoad, locale, 2)} kN
+                    </strong>
+                  </div>
+                  <div className="rounded-lg border border-slate-200 bg-white px-3 py-2">
+                    <span className="text-slate-500">{t.preloadForceLabel}</span>{" "}
+                    <strong className="font-mono text-slate-900">
+                      {formatNumberFixed(torqueResult.Fv, locale, 2)} kN
+                    </strong>
+                  </div>
+                  <div className="rounded-lg border border-emerald-200 bg-emerald-50/70 px-3 py-2">
+                    <span className="text-emerald-800">{t.torqueOutputLabel}</span>{" "}
+                    <strong className="font-mono text-emerald-950">
+                      {formatNumberFixed(torqueResult.torque, locale, 1)} N·m
+                    </strong>
+                  </div>
+                </div>
+
+                {calculatorHref && (
+                  <div>
+                    <Link
+                      href={calculatorHref}
+                      className="inline-flex items-center gap-1 rounded-lg border border-emerald-600 bg-white px-3 py-1.5 text-xs font-semibold text-emerald-700 transition hover:bg-emerald-50"
+                    >
+                      <span>{t.openInCalculator}</span>
+                      <span aria-hidden="true">↗</span>
+                    </Link>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <p className="mt-3 text-xs text-slate-600">
+                {!isIsoSelected ? t.stainlessTorqueNote : t.imperialTorqueNote}
               </p>
-              <p>
-                <strong>{t.yield}</strong> {grade.yield} MPa
-              </p>
-              <p>
-                <strong>{t.hardness}</strong> {grade.hardness}
-              </p>
-              <p>
-                <strong>{t.toughness}</strong> {isEn ? grade.toughnessEn : grade.toughnessTr}
-              </p>
-            </div>
+            )}
           </div>
 
           {/* Uygunluk yorumları */}

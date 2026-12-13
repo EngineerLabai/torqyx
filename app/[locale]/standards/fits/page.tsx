@@ -1,6 +1,7 @@
 import Client from "./Client";
+import { isStandardsPageIndexable } from "@/config/indexing";
 import { getStandardHeroImageSrc } from "@/lib/assets";
-import { buildPageMetadata } from "@/utils/metadata";
+import { NOINDEX_FOLLOW_ROBOTS, buildPageMetadata } from "@/utils/metadata";
 import { DEFAULT_LOCALE, isLocale, type Locale } from "@/utils/locale";
 
 type PageProps = {
@@ -30,6 +31,7 @@ export async function generateMetadata({ params }: PageProps) {
     path: "/standards/fits",
     locale,
     useLocalizedCanonical: true,
+    robots: isStandardsPageIndexable("fits") ? undefined : NOINDEX_FOLLOW_ROBOTS,
   });
 }
 

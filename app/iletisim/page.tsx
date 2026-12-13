@@ -3,6 +3,7 @@ import PageHero from "@/components/layout/PageHero";
 import PageShell from "@/components/layout/PageShell";
 import JsonLd from "@/components/seo/JsonLd";
 import SupportForm from "@/components/support/SupportForm";
+import { getPublisherJsonLdRef } from "@/config/author";
 import { brandConfig } from "@/config/brand";
 import { getHeroImageSrc } from "@/lib/assets";
 import { getLocaleFromCookies } from "@/utils/locale-server";
@@ -12,16 +13,16 @@ import { buildBreadcrumbJsonLd, buildLocalizedCanonical } from "@/utils/seo";
 import { Mail, ShieldCheck, Timer, CheckCircle, FileCheck } from "lucide-react";
 
 const pageCopy = {
-  title: "Bize Ulaşın — TORQYX Mühendislik İletişim Masası",
+  title: "Bize Ulaşın — TORQYX Mühendislik Ekibi",
   description:
-    "Teknik hesaplama soruları, formül doğrulama, standart uyumluluğu, özellik önerisi veya hata bildirimleri için bize ulaşın.",
+    "Teknik hesaplama soruları, standart uyumluluğu, özellik önerisi veya hata bildirimleri için bize ulaşın.",
   imageAlt: "İletişim sayfası görseli",
 };
 
 const pageCopyEn = {
-  title: "Contact Us — TORQYX Engineering Helpdesk",
+  title: "Contact Us — TORQYX Engineering Team",
   description:
-    "Get in touch for technical calculation inquiries, formula verification, standard compliance questions, feature requests, or bug reports.",
+    "Get in touch for technical calculation inquiries, standard compliance questions, feature requests, or bug reports.",
   imageAlt: "Contact page visual",
 };
 
@@ -39,7 +40,13 @@ export async function generateMetadata() {
 
 export default async function ContactPage() {
   const locale = await getLocaleFromCookies();
-  const supportCopy = getMessages(locale).pages.support;
+  const messages = getMessages(locale);
+  const supportCopy = messages.pages.support;
+  const responseTimeSla = messages.common.responseTimeSla;
+  const responseTimeNotice =
+    locale === "en"
+      ? `We respond to messages ${responseTimeSla}.`
+      : `Mesajlara ${responseTimeSla} içinde yanıt veriyoruz.`;
   const heroImage = getHeroImageSrc("contact");
   const isEn = locale === "en";
 
@@ -49,18 +56,7 @@ export default async function ContactPage() {
     name: isEn ? pageCopyEn.title : pageCopy.title,
     description: isEn ? pageCopyEn.description : pageCopy.description,
     url: buildLocalizedCanonical("/iletisim", locale),
-    mainEntity: {
-      "@type": "Organization",
-      name: "TORQYX",
-      email: brandConfig.supportEmail,
-      url: "https://torqyx.com",
-      contactPoint: {
-        "@type": "ContactPoint",
-        contactType: "customer support and technical verification",
-        email: brandConfig.supportEmail,
-        availableLanguage: ["Turkish", "English"],
-      },
-    },
+    mainEntity: getPublisherJsonLdRef(),
   };
   const emailBody = brandConfig.supportEmail;
   const emailHref = emailBody.includes("[DOLDUR") ? undefined : `mailto:${emailBody}`;
@@ -87,7 +83,7 @@ export default async function ContactPage() {
         <ContactInfoCard
           icon={<Timer size={18} />}
           title={supportCopy.responseTitle}
-          body={supportCopy.responseTime}
+          body={responseTimeNotice}
         />
         <ContactInfoCard
           icon={<ShieldCheck size={18} />}
@@ -146,9 +142,7 @@ export default async function ContactPage() {
                 : "Onaylanan formül ve benchmark güncellemeleri açık sürüm günlüğünde (Changelog) yayımlanır."}
             </li>
             <li>
-              {isEn
-                ? "Typical response time is within 24 business hours."
-                : "Ortalama teknik geri bildirim süremiz 24 saattir."}
+              {responseTimeNotice}
             </li>
           </ul>
         </section>

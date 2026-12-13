@@ -42,7 +42,7 @@ const COPY = {
       action: "Hesap",
     },
     tableFootnote:
-      "* Tüm tork değerleri DIN 6885-1 ve Niemann ilkelerine göre göbek yüzey ezilme emniyeti (çelik 100 MPa, döküm 60 MPa) esas alınarak TORQYX mühendislik motoru ile deterministik olarak hesaplanmıştır.",
+      "* Tüm tork değerleri DIN 6885-1 ve Niemann ilkelerine göre göbek yüzey ezilme emniyeti (çelik 100 MPa, döküm 60 MPa) esas alınarak TORQYX hesaplama motoru ile deterministik olarak hesaplanmıştır.",
     calculateBtn: "Mil Burulması Hesapla",
     calculateBtnCompact: "Burulma",
     clearSearchAria: "Aramayı temizle",

@@ -1,5 +1,6 @@
 ﻿import type { Locale } from "@/utils/locale";
 import { DEFAULT_LOCALE } from "@/utils/locale";
+import { CANONICAL_AUTHOR } from "@/config/author";
 
 export type BrandConfig = {
   siteName: string;
@@ -34,10 +35,43 @@ export const brandConfig: BrandConfig = {
     "Bu platform eğitim ve ön tasarım amaçlıdır; kritik uygulamalarda resmi standartlar ve üretici verileri esas alınmalıdır. Sonuçlar; malzeme, emniyet katsayıları, çalışma koşulları ve üretim toleranslarına göre değişebilir. Profesyonel mühendislik onayı veya sertifikasyon yerine geçmez.",
   disclaimerEN:
     "This platform is for education and preliminary design; official standards and manufacturer data must be used for critical applications. Results may vary with material, safety factors, operating conditions, and manufacturing tolerances. It does not replace professional engineering approval or certification.",
-  editorialTeamName: "Bağımsız Makine Mühendisi / Geliştirici (TORQYX)",
-  editorialTeamDescription:
-    "TORQYX is developed and maintained by an independent mechanical engineer and software developer, verified against standard textbook benchmarks and automated Vitest suites.",
+  editorialTeamName: CANONICAL_AUTHOR.name.tr,
+  editorialTeamDescription: CANONICAL_AUTHOR.shortBio.en,
 };
+
+export const ORGANIZATION_DESCRIPTION = {
+  tr: "TORQYX, makine mühendisleri, teknik personel ve öğrenciler için ücretsiz mühendislik hesaplayıcıları, teknik rehberler ve referans tabloları sunan bir platformdur.",
+  en: "TORQYX is a platform offering free engineering calculators, technical guides and reference tables for mechanical engineers, technicians and students.",
+} as const;
+
+export const ORGANIZATION_KNOWS_ABOUT = {
+  tr: [
+    "Makine mühendisliği hesaplayıcıları",
+    "Cıvata bağlantıları ve sıkma torku",
+    "Rulman ömrü (ISO 281)",
+    "Dişli tasarımı ve modül hesabı",
+    "Boru basınç kaybı ve akışkan mekaniği",
+    "Mil burulması ve paralel kama bağlantıları",
+    "ISO toleranslar ve geçmeler",
+    "Mühendislik malzemeleri seçimi",
+    "Köşe kaynak ve kiriş mukavemeti",
+  ],
+  en: [
+    "Mechanical engineering calculators",
+    "Bolted joints and tightening torque",
+    "Rolling bearing life (ISO 281)",
+    "Gear design and module sizing",
+    "Pipe pressure loss and fluid mechanics",
+    "Shaft torsion and parallel key connections",
+    "ISO tolerances and fits",
+    "Engineering material selection",
+    "Fillet welds and beam bending strength",
+  ],
+} as const;
+
+export const SITE_LOGO_PATH = "/images/logo.png";
+export const SITE_LOGO_WIDTH = 256;
+export const SITE_LOGO_HEIGHT = 256;
 
 export const getBrandCopy = (locale: Locale): BrandCopy => {
   const isTr = locale === "tr";

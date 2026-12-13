@@ -1,6 +1,8 @@
+import { NextRequest } from "next/server";
 import { describe, expect, it } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
+import proxy from "@/proxy";
 
 describe("ads.txt compliance and routing", () => {
   const root = process.cwd();
@@ -26,8 +28,15 @@ describe("ads.txt compliance and routing", () => {
     // Internal guard
     expect(proxyContent).toContain('pathname === "/ads.txt"');
     expect(proxyContent).toContain('pathname === "/robots.txt"');
+    expect(proxyContent).toContain('pathname === "/llms.txt"');
     expect(proxyContent).toContain('pathname === "/sitemap.xml"');
     expect(proxyContent).toContain('pathname.startsWith("/.well-known/")');
+
+    for (const bypassPath of ["/ads.txt", "/robots.txt", "/llms.txt", "/sitemap.xml", "/sitemap-tr.xml"]) {
+      const res = proxy(new NextRequest(`https://torqyx.com${bypassPath}`));
+      expect(res.status).toBe(200);
+      expect(res.headers.get("location")).toBeNull();
+    }
   });
 
   it("verifies next.config.ts serves ads.txt and robots.txt as text/plain", () => {

@@ -7,8 +7,8 @@ Bu veritabanı; metrik standart cıvataların (ISO 4014, DIN 933, DIN 912) diş 
 
 ## Formüller
 
-<Formula label="Gerilme Kesit Alanı (ISO 898-1)">
-A_s = (π / 4) · [ d - 0.9382 · P ]² | F_akma = A_s · R_e
+<Formula label="Gerilme Kesit Alanı ve Kapasite (ISO 898-1)">
+A_s = (π / 4) · [ d - 0.9382 · P ]² | F_akma = A_s · min. R_p0.2 | F_proof = A_s · S_p
 </Formula>
 
 ## Değişken açıklamaları
@@ -35,7 +35,7 @@ A_s = (π / 4) · [ d - 0.9382 · P ]² | F_akma = A_s · R_e
     </tr>
     <tr>
       <td>Kalite Sınıfı</td>
-      <td>ISO 898-1 standardına göre akma ve çekme mukavemeti</td>
+      <td>ISO 898-1 standardına göre min. R_p0.2, nominal R_p0.2, min. R_m ve S_p (proof)</td>
     </tr>
   </tbody>
 </Table>
@@ -61,6 +61,6 @@ M16 kaba adım cıvatanın taşıma kapasitesi kontrolü.
 - Gerilme Kesit Alanı ($A_s$): 157 mm²
 
 **Sonuçlar**
-- 8.8 Kalite ($R_e = 640\text{ MPa}$): Akma Yükü = 100.5 kN
-- 10.9 Kalite ($R_e = 900\text{ MPa}$): Akma Yükü = 141.3 kN
-- 10.9 sınıfı seçilerek aynı çapta %40 daha fazla ön yük ve taşıma kapasitesi elde edilir.
+- 8.8 Kalite (min. R_p0.2 = 640 MPa, S_p proof = 580 MPa, d ≤ 16 mm): Min. Akma Yükü = 100.5 kN, Proof Yükü = 91.1 kN
+- 10.9 Kalite (min. R_p0.2 = 940 MPa, nominal R_p0.2 = 900 MPa, S_p proof = 830 MPa): Min. Akma Yükü = 147.6 kN, Proof Yükü = 130.3 kN
+- 10.9 sınıfı seçilerek aynı çapta %46.9 daha yüksek minimum akma kapasitesi (%43.1 daha yüksek proof yükü) elde edilir.

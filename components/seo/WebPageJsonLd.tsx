@@ -3,6 +3,7 @@
 import { useMemo } from "react";
 import { usePathname } from "next/navigation";
 import { useLocale } from "@/components/i18n/LocaleProvider";
+import { getWebsiteJsonLdRef } from "@/config/author";
 import { getBrandCopy } from "@/config/brand";
 import { SITE_URL } from "@/utils/seo";
 
@@ -33,11 +34,7 @@ export default function WebPageJsonLd({ title, description, path }: WebPageJsonL
       name: title ?? brandContent.siteName,
       description: description ?? brandContent.tagline,
       url: toAbsoluteUrl(pagePath),
-      isPartOf: {
-        "@type": "WebSite",
-        name: brandContent.siteName,
-        url: SITE_URL,
-      },
+      isPartOf: getWebsiteJsonLdRef(),
       inLanguage: locale === "tr" ? "tr-TR" : "en-US",
     }),
     [title, description, brandContent.siteName, brandContent.tagline, pagePath, locale],

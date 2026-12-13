@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, useCallback, Suspense, type ComponentProps } from "react";
+import dynamic from "next/dynamic";
 import { usePathname, useSearchParams } from "next/navigation";
 import PageShell from "@/components/layout/PageShell";
 import ToolDocTabs from "@/components/tools/ToolDocTabs";
@@ -15,6 +16,9 @@ import { useLocale } from "@/components/i18n/LocaleProvider";
 import AdvisorPanel from "@/src/components/tools/AdvisorPanel";
 import { getAdvisorInsights } from "@/src/lib/advisor/engine";
 import { useFeatureGate } from "@/hooks/useFeatureGate";
+import { useUnitSystem } from "@/contexts/UnitSystemContext";
+import { getToolPdfConverter } from "@/lib/pdf/reportConverters";
+import type { ReportData } from "@/lib/pdf/types";
 import { formatMessage, getMessages } from "@/utils/messages";
 import { resolveLocalizedValue } from "@/utils/locale-values";
 import { withLocalePrefix } from "@/utils/locale-path";
@@ -32,6 +36,26 @@ type GenericToolPageProps = {
   toolId: string;
   initialDocs?: ComponentProps<typeof ToolDocTabs>["initialDocs"];
 };
+
+const PdfExportButton = dynamic(() => import("@/components/pdf/PdfExportButton"), {
+  ssr: false,
+});
+
+function buildGenericPdfReportData(
+  tool: ToolDefinition<GenericToolInputs, Record<string, unknown>> | null,
+  normalizedInputs: Record<string, unknown> | null,
+  gatedResults: Record<string, unknown> | null,
+  localizedTitle: string,
+  unitSystem: "SI" | "Imperial" | "Mixed",
+): ReportData | null {
+  if (!tool || !normalizedInputs || !gatedResults) return null;
+  try {
+    const converter = getToolPdfConverter<Record<string, unknown>, Record<string, unknown>>(tool.id);
+    return converter(normalizedInputs, gatedResults, tool.id, localizedTitle, unitSystem);
+  } catch {
+    return null;
+  }
+}
 
 type ChartModule = typeof import("chart.js");
 type ChartInstance = import("chart.js").Chart;
@@ -135,6 +159,7 @@ export default function GenericToolPage(props: GenericToolPageProps) {
 
 function GenericToolPageContent({ toolId, initialDocs }: GenericToolPageProps) {
   const { locale } = useLocale();
+  const { system } = useUnitSystem();
   const messages = getMessages(locale);
   const copy = messages.components.genericToolPage;
   const toolPageCopy = messages.components.toolPage;
@@ -147,7 +172,7 @@ function GenericToolPageContent({ toolId, initialDocs }: GenericToolPageProps) {
   const localizedTitle = catalogCopy?.title ?? tool?.title ?? toolId;
   const localizedDescription = catalogCopy?.description ?? tool?.description ?? "";
   const access = catalogEntry?.access ?? "free";
-  const status = catalogEntry?.status ?? "beta";
+  const status = catalogEntry?.status ?? "verified";
   const validationStandard = catalogEntry?.validationStandard;
   const accessLabel = messages.common.access?.[access] ?? messages.common.access?.free ?? "";
   const [values, setValues] = useState<Record<string, string>>(() => getDefaultValues(tool?.inputs ?? []));
@@ -164,13 +189,13 @@ function GenericToolPageContent({ toolId, initialDocs }: GenericToolPageProps) {
     Promise.resolve().then(() => setValues(getDefaultValues(tool.inputs)));
   }, [tool]);
 
-  const { errors, normalizedInputs } = validateInputs(tool?.inputs ?? [], values, validationCopy);
+  const { errors, normalizedInputs } = validateInputs(tool?.inputs ?? [], values, validationCopy, locale);
 
   let results: Record<string, unknown> | null = null;
   let calcError = "";
   if (normalizedInputs && tool) {
     try {
-      results = tool.calculate(normalizedInputs);
+      results = tool.calculate(normalizedInputs, locale);
     } catch {
       results = null;
       calcError = calcFailedCopy;
@@ -180,7 +205,7 @@ function GenericToolPageContent({ toolId, initialDocs }: GenericToolPageProps) {
   const chartConfig = (() => {
     if (!results || !normalizedInputs || !tool?.chartConfig) return null;
     try {
-      return tool.chartConfig(results, normalizedInputs);
+      return tool.chartConfig(results, normalizedInputs, locale);
     } catch {
       return null;
     }
@@ -191,10 +216,9 @@ function GenericToolPageContent({ toolId, initialDocs }: GenericToolPageProps) {
   const references = tool ? resolveLocalizedValue(tool.references, locale) : undefined;
   const methodNotes = tool ? getToolMethodNotes(tool.id, locale) : null;
   const categoryLabelMap = categoryLabels(locale);
-  const localizedCategories = useMemo(
-    () => (tool ? tool.categories.map((category) => categoryLabelMap[category] ?? category) : []),
-    [categoryLabelMap, tool],
-  );
+  const localizedCategories = tool
+    ? tool.categories.map((category) => categoryLabelMap[category] ?? category)
+    : [];
 
   const encodedState = useMemo(() => encodeToolState(values), [values]);
   const toolAccessGate = useFeatureGate("tool_access", { toolId: tool?.id });
@@ -210,6 +234,13 @@ function GenericToolPageContent({ toolId, initialDocs }: GenericToolPageProps) {
   }, [pathname, values]);
   const reportBase = tool ? withLocalePrefix(`/tools/${tool.id}/report`, locale) : "";
   const reportUrl = encodedState ? `${reportBase}?input=${encodedState}` : reportBase;
+  const pdfReportData = buildGenericPdfReportData(
+    tool,
+    normalizedInputs,
+    gatedResults,
+    localizedTitle,
+    system,
+  );
 
   const showAdvisor = tool?.id === "torque-power";
   const advisorInsights =
@@ -286,9 +317,9 @@ function GenericToolPageContent({ toolId, initialDocs }: GenericToolPageProps) {
     if (!tool) return;
     warnIfEnglishLabelsInTurkish("GenericToolPage", locale, {
       title: localizedTitle,
-      categories: localizedCategories,
+      categories: tool.categories.map((category) => categoryLabels(locale)[category] ?? category),
     });
-  }, [localizedCategories, localizedTitle, locale, tool]);
+  }, [localizedTitle, locale, tool]);
 
   if (!tool) {
     const notFoundCopy = messages.pages.notFound;
@@ -344,7 +375,7 @@ function GenericToolPageContent({ toolId, initialDocs }: GenericToolPageProps) {
         <section className="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
           <div className="mb-3 flex flex-wrap items-center gap-2">
             {accessLabel ? <AccessBadge access={access} label={accessLabel} /> : null}
-            <ToolBadge status={status} standard={validationStandard} locale={locale} />
+            <ToolBadge toolId={tool.id} status={status} standard={validationStandard} locale={locale} />
             {localizedCategories.map((category) => (
               <span
                 key={category}
@@ -392,13 +423,20 @@ function GenericToolPageContent({ toolId, initialDocs }: GenericToolPageProps) {
           <div className="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 text-xs shadow-sm">
             <h2 className="mb-3 text-sm font-semibold text-slate-900">{copy.results}</h2>
             {normalizedInputs && gatedResults ? (
-              <div className="space-y-2">
-                {Object.entries(gatedResults)
-                  .filter(([, value]) => isPrimitive(value))
-                  .map(([key, value]) => (
-                  <ResultRow key={key} label={formatKey(key)} value={formatValue(value, locale, common)} />
-                ))}
-              </div>
+              <>
+                <div className="space-y-2">
+                  {Object.entries(gatedResults)
+                    .filter(([, value]) => isPrimitive(value))
+                    .map(([key, value]) => (
+                    <ResultRow key={key} label={formatKey(key)} value={formatValue(value, locale, common)} />
+                  ))}
+                </div>
+                {pdfReportData ? (
+                  <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3">
+                    <PdfExportButton toolId={tool?.id ?? toolId} reportData={pdfReportData} variant="default" size="sm" />
+                  </div>
+                ) : null}
+              </>
             ) : dailyLimitReached ? (
               <p className="text-[11px] text-red-600">
                 {locale === "tr"
@@ -460,12 +498,14 @@ function validateInputs(
   inputs: ToolInputDefinition[],
   values: Record<string, string>,
   copy: Record<string, string>,
+  locale: "tr" | "en" = "tr",
 ) {
   const errors: Record<string, string> = {};
   const normalized: Record<string, unknown> = {};
 
   for (const input of inputs) {
-    const label = input.unit ? `${input.label} (${input.unit})` : input.label;
+    const localizedLabel = locale === "en" && input.labelEn ? input.labelEn : input.label;
+    const label = input.unit ? `${localizedLabel} (${input.unit})` : localizedLabel;
     const rawValue = values[input.key] ?? "";
 
     if (input.type === "select") {
@@ -539,8 +579,10 @@ function InputField({
   onChange: (next: string) => void;
   locale: "tr" | "en";
 }) {
-  const label = input.unit ? `${input.label} (${input.unit})` : input.label;
-  const ariaLabel = input.unit ? `${input.label} ${input.unit}` : input.label;
+  const localizedLabel = locale === "en" && input.labelEn ? input.labelEn : input.label;
+  const localizedHelp = locale === "en" && input.helpEn ? input.helpEn : input.help;
+  const label = input.unit ? `${localizedLabel} (${input.unit})` : localizedLabel;
+  const ariaLabel = input.unit ? `${localizedLabel} ${input.unit}` : localizedLabel;
 
   if (input.type === "select") {
     return (
@@ -558,7 +600,7 @@ function InputField({
             </option>
           ))}
         </select>
-        {input.help ? <span className="text-[10px] text-slate-500">{input.help}</span> : null}
+        {localizedHelp ? <span className="text-[10px] text-slate-500">{localizedHelp}</span> : null}
         {error ? <span className="text-[10px] text-red-600">{error}</span> : null}
       </label>
     );
@@ -585,7 +627,7 @@ function InputField({
             {input.unit ? ` ${input.unit}` : ""}
           </span>
         </div>
-        {input.help ? <span className="text-[10px] text-slate-500">{input.help}</span> : null}
+        {localizedHelp ? <span className="text-[10px] text-slate-500">{localizedHelp}</span> : null}
         {error ? <span className="text-[10px] text-red-600">{error}</span> : null}
       </label>
     );
@@ -605,7 +647,7 @@ function InputField({
         aria-label={ariaLabel}
         inputMode={locale === "en" ? "decimal" : "numeric"}
       />
-      {input.help ? <span className="text-[10px] text-slate-500">{input.help}</span> : null}
+      {localizedHelp ? <span className="text-[10px] text-slate-500">{localizedHelp}</span> : null}
       {error ? <span className="text-[10px] text-red-600">{error}</span> : null}
     </label>
   );

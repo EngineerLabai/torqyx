@@ -6,8 +6,8 @@ vi.mock("server-only", () => ({}));
 let entries: MetadataRoute.Sitemap;
 
 beforeAll(async () => {
-  const { default: buildSitemap } = await import("@/app/sitemap");
-  entries = await buildSitemap();
+  const { buildSitemapEntries } = await import("@/lib/sitemap-entries");
+  entries = await buildSitemapEntries();
 }, 30000);
 
 describe("sitemap indexability policy", () => {
@@ -16,23 +16,40 @@ describe("sitemap indexability policy", () => {
 
     expect(paths).toContain("/tr/tools/gear-design");
     expect(paths).toContain("/en/tools/gear-design");
-    expect(paths).toContain("/tr/tools/gear-design/simulations");
+    expect(paths).not.toContain("/tr/tools/gear-design/simulations");
     expect(paths).not.toContain("/en/tools/gear-design/simulations");
     expect(paths).toContain("/en/tools/bearing-life");
+    expect(paths).not.toContain("/tr/materials");
+    expect(paths).not.toContain("/en/materials");
+    expect(paths).toContain("/tr/standards/threads");
+    expect(paths).toContain("/en/standards/threads");
+    expect(paths).not.toContain("/tr/standards/fits");
+    expect(paths).not.toContain("/en/standards/fits");
+    expect(paths).not.toContain("/tr/standards/fluids");
+    expect(paths).not.toContain("/en/standards/fluids");
+    expect(paths).not.toContain("/tr/standards/materials");
+    expect(paths).not.toContain("/en/standards/materials");
+    expect(paths).not.toContain("/tr/materials/s235jr");
+    expect(paths).not.toContain("/en/materials/s235jr");
   });
 
-  it("excludes local user project records and publishes only the Turkish changelog", () => {
+  it("excludes local user project records and publishes paired TR/EN changelog URLs", () => {
     const paths = entries.map((entry) => new URL(entry.url).pathname);
 
     expect(paths).not.toContain("/tr/projects");
     expect(paths).not.toContain("/en/projects");
-    expect(paths.filter((path) => path.endsWith("/changelog"))).toEqual(["/tr/changelog"]);
+    expect(paths.filter((path) => path.endsWith("/changelog"))).toEqual(["/tr/changelog", "/en/changelog"]);
 
-    const changelog = entries.find((entry) => new URL(entry.url).pathname === "/tr/changelog");
-    expect(changelog?.alternates?.languages).toEqual({
+    const expectedChangelogLanguages = {
       tr: "https://torqyx.com/tr/changelog",
+      en: "https://torqyx.com/en/changelog",
       "x-default": "https://torqyx.com/tr/changelog",
-    });
+    };
+
+    const trChangelog = entries.find((entry) => new URL(entry.url).pathname === "/tr/changelog");
+    const enChangelog = entries.find((entry) => new URL(entry.url).pathname === "/en/changelog");
+    expect(trChangelog?.alternates?.languages).toEqual(expectedChangelogLanguages);
+    expect(enChangelog?.alternates?.languages).toEqual(expectedChangelogLanguages);
   });
 
   it("emits only hreflang targets that are also canonical sitemap URLs", () => {

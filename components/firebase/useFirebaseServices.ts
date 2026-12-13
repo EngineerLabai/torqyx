@@ -2,18 +2,15 @@
 
 import { useEffect, useState } from "react";
 import type { Firestore } from "firebase/firestore";
-import type { FirebaseStorage } from "firebase/storage";
 import {
   getFirebaseCoreServicesAsync,
   getFirebaseFirestoreService,
   getFirebaseInitError,
-  getFirebaseStorageService,
   type FirebaseCoreServices,
 } from "@/lib/firebase";
 
 type FirebaseServices = FirebaseCoreServices & {
   firestore: Firestore | null;
-  storage: FirebaseStorage | null;
 };
 
 export default function useFirebaseServices() {
@@ -38,15 +35,11 @@ export default function useFirebaseServices() {
       }
 
       try {
-        const [firestore, storage] = await Promise.all([
-          getFirebaseFirestoreService(),
-          getFirebaseStorageService(),
-        ]);
+        const firestore = await getFirebaseFirestoreService();
         if (cancelled) return;
         setServices({
           ...core,
           firestore,
-          storage,
         });
         setError(null);
         setReady(true);
@@ -55,7 +48,6 @@ export default function useFirebaseServices() {
         setServices({
           ...core,
           firestore: null,
-          storage: null,
         });
         setError(nextError instanceof Error ? nextError.message : "Firebase services unavailable.");
         setReady(true);

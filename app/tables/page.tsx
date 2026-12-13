@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { permanentRedirect } from "next/navigation";
 import { getLocaleFromCookies } from "@/utils/locale-server";
+import { withLocalePrefix } from "@/utils/locale-path";
 import { buildPageMetadata } from "@/utils/metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -21,6 +22,6 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function TablesAliasPage() {
   const locale = await getLocaleFromCookies();
-  permanentRedirect(`/${locale}/reference`);
+  permanentRedirect(withLocalePrefix("/reference", locale));
 }
 

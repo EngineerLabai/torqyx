@@ -5,6 +5,7 @@ import { addDoc, collection, limit, onSnapshot, orderBy, query, serverTimestamp 
 import { useOptionalAuth } from "@/components/auth/AuthProvider";
 import useFirebaseServices from "@/components/firebase/useFirebaseServices";
 import { useLocale } from "@/components/i18n/LocaleProvider";
+import { COMMENTS_ENABLED } from "@/config/features";
 import { getMessages } from "@/utils/messages";
 
 type Comment = {
@@ -15,6 +16,14 @@ type Comment = {
 };
 
 export default function CommentStream() {
+  if (!COMMENTS_ENABLED) {
+    return null;
+  }
+
+  return <CommentStreamInner />;
+}
+
+function CommentStreamInner() {
   const { locale } = useLocale();
   const copy = getMessages(locale).components.commentStream;
   const auth = useOptionalAuth();
@@ -100,6 +109,7 @@ export default function CommentStream() {
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (!COMMENTS_ENABLED) return;
     const trimmed = content.trim();
     if (!trimmed) return;
     if (!user && !isDemoMode) return;

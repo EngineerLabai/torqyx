@@ -4,7 +4,7 @@
 
 - **Flanş ve Kapak Bağlantıları:** Basınçlı kap kapakları, boru flanşları ve pompa gövdelerinde sızdırmazlık contasını sıkıştırmak ve işletme basıncında açılmayı önlemek için gereken ön yük kuvvetini ve sıkma torkunu hesaplamada kullanılır.
 - **Çelik Konstrüksiyon ve Şasi Montajı:** Taşıt şasileri, makine gövdeleri ve kolon-kiriş birleşimlerinde ISO 898-1 kalite sınıfı (8.8, 10.9, 12.9) cıvataların akma sınırını aşmadan güvenle sıkılmasını sağlamak için uygulanır.
-- **Montaj Talimatı Hazırlama:** İmalat hattında çalışan teknisyenler için sürtünme durumuna (kuru, yağlı, kaplamalı) göre doğru tork anahtarı ayar değerlerini belirlemede tercih edilir.
+- **Montaj Talimatı Hazırlama:** İmalat hattında çalışan teknisyenler için yüzey durumuna (kaplamasız, çinko kaplı, yağlanmış, kadmiyum kaplı) göre tork anahtarı ayar değerlerini belirlemede tercih edilir.
 - **Kalite Yükseltme Karşılaştırması:** Mevcut 8.8 kalite cıvatanın 10.9 kalite ile değiştirilmesi durumunda elde edilecek ek ön yük artışını ve gerekecek tork farkını karşılaştırmak amacıyla kullanılır.
 - **Titreşim Kaynaklı Gevşeme Önleme:** Dinamik titreşim altındaki sistemlerde cıvatanın kendiliğinden gevşemesini önleyen kritik sürtünme kilitleme kuvvetini denetlemede kullanılır.
 
@@ -41,17 +41,19 @@ Bu çapın daire kesit alanı gerilme alanını verir:
 As = (pi / 4) * (d - 0,9382 * P)^2  [mm²]
 </Formula>
 
-### 2. İzin Verilen Eksenel Ön Yük Kuvveti (Fv)
+### 2. İzin Verilen Eksenel Ön Yük Kuvveti (Fi)
 
-ISO 898-1 standardında kalite sınıfı iki sayı ile gösterilir (örneğin 8.8):
-- Birinci sayı çekme dayanımını tanımlar: Rm = 8 × 100 = 800 MPa
-- İkinci sayı akma/çekme oranını verir: Re = 800 × 0,8 = 640 MPa
+ISO 898-1 standardında kalite sınıfı iki sayı ile gösterilir (örneğin 8.8: Rm = 800 MPa) ve kalıcı plastik deformasyona uğramadan taşınabilen gerilme **proof gerilmesi (S_p)** ile tanımlanır (örneğin 8.8 için d ≤ 16 mm’de S_p = 580 MPa, d > 16 mm’de S_p = 600 MPa; 10.9 için 830 MPa; 12.9 için 970 MPa).
 
-VDI 2230, montaj anında cıvatanın plastik deformasyona uğramasını engellemek için akma sınırının belirli bir yüzdesinin ön yük olarak seçilmesini önerir. Tork anahtarlı montajlarda yaygın olarak yüzde 70 oranı kullanılır:
+Shigley's Mechanical Engineering Design ve Machinery's Handbook yaklaşımında montaj ön yükü proof gerilmesinin seçilen c oranı ile belirlenir:
+- Sökülüp tekrar takılan bağlantı (varsayılan): **c = 0,75**
+- Kalıcı bağlantı (cıvata yeniden kullanılmaz): **c = 0,90**
 
 ```
-Fv = (preloadPercent / 100) * Re * As  [N]
+Fi = c * As * Sp  [N]
 ```
+
+Not: VDI 2230 tablolarındaki %90 sınırı, çekme ve diş sürtünmesinden doğan burulmayı birleştiren eşdeğer akma gerilmesi oranı olduğundan buradaki tek eksenli ISO 898-1 proof yük oranı (c) ile doğrudan karşılaştırılamaz; kritik bağlantılarda tam VDI 2230 hesabı veya üretici verisi kullanılmalıdır.
 
 ### 3. Sıkma Torku ve Somun Faktörü (K)
 
@@ -62,14 +64,16 @@ Uygulanan sıkma torku (T) üç bileşene harcanır:
 
 Bu karmaşık sürtünme mekanizması mühendislik pratiğinde boyutsuz somun faktörü (nut factor, K) ile basitleştirilir:
 
-<Formula label="Kısa Sıkma Torku Formülü">
-T = K * Fv * (d / 1000)  [N·m]
+<Formula label="Sıkma Torku (Nut-Factor Yöntemi)">
+T = K * Fi * (d / 1000)  [N·m]
 </Formula>
 
-Burada d milimetre, Fv Newton ve T Newton-metre cinsindedir. Tipik somun faktörü değerleri:
-- Kuru ve kaplamasız çelik: K ≈ 0,25
-- Hafif yağlanmış veya fosfat kaplı çelik: K ≈ 0,20
-- PTFE veya MoS2 yağlayıcılı kaplamalar: K ≈ 0,15 ile 0,18 arası
+Burada d milimetre, Fi Newton ve T Newton-metre cinsindedir. Kullanılan yüzey ön ayarları (Shigley / Machinery's Handbook):
+- Kaplamasız / siyah yüzey: **K = 0,30**
+- Çinko kaplı: **K = 0,20**
+- Yağlanmış: **K = 0,18**
+- Kadmiyum kaplı: **K = 0,16**
+- Bilinmiyor (varsayılan): **K = 0,20**
 
 ---
 
@@ -81,9 +85,9 @@ Aracın varsayılan parametreleri kullanılarak yapılan adım adım mühendisli
 - Standart Cıvata Tipi: **M8 × 1,25**
 - Nominal Çap (d): **8 mm**
 - Diş Adımı (P): **1,25 mm**
-- Kalite Sınıfı: **8.8** (Re = 640 MPa, Rm = 800 MPa)
-- Hedef Ön Yük Seviyesi: **yüzde 70 Re**
-- Sürtünme Durumu: **Kuru (Dry, K = 0,25)**
+- Kalite Sınıfı: **8.8** (S_p = 580 MPa, Rm = 800 MPa)
+- Ön Yük Oranı (c): **0,75** (%75 S_p — Sökülüp tekrar takılan bağlantı)
+- Yüzey Durumu / Tork Faktörü: **Bilinmiyor (K = 0,20)**
 
 ### Adım 1 — Etkin Gerilme Alanının (As) Hesaplanması:
 
@@ -94,42 +98,42 @@ As = (pi / 4) × (6,82725)^2 = 0,785398 × 46,61135 = 36,61 mm²
 
 Standart yuvarlama ile etkin gerilme alanı **36,61 mm²** elde edilir.
 
-### Adım 2 — Hedef Ön Yük Kuvvetinin (Fv) Belirlenmesi:
+### Adım 2 — Hedef Ön Yük Kuvvetinin (Fi) Belirlenmesi:
 
-Akma sınırı Re = 640 MPa ve hedeflenen seviye yüzde 70 olduğundan:
+Proof gerilmesi S_p = 580 MPa (d ≤ 16 mm) ve ön yük oranı c = 0,75 olduğundan:
 
 ```
-σ_ön = 640 × 0,70 = 448 MPa (N/mm²)
-Fv = 448 × 36,61 = 16.401 N ≈ 16,40 kN
+σ_ön = 0,75 × 580 = 435 MPa (N/mm²)
+Fi = 435 × 36,6085 = 15.925 N ≈ 15,92 kN
 ```
 
-Eksenel sıkma kuvveti **16,40 kN** olarak hesaplanır.
+Eksenel sıkma kuvveti **15,92 kN** olarak hesaplanır.
 
 ### Adım 3 — Gerekli Sıkma Torkunun (T) Hesaplanması:
 
-Kuru montaj için somun faktörü K = 0,25 ve nominal çap d = 8 mm kullanılarak:
+Varsayılan yüzey durumu için somun faktörü K = 0,20 ve nominal çap d = 8 mm kullanılarak:
 
 ```
-T = 0,25 × 16.401 N × (8 / 1000) m = 32,80 N·m
+T = 0,20 × 15.925 N × (8 / 1000) m = 25,48 N·m
 ```
 
-Gerekli tork anahtarı ayarı **32,8 N·m** olarak belirlenir.
+Gerekli tork anahtarı ayarı **25,5 N·m** olarak belirlenir (kaplamasız K = 0,30 için 38,22 N·m; yağlanmış K = 0,18 için 22,93 N·m).
 
-### Adım 4 — Güvenlik Faktörü Kontrolü:
+### Adım 4 — Proof Emniyet Oranı Kontrolü:
 
-Saf eksenel çekme gerilmesine göre akma emniyet katsayısı:
+Saf eksenel çekme gerilmesine göre proof gerilmesi emniyet oranı:
 
 ```
-n_statik = Re / σ_ön = 640 / 448 = 1,43
+n_proof = Sp / σ_ön = 580 / 435 = 1,33
 ```
 
-Kalan yüzde 30'luk marj, tork anahtarı toleranslarını ve burulma gerilmesi bileşenini karşılamak için ayrılmıştır.
+Kalan yüzde 25'lik proof marjı ve ampirik K katsayısının sahadaki ±%25 ve üzeri dağılımı dikkate alınarak kritik bağlantılarda tam VDI 2230 analizi yapılmalıdır.
 
 ---
 
 ## Yaygın Yapılan Mühendislik Hataları
 
-1. **Yağlı Cıvatayı Kuru Tork Değeriyle Sıkmak:** K=0,20 olan yağlı bir cıvataya kuru durum için hesaplanan 32,8 N·m tork uygulanırsa ön yük 20,5 kN seviyesine çıkar (yüzde 88 Re). Bu durum montaj sırasında cıvatanın akmasına veya diş sıyırmasına neden olur.
+1. **Yağlanmış Cıvataya Kaplamasız Tork Değerini Uygulamak:** K=0,18 olan yağlanmış bir cıvataya kaplamasız durum (K=0,30) için hesaplanan 38,22 N·m tork uygulanırsa ön yük 26,54 kN seviyesine fırlar (proof gerilmesinin yüzde 125'i). Bu durum montaj sırasında cıvatanın akmasına veya diş sıyırmasına neden olur.
 2. **İnce ve Kaba Diş Ayrımını Göz Ardı Etmek:** M8 normal adım 1,25 mm iken ince adım 1,0 mm veya 0,75 mm olabilir. İnce adımda gerilme alanı daha geniştir (yaklaşık 39,2 mm²); formüle yanlış adım girilirse tork değeri hatalı çıkar.
 3. **Gerilme Alanı Yerine Dış Çap Kesitini Almak:** M8 için pi × 8² / 4 = 50,27 mm² alanı kullanılırsa gerçek gerilme alanı olan 36,61 mm²'ye kıyasla yüzde 37 daha yüksek kuvvet hesaplanır ve cıvata aşırı yüklenir.
 4. **Paslanmaz Çelikte Kaynama (Galling) Etkisini İhmal Etmek:** A2-70 veya A4-80 paslanmaz cıvatalar kuru temas durumunda sıkılırken diş yüzeyleri mikroskobik olarak kaynar ve kilitlenir; bu malzemelerde sürtünmeyi düşüren özel montaj macunları mutlaka kullanılmalıdır.
@@ -139,17 +143,17 @@ Kalan yüzde 30'luk marj, tork anahtarı toleranslarını ve burulma gerilmesi b
 
 ## Sıkça Sorulan Sorular (SSS)
 
-### 1. Neden ön yük seviyesi akma dayanımının yüzde 100'ü yerine yüzde 70 olarak seçilir?
+### 1. Neden ön yük seviyesi c = 0,75 veya 0,90 proof gerilmesi olarak seçilir?
 
-Tork anahtarı ile sıkma sırasında cıvata gövdesi yalnızca eksenel çekmeye değil, aynı zamanda diş sürtünmesinden kaynaklanan burulma gerilmesine de maruz kalır. Von Mises eşdeğer gerilme hipotezine göre bileşik gerilme artar. Bunun yanı sıra tork anahtarlarının yaklaşık ±yüzde 15 dağılımı ve sürtünme katsayısı belirsizlikleri göz önüne alındığında yüzde 70 seviyesi cıvatanın plastik deformasyona girmesini önleyen güvenli üst sınırdır.
+Tork anahtarı ile sıkma sırasında cıvata gövdesi yalnızca eksenel çekmeye değil, aynı zamanda diş sürtünmesinden kaynaklanan burulma gerilmesine de maruz kalır. Sökülüp tekrar takılan bağlantılarda c = 0,75 oranı hem burulma etkisine hem de tork yöntemi dağılımına pay bırakırken, c = 0,90 kalıcı bağlantılarda kullanılır. VDI 2230 tablolarındaki %90 oranı ise çekme ile burulmayı birleştiren eşdeğer akma gerilmesi sınırı olduğundan buradaki proof yükü oranıyla doğrudan aynı değildir.
 
 ### 2. Somun faktörü K ile sürtünme katsayısı aynı şey midir?
 
-Hayır. Sürtünme katsayısı (mu), diş yüzeyi veya baş altındaki temas yüzeyinin friksiyon özelliğidir. Somun faktörü (K) ise helis açısı geometrisi, diş sürtünmesi ve flanş yüzey sürtünmesini tek bir çarpanda toplayan ampirik ve boyutsuz bir parametredir. İki değer sayısal olarak yakın görünebilir ancak fiziksel olarak aynı büyüklüğü temsil etmez.
+Hayır. Sürtünme katsayısı (mu), diş yüzeyi veya baş altındaki temas yüzeyinin friksiyon özelliğidir. Somun faktörü (K) ise helis açısı geometrisi, diş sürtünmesi, kaplama ve yağlamayı tek bir çarpanda toplayan ampirik ve boyutsuz bir parametredir ve sahada ±%25 ve üzeri belirsizlik gösterebilir.
 
 ### 3. Kalite 10.9 seçilirse sıkma torku neden artar?
 
-10.9 kalite cıvatanın akma sınırı 640 MPa yerine 940 MPa'dır (yaklaşık yüzde 47 daha yüksek). Hedef ön yük yüzdesi sabit tutulduğunda taşınabilir eksenel kuvvet 16,4 kN'dan 24,1 kN'a yükselir. Bu yüksek kuvveti oluşturmak için uygulanması gereken tork da aynı oranla artarak yaklaşık 48,2 N·m seviyesine çıkar.
+10.9 kalite cıvatanın ISO 898-1 proof gerilmesi 580 MPa yerine 830 MPa'dır (yaklaşık yüzde 43 daha yüksek). Ön yük oranı c = 0,75 ve K = 0,20 sabit tutulduğunda M8 cıvatada taşınabilir eksenel kuvvet 15,92 kN'dan 22,79 kN'a, gereken sıkma torku ise 25,5 N·m'den 36,5 N·m'ye yükselir.
 
 ### 4. Yaylı rondela gevşemeyi önler mi?
 

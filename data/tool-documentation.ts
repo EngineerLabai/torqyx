@@ -1,6 +1,69 @@
 import type { Locale } from "@/utils/locale";
 import type { LocalizedValue } from "@/utils/locale-values";
 import { resolveLocalizedValue } from "@/utils/locale-values";
+import { BOLT_VALIDATION_EXAMPLE, getNutFactorPreset } from "@/data/bolt-torque-policy";
+
+export const TOOL_RELEASE_VERSION = "1.0";
+export const TOOL_VERIFIED_AT = "2026-12-06";
+
+const TR_MONTHS = [
+  "Ocak",
+  "Şubat",
+  "Mart",
+  "Nisan",
+  "Mayıs",
+  "Haziran",
+  "Temmuz",
+  "Ağustos",
+  "Eylül",
+  "Ekim",
+  "Kasım",
+  "Aralık",
+] as const;
+
+const EN_SHORT_MONTHS = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+] as const;
+
+export const formatVerifiedDate = (dateIso: string, locale: Locale): string => {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateIso.trim());
+  if (!match) return dateIso;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  if (month < 1 || month > 12) return dateIso;
+  const monthLabel = locale === "tr" ? TR_MONTHS[month - 1] : EN_SHORT_MONTHS[month - 1];
+  return `${day} ${monthLabel} ${year}`;
+};
+
+export const formatToolVersionBadge = (
+  locale: Locale,
+  version: string = TOOL_RELEASE_VERSION,
+  verifiedAt: string = TOOL_VERIFIED_AT,
+  hasAutomatedTests: boolean = false,
+): string => {
+  const cleanVersion = version.replace(/^v/i, "");
+  const formattedDate = formatVerifiedDate(verifiedAt, locale);
+  if (hasAutomatedTests) {
+    return locale === "tr"
+      ? `v${cleanVersion} · Son doğrulama: ${formattedDate}`
+      : `v${cleanVersion} · Last verified: ${formattedDate}`;
+  }
+  return locale === "tr"
+    ? `v${cleanVersion} · Son güncelleme: ${formattedDate}`
+    : `v${cleanVersion} · Last updated: ${formattedDate}`;
+};
 
 export type ToolDocumentationValidationRow = {
   input: string;
@@ -20,6 +83,7 @@ export type ToolDocumentationEntry = {
   referenceStandards: LocalizedValue<string[]>;
   validationExamples: LocalizedValue<ToolDocumentationExample[]>;
   version: string;
+  verifiedAt: string;
   lastUpdated: string;
 };
 
@@ -31,6 +95,7 @@ export type ResolvedToolDocumentation = {
   referenceStandards: string[];
   validationExamples: ToolDocumentationExample[];
   version: string;
+  verifiedAt: string;
   lastUpdated: string;
 };
 
@@ -69,11 +134,12 @@ export const TOOL_DOCUMENTATION_TEMPLATE: ToolDocumentationEntry = {
     tr: [],
     en: [],
   },
-  version: "v0.1.0",
+  version: TOOL_RELEASE_VERSION,
+  verifiedAt: TOOL_VERIFIED_AT,
   lastUpdated: "2026-03-04",
 };
 
-const toolDocumentationById: Partial<Record<string, ToolDocumentationEntry>> = {
+export const toolDocumentationById: Partial<Record<string, ToolDocumentationEntry>> = {
   "bolt-calculator": {
     scope: {
       tr: "Cıvata gerilme alanı, ön yük (preload) ve sıkma torku tahmini hesaplar.",
@@ -102,36 +168,37 @@ const toolDocumentationById: Partial<Record<string, ToolDocumentationEntry>> = {
       ],
     },
     referenceStandards: {
-      tr: ["ISO 898-1", "VDI 2230", "ISO 68-1 / ISO 261 (metrik diş temel referansları)"],
-      en: ["ISO 898-1", "VDI 2230", "ISO 68-1 / ISO 261 (metric thread baseline references)"],
+      tr: ["ISO 898-1", "Shigley's Mechanical Engineering Design", "Machinery's Handbook", "ISO 68-1 / ISO 261 (metrik diş temel referansları)"],
+      en: ["ISO 898-1", "Shigley's Mechanical Engineering Design", "Machinery's Handbook", "ISO 68-1 / ISO 261 (metric thread baseline references)"],
     },
     validationExamples: {
       tr: [
         {
-          title: "M10 - 8.8 sınıfı cıvata kontrolü",
+          title: "M10 - 8.8 sınıfı cıvata kontrolü (c = 0,75, K = 0,20)",
           rows: [
             {
-              input: "d=10 mm, p=1.5 mm, hedef preload=25 kN, sürtünme=0.14",
-              expectedOutput: "As yaklaşık 58 mm^2, tahmini tork yaklaşık 45-55 Nm aralığında",
+              input: `d=${BOLT_VALIDATION_EXAMPLE.d} mm, p=${BOLT_VALIDATION_EXAMPLE.P} mm, ${BOLT_VALIDATION_EXAMPLE.grade} (S_p=${BOLT_VALIDATION_EXAMPLE.Sp} MPa), c=${BOLT_VALIDATION_EXAMPLE.c}, K=${BOLT_VALIDATION_EXAMPLE.K} (${getNutFactorPreset(BOLT_VALIDATION_EXAMPLE.preset)?.label.tr ?? BOLT_VALIDATION_EXAMPLE.preset})`,
+              expectedOutput: `As=${BOLT_VALIDATION_EXAMPLE.As} mm², Fi=${BOLT_VALIDATION_EXAMPLE.FiKn} kN, T=${BOLT_VALIDATION_EXAMPLE.torqueNm} N·m`,
             },
           ],
-          note: "Kesin tork değeri için saha sürtünme katsayısı ve anahtar kalibrasyonu ile doğrulayın.",
+          note: "Kesin tork değeri için T = K·F_i·d bağıntısındaki K faktörünün saha dağılımını (±%25 ve üzeri) dikkate alın ve tork anahtarı kalibrasyonu yapın. Kritik bağlantılarda tam VDI 2230 hesabı veya üretici verisi kullanın.",
         },
       ],
       en: [
         {
-          title: "M10 - class 8.8 check",
+          title: "M10 - Class 8.8 check (c = 0.75, K = 0.20)",
           rows: [
             {
-              input: "d=10 mm, p=1.5 mm, target preload=25 kN, friction=0.14",
-              expectedOutput: "As around 58 mm^2, estimated torque around 45-55 Nm",
+              input: `d=${BOLT_VALIDATION_EXAMPLE.d} mm, p=${BOLT_VALIDATION_EXAMPLE.P} mm, ${BOLT_VALIDATION_EXAMPLE.grade} (S_p=${BOLT_VALIDATION_EXAMPLE.Sp} MPa), c=${BOLT_VALIDATION_EXAMPLE.c}, K=${BOLT_VALIDATION_EXAMPLE.K} (${getNutFactorPreset(BOLT_VALIDATION_EXAMPLE.preset)?.label.en ?? BOLT_VALIDATION_EXAMPLE.preset})`,
+              expectedOutput: `As=${BOLT_VALIDATION_EXAMPLE.As} mm², Fi=${BOLT_VALIDATION_EXAMPLE.FiKn} kN, T=${BOLT_VALIDATION_EXAMPLE.torqueNm} N·m`,
             },
           ],
-          note: "For final torque, verify with field friction data and wrench calibration.",
+          note: "Account for ±25%+ field scatter in nut factor K and verify wrench calibration. For critical joints, perform a full VDI 2230 calculation or use manufacturer data.",
         },
       ],
     },
-    version: "v1.0.0",
+    version: TOOL_RELEASE_VERSION,
+    verifiedAt: TOOL_VERIFIED_AT,
     lastUpdated: "2026-03-04",
   },
   "bearing-life": {
@@ -185,7 +252,8 @@ const toolDocumentationById: Partial<Record<string, ToolDocumentationEntry>> = {
         },
       ],
     },
-    version: "v1.0.0",
+    version: TOOL_RELEASE_VERSION,
+    verifiedAt: TOOL_VERIFIED_AT,
     lastUpdated: "2026-02-07",
   },
   "hydraulic-cylinder": {
@@ -239,7 +307,8 @@ const toolDocumentationById: Partial<Record<string, ToolDocumentationEntry>> = {
         },
       ],
     },
-    version: "v1.0.0",
+    version: TOOL_RELEASE_VERSION,
+    verifiedAt: TOOL_VERIFIED_AT,
     lastUpdated: "2026-02-07",
   },
   "shaft-torsion": {
@@ -293,7 +362,8 @@ const toolDocumentationById: Partial<Record<string, ToolDocumentationEntry>> = {
         },
       ],
     },
-    version: "v1.0.0",
+    version: TOOL_RELEASE_VERSION,
+    verifiedAt: TOOL_VERIFIED_AT,
     lastUpdated: "2026-02-07",
   },
   "unit-converter": {
@@ -347,7 +417,8 @@ const toolDocumentationById: Partial<Record<string, ToolDocumentationEntry>> = {
         },
       ],
     },
-    version: "v1.0.0",
+    version: TOOL_RELEASE_VERSION,
+    verifiedAt: TOOL_VERIFIED_AT,
     lastUpdated: "2026-03-04",
   },
   "pipe-pressure-loss": {
@@ -407,7 +478,8 @@ const toolDocumentationById: Partial<Record<string, ToolDocumentationEntry>> = {
         },
       ],
     },
-    version: "v1.0.0",
+    version: TOOL_RELEASE_VERSION,
+    verifiedAt: TOOL_VERIFIED_AT,
     lastUpdated: "2026-03-04",
   },
 };
@@ -438,6 +510,17 @@ export const getToolDocumentation = ({
     referenceStandards: resolveLocalizedValue(entry.referenceStandards, locale) ?? [],
     validationExamples: resolveLocalizedValue(entry.validationExamples, locale) ?? [],
     version: entry.version,
+    verifiedAt: entry.verifiedAt,
     lastUpdated: entry.lastUpdated,
+  };
+};
+
+export const DETAILED_TOOL_DOCUMENTATION_COUNT = Object.keys(toolDocumentationById).length;
+
+export const getToolVersionInfo = (toolId?: string): { version: string; verifiedAt: string } => {
+  const entry = toolId ? toolDocumentationById[toolId] : undefined;
+  return {
+    version: entry?.version ?? TOOL_DOCUMENTATION_TEMPLATE.version,
+    verifiedAt: entry?.verifiedAt ?? TOOL_DOCUMENTATION_TEMPLATE.verifiedAt,
   };
 };

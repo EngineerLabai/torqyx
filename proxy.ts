@@ -1,6 +1,7 @@
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import { DEFAULT_LOCALE, LOCALE_COOKIE, isLocale } from "@/utils/locale";
+import { INDEXNOW_KEY_PATH } from "@/config/indexnow";
 import { resolveInternalPath, resolveLocalePublicPath, stripLocaleFromPath } from "@/utils/locale-path";
 import { consumeFixedWindowRateLimit } from "@/utils/rate-limit";
 import { resolveApiRateLimitRule } from "@/utils/api-rate-limit-policy";
@@ -36,7 +37,16 @@ const REDIRECT_BLOG_SLUGS: Record<string, string> = {
   "excel-mi-torqyx-mi": "excel-ile-muhendislik-hesabi-yapmanin-7-riski",
 };
 const CANONICAL_HOST = "torqyx.com";
-const VERCEL_APP_HOST = "vercel.app";
+const REDIRECT_SOURCE_HOSTS = new Set([
+  "www.torqyx.com",
+  "torqyx.xyz",
+  "www.torqyx.xyz",
+  "torqyx.vercel.app",
+]);
+const REDIRECT_GUIDE_TO_BLOG_SLUGS: Record<string, string> = {
+  "darcy-weisbach-ve-surtunme-faktoru-rehberi": "darcy-weisbach-boru-basinc-kaybi",
+  "boru-capi-seciminde-hiz-ve-basinc-dengesi": "boru-capi-seciminde-hiz-ve-basinc-dengesi",
+};
 const LOCALE_PREFIXED_PATHS = ["/tools", "/project-hub", "/quality-tools", "/standards", "/materials", "/projects"];
 const LOCALE_PRESERVE_PATHS = new Set([
   "/tools/gear-design",
@@ -63,8 +73,10 @@ const getRequestHostname = (request: NextRequest) => {
   return normalizeHostname(host);
 };
 
+const isProductionDeployment = () => process.env.VERCEL_ENV === "production";
+
 const shouldRedirectToCanonicalHost = (hostname: string) =>
-  hostname === `www.${CANONICAL_HOST}` || hostname === VERCEL_APP_HOST || hostname.endsWith(`.${VERCEL_APP_HOST}`);
+  isProductionDeployment() && REDIRECT_SOURCE_HOSTS.has(hostname);
 
 const getClientIp = (request: NextRequest) => {
   const forwardedFor = request.headers.get("x-forwarded-for");
@@ -85,6 +97,21 @@ const getClientIp = (request: NextRequest) => {
 
 export default function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  const hostname = getRequestHostname(request);
+
+  if (shouldRedirectToCanonicalHost(hostname)) {
+    const canonicalUrl = request.nextUrl.clone();
+    canonicalUrl.protocol = "https:";
+    canonicalUrl.hostname = CANONICAL_HOST;
+    canonicalUrl.port = "";
+    return NextResponse.redirect(canonicalUrl, 308);
+  }
+
+  if (pathname === "/logo.png") {
+    const logoUrl = request.nextUrl.clone();
+    logoUrl.pathname = "/images/logo.png";
+    return NextResponse.redirect(logoUrl, 308);
+  }
 
   // Crucial: bypass middleware completely for crawler and system verification files
   if (pathname === "/tr/changelog/feed.xml" || pathname === "/en/changelog/feed.xml") {
@@ -96,24 +123,17 @@ export default function proxy(request: NextRequest) {
   if (
     pathname === "/ads.txt" ||
     pathname === "/robots.txt" ||
+    pathname === "/llms.txt" ||
+    pathname === INDEXNOW_KEY_PATH ||
     pathname === "/sitemap.xml" ||
     pathname === "/sitemap-tr.xml" ||
     pathname === "/sitemap-en.xml" ||
+    /^\/sitemap.*\.xml$/i.test(pathname) ||
     pathname === "/feed.xml" ||
     pathname === "/changelog/feed.xml" ||
     pathname.startsWith("/.well-known/")
   ) {
     return NextResponse.next();
-  }
-
-  const hostname = getRequestHostname(request);
-
-  if (shouldRedirectToCanonicalHost(hostname)) {
-    const canonicalUrl = request.nextUrl.clone();
-    canonicalUrl.protocol = "https:";
-    canonicalUrl.hostname = CANONICAL_HOST;
-    canonicalUrl.port = "";
-    return NextResponse.redirect(canonicalUrl, 301);
   }
 
   if (pathname === "/favicon.ico" && request.nextUrl.search) {
@@ -124,6 +144,36 @@ export default function proxy(request: NextRequest) {
 
   const normalizedPathname = pathname.replace(/\/+$/, "") || "/";
   const baseForGone = stripLocaleFromPath(normalizedPathname);
+  if (
+    baseForGone === "/yazar" ||
+    baseForGone.startsWith("/yazar/") ||
+    baseForGone === "/author" ||
+    baseForGone.startsWith("/author/")
+  ) {
+    const segmentCandidate = normalizedPathname.split("/")[1];
+    const targetLocale = isLocale(segmentCandidate) ? segmentCandidate : DEFAULT_LOCALE;
+    const targetUrl = request.nextUrl.clone();
+    const targetPublicPath = resolveLocalePublicPath(targetLocale, "/hakkinda");
+    targetUrl.pathname = toLocalePath(targetLocale, targetPublicPath);
+    return NextResponse.redirect(targetUrl, 308);
+  }
+  if (
+    baseForGone === "/community" ||
+    baseForGone.startsWith("/community/") ||
+    baseForGone === "/topluluk" ||
+    baseForGone.startsWith("/topluluk/") ||
+    baseForGone === "/forum" ||
+    baseForGone.startsWith("/forum/") ||
+    baseForGone === "/qa" ||
+    baseForGone.startsWith("/qa/")
+  ) {
+    const segmentCandidate = normalizedPathname.split("/")[1];
+    const targetLocale = isLocale(segmentCandidate) ? segmentCandidate : DEFAULT_LOCALE;
+    const targetUrl = request.nextUrl.clone();
+    const targetPublicPath = resolveLocalePublicPath(targetLocale, "/faq");
+    targetUrl.pathname = toLocalePath(targetLocale, targetPublicPath);
+    return NextResponse.redirect(targetUrl, 308);
+  }
   if (GONE_EXACT_PATHS.has(normalizedPathname) || GONE_EXACT_PATHS.has(baseForGone)) {
     return createGoneResponse();
   }
@@ -137,6 +187,26 @@ export default function proxy(request: NextRequest) {
       const targetPublicPath = resolveLocalePublicPath(targetLocale, tagTarget);
       targetUrl.pathname = toLocalePath(targetLocale, targetPublicPath);
       return NextResponse.redirect(targetUrl, 301);
+    }
+  }
+  if (baseForGone === "/tools/bolt-size-torque") {
+    const segmentCandidate = normalizedPathname.split("/")[1];
+    const targetLocale = isLocale(segmentCandidate) ? segmentCandidate : DEFAULT_LOCALE;
+    const targetUrl = request.nextUrl.clone();
+    const targetPublicPath = resolveLocalePublicPath(targetLocale, "/tools/bolt-calculator");
+    targetUrl.pathname = toLocalePath(targetLocale, targetPublicPath);
+    return NextResponse.redirect(targetUrl, 308);
+  }
+  if (baseForGone.startsWith("/guides/")) {
+    const guideSlug = baseForGone.slice("/guides/".length);
+    const blogSlugTarget = REDIRECT_GUIDE_TO_BLOG_SLUGS[guideSlug];
+    if (blogSlugTarget) {
+      const segmentCandidate = normalizedPathname.split("/")[1];
+      const targetLocale = isLocale(segmentCandidate) ? segmentCandidate : DEFAULT_LOCALE;
+      const targetUrl = request.nextUrl.clone();
+      const targetPublicPath = resolveLocalePublicPath(targetLocale, `/blog/${blogSlugTarget}`);
+      targetUrl.pathname = toLocalePath(targetLocale, targetPublicPath);
+      return NextResponse.redirect(targetUrl, 308);
     }
   }
   if (baseForGone.startsWith("/blog/")) {
@@ -256,9 +326,10 @@ export const config = {
      * - favicon.ico (favicon file)
      * - ads.txt
      * - robots.txt
-     * - sitemap.xml / sitemap-tr.xml / sitemap-en.xml
+     * - llms.txt
+     * - sitemap*.xml
      * - .well-known
      */
-    "/((?!_next/static|_next/image|favicon.ico|ads\\.txt|robots\\.txt|sitemap(?:-(?:tr|en))?\\.xml|\\.well-known).*)",
+    "/((?!_next/static|_next/image|favicon.ico|ads\\.txt|robots\\.txt|llms\\.txt|sitemap.*\\.xml|\\.well-known).*)",
   ],
 };

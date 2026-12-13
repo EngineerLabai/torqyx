@@ -1,13 +1,13 @@
 {/* Tool: bolt-calculator */}
 <Callout type="info" title="Mühendislik Kapsamı">
-Bu araç; metrik cıvataların gerilme kesit alanını, hedeflenen ön yükleme kuvvetini ve kuru/yağlı sürtünme katsayılarına göre gereken sıkma torkunu ISO 898-1 ve VDI 2230 standartlarına göre hesaplar.
+Bu araç; metrik cıvataların ISO 898-1 gerilme kesit alanını (A_s), proof gerilmesi S_p üzerinden montaj ön yükünü (F_i = c · A_s · S_p) ve ampirik tork faktörü K ile sıkma torkunu (T = K · F_i · d) hesaplar. Kritik bağlantılarda tam VDI 2230 hesabı veya üretici verisi kullanılmalıdır.
 </Callout>
 
 ## Formüller
 
 <Formula label="Ön Yük ve Tork">
-A_s = (π / 4) · [ d - 0.9382 · P ]² | F_v = 0.90 · R_p0.2 · A_s | T = F_v · [ 0.16 · P + 0.58 · d_2 · μ_th + 0.50 · D_b · μ_b ]
+A_s = (π / 4) · [ d - 0.9382 · P ]² | F_i = c · A_s · S_p (c = 0.75 veya 0.90) | T = K · F_i · d
 </Formula>
 
 ## Doğrulama Notu
-Tork hesabı sürtünme katsayısına son derece duyarlıdır. Kritik flanş bağlantılarında tork anahtarı kalibrasyonu ve yağlama durumu kontrol edilmelidir.
+Tork faktörü K sahada ±%25 ve üzeri dağılım gösterebilir. Kritik flanş ve güvenlik bağlantılarında tam VDI 2230 hesabı veya üretici tork verisi ile doğrulama yapılmalıdır.

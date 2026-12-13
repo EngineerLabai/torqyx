@@ -1,9 +1,11 @@
 "use client";
 
 import { FileText, Loader2 } from "lucide-react";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 import { Button } from "@/components/ui/button";
 import { usePdfExport } from "@/hooks/usePdfExport";
 import type { ReportData } from "@/lib/pdf/types";
+import { getMessages } from "@/utils/messages";
 
 interface PdfExportButtonProps {
   toolId: string;
@@ -22,13 +24,15 @@ export default function PdfExportButton({
   size = "default",
   className,
 }: PdfExportButtonProps) {
+  const { locale } = useLocale();
+  const pdfCopy = getMessages(locale).components.pdfReport;
   const { exportPdf, isExporting, isPdfUnavailable, canExport } = usePdfExport({
     toolId,
     onSuccess: () => {
-      alert("PDF rapor başarıyla indirildi!");
+      alert(pdfCopy.exportSuccess);
     },
     onError: (error) => {
-      alert(`PDF oluşturma hatası: ${error}`);
+      alert(`${pdfCopy.exportErrorPrefix}: ${error}`);
     },
   });
 
@@ -53,7 +57,7 @@ export default function PdfExportButton({
       ) : (
         <FileText className="w-4 h-4 mr-2" />
       )}
-      {isExporting ? "PDF Hazırlanıyor..." : "PDF Rapor İndir"}
+      {isExporting ? pdfCopy.preparingButton : pdfCopy.downloadButton}
     </Button>
   );
 }

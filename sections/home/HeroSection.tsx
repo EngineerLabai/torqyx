@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CheckCircle2, LockKeyhole, Users } from "lucide-react";
 import PageHero from "@/components/layout/PageHero";
+import { PAID_PLANS_ENABLED } from "@/config/features";
 import { getBrandCopy } from "@/config/brand";
 import type { Locale } from "@/utils/locale";
 import { getMessages } from "@/utils/messages";
@@ -62,12 +63,14 @@ export default function HeroSection({ locale }: HeroSectionProps) {
                 </span>
               </div>
 
-              <div className="flex items-center gap-2 text-sm text-gray-600">
-                <LockKeyhole size={16} className="text-gray-500" />
-                <span>
-                  {copy.stats.cardPrefix} <strong className="text-gray-900">{copy.stats.cardStrong}</strong>
-                </span>
-              </div>
+              {PAID_PLANS_ENABLED ? (
+                <div className="flex items-center gap-2 text-sm text-gray-600">
+                  <LockKeyhole size={16} className="text-gray-500" />
+                  <span>
+                    {copy.stats.cardPrefix} <strong className="text-gray-900">{copy.stats.cardStrong}</strong>
+                  </span>
+                </div>
+              ) : null}
             </div>
           </div>
         </PageHero>

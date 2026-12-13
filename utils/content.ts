@@ -23,7 +23,9 @@ export type ContentType = keyof typeof CONTENT_DIRS;
 
 export type ContentFrontmatter = {
   title: string;
+  seoTitle?: string;
   description: string;
+  seoDescription?: string;
   date: string;
   dateModified?: string;
   tags: string[];
@@ -32,13 +34,18 @@ export type ContentFrontmatter = {
   readingTime?: number | string;
   canonical?: string;
   noindex?: boolean;
+  image?: string;
+  cover?: string;
+  og?: string;
 };
 
 export type ContentItem = {
   slug: string;
   type: ContentType;
   title: string;
+  seoTitle?: string;
   description: string;
+  seoDescription?: string;
   date: string;
   dateModified?: string;
   tags: string[];
@@ -47,6 +54,9 @@ export type ContentItem = {
   readingTimeMinutes: number;
   canonical?: string;
   noindex?: boolean;
+  image?: string;
+  cover?: string;
+  og?: string;
   content: string;
 };
 
@@ -210,8 +220,14 @@ const validateFrontmatter = (data: Record<string, unknown>, sourcePath: string):
 
   const errors: string[] = [];
 
+  if (data.seoTitle !== undefined && (typeof data.seoTitle !== "string" || data.seoTitle.trim().length === 0)) {
+    errors.push("seoTitle must be a non-empty string when provided");
+  }
   if (typeof data.title !== "string" || data.title.trim().length === 0) {
     errors.push("title must be a non-empty string");
+  }
+  if (data.seoDescription !== undefined && (typeof data.seoDescription !== "string" || data.seoDescription.trim().length === 0)) {
+    errors.push("seoDescription must be a non-empty string when provided");
   }
   if (typeof data.description !== "string" || data.description.trim().length === 0) {
     errors.push("description must be a non-empty string");
@@ -237,8 +253,16 @@ const validateFrontmatter = (data: Record<string, unknown>, sourcePath: string):
   if (data.noindex !== undefined && typeof data.noindex !== "boolean") {
     errors.push("noindex must be a boolean when provided");
   }
-  if (data.dateModified !== undefined && (typeof data.dateModified !== "string" || Number.isNaN(Date.parse(data.dateModified)))) {
+  if (data.updated !== undefined && (typeof data.updated !== "string" || Number.isNaN(Date.parse(data.updated)))) {
+    errors.push("updated must be a valid date string when provided");
+  }
+  if (typeof data.dateModified === "string" && Number.isNaN(Date.parse(data.dateModified))) {
     errors.push("dateModified must be a valid date string when provided");
+  }
+  for (const mediaField of ["image", "cover", "og"] as const) {
+    if (data[mediaField] !== undefined && typeof data[mediaField] !== "string") {
+      errors.push(`${mediaField} must be a string when provided`);
+    }
   }
 
   if (errors.length > 0) {
@@ -249,7 +273,9 @@ const validateFrontmatter = (data: Record<string, unknown>, sourcePath: string):
 
   return {
     title: frontmatter.title.trim(),
+    seoTitle: typeof data.seoTitle === "string" ? data.seoTitle.trim() : undefined,
     description: frontmatter.description.trim(),
+    seoDescription: typeof data.seoDescription === "string" ? data.seoDescription.trim() : undefined,
     date: frontmatter.date,
     tags: frontmatter.tags.map((tag) => tag.trim()).filter(Boolean),
     category: frontmatter.category.trim(),
@@ -257,7 +283,15 @@ const validateFrontmatter = (data: Record<string, unknown>, sourcePath: string):
     readingTime: frontmatter.readingTime,
     canonical: frontmatter.canonical,
     noindex: frontmatter.noindex,
-    dateModified: typeof (data as Record<string, unknown>).dateModified === "string" ? (data as Record<string, unknown>).dateModified as string : undefined,
+    dateModified:
+      typeof (data as Record<string, unknown>).updated === "string"
+        ? ((data as Record<string, unknown>).updated as string)
+        : typeof (data as Record<string, unknown>).dateModified === "string"
+          ? ((data as Record<string, unknown>).dateModified as string)
+          : undefined,
+    image: typeof (data as Record<string, unknown>).image === "string" ? ((data as Record<string, unknown>).image as string).trim() || undefined : undefined,
+    cover: typeof (data as Record<string, unknown>).cover === "string" ? ((data as Record<string, unknown>).cover as string).trim() || undefined : undefined,
+    og: typeof (data as Record<string, unknown>).og === "string" ? ((data as Record<string, unknown>).og as string).trim() || undefined : undefined,
   };
 };
 
@@ -314,7 +348,9 @@ const parseContentFile = async (sourcePath: string, type: ContentType, slug: str
     slug,
     type,
     title: frontmatter.title,
+    seoTitle: frontmatter.seoTitle,
     description: frontmatter.description,
+    seoDescription: frontmatter.seoDescription,
     date: frontmatter.date,
     tags: frontmatter.tags,
     category: frontmatter.category,
@@ -323,6 +359,9 @@ const parseContentFile = async (sourcePath: string, type: ContentType, slug: str
     canonical: frontmatter.canonical,
     noindex: frontmatter.noindex,
     dateModified: frontmatter.dateModified,
+    image: frontmatter.image,
+    cover: frontmatter.cover,
+    og: frontmatter.og,
     content: enrichedContent,
     sourcePath,
   };
@@ -359,8 +398,11 @@ export const getContentItems = async (type: ContentType, options: ContentQueryOp
       slug: item.slug,
       type: item.type,
       title: item.title,
+      seoTitle: item.seoTitle,
       description: item.description,
+      seoDescription: item.seoDescription,
       date: item.date,
+      dateModified: item.dateModified,
       tags: item.tags,
       category: item.category,
       draft: item.draft,
@@ -377,8 +419,11 @@ export const getContentList = async (type: ContentType, options: ContentQueryOpt
     slug: item.slug,
     type: item.type,
     title: item.title,
+    seoTitle: item.seoTitle,
     description: item.description,
+    seoDescription: item.seoDescription,
     date: item.date,
+    dateModified: item.dateModified,
     tags: item.tags,
     category: item.category,
     draft: item.draft,
@@ -399,8 +444,11 @@ export const getIndexableContentList = async (type: ContentType, options: Conten
     slug: item.slug,
     type: item.type,
     title: item.title,
+    seoTitle: item.seoTitle,
     description: item.description,
+    seoDescription: item.seoDescription,
     date: item.date,
+    dateModified: item.dateModified,
     tags: item.tags,
     category: item.category,
     draft: item.draft,

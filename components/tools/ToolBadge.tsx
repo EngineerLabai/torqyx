@@ -1,27 +1,21 @@
 import type { Locale } from "@/utils/locale";
-import type { ToolStatus } from "@/tools/_shared/catalog";
+import { isToolAutomatedTested, type ToolStatus } from "@/tools/_shared/catalog";
+import { formatToolVersionBadge, getToolVersionInfo } from "@/data/tool-documentation";
+
+type BadgeStatus = ToolStatus | "beta";
 
 type ToolBadgeProps = {
-  status: ToolStatus;
+  status: BadgeStatus;
+  toolId?: string;
+  version?: string;
+  verifiedAt?: string;
+  hasAutomatedTests?: boolean;
   standard?: string;
   locale?: Locale;
   className?: string;
 };
 
-const LABELS: Record<Locale, Record<ToolStatus, string>> = {
-  tr: {
-    verified: "Referanslı",
-    beta: "Beta 🔬",
-    experimental: "Deneysel ⚠️",
-  },
-  en: {
-    verified: "Referenced",
-    beta: "Beta 🔬",
-    experimental: "Experimental ⚠️",
-  },
-};
-
-const buildTooltip = (status: ToolStatus, locale: Locale, standard?: string) => {
+const buildTooltip = (status: BadgeStatus, locale: Locale, standard?: string) => {
   const referenceHint = standard
     ? locale === "tr"
       ? `${standard} referansları`
@@ -31,30 +25,43 @@ const buildTooltip = (status: ToolStatus, locale: Locale, standard?: string) => 
       : "the references listed for this tool";
 
   if (locale === "tr") {
-    if (status === "verified") return `Bu araçta ${referenceHint} belirtilir. Sonuçları proje koşullarına göre bağımsız olarak kontrol edin.`;
-    if (status === "beta") return `Bu araç beta aşamasındadır. Sonuçları ${referenceHint} ile kontrol edin.`;
-    return "Bu araç deneysel aşamadadır. Üretim kararlarından önce ek doğrulama yapın.";
+    if (status === "experimental") {
+      return "Bu araç ön değerlendirme amaçlıdır. Üretim kararlarından önce ek doğrulama yapın.";
+    }
+    return `Bu araçta ${referenceHint} belirtilir. Sonuçları proje koşullarına göre bağımsız olarak kontrol edin.`;
   }
 
-  if (status === "verified") return `This tool lists ${referenceHint}. Independently verify outputs for the project conditions.`;
-  if (status === "beta") return `This tool is in beta. Verify outputs against ${referenceHint}.`;
-  return "This tool is experimental. Run an extra verification before production decisions.";
+  if (status === "experimental") {
+    return "This tool is intended for preliminary evaluation. Run an extra verification before production decisions.";
+  }
+  return `This tool lists ${referenceHint}. Independently verify outputs for the project conditions.`;
 };
 
 export default function ToolBadge({
   status,
+  toolId,
+  version,
+  verifiedAt,
+  hasAutomatedTests,
   standard,
   locale = "tr",
   className = "",
 }: ToolBadgeProps) {
+  const normalizedStatus: ToolStatus = status === "experimental" ? "experimental" : "verified";
   const toneClass = {
     verified: "border-emerald-200 bg-emerald-50 text-emerald-700",
-    beta: "border-amber-200 bg-amber-50 text-amber-700",
     experimental: "border-slate-300 bg-slate-100 text-slate-700",
-  }[status];
+  }[normalizedStatus];
 
-  const label = LABELS[locale][status];
-  const tooltip = buildTooltip(status, locale, standard);
+  const versionInfo = getToolVersionInfo(toolId);
+  const tested = hasAutomatedTests ?? isToolAutomatedTested(toolId);
+  const label =
+    normalizedStatus === "experimental"
+      ? locale === "tr"
+        ? "Deneysel ⚠️"
+        : "Experimental ⚠️"
+      : formatToolVersionBadge(locale, version ?? versionInfo.version, verifiedAt ?? versionInfo.verifiedAt, tested);
+  const tooltip = buildTooltip(normalizedStatus, locale, standard);
 
   return (
     <span className={`group relative inline-flex ${className}`.trim()}>

@@ -2,12 +2,14 @@ import type { MetadataRoute } from "next";
 import { getIndexableContentList } from "@/utils/content";
 import { toolCatalog } from "@/tools/_shared/catalog";
 import { standardsManifest } from "@/data/standards";
+import { materials } from "@/src/data/materials";
 import { getToolGuideBySlug } from "@/lib/tool-guides";
 import { withLocalePrefix } from "@/utils/locale-path";
 import { SITE_URL, buildLanguageAlternates } from "@/utils/seo";
 import { getCategoryIndex, getTagIndex } from "@/utils/taxonomy";
 import { getToolIndexReadyLocales } from "@/utils/tool-content-readiness";
-import { INDEXING_CONFIG } from "@/config/indexing";
+import { isMaterialIndexable } from "@/utils/material-indexing";
+import { INDEXING_CONFIG, MATERIALS_LIST_INDEXABLE, isStandardsPageIndexable } from "@/config/indexing";
 
 const resolveUrl = (path: string) => new URL(path, SITE_URL).toString();
 export const SITEMAP_LOCALES = ["tr", "en"] as const;
@@ -31,7 +33,6 @@ const baseStaticPaths = [
   "/hakkinda",
   "/metodoloji",
   "/editoryal-politika",
-  "/yazar/torqyx-muhendislik",
   "/sorumluluk-reddi",
   "/reference/civata-sikma-torku-tablosu",
   "/reference/kama-olculeri-ve-tolerans-tablosu",
@@ -73,10 +74,12 @@ const staticPaths = [
     : []),
 ];
 
+const NOINDEX_TOOL_HREFS = new Set(["/tools/gear-design/simulations"]);
+
 const toolRoutes = Array.from(
   new Map(
     toolCatalog
-      .filter((tool) => tool.href.startsWith("/tools/"))
+      .filter((tool) => tool.href.startsWith("/tools/") && !NOINDEX_TOOL_HREFS.has(tool.href))
       .map((tool) => [tool.href, tool]),
   ).values(),
 );
@@ -176,20 +179,43 @@ export async function buildSitemapEntries(localeFilter?: SitemapLocale): Promise
               .filter((content) => content.glossary.length >= 3)
               .map((content) => content.locale)
           : undefined;
-      addEntry(path, locale, { lastModified: new Date(), supportedLocales });
+      addEntry(path, locale, { supportedLocales });
     });
   });
 
-  addEntry("/changelog", "tr", {
-    changeFrequency: "weekly",
-    priority: 0.8,
-    supportedLocales: ["tr"],
+  if (MATERIALS_LIST_INDEXABLE) {
+    SITEMAP_LOCALES.forEach((locale) => {
+      addEntry("/materials", locale, {
+        changeFrequency: "weekly",
+        priority: 0.75,
+      });
+    });
+  }
+
+  if (INDEXING_CONFIG.indexMaterialDetails) {
+    materials.forEach((material) => {
+      const indexableLocales = SITEMAP_LOCALES.filter((locale) => isMaterialIndexable(material, locale));
+      indexableLocales.forEach((locale) => {
+        addEntry(`/materials/${material.id}`, locale, {
+          supportedLocales: indexableLocales,
+          changeFrequency: "monthly",
+          priority: 0.65,
+        });
+      });
+    });
+  }
+
+  SITEMAP_LOCALES.forEach((locale) => {
+    addEntry("/changelog", locale, {
+      changeFrequency: "weekly",
+      priority: 0.8,
+    });
   });
 
   for (const { locale, blog, guides, glossary } of localizedContent) {
     blog.forEach((post) => {
       addEntry(`/blog/${post.slug}`, locale, {
-        lastModified: new Date(post.date),
+        lastModified: toOptionalDate(post.dateModified ?? post.date),
         changeFrequency: "weekly",
         priority: 0.7,
         supportedLocales: supportedLocalesFor((content) =>
@@ -200,7 +226,7 @@ export async function buildSitemapEntries(localeFilter?: SitemapLocale): Promise
 
     guides.forEach((guide) => {
       addEntry(`/guides/${guide.slug}`, locale, {
-        lastModified: new Date(guide.date),
+        lastModified: toOptionalDate(guide.dateModified ?? guide.date),
         changeFrequency: "monthly",
         priority: 0.75,
         supportedLocales: supportedLocalesFor((content) =>
@@ -211,7 +237,7 @@ export async function buildSitemapEntries(localeFilter?: SitemapLocale): Promise
 
     glossary.forEach((term) => {
       addEntry(`/glossary/${term.slug}`, locale, {
-        lastModified: new Date(term.date),
+        lastModified: toOptionalDate(term.dateModified ?? term.date),
         changeFrequency: "monthly",
         priority: 0.7,
         supportedLocales: supportedLocalesFor((content) =>
@@ -269,14 +295,13 @@ export async function buildSitemapEntries(localeFilter?: SitemapLocale): Promise
       });
     }
 
-    if (INDEXING_CONFIG.indexStandards) {
-      standardsManifest.categories.forEach((category) => {
-        addEntry(`/standards/${category.slug}`, locale, {
-          changeFrequency: "monthly",
-          priority: 0.65,
-        });
+    standardsManifest.categories.forEach((category) => {
+      if (!isStandardsPageIndexable(category.slug)) return;
+      addEntry(`/standards/${category.slug}`, locale, {
+        changeFrequency: "monthly",
+        priority: 0.65,
       });
-    }
+    });
   }
 
   return entries;

@@ -1,4 +1,5 @@
-import { DEFAULT_PLAN_ID, resolvePlanDefinition, type PlanId } from "@/constants/plans";
+import { PAID_PLANS_ENABLED } from "@/config/features";
+import { DEFAULT_PLAN_ID, resolveEffectivePlanLimits, resolvePlanDefinition, type PlanId } from "@/constants/plans";
 import type { BillingStatus, UserTierValue } from "@/types/billing";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -53,7 +54,11 @@ export const buildBillingStatus = ({
   now = new Date(),
 }: BillingStatusInput): BillingStatus => {
   const effectivePlan = resolveEffectivePlanId({ tier, trialStart, trialEnd, now });
-  const plan = resolvePlanDefinition(effectivePlan);
+  const basePlan = resolvePlanDefinition(effectivePlan);
+  const plan = {
+    ...basePlan,
+    limits: resolveEffectivePlanLimits(basePlan, PAID_PLANS_ENABLED),
+  };
   const trialActive = isTrialActive({ trialStart, trialEnd, now });
   const trialDaysRemaining = getTrialDaysRemaining({ trialStart, trialEnd, now });
 

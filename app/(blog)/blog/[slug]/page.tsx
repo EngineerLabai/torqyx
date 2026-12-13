@@ -5,12 +5,13 @@ import MDXRenderer from "@/components/mdx/MDXRenderer";
 import JsonLd from "@/components/seo/JsonLd";
 import ActionCard from "@/components/ui/ActionCard";
 import EditorialTrustLine from "@/components/content/EditorialTrustLine";
+import AuthorBox from "@/components/content/AuthorBox";
+import { getAuthorJsonLdRef, getPublisherJsonLdRef } from "@/config/author";
 import { extractToc, getContentBySlug, getContentLocaleAvailability, getContentSlugs, getIndexableContentList } from "@/utils/content";
 import { getRelatedForBlogPost } from "@/utils/related-items";
-import { getBrandCopy } from "@/config/brand";
 import { getLocaleFromCookies } from "@/utils/locale-server";
 import { formatMessage, getMessages } from "@/utils/messages";
-import { buildLanguageAlternates, buildLocalizedCanonical, SITE_URL } from "@/utils/seo";
+import { buildLanguageAlternates, buildLocalizedCanonical, clampSchemaHeadline, resolveArticleSchemaImageUrl } from "@/utils/seo";
 import { NOINDEX_FOLLOW_ROBOTS, buildPageMetadata } from "@/utils/metadata";
 import { withLocalePrefix } from "@/utils/locale-path";
 import { isContentIndexable } from "@/utils/content-quality";
@@ -57,7 +58,9 @@ export async function generateMetadata({ params }: BlogPostPageProps) {
 
   return buildPageMetadata({
     title: post.title,
+    seoTitle: post.seoTitle,
     description: post.description,
+    seoDescription: post.seoDescription,
     path: `/blog/${post.slug}`,
     locale,
     type: "article",
@@ -96,37 +99,33 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     );
   }
 
-  const brandContent = getBrandCopy(locale);
   const copy = getMessages(locale).pages.blog;
   const canonical = buildLocalizedCanonical(`/blog/${post.slug}`, locale);
-  const logoUrl = new URL("/images/logo.png", SITE_URL).toString();
+  const headline = clampSchemaHeadline(post.seoTitle || post.title);
+  const articleImage = resolveArticleSchemaImageUrl({
+    image: post.image,
+    cover: post.cover,
+    og: post.og,
+    title: post.title,
+    description: post.description,
+    locale,
+    path: `/blog/${post.slug}`,
+  });
   const blogListHref = withLocalePrefix("/blog", locale);
   const blogPostingJsonLd = {
     "@type": "BlogPosting",
-    headline: post.title,
+    headline,
     description: post.description,
     datePublished: post.date,
-    dateModified: post.dateModified || post.date,
+    ...(post.dateModified && post.dateModified !== post.date ? { dateModified: post.dateModified } : {}),
     url: canonical,
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": canonical,
     },
-    author: {
-      "@type": "Person",
-      name: "Şükrü Erdem Çitil",
-      jobTitle: locale === "tr" ? "Makine Mühendisi" : "Mechanical Engineer",
-      url: buildLocalizedCanonical("/hakkinda", locale),
-    },
-    publisher: {
-      "@type": "Organization",
-      name: brandContent.siteName,
-      logo: {
-        "@type": "ImageObject",
-        url: logoUrl,
-      },
-    },
-    image: [logoUrl],
+    author: getAuthorJsonLdRef(),
+    publisher: getPublisherJsonLdRef(),
+    image: [articleImage],
     keywords: post.tags.join(", "),
     inLanguage: locale === "tr" ? "tr-TR" : "en-US",
   };
@@ -180,7 +179,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             {post.title}
           </h1>
           <p className="text-[15px] leading-relaxed text-slate-600 md:text-base">{post.description}</p>
-          <EditorialTrustLine locale={locale} />
+          <EditorialTrustLine
+            locale={locale}
+            publishedDate={formatDate(post.date, locale)}
+            lastUpdated={post.dateModified ? formatDate(post.dateModified, locale) : undefined}
+          />
           <div className="flex flex-wrap gap-2">
             {post.tags.map((tag) => (
               <span key={tag} className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] text-slate-600">
@@ -214,6 +217,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             <div className="space-y-6 mdx-content">
               <MDXRenderer source={post.content} locale={locale} />
             </div>
+
+            <AuthorBox locale={locale} />
 
             {relatedPosts.length > 0 ? (
               <section className="space-y-4">

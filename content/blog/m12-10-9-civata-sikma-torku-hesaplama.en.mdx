@@ -1,16 +1,17 @@
 ---
-title: "M12 10.9 Bolt Tightening Torque: VDI 2230 Calculation and Practical Values"
-description: "Step-by-step assembly preload and tightening torque calculation for M12 property class 10.9 bolts per ISO 898-1 and VDI 2230 across friction coatings."
+title: "M12 10.9 Bolt Tightening Torque: Calculation & Table"
+description: "Step-by-step assembly preload (c = 0.75 / 0.90) and tightening torque calculation for M12 Class 10.9 bolts using ISO 898-1 proof stress (S_p = 830 MPa) and the nut-factor method."
 date: "2026-12-01"
 dateModified: "2026-12-03"
-tags: ["bolt", "tightening torque", "M12", "10.9", "VDI 2230"]
+tags: ["bolt", "tightening torque", "M12", "10.9", "ISO 898-1", "nut factor"]
 category: "Fasteners & Strength"
 draft: false
 readingTime: 5
 canonical: "https://torqyx.com/en/blog/m12-10-9-bolt-tightening-torque-calculation"
+seoDescription: "M12 Class 10.9 assembly preload (c = 0.75 / 0.90) and tightening torque via T = K·F_i·d using ISO 898-1 proof stress S_p = 830 MPa."
 ---
 
-The metric M12 fastener is one of the most widely specified bolts across industrial gearboxes, base-frame mounts, and coupling flanges. Property class `10.9` is selected where higher clamp load and fatigue resistance are required, yet specifying a single handbook torque number without defining surface friction (`K`-factor) often causes over-tightening or under-clamped joints.
+The metric M12 fastener is one of the most widely specified bolts across industrial gearboxes, base-frame mounts, and coupling flanges. Property class `10.9` is selected where higher clamp load and fatigue resistance are required, yet specifying a single handbook torque number without defining surface condition and nut factor (`K`) often causes over-tightening or under-clamped joints.
 
 ## Baseline Fastener Parameters (ISO 898-1)
 
@@ -19,56 +20,60 @@ The metric M12 fastener is one of the most widely specified bolts across industr
 | Standard | ISO 898-1 | Mechanical properties of alloy steel bolts |
 | Nominal diameter | M12 (`d = 12 mm`) | Coarse pitch `p = 1.75 mm` |
 | Property class | 10.9 | Nominal UTS `R_m = 1040 MPa` |
-| Tensile stress area (`A_s`) | `84.3 mm²` | ISO 898-1 standard cross-section |
+| Tensile stress area (`A_s`) | `84.27 mm²` | ISO 898-1 standard cross-section |
+| Proof stress (`S_p`) | `830 MPa` | Stress limit without permanent set |
 | Yield strength (`R_p0.2`) | `940 MPa` | Minimum 0.2% offset yield (`d ≤ 16 mm`) |
 
-## Worked Example: VDI 2230 Tightening Torque
+## Worked Example: Nut-Factor Tightening Torque
 
-### 1. Target Assembly Preload (`F_M`)
+Following Shigley's Mechanical Engineering Design and Machinery's Handbook, assembly preload is scaled from ISO 898-1 proof stress `S_p` (`c = 0.75` default for reusable connections; `c = 0.90` for permanent connections):
 
-Using a standard 90% yield utilization factor (`ν = 0.90`) for torque-controlled tightening per VDI 2230-1:
-
-```text
-F_M = ν × A_s × R_p0.2
-F_M = 0.90 × 84.3 mm² × 940 N/mm²
-F_M = 71,318 N ≈ 71.3 kN
-```
-
-### 2. Required Tightening Torque (`M_A`)
-
-For clean dry or lightly oiled steel surfaces with an overall nut factor `K ≈ 0.20`:
+### 1. Target Assembly Preload (`F_i`)
 
 ```text
-M_A = K × d × F_M
-M_A = 0.20 × 0.012 m × 71,318 N
-M_A ≈ 171 N·m
+F_i = c × A_s × S_p
+c = 0.75 (reusable joint):  F_i = 0.75 × 84.27 mm² × 830 N/mm² ≈ 52,456 N ≈ 52.46 kN
+c = 0.90 (permanent joint): F_i = 0.90 × 84.27 mm² × 830 N/mm² ≈ 62,948 N ≈ 62.95 kN
 ```
 
-Under standard shop conditions, the baseline tightening window for **dry/lightly oiled M12 10.9 fasteners sits around 165–175 N·m**.
+*VDI 2230 note:* The `90%` factor in VDI 2230 tables represents equivalent yield utilization combining axial tension and thread-friction torsion, which is not directly comparable to the uniaxial ISO 898-1 proof load ratio `c` above; for critical joints, use a full VDI 2230 analysis or manufacturer test data.
 
-### 3. Impact of Coating and Lubrication on `M_A`
+### 2. Required Tightening Torque (`T = K · F_i · d`)
 
-| Surface / Lubrication Condition | Typical K-Factor | Torque `M_A` (N·m) | Engineering Note |
+Using the baseline nut factor `K = 0.20` (zinc-plated or unknown surface condition) at `c = 0.75`:
+
+```text
+T = K × F_i × d
+T = 0.20 × 52,456 N × 0.012 m ≈ 125.89 N·m
+```
+
+For a permanent joint (`c = 0.90`, `K = 0.20`), required torque is `T = 0.20 × 62,948 × 0.012 ≈ 151.07 N·m`. Remember that empirical nut factor `K` exhibits `±25% or more` scatter in the field.
+
+### 3. Impact of Surface Coating and Lubrication (`c = 0.75`, `F_i = 52.46 kN`)
+
+| Surface / Lubrication Condition | Nut Factor `K` | Torque `T` (N·m) | Engineering Note |
 |---|---|---|---|
-| Black phosphate + preservative oil | `0.16` | `137` | Controlled repeatable assembly |
-| Dry zinc electroplate | `0.19 – 0.21` | `162 – 180` | Wide friction scatter |
-| Machine oil lubricated | `0.13 – 0.15` | `111 – 128` | High risk of over-yielding at dry torque |
-| Zinc flake (Geomet / Dacromet) | `0.10 – 0.12` | `86 – 103` | Zero hydrogen embrittlement risk |
+| Uncoated / black oxide | `0.30` | `188.84` | High friction; greater torque needed |
+| Zinc-plated | `0.20` | `125.89` | Standard plated baseline |
+| Unknown (default) | `0.20` | `125.89` | Default starting point if unverified |
+| Lubricated | `0.18` | `113.30` | Machine oil or assembly grease |
+| Cadmium-plated | `0.16` | `100.72` | Low friction; reduce torque proportionally |
 
-Applying a dry-surface torque of `171 N·m` onto a zinc-flake coated bolt cuts friction nearly in half and pushes axial preload far past the `940 MPa` yield limit, permanently stretching the shank.
+Applying an uncoated torque value (`188.8 N·m`, `K = 0.30`) onto a lubricated (`K = 0.18`) or cadmium-plated (`K = 0.16`) bolt increases axial preload by `67%–88%`, pushing stress past proof load and risking permanent shank elongation.
 
 ## Common Shop-Floor Mistakes
 
-1. **Quoting torque without specifying friction condition:** Torque varies by roughly 40% between dry zinc electroplate and lubricated zinc-flake finishes. Drawings must state both surface condition and target preload.
+1. **Quoting torque without specifying surface condition:** Torque shifts by `40%` between uncoated black-oxide (`K = 0.30`) and lubricated (`K = 0.18`) finishes. Drawings must specify coating, lubrication, and preload factor `c`.
 2. **Acid electroplating 10.9 fasteners without baking:** Electrolytic pickling can induce hydrogen embrittlement; non-electrolytic zinc flake coatings are preferred for class 10.9 hardware.
 3. **Mating a class 10.9 bolt with a class 8 nut:** Pair 10.9 bolts exclusively with class 10 nuts (ISO 898-2) to avoid internal thread stripping before target preload is achieved.
 
 ## Related Calculators and References
 
-<ToolLink href="/en/tools/bolt-calculator" title="Bolt Strength and Preload Calculator" description="Verify VDI 2230 clamp load, tightening torque, and thread stripping safety across M3–M36 fasteners." badge="Calculator" />
+<ToolLink href="/en/tools/bolt-calculator" title="Bolt Preload & Tightening Torque Calculator" description="Compute ISO 898-1 proof clamp load (c = 0.75 / 0.90) and tightening torque via T = K·F_i·d across M3–M36 fasteners." badge="Calculator" />
 
 - [Metric Bolt Tightening Torque Table (M3–M36)](/en/reference/bolt-tightening-torque-table)
 - [What Is the Nut Factor (K-Factor)?](/en/blog/what-is-nut-factor-k-factor)
 - [Bolt Property Classes Explained: 8.8, 10.9, and 12.9](/en/blog/bolt-property-classes-8-8-10-9-12-9)
-- **ISO 898-1** — Mechanical properties of fasteners made of carbon steel and alloy steel.
-- **VDI 2230 Part 1** — Systematic calculation of high duty bolted joints.
+- **ISO 898-1** — Mechanical properties and proof stress of carbon and alloy steel fasteners.
+- **Shigley's Mechanical Engineering Design & Machinery's Handbook** — Empirical nut-factor (`K`) torque estimation (±25%+ scatter notice).
+- **VDI 2230 Part 1** — Full systematic calculation reference for critical bolted joints.

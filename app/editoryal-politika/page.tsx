@@ -1,23 +1,28 @@
+import Link from "next/link";
 import PageHero from "@/components/layout/PageHero";
 import PageShell from "@/components/layout/PageShell";
 import JsonLd from "@/components/seo/JsonLd";
+import { getAuthorShortBio } from "@/config/author";
 import { getBrandCopy } from "@/config/brand";
+import { VERIFIED_TEST_COUNT } from "@/config/metrics";
 import { getHeroImageSrc } from "@/lib/assets";
 import { getLocaleFromCookies } from "@/utils/locale-server";
+import { withLocalePrefix } from "@/utils/locale-path";
+import { getMessages } from "@/utils/messages";
 import { buildPageMetadata } from "@/utils/metadata";
 import { buildBreadcrumbJsonLd } from "@/utils/seo";
 
 const pageCopyTr = {
   title: "Editoryal Politika",
   description:
-    "TORQYX'in içerik standartları, doğrulama süreci ve hesaplama metodolojisi hakkında editoryal politika.",
+    `TORQYX içerik ilkeleri, hesaplama metodolojisi, kaynak standartları ve ${VERIFIED_TEST_COUNT} otomatik test kapsamı hakkında editoryal politika.`,
   imageAlt: "Editoryal politika görseli",
 };
 
 const pageCopyEn = {
   title: "Editorial Policy",
   description:
-    "TORQYX editorial standards, verification process, and calculation methodology for all published content.",
+    `TORQYX editorial standards, calculation methodology, reference sources, and ${VERIFIED_TEST_COUNT} automated test coverage policy.`,
   imageAlt: "Editorial policy visual",
 };
 
@@ -34,7 +39,7 @@ export async function generateMetadata() {
   });
 }
 
-const ContentTr = () => (
+const ContentTr = ({ adSupportNotice }: { adSupportNotice: string }) => (
   <>
     <section className="space-y-2">
       <h2 className="text-lg font-semibold text-slate-900">1. Kapsam ve amaç</h2>
@@ -53,12 +58,7 @@ const ContentTr = () => (
           akademik mühendislik kaynaklarına dayandırılır. Kaynak gösterilemeyen bilgi yayınlanmaz.
         </li>
         <li>
-          Hesaplama modülleri, akademik literatürdeki çözümlü örnek senaryolarla Vitest birim testleriyle
-          doğrulanır. Test sayısı ve kapsam her sürümde artırılır.
-        </li>
-        <li>
-          İçeriklerde doğrulanmamış iddia, yapay dolgu metin veya uydurma saha verisi yayınlanmaz; eksik
-          veriler kamuya açılmadan önce standart literatürden doğrulanır.
+          Kod tabanında hesap motorlarını kontrol eden {VERIFIED_TEST_COUNT} otomatik test bulunur.
         </li>
         <li>
           Platform eğitim ve ön tasarım amaçlıdır; kritik uygulamalarda resmi standartlar ve üretici verileri
@@ -71,42 +71,40 @@ const ContentTr = () => (
       <h2 className="text-lg font-semibold text-slate-900">3. Doğrulama ve güncelleme süreci</h2>
       <ul className="list-disc space-y-1 pl-5">
         <li>
-          Her hesaplayıcı modülü yayına alınmadan önce en az bir çözümlü örnek senaryoyla el ile doğrulanır.
+          Standart revizyonları veya kullanıcı geri bildirimleri içerik güncellemesini tetikler.
         </li>
         <li>
-          Standart revizyonları veya kullanıcı geri bildirimleri içerik güncellemesini tetikler; her içerik
-          dosyasında <code>dateModified</code> alanı güncelleme tarihini gösterir.
-        </li>
-        <li>
-          Hata bildirimleri için İletişim sayfasını kullanabilirsiniz. Bildirilen hatalar 7 iş günü içinde
-          incelenir.
+          Kullanıcılardan gelen hata bildirimleri incelenir; doğrulanan hatalar düzeltilir ve gerektiğinde
+          otomatik test olarak eklenir. Bildirimler için{" "}
+          <Link
+            href={withLocalePrefix("/iletisim", "tr")}
+            className="font-semibold text-emerald-700 underline underline-offset-2 hover:text-emerald-600"
+          >
+            İletişim sayfasını
+          </Link>{" "}
+          kullanabilirsiniz.
         </li>
       </ul>
     </section>
 
     <section className="space-y-2">
       <h2 className="text-lg font-semibold text-slate-900">4. Yazar ve sorumluluk</h2>
-      <p>
-        TORQYX, bağımsız bir makine mühendisi/geliştirici tarafından hazırlanır ve sürdürülür.{" "}
-        Tüm modüller tek elden geliştirilir; dış kaynak veya yapay zeka üretimi içerik doğrulanmadan
-        yayınlanmaz.
-      </p>
+      <p>{getAuthorShortBio("tr")}</p>
     </section>
 
     <section className="space-y-2">
       <h2 className="text-lg font-semibold text-slate-900">5. Reklam ve bağımsızlık</h2>
       <p>
-        Platformda ileride Google AdSense reklamları gösterilebilir. Reklam geliri editoryal kararlara
-        etki etmez; hesaplama sonuçları ve içerik seçimi ticari kaygıdan bağımsız olarak belirlenir.
-        Sponsorlu içerik yayınlanmaz.
+        {adSupportNotice} Reklam geliri editoryal kararlara etki etmez; hesaplama sonuçları ve içerik
+        seçimi ticari kaygıdan bağımsız olarak belirlenir. Sponsorlu içerik yayınlanmaz.
       </p>
     </section>
 
-    <p className="text-xs text-slate-500">Son güncelleme: 2026-11-30</p>
+    <p className="text-xs text-slate-500">Son güncelleme: 2026-12-06</p>
   </>
 );
 
-const ContentEn = () => (
+const ContentEn = ({ adSupportNotice }: { adSupportNotice: string }) => (
   <>
     <section className="space-y-2">
       <h2 className="text-lg font-semibold text-slate-900">1. Scope and purpose</h2>
@@ -122,15 +120,10 @@ const ContentEn = () => (
       <ul className="list-disc space-y-1 pl-5">
         <li>
           All calculations are grounded in internationally recognised standards (ISO, DIN, EN, VDI, ASME) or
-          peer-reviewed engineering literature. Claims that cannot be sourced are not published.
+          established engineering literature.
         </li>
         <li>
-          Calculation modules are verified against worked examples from academic literature using Vitest unit
-          tests. Test coverage is expanded with every release.
-        </li>
-        <li>
-          Unverified claims, filler copy, or fabricated field metrics are never published; all technical
-          parameters are cross-checked against standard engineering literature before release.
+          The codebase includes {VERIFIED_TEST_COUNT} automated tests that check the calculation engines.
         </li>
         <li>
           The platform is intended for education and preliminary design; official standards and manufacturer
@@ -143,44 +136,43 @@ const ContentEn = () => (
       <h2 className="text-lg font-semibold text-slate-900">3. Verification and update process</h2>
       <ul className="list-disc space-y-1 pl-5">
         <li>
-          Every calculator module is manually verified against at least one solved example scenario before
-          publication.
+          Standard revisions or user feedback trigger content updates.
         </li>
         <li>
-          Standard revisions or user feedback trigger content updates; each content file carries a{" "}
-          <code>dateModified</code> field that reflects the update date.
-        </li>
-        <li>
-          Use the Contact page to report errors. Reported issues are reviewed within 7 business days.
+          Bug reports from users are reviewed; confirmed errors are fixed and, where appropriate, added as
+          automated tests. Use the{" "}
+          <Link
+            href={withLocalePrefix("/iletisim", "en")}
+            className="font-semibold text-emerald-700 underline underline-offset-2 hover:text-emerald-600"
+          >
+            Contact page
+          </Link>{" "}
+          to report issues.
         </li>
       </ul>
     </section>
 
     <section className="space-y-2">
       <h2 className="text-lg font-semibold text-slate-900">4. Authorship and responsibility</h2>
-      <p>
-        TORQYX is prepared and maintained by an independent mechanical engineer and developer.{" "}
-        All modules are developed in-house; externally sourced or AI-generated content is not published
-        without manual verification.
-      </p>
+      <p>{getAuthorShortBio("en")}</p>
     </section>
 
     <section className="space-y-2">
       <h2 className="text-lg font-semibold text-slate-900">5. Advertising and independence</h2>
       <p>
-        Google AdSense advertisements may be displayed on the platform in the future. Ad revenue does not
-        influence editorial decisions; calculation results and content selection are determined independently
-        of commercial considerations. Sponsored content is not published.
+        {adSupportNotice} Ad revenue does not influence editorial decisions; calculation results and content
+        selection are determined independently of commercial considerations. Sponsored content is not published.
       </p>
     </section>
 
-    <p className="text-xs text-slate-500">Last updated: 2026-11-30</p>
+    <p className="text-xs text-slate-500">Last updated: 2026-12-06</p>
   </>
 );
 
 export default async function EditorialPolicyPage() {
   const locale = await getLocaleFromCookies();
   const copy = locale === "en" ? pageCopyEn : pageCopyTr;
+  const { adSupportNotice } = getMessages(locale).common;
 
   return (
     <PageShell>
@@ -203,7 +195,11 @@ export default async function EditorialPolicyPage() {
 
       <article className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-700 shadow-sm md:text-base">
         <h2 className="text-2xl font-semibold tracking-tight text-slate-900">{copy.title}</h2>
-        {locale === "en" ? <ContentEn /> : <ContentTr />}
+        {locale === "en" ? (
+          <ContentEn adSupportNotice={adSupportNotice} />
+        ) : (
+          <ContentTr adSupportNotice={adSupportNotice} />
+        )}
       </article>
     </PageShell>
   );

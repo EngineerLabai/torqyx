@@ -5,12 +5,13 @@ import JsonLd from "@/components/seo/JsonLd";
 import MDXRenderer from "@/components/mdx/MDXRenderer";
 import ActionCard from "@/components/ui/ActionCard";
 import EditorialTrustLine from "@/components/content/EditorialTrustLine";
+import AuthorBox from "@/components/content/AuthorBox";
+import { getAuthorJsonLdRef, getPublisherJsonLdRef } from "@/config/author";
 import { extractToc, getContentBySlug, getContentLocaleAvailability, getContentSlugs } from "@/utils/content";
-import { getBrandCopy } from "@/config/brand";
 import { getLocaleFromCookies } from "@/utils/locale-server";
 import { formatMessage, getMessages } from "@/utils/messages";
 import { getRelatedForGuide } from "@/utils/related-items";
-import { buildLanguageAlternates, buildLocalizedCanonical, SITE_URL } from "@/utils/seo";
+import { buildLanguageAlternates, buildLocalizedCanonical, clampSchemaHeadline, resolveArticleSchemaImageUrl } from "@/utils/seo";
 import { NOINDEX_FOLLOW_ROBOTS, buildPageMetadata } from "@/utils/metadata";
 import { withLocalePrefix } from "@/utils/locale-path";
 import { isContentIndexable } from "@/utils/content-quality";
@@ -23,12 +24,6 @@ const formatDate = (value: string, locale: "tr" | "en") =>
 
 type GuidePageProps = {
   params: Promise<{ slug: string }>;
-};
-
-const buildGuideSeoTitle = (title: string, locale: "tr" | "en") => {
-  const hasGuideWord = /rehber|guide/i.test(title);
-  if (hasGuideWord) return title;
-  return locale === "tr" ? `${title} Rehberi` : `${title} Guide`;
 };
 
 export async function generateStaticParams() {
@@ -64,8 +59,10 @@ export async function generateMetadata({ params }: GuidePageProps) {
 
   const isIndexable = isContentIndexable(guide);
   return buildPageMetadata({
-    title: buildGuideSeoTitle(guide.title, locale),
+    title: guide.title,
+    seoTitle: guide.seoTitle,
     description: guide.description,
+    seoDescription: guide.seoDescription,
     path: `/guides/${guide.slug}`,
     locale,
     type: "article",
@@ -104,38 +101,34 @@ export default async function GuidePage({ params }: GuidePageProps) {
     );
   }
 
-  const brandContent = getBrandCopy(locale);
   const copy = getMessages(locale).pages.guides;
   const canonical = buildLocalizedCanonical(`/guides/${guide.slug}`, locale);
-  const logoUrl = new URL("/images/logo.png", SITE_URL).toString();
+  const headline = clampSchemaHeadline(guide.seoTitle || guide.title);
+  const articleImage = resolveArticleSchemaImageUrl({
+    image: guide.image,
+    cover: guide.cover,
+    og: guide.og,
+    title: guide.title,
+    description: guide.description,
+    locale,
+    path: `/guides/${guide.slug}`,
+  });
   const listHref = withLocalePrefix("/guides", locale);
   const related = await getRelatedForGuide(guide, { locale });
   const articleJsonLd = {
     "@type": "TechArticle",
-    headline: guide.title,
+    headline,
     description: guide.description,
     datePublished: guide.date,
-    dateModified: guide.date,
+    ...(guide.dateModified && guide.dateModified !== guide.date ? { dateModified: guide.dateModified } : {}),
     url: canonical,
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": canonical,
     },
-    author: {
-      "@type": "Person",
-      name: "Şükrü Erdem Çitil",
-      jobTitle: locale === "tr" ? "Makine Mühendisi" : "Mechanical Engineer",
-      url: buildLocalizedCanonical("/hakkinda", locale),
-    },
-    publisher: {
-      "@type": "Organization",
-      name: brandContent.siteName,
-      logo: {
-        "@type": "ImageObject",
-        url: logoUrl,
-      },
-    },
-    image: [logoUrl],
+    author: getAuthorJsonLdRef(),
+    publisher: getPublisherJsonLdRef(),
+    image: [articleImage],
     keywords: guide.tags.join(", "),
     inLanguage: locale === "tr" ? "tr-TR" : "en-US",
   };
@@ -188,7 +181,11 @@ export default async function GuidePage({ params }: GuidePageProps) {
             {guide.title}
           </h1>
           <p className="text-[15px] leading-relaxed text-slate-600 md:text-base">{guide.description}</p>
-          <EditorialTrustLine locale={locale} />
+          <EditorialTrustLine
+            locale={locale}
+            publishedDate={formatDate(guide.date, locale)}
+            lastUpdated={guide.dateModified ? formatDate(guide.dateModified, locale) : undefined}
+          />
           <div className="flex flex-wrap gap-2">
             {guide.tags.map((tag) => (
               <span key={tag} className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] text-slate-600">
@@ -220,6 +217,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
 
           <div className="order-2 space-y-6 mdx-content lg:order-1">
             <MDXRenderer source={guide.content} locale={locale} />
+            <AuthorBox locale={locale} />
             <GuideRelatedLinks related={related} locale={locale} />
           </div>
         </div>

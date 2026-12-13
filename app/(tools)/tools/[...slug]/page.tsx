@@ -8,7 +8,8 @@ import MDXRenderer from "@/components/mdx/MDXRenderer";
 import ReportPageShell from "@/components/tools/ReportPageShell";
 import ToolTrustPanel from "@/components/tools/ToolTrustPanel";
 import ReportActions from "@/components/tools/report/ReportActions";
-import { getBrandCopy } from "@/config/brand";
+import AuthorByline from "@/components/content/AuthorByline";
+import { getAuthorJsonLdRef, getPublisherJsonLdRef } from "@/config/author";
 import { getToolGuideBySlug } from "@/lib/tool-guides";
 import EngineeringDiagram, {
   type BoltDiagramParams,
@@ -21,7 +22,7 @@ import { decodeToolState } from "@/utils/tool-share";
 import { resolveLocalizedValue } from "@/utils/locale-values";
 import { withLocalePrefix } from "@/utils/locale-path";
 import { NOINDEX_FOLLOW_ROBOTS, NOINDEX_NOFOLLOW_ROBOTS, buildPageMetadata } from "@/utils/metadata";
-import { buildLanguageAlternates, buildLocalizedCanonical, CANONICAL_SITE_URL, SITE_URL } from "@/utils/seo";
+import { buildLanguageAlternates, buildLocalizedCanonical, CANONICAL_SITE_URL, clampSchemaHeadline, resolveArticleSchemaImageUrl } from "@/utils/seo";
 import { toolRegistry, type ToolChartConfig } from "@/tools/registry";
 import { toolCatalog, getToolCopy } from "@/tools/_shared/catalog";
 import { getToolPageTool } from "@/tools/tool-page-tools";
@@ -243,37 +244,30 @@ export default async function ToolReportRoute({ params, searchParams }: PageProp
       permanentRedirect(toolHref);
     }
     const listHref = withLocalePrefix("/tools", locale);
-    const brand = getBrandCopy(locale);
-    const logoUrl = new URL("/images/logo.png", SITE_URL).toString();
+    const articleHeadline = clampSchemaHeadline(guide.title);
+    const articleImage = resolveArticleSchemaImageUrl({
+      title: guide.title,
+      description: guide.description,
+      locale,
+      path: `/tools/${guide.slug}/guide`,
+    });
 
     const articleJsonLd = {
       "@type": "Article",
-      headline: guide.title,
+      headline: articleHeadline,
       description: guide.description,
       datePublished: guide.datePublished,
-      dateModified: guide.dateModified,
+      ...(guide.dateModified && guide.dateModified !== guide.datePublished
+        ? { dateModified: guide.dateModified }
+        : {}),
       inLanguage: locale === "tr" ? "tr-TR" : "en-US",
       mainEntityOfPage: {
         "@type": "WebPage",
         "@id": canonical,
       },
-      author: {
-        "@type": "Person",
-        name:
-          locale === "tr"
-            ? "Bağımsız Makine Mühendisi / Geliştirici (TORQYX)"
-            : "Independent Mechanical Engineer & Developer (TORQYX)",
-        url: buildLocalizedCanonical("/hakkinda", locale),
-      },
-      publisher: {
-        "@type": "Organization",
-        name: brand.siteName,
-        logo: {
-          "@type": "ImageObject",
-          url: logoUrl,
-        },
-      },
-      image: [logoUrl],
+      author: getAuthorJsonLdRef(),
+      publisher: getPublisherJsonLdRef(),
+      image: [articleImage],
     };
 
     const breadcrumbJsonLd = {
@@ -294,7 +288,7 @@ export default async function ToolReportRoute({ params, searchParams }: PageProp
         {
           "@type": "ListItem",
           position: 3,
-          name: guide.tool.title,
+          name: getToolCopy(guide.tool, locale).title,
           item: buildLocalizedCanonical(guide.tool.href, locale),
         },
         {
@@ -321,6 +315,11 @@ export default async function ToolReportRoute({ params, searchParams }: PageProp
               {guide.title}
             </h1>
             <p className="text-[15px] leading-relaxed text-slate-600 md:text-base">{guide.description}</p>
+            <AuthorByline
+              locale={locale}
+              publishedDate={guide.datePublished}
+              lastUpdated={guide.dateModified}
+            />
           </div>
 
           <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_260px]">
@@ -524,7 +523,8 @@ function buildReportData(
 
     const inputs = genericTool.inputs.map((input) => {
       const raw = merged[input.key];
-      const label = input.unit ? `${input.label} (${input.unit})` : input.label;
+      const localizedLabel = locale === "en" && input.labelEn ? input.labelEn : input.label;
+      const label = input.unit ? `${localizedLabel} (${input.unit})` : localizedLabel;
       const value = formatValue(raw, locale, common, input.unit);
       return { label, value };
     });
@@ -541,10 +541,10 @@ function buildReportData(
       return acc;
     }, {});
 
-    const results = safeCalculate(() => genericTool.calculate(calcInputs as never));
+    const results = safeCalculate(() => genericTool.calculate(calcInputs as never, locale));
     const resultRows = buildResultRows(results, locale, common);
     const chartConfig = genericTool.chartConfig
-      ? safeCalculate(() => genericTool.chartConfig?.(results as never, calcInputs as never))
+      ? safeCalculate(() => genericTool.chartConfig?.(results as never, calcInputs as never, locale))
       : null;
 
     return {

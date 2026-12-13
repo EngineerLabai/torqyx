@@ -3,15 +3,19 @@
 import { useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import Script from "next/script";
+import { useConsentRegion } from "@/components/consent/ConsentRegionProvider";
 import { CONSENT_CHANGE_EVENT, isAdvertisingAllowed } from "@/utils/consent";
 import { isAdsAllowedPath } from "@/utils/ads";
 
 type AdSenseProps = {
   publisherId: string;
+  useGoogleCmp?: boolean;
 };
 
-export default function AdSense({ publisherId }: AdSenseProps) {
+export default function AdSense({ publisherId, useGoogleCmp: useGoogleCmpProp }: AdSenseProps) {
   const pathname = usePathname() ?? "/";
+  const region = useConsentRegion();
+  const useGoogleCmp = useGoogleCmpProp ?? region.useGoogleCmp;
   const consentGiven = useSyncExternalStore(subscribeToConsent, getAdvertisingSnapshot, getServerSnapshot);
   const shouldLoadAds =
     process.env.NODE_ENV === "production" &&
@@ -20,7 +24,8 @@ export default function AdSense({ publisherId }: AdSenseProps) {
     publisherId !== "ca-pub-0000000000000000";
   const allowedOnPath = isAdsAllowedPath(pathname);
 
-  if (!shouldLoadAds || !consentGiven || !allowedOnPath) return null;
+  if (!shouldLoadAds || !allowedOnPath) return null;
+  if (!useGoogleCmp && !consentGiven) return null;
 
   return (
     <Script

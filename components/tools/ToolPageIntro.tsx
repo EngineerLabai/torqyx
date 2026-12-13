@@ -62,7 +62,7 @@ export default function ToolPageIntro({ toolId, locale }: ToolPageIntroProps) {
             <span className="inline-flex items-center rounded-full bg-slate-900 px-3 py-1 text-[10px] font-semibold uppercase tracking-wide text-white">
               {toolPageCopy.badge}
             </span>
-            <ToolBadge status={catalogEntry.status} standard={catalogEntry.validationStandard} locale={locale} />
+            <ToolBadge toolId={toolId} status={catalogEntry.status} standard={catalogEntry.validationStandard} locale={locale} />
             {accessLabel ? <AccessBadge access={catalogEntry.access} label={accessLabel} size="sm" /> : null}
           </div>
           <h1 className="text-lg font-semibold text-slate-900">{toolCopy.title}</h1>

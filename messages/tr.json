@@ -5,7 +5,6 @@
       "sectionTools": "Araçlar",
       "sectionStandards": "Standartlar",
       "sectionQuality": "Kalite",
-      "sectionCommunity": "Forum",
       "sectionContact": "İletişim",
       "sectionGeneral": "Genel",
       "linkGearCalculators": "Dişli Hesaplayıcılar",
@@ -16,8 +15,6 @@
       "linkFixtureTools": "Fikstür Araçları",
       "linkReference": "Hızlı Referans",
       "linkStandards": "Standartlar",
-      "linkCommunity": "Topluluk",
-      "linkQa": "Soru-Cevap",
       "linkSupport": "Bize Ulaşın",
       "linkPrivacy": "Gizlilik",
       "linkCookies": "Çerez Politikası",
@@ -46,7 +43,6 @@
     "descriptions": {
       "sectionCalculators": "Dişli, tork, kuvvet ve mekanik hesaplayıcılar.",
       "sectionTools": "Şablon, rehber ve proje araçları.",
-      "sectionCommunity": "Topluluk tartışmaları ve paylaşımlar.",
       "sectionContact": "Geri bildirim ve destek kanalları.",
       "sectionStandards": "Mühendislik standartları ve hızlı başvuru kaynakları.",
       "sectionQuality": "Kalite planlama ve problem çözme araçları.",
@@ -86,17 +82,17 @@
       "headline": "Excel'i Bırakın. İzlenebilir Mekanik Hesaplar.",
       "subheadline": "Mekanik mühendislik hesapları için formül kırılımını, birim kontrollerini ve raporlanabilir çıktıları aynı akışta inceleyin.",
       "subtitle": "Görünür formüller, birim kontrolleri, açık varsayımlar ve araca özgü referanslarla deterministik mekanik hesap akışları.",
-      "ctaPrimary": "Ücretsiz Dene — Kayıt Gerekmez",
+      "ctaPrimary": "Hesaplayıcıları Aç",
       "ctaSecondary": "Hesaplayıcıları İncele",
       "socialProof": "Standart referanslı mekanik hesap araçları",
       "trustBadge": "Uygulanabilir referanslar her aracın hesap notlarında belirtilir",
-      "supportNote": "Kredi kartı gerekmez. Araçları kayıt olmadan inceleyebilirsiniz.",
+      "supportNote": "Tüm hesaplayıcılar kayıt gerektirmeden ücretsiz kullanılabilir.",
       "stats": {
         "engineersCount": "Açık",
         "engineersLabel": "formül ve varsayımlar",
         "verifiedPrefix": "Araca özgü",
         "verifiedStrong": "referanslar",
-        "cardPrefix": "Kredi kartı",
+        "cardPrefix": "Kayıt",
         "cardStrong": "gerekmez"
       },
       "imageAlt": "Mekanik mühendislik hesaplayıcı paneli"
@@ -150,7 +146,7 @@
       "description": "Makine tasarımı, cıvata seçimi, güç aktarımı ve termal kontroller için görünür formüllü hesap araçları."
     },
     "valueProps": {
-      "kicker": "Neden geçiş yapılıyor?",
+      "kicker": "Hesaplama Akışı",
       "title": "Excel belirsizliğini izlenebilir hesap akışlarına dönüştürün",
       "description": "Formülleri, birimleri ve varsayımları görünür bir hesap akışında inceleyin.",
       "excel": {
@@ -428,7 +424,7 @@
         "useDescription": "Seçilen malzeme değerleriyle hesaplayıcıyı doldur.",
         "useBolt": "Cıvatada kullan",
         "useBeam": "Kirişte kullan",
-        "useSanity": "Sanity Check'te kullan",
+        "useSanity": "Mühendislik Kontrol aracında kullan",
         "sourcesTitle": "Kaynaklar",
         "sourcesDescription": "Tipik değerler için kullanılan kaynaklar.",
         "sourcesEmpty": "Kaynak listesi yok."
@@ -443,7 +439,7 @@
         "UTS": "Çekme dayanımı (MPa)",
         "alpha": "Genleşme katsayısı α (µm/m-K)"
       },
-      "disclaimer": "Değerler tipik ve karşılaştırma amaçlıdır. Nihai tasarım için tedarikçi verisini ve standartları doğrulayın.",
+      "disclaimer": "Değerler tipik/nominal değerlerdir; ısıl işlem, ürün formu ve tedarikçiye göre değişebilir. Tasarımda ilgili standardı veya üretici verisini kullanın.",
       "categories": {
         "steel": "Çelik",
         "stainless": "Paslanmaz çelik",
@@ -518,7 +514,6 @@
       "back": "Sözlük listesine dön",
       "definitionTitle": "Tanım",
       "formulaTitle": "Formüller",
-      "formulaEmpty": "Bu terim için formüller eklenmedi.",
       "relatedTitle": "İlgili içerikler",
       "relatedDescription": "Benzer etiketli kaynaklar.",
       "relatedEmpty": "İlgili içerik bulunamadı.",
@@ -569,7 +564,7 @@
       "imageAlt": "Kalite araçları için dijital şablon kartları ve kontrol panosu",
       "typical": "Tipik kullanım:",
       "free": "Ücretsiz",
-      "active": "Aktif (Beta)",
+      "active": "Aktif",
       "basic": "Temel seviye",
       "advanced": "İleri seviye",
       "openTool": "Aracı Aç",
@@ -581,7 +576,7 @@
       "description": "Fikstür tasarımı için hızlı hesaplar ve kontrol listeleri.",
       "imageAlt": "Fikstür tasarımı için konumlama ve sıkıştırma araç kartları",
       "focus": "Odak",
-      "active": "Aktif (Beta)",
+      "active": "Aktif",
       "openTool": "Aracı aç",
       "footerActive": "Etkileşimli kart hazır."
     },
@@ -624,72 +619,16 @@
       "prev": "Önceki",
       "next": "Sonraki"
     },
-    "community": {
-      "badge": "Topluluk",
-      "title": "Topluluk tartışmaları ve başlıkları",
-      "description": "Teknik başlık aç, deneyim paylaş ve mühendislik bilgisini akışta tut.",
-      "imageAlt": "Topluluk başlıkları ve tartışma kartları",
-      "sampleBadge": "Örnek",
-      "authCta": {
-        "title": "Topluluğa katıl",
-        "description": "Başlık açmak ve yorum yazmak için giriş yap.",
-        "login": "Giriş yap",
-        "guest": "Misafir olarak başlıkları görüntüle"
-      },
-      "form": {
-        "title": "Yeni başlık aç",
-        "description": "Konuyu aç, bağlam ekle ve topluluktan destek iste.",
-        "titleLabel": "Başlık",
-        "titlePlaceholder": "Örn: 3 eksenli fikstür için 3-2-1 referans seçimi",
-        "categoryLabel": "Kategori",
-        "categories": [
-          "Fikstür / Aparat",
-          "Kalite / Ölçüm",
-          "Malzeme / Isıl İşlem",
-          "Proje / Süreç",
-          "Genel"
-        ],
-        "bodyLabel": "Açıklama",
-        "bodyPlaceholder": "Detay, ölçü, link veya kısa çizim notları...",
-        "helper": "Hassas verileri paylaşma.",
-        "submit": "Başlık aç"
-      },
-      "stream": {
-        "kicker": "Canlı",
-        "title": "Topluluk yorum akışı",
-        "description": "Son yorumları gerçek zamanlı gör ve not ekle."
-      },
-      "recent": {
-        "title": "Son başlıklar",
-        "countLabel": "{count} başlık",
-        "replyCount": "{count} yanıt"
-      },
-      "thread": {
-        "backLabel": "<- Topluluğa dön",
-        "authorLabel": "Yazan: {author}",
-        "repliesTitle": "Yanıtlar",
-        "replyLabel": "Senin yanıtın",
-        "replyPlaceholder": "Tecrübeni, hesabını veya önerini yaz...",
-        "replyCta": "Yanıtı paylaş",
-        "missingTitle": "Başlık bulunamadı",
-        "missingDescription": "Bu topluluk başlığı bulunamadı."
-      }
-    },
-    "qa": {
-      "badge": "Soru-Cevap",
-      "title": "Soru-cevap",
-      "description": "Soru-cevap alanında hızlı yanıtlar al, deneyim paylaş ve teknik konuları tartış."
-    },
     "support": {
       "badge": "Destek",
       "title": "Bize Ulaşın",
       "description": "Teknik soru, özellik önerisi veya hata bildirimi için aşağıdaki formu kullanın. Her mesaja yanıt veriyoruz.",
-      "imageAlt": "Talep detayları ve dosya yükleme alanı olan destek formu",
+      "imageAlt": "Teknik destek iletişim formu",
       "contactTitle": "İletişim bilgileri",
       "emailLabel": "E-posta",
       "email": "infotorqyx@gmail.com",
       "responseTitle": "Yanıt süresi",
-      "responseTime": "Genellikle 24 saat içinde yanıt veriyoruz.",
+      "responseTime": "Mesajlara en geç 7 iş günü içinde yanıt veriyoruz.",
       "linkedinLabel": "Yasal ve gizlilik talepleri",
       "linkedinUnavailable": "Hesap, veri, reklam tercihi veya yasal bildirimler için destek e-postasını kullanabilirsiniz.",
       "tipsTitle": "Talep oluştururken öneriler",
@@ -957,156 +896,8 @@
     },
     "faq": {
       "badge": "SSS",
-      "title": "Sık Sorulan Sorular",
-      "description": "Hesaplayıcılar, raporlama, standartlar ve güvenlik varsayımları hakkında hızlı yanıtlar.",
-      "categories": [
-        {
-          "title": "Araçlar",
-          "items": [
-            {
-              "q": "Hesaplayıcılar ne kadar doğru?",
-              "a": "Yayınlanmış formüllere dayanır; doğruluk girişler ve varsayımlara bağlıdır. Standartlarınızla doğrulayın."
-            },
-            {
-              "q": "Hesap motoru nasıl çalışır?",
-              "a": "Hesap motoru serbest tahmin üretmez; ISO, DIN ve VDI gibi kaynaklardan türetilen formül ve tablo akışlarını deterministik olarak çalıştırır. Girdi kontrolü, adım açıklamaları ve referans notları karar desteği sağlar; nihai doğrulama proje gereksinimleri ve sorumlu mühendis kararına bağlıdır."
-            },
-            {
-              "q": "Varsayılan değerler gerçek mi?",
-              "a": "Varsayılanlar örnek değerlerdir; kendi proje verilerinizle değiştirin."
-            },
-            {
-              "q": "Neden doğrulama uyarıları görüyorum?",
-              "a": "Uyarılar aralık dışı girişleri, eksik birimleri veya tutarsız seçimleri işaretler."
-            },
-            {
-              "q": "Hesabı çalışma arkadaşlarımla paylaşabilir miyim?",
-              "a": "Paylaş & Rapor ile bağlantı oluşturabilir veya PDF özetini indirebilirsiniz."
-            },
-            {
-              "q": "Araçlar çevrimdışı çalışır mı?",
-              "a": "Çoğu hesap tarayıcıda çalışır; referans içerik ve güncellemeler internet gerektirir."
-            }
-          ]
-        },
-        {
-          "title": "Raporlama",
-          "items": [
-            {
-              "q": "PDF raporda neler var?",
-              "a": "Girişler, sonuçlar, formül, varsayımlar, kaynaklar ve üretilen grafik/diyagramlar."
-            },
-            {
-              "q": "Diyagramları görsel olarak dışa aktarabilir miyim?",
-              "a": "Evet. Raporlar için PNG veya SVG indirebilirsiniz."
-            },
-            {
-              "q": "Raporlar sunucuda saklanıyor mu?",
-              "a": "Hayır. Raporlar tarayıcıda üretilir; açıkça paylaşmadıkça sunucuya gönderilmez."
-            },
-            {
-              "q": "Rapor şablonunu düzenleyebilir miyim?",
-              "a": "Henüz değil. Özelleştirilebilir şablonlar üzerinde çalışıyoruz."
-            },
-            {
-              "q": "Raporu projeye nasıl eklerim?",
-              "a": "Hesabı projeye kaydedin ve proje ekranından raporu açın."
-            }
-          ]
-        },
-        {
-          "title": "Standartlar",
-          "items": [
-            {
-              "q": "Hangi standartlar referans alınıyor?",
-              "a": "ISO/DIN/ASME gibi yaygın tablolar kullanılır; her araçta kaynaklar listelenir."
-            },
-            {
-              "q": "Standartlar her zaman güncel mi?",
-              "a": "Periyodik güncelleriz, kritik işler için en son revizyonu doğrulayın."
-            },
-            {
-              "q": "Standartların tam metni var mı?",
-              "a": "Hayır. Yalnızca tablo ve özetler paylaşılır; tam metin için resmi standardı edinin."
-            },
-            {
-              "q": "Eksik standart varsa ne yapmalıyım?",
-              "a": "Destek veya araç talebi formu üzerinden bildirin."
-            },
-            {
-              "q": "Malzeme özellikleri nasıl seçiliyor?",
-              "a": "Oda sıcaklığında tipik değerler kullanılır; tedarikçi verisiyle doğrulayın."
-            }
-          ]
-        },
-        {
-          "title": "Birimler",
-          "items": [
-            {
-              "q": "Hangi birim sistemleri destekleniyor?",
-              "a": "Öncelik metriktir; bazı araçlarda imperial seçenekler vardır."
-            },
-            {
-              "q": "Birim dönüşümü nasıl yapılıyor?",
-              "a": "Değerler sabit katsayılarla baz birime çevrilir; yuvarlama sadece görüntü içindir."
-            },
-            {
-              "q": "Birim uyuşmazlığı hatası neden olur?",
-              "a": "Formül çıktısı beklenen birimle uyuşmaz; girişleri ve sembolleri kontrol edin."
-            },
-            {
-              "q": "Karışık birim kullanabilir miyim?",
-              "a": "Bir araç içinde tutarlı birimler kullanın; önce Birim Dönüştürücü ile çevirin."
-            },
-            {
-              "q": "Anlamlı basamaklar nasıl ele alınıyor?",
-              "a": "Ekranda yuvarlarız; hesaplamada tam hassasiyet kullanılır."
-            }
-          ]
-        },
-        {
-          "title": "Güvenlik / Sorumluluk",
-          "items": [
-            {
-              "q": "Bu sertifikalı bir mühendislik aracı mı?",
-              "a": "Hayır. Karar desteğidir; nihai tasarım sorumluluğu sizdedir."
-            },
-            {
-              "q": "Emniyet kritik tasarımda kullanabilir miyim?",
-              "a": "Ön kontrol olarak kullanın; standartlar ve yetkili mühendis ile doğrulayın."
-            },
-            {
-              "q": "Sonuçları nasıl referans göstermeliyim?",
-              "a": "Araç adı, sürüm/tarih, girişler, varsayımlar ve kaynakları rapora ekleyin."
-            },
-            {
-              "q": "Hesaplarım saklanıyor mu?",
-              "a": "Kaydedilenler yalnızca tarayıcınızda tutulur; hassas işler için gizli mod kullanın."
-            },
-            {
-              "q": "Tasarım kararlarının sorumlusu kim?",
-              "a": "Çıktıları doğrulamak ve mevzuata uymak kullanıcı sorumluluğundadır."
-            }
-          ]
-        }
-      ]
-    },
-    "communityComingSoon": {
-      "badge": "Topluluk",
-      "title": "Topluluk yakında",
-      "description": "Modere edilmiş tartışmalar, paylaşılan notlar ve Soru & Cevap için hazırlık yapıyoruz.",
-      "statusTitle": "Hazırlık sürüyor",
-      "statusBody": "Genel açılıştan önce içerik kalitesini ve moderasyon akışlarını doğruluyoruz.",
-      "roadmapTitle": "Yol haritası",
-      "roadmapIntro": "Üzerinde çalıştıklarımız:",
-      "roadmapItems": [
-        "Etiketli ve arama destekli tartışmalar",
-        "Kaynaklı, incelenebilir yanıtlar",
-        "Proje bazlı özel çalışma alanları",
-        "Rapor paylaşımı ve anlık özetler",
-        "Moderasyon kuralları ve güvenlik kontrolleri"
-      ],
-      "contact": "Soru veya geri bildirim için destek formunu kullanabilirsiniz."
+      "title": "Sıkça Sorulan Sorular",
+      "description": "TORQYX hesaplayıcıları, hesap ve kayıt akışı, reklamlar, çerez tercihleri, gizlilik ve hata bildirimleri hakkında doğrulanmış yanıtlar."
     }
   },
   "components": {
@@ -1142,11 +933,6 @@
         "message": {
           "label": "Mesaj",
           "placeholder": "Teknik sorunuzu, önerinizi veya hata detayını en az 20 karakterle açıklayın."
-        },
-        "attachment": {
-          "label": "Dosya yükle (isteğe bağlı)",
-          "helper": "Dosya Firebase Storage'a yüklenir, destek kaydına link eklenir.",
-          "unavailable": "Doğrudan dosya yükleme şu an kapalı. Lütfen dosyanızı bulut sürücünüze (Google Drive, Dropbox vb.) yükleyip bağlantısını mesaja ekleyin."
         }
       },
       "errors": {
@@ -1162,7 +948,7 @@
     },
     "commentStream": {
       "kicker": "Canlı",
-      "title": "Topluluk akışı",
+      "title": "Yorum akışı",
       "realtimeBadge": "Gerçek zamanlı",
       "demoBadge": "Demo modu",
       "authChecking": "Giriş kontrol ediliyor...",
@@ -1358,8 +1144,8 @@
         "generalCategory": "Genel",
         "openAria": "{title} sayfasını aç",
         "status": {
-          "verified": "Referanslı",
-          "beta": "Beta",
+          "verified": "v1.0 Doğrulandı",
+          "beta": "v1.0",
           "experimental": "Deneysel"
         }
       }
@@ -1669,7 +1455,6 @@
       "issueTitlePrefix": "Araç isteği",
       "back": "Hesaplayıcı Kütüphanesi",
       "submit": "İstek Gönder",
-      "github": "GitHub Issue Oluştur",
       "copy": "Kopyala",
       "copied": "Kopyalandı.",
       "copyFail": "Kopyalama başarısız. Metni manuel kopyalayabilirsin.",
@@ -1712,102 +1497,6 @@
       "updated": "Son güncelleme",
       "assumptions": "Varsayımlar",
       "references": "Referanslar"
-    },
-    "qaBoard": {
-      "badge": "Soru-cevap",
-      "sampleBadge": "Örnek",
-      "title": "Soru-cevap alanı",
-      "description": "Soru sor, kısa yanıtlar al ve deneyim paylaş.",
-      "answersTitle": "Yanıtlar",
-      "replyLabel": "Senin yanıtın",
-      "replyPlaceholder": "Tecrübeni, hesabını veya önerini yaz...",
-      "replyButton": "Yanıt paylaş",
-      "topicsTitle": "Aktif başlıklar",
-      "topicCountLabel": "{count} başlık",
-      "replyCountLabel": "{count} yanıt",
-      "authorLabel": "Yazan",
-      "topics": [
-        {
-          "slug": "m12-civata-torku",
-          "title": "M12 10.9 cıvata torku ve yağlama",
-          "author": "Ayşe Yılmaz",
-          "category": "Tork / Bağlantı",
-          "details": "Tablo değerleriyle gerçek sıkma arasında fark var. Moment anahtarı kalibrasyonu ve yağlama seçimi torku nasıl etkiler?",
-          "updated": "2 saat önce",
-          "tags": [
-            "tork",
-            "cıvata",
-            "yağlama"
-          ],
-          "replies": 4
-        },
-        {
-          "slug": "kaynak-sonrasi-sehim",
-          "title": "S235 plakada kaynak sonrası sehim",
-          "author": "Mehmet A.",
-          "category": "Kaynak / Yapı",
-          "details": "300x500x10 mm plakayı köşe kaynak ile birleştirdikten sonra sehim oluştu; fikstürleme ve ön ısıtma önerisi?",
-          "updated": "5 saat önce",
-          "tags": [
-            "kaynak",
-            "sehim",
-            "fikstür"
-          ],
-          "replies": 3
-        },
-        {
-          "slug": "h8d9-yuzey-puruzluluk",
-          "title": "H8/d9 geçme için yüzey pürüzlülüğü",
-          "author": "Selin K.",
-          "category": "Tolerans / GD&T",
-          "details": "Ø25 delik ve mil için H8/d9 seçtim. Preslemede gevşeme olmaması için yüzey pürüzlülüğü ne olmalı?",
-          "updated": "1 gün önce",
-          "tags": [
-            "tolerans",
-            "geçme",
-            "yüzey"
-          ],
-          "replies": 1
-        }
-      ],
-      "answers": {
-        "m12-civata-torku": [
-          {
-            "user": "Kadir",
-            "text": "DIN tablosu yağsız değer verir, yağlı kullanıyorsan %20-25 düş. Moment anahtarını yılda bir kalibre ettir.",
-            "time": "1s önce"
-          },
-          {
-            "user": "Elif",
-            "text": "M12 10.9 için tipik ~90 Nm (kuru). Yağlıysa 65-70 Nm aralığı yeterli. Yüzeyleri temiz tut.",
-            "time": "12s önce"
-          },
-          {
-            "user": "Selim",
-            "text": "Kaymalı rondela kullanıyorsan sürtünme düşer; torku biraz azalt. Turn-of-nut ile ön yükü kontrol edebilirsin.",
-            "time": "25s önce"
-          }
-        ],
-        "kaynak-sonrasi-sehim": [
-          {
-            "user": "Hakan",
-            "text": "Simetrik puntolar ve karşılıklı kaynat, sonra tamamını doldur. Ön ısı 120-150°C ise yarar.",
-            "time": "10dk önce"
-          },
-          {
-            "user": "Derya",
-            "text": "Sehim için ters kamber verip kaynatmayı dene. Fikstürle baskı altına almak da işe yarar.",
-            "time": "35dk önce"
-          }
-        ],
-        "h8d9-yuzey-puruzluluk": [
-          {
-            "user": "Elif",
-            "text": "Ra 1.6-3.2 µm aralığı genelde yeterli. Temizlik ve çapaksızlık kritik.",
-            "time": "2s önce"
-          }
-        ]
-      }
     },
     "unitConverter": {
       "input": {
@@ -1925,20 +1614,54 @@
       "actionReport": "Raporu aç"
     },
     "authModal": {
-      "badge": "Ücretsiz Başla",
-      "title": "Ücretsiz mühendislik çalışma alanını oluştur",
-      "description": "Hesaplarını kaydet, sonuçlarını takip et, dışa aktarma aç.",
-      "note": "Kredi kartı gerekmez. İstediğin zaman iptal edebilirsin.",
+      "badge": "Google ile Giriş",
+      "title": "Hesap geçmişini kaydet ve yönet",
+      "description": "Google hesabınla giriş yaparak hesaplamalarını kaydedebilir ve daha sonra kolayca görüntüleyebilirsin.",
+      "note": "İsteğe bağlıdır; tüm hesaplayıcılar giriş yapmadan da kullanılabilir.",
       "close": "Kapat"
+    },
+    "pdfReport": {
+      "previewButton": "Önizleme",
+      "previewTitle": "PDF Rapor Önizlemesi",
+      "downloadButton": "PDF Rapor İndir",
+      "preparingButton": "PDF Hazırlanıyor...",
+      "exportSuccess": "PDF rapor başarıyla indirildi!",
+      "exportErrorPrefix": "PDF oluşturma hatası",
+      "exportUnavailable": "PDF rapor dışa aktarımı şu anda kullanılamıyor.",
+      "exportFailed": "PDF oluşturma başarısız",
+      "unknownError": "Bilinmeyen hata",
+      "dateLabel": "Tarih",
+      "toolIdLabel": "Araç ID",
+      "inputParameters": "Giriş Parametreleri",
+      "formulasTitle": "Hesaplama Formülleri",
+      "resultsTitle": "Hesaplama Sonuçları",
+      "standardsTitle": "Referans Standartları",
+      "notesTitle": "Notlar",
+      "columns": {
+        "parameter": "Parametre",
+        "value": "Değer",
+        "result": "Sonuç",
+        "unit": "Birim",
+        "status": "Durum"
+      },
+      "status": {
+        "pass": "Kabul",
+        "fail": "Red",
+        "warning": "Uyarı",
+        "info": "Bilgi"
+      },
+      "footerNotice": "Bu rapor TORQYX tarafından oluşturulmuştur — sonuçlar standart tabanlıdır"
     }
   },
   "common": {
     "yes": "Evet",
     "no": "Hayır",
     "general": "Genel",
+    "adSupportNotice": "TORQYX ücretsizdir; giderleri reklam gelirleriyle karşılanır. Reklamlar hesaplama sonuçlarını etkilemez.",
+    "responseTimeSla": "en geç 7 iş günü",
     "access": {
       "free": "Ücretsiz",
-      "beta": "Beta"
+      "beta": "Ücretsiz"
     }
   },
   "workspace": {

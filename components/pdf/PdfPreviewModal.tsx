@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Eye, FileText } from "lucide-react";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -13,6 +14,7 @@ import {
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { usePdfExport } from "@/hooks/usePdfExport";
 import type { ReportData } from "@/lib/pdf/types";
+import { getMessages } from "@/utils/messages";
 
 interface PdfPreviewModalProps {
   toolId: string;
@@ -25,6 +27,9 @@ export default function PdfPreviewModal({
   reportData,
   trigger,
 }: PdfPreviewModalProps) {
+  const { locale } = useLocale();
+  const pdfCopy = getMessages(locale).components.pdfReport;
+  const dateLocale = locale === "tr" ? "tr-TR" : "en-US";
   const [isOpen, setIsOpen] = useState(false);
   const { isPdfUnavailable } = usePdfExport({ toolId });
 
@@ -50,13 +55,13 @@ export default function PdfPreviewModal({
   const getStatusText = (status: ReportData["results"][0]["status"]) => {
     switch (status) {
       case "pass":
-        return "Kabul";
+        return pdfCopy.status.pass;
       case "fail":
-        return "Red";
+        return pdfCopy.status.fail;
       case "warning":
-        return "Uyarı";
+        return pdfCopy.status.warning;
       case "info":
-        return "Bilgi";
+        return pdfCopy.status.info;
       default:
         return "-";
     }
@@ -68,7 +73,7 @@ export default function PdfPreviewModal({
         {trigger || (
           <Button variant="outline" size="sm">
             <Eye className="w-4 h-4 mr-2" />
-            Önizleme
+            {pdfCopy.previewButton}
           </Button>
         )}
       </DialogTrigger>
@@ -76,13 +81,12 @@ export default function PdfPreviewModal({
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <FileText className="w-5 h-5" />
-            PDF Rapor Önizlemesi
+            {pdfCopy.previewTitle}
           </DialogTitle>
         </DialogHeader>
 
         <ScrollArea className="max-h-[70vh] pr-4">
           <div className="space-y-6">
-            {/* Başlık */}
             <div className="border-b pb-4">
               <h1 className="text-2xl font-bold text-gray-900">
                 TORQYX
@@ -91,22 +95,21 @@ export default function PdfPreviewModal({
                 {reportData.toolName}
               </h2>
               <div className="text-sm text-gray-500 mt-2">
-                <p>Tarih: {new Date(reportData.calculationDate).toLocaleDateString("tr-TR")}</p>
-                <p>Araç ID: {reportData.toolId}</p>
+                <p>{`${pdfCopy.dateLabel}: ${new Date(reportData.calculationDate).toLocaleDateString(dateLocale)}`}</p>
+                <p>{`${pdfCopy.toolIdLabel}: ${reportData.toolId}`}</p>
               </div>
             </div>
 
-            {/* Giriş Parametreleri */}
             {reportData.parameters.length > 0 && (
               <div>
-                <h3 className="text-lg font-semibold mb-3">Giriş Parametreleri</h3>
+                <h3 className="text-lg font-semibold mb-3">{pdfCopy.inputParameters}</h3>
                 <div className="overflow-x-auto">
                   <table className="w-full border-collapse border border-gray-300">
                     <thead>
                       <tr className="bg-gray-50">
-                        <th className="border border-gray-300 px-4 py-2 text-left">Parametre</th>
-                        <th className="border border-gray-300 px-4 py-2 text-left">Değer</th>
-                        <th className="border border-gray-300 px-4 py-2 text-left">Birim</th>
+                        <th className="border border-gray-300 px-4 py-2 text-left">{pdfCopy.columns.parameter}</th>
+                        <th className="border border-gray-300 px-4 py-2 text-left">{pdfCopy.columns.value}</th>
+                        <th className="border border-gray-300 px-4 py-2 text-left">{pdfCopy.columns.unit}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -123,10 +126,9 @@ export default function PdfPreviewModal({
               </div>
             )}
 
-            {/* Hesaplama Formülleri */}
             {reportData.formulas.length > 0 && (
               <div>
-                <h3 className="text-lg font-semibold mb-3">Hesaplama Formülleri</h3>
+                <h3 className="text-lg font-semibold mb-3">{pdfCopy.formulasTitle}</h3>
                 <div className="space-y-4">
                   {reportData.formulas.map((formula, index) => (
                     <div key={index} className="border border-gray-200 rounded-lg p-4">
@@ -143,18 +145,17 @@ export default function PdfPreviewModal({
               </div>
             )}
 
-            {/* Sonuçlar */}
             {reportData.results.length > 0 && (
               <div>
-                <h3 className="text-lg font-semibold mb-3">Hesaplama Sonuçları</h3>
+                <h3 className="text-lg font-semibold mb-3">{pdfCopy.resultsTitle}</h3>
                 <div className="overflow-x-auto">
                   <table className="w-full border-collapse border border-gray-300">
                     <thead>
                       <tr className="bg-gray-50">
-                        <th className="border border-gray-300 px-4 py-2 text-left">Parametre</th>
-                        <th className="border border-gray-300 px-4 py-2 text-left">Sonuç</th>
-                        <th className="border border-gray-300 px-4 py-2 text-left">Birim</th>
-                        <th className="border border-gray-300 px-4 py-2 text-left">Durum</th>
+                        <th className="border border-gray-300 px-4 py-2 text-left">{pdfCopy.columns.parameter}</th>
+                        <th className="border border-gray-300 px-4 py-2 text-left">{pdfCopy.columns.result}</th>
+                        <th className="border border-gray-300 px-4 py-2 text-left">{pdfCopy.columns.unit}</th>
+                        <th className="border border-gray-300 px-4 py-2 text-left">{pdfCopy.columns.status}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -176,10 +177,9 @@ export default function PdfPreviewModal({
               </div>
             )}
 
-            {/* Referans Standartları */}
             {reportData.standards.length > 0 && (
               <div>
-                <h3 className="text-lg font-semibold mb-3">Referans Standartları</h3>
+                <h3 className="text-lg font-semibold mb-3">{pdfCopy.standardsTitle}</h3>
                 <div className="space-y-3">
                   {reportData.standards.map((standard, index) => (
                     <div key={index} className="border border-gray-200 rounded-lg p-4">
@@ -201,19 +201,17 @@ export default function PdfPreviewModal({
               </div>
             )}
 
-            {/* Notlar */}
             {reportData.notes && (
               <div>
-                <h3 className="text-lg font-semibold mb-3">Notlar</h3>
+                <h3 className="text-lg font-semibold mb-3">{pdfCopy.notesTitle}</h3>
                 <div className="bg-gray-50 p-4 rounded-lg">
                   <p className="text-sm text-gray-700">{reportData.notes}</p>
                 </div>
               </div>
             )}
 
-            {/* Footer */}
             <div className="border-t pt-4 text-center text-sm text-gray-500">
-              Bu rapor TORQYX tarafından oluşturulmuştur — sonuçlar standart tabanlıdır
+              {pdfCopy.footerNotice}
             </div>
           </div>
         </ScrollArea>

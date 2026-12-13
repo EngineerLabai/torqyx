@@ -1,3 +1,5 @@
+import type { AuthorJsonLdRef, AuthorOrganizationJsonLd, PublisherJsonLdRef } from "@/config/author";
+
 export type JsonLdContext = "https://schema.org";
 
 export type StructuredDataType = "SoftwareApplication" | "WebApplication";
@@ -23,6 +25,8 @@ export type SoftwareApplicationSchemaInput = {
   inLanguage?: string;
   featureList?: string[];
   offers?: OfferSchema | OfferSchema[];
+  author?: AuthorOrganizationJsonLd | AuthorJsonLdRef;
+  publisher?: PublisherJsonLdRef;
 };
 
 export type WebApplicationSchemaInput = SoftwareApplicationSchemaInput & {

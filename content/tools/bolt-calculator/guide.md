@@ -23,19 +23,19 @@ Bu hesap, bağlantı güvenliğini hızlı ve tekrarlanabilir şekilde kontrol e
 
 Adım 1: Diş adımı ve nominal çap ile gerilme alanı `As` hesaplanır.
 
-Adım 2: Hedef ön yük `F_preload` seçilir.
-Pratikte tasarım amacına göre akma dayanımının belirli bir yüzdesi kullanılır.
+Adım 2: Hedef ön yük `F_i = c * A_s * S_p` seçilir (`c = 0.75` sökülüp tekrar takılan bağlantılar için varsayılan, `c = 0.90` kalıcı bağlantılar için; `S_p`: ISO 898-1 proof gerilmesi).
+`(Shigley / Machinery's Handbook nut-factor yöntemi)`
 
-Adım 3: Sıkma torku yaklaşık olarak bulunur:
+Adım 3: Sıkma torku nut-factor bağıntısıyla hesaplanır:
 
-`T = K * F_preload * d`
+`T = K * F_i * d`
 
-- `T`: sıkma torku (N.m)
-- `K`: sürtünme/oturma etkisini kapsayan katsayı
-- `F_preload`: ön yük (N)
+- `T`: sıkma torku (N·m)
+- `K`: yağlama ve kaplamayı kapsayan ampirik tork faktörü (±%25+ saha dağılımı)
+- `F_i`: ön yük (N)
 - `d`: nominal çap (m)
 
-Adım 4: Elde edilen gerilme, malzeme sınırı ile karşılaştırılır ve emniyet katsayısı yorumlanır.
+Adım 4: Elde edilen gerilme, proof gerilmesi `S_p` ile karşılaştırılır ve emniyet oranı yorumlanır.
 
 Karar akışı:
 
@@ -49,15 +49,15 @@ Malzeme + Geometri -> As -> Hedef Ön Yük -> Tork -> Gerilme Kontrolü
 
 - Nominal çap: `M12`
 - Diş adımı: `1.75 mm`
-- Malzeme sınıfı: `8.8`
-- Hedef ön yük: `35 kN`
-- K katsayısı: `0.20`
+- Malzeme sınıfı: `8.8` (`S_p = 580 MPa`)
+- Ön yük oranı `c`: `0.75` (`A_s = 84.27 mm² -> F_i = 36.66 kN`)
+- Tork faktörü `K`: `0.20` (Çinko kaplı / Bilinmiyor)
 
 Hesap:
 
-1. Yaklaşık `d = 0.012 m`
-2. `T = 0.20 * 35000 * 0.012 = 84 N.m`
-3. Sonuç: Yaklaşık `84 N.m` sıkma torku gerekir.
+1. Nominal çap metre cinsinden: `d = 0.012 m`
+2. `T = 0.20 * 36656 * 0.012 = 87.98 N·m`
+3. Sonuç: Yaklaşık `88.0 N·m` sıkma torku gerekir.
 
 Bu değer saha koşullarında anahtar hassasiyeti ve yağlama durumuna göre doğrulanmalıdır.
 

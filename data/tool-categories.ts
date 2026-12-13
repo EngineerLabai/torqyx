@@ -41,8 +41,8 @@ export const TOOL_CATEGORIES: CategoryDefinition[] = [
       en: "Power & Drives Calculators | TORQYX",
     },
     seoDescription: {
-      tr: "Mekanik güç, tork, kayış boyu, ISO 281 rulman ömrü, mil burulması ve DIN/AGMA dişli tasarımı için doğrulanmış mühendislik hesaplayıcıları.",
-      en: "Verified mechanical calculation tools for power, torque, belt length, ISO 281 bearing life, shaft torsion, and DIN/AGMA gear design.",
+      tr: "Mekanik güç, tork, kayış boyu, ISO 281 rulman ömrü, mil burulması ve DIN/AGMA dişli tasarımı için mühendislik hesaplayıcıları.",
+      en: "Mechanical calculation tools for power, torque, belt length, ISO 281 bearing life, shaft torsion, and DIN/AGMA gear design.",
     },
     toolIds: [
       "torque-power",
@@ -65,7 +65,7 @@ export const TOOL_CATEGORIES: CategoryDefinition[] = [
       tr: {
         eyebrow: "Güç İletimi ve Mekanik Tahrik Sistemleri",
         heading: "Mekanik Güç, Aktarma ve Dişli Mekanizmaları Tasarım Rehberi",
-        lead: "Endüstriyel mekanik tasarımda güç ve hareket iletimi, elektrik motorlarından tahrik millerine, redüktör dişli çiftlerinden kayış-kasnak mekanizmalarına kadar enerji akışının kesintisiz ve güvenli şekilde aktarılmasını hedefler. Bu sayfadaki hesaplayıcılar; tork-güç-devir bağıntıları, ISO 281 rulman yorulma ömrü, mil burulma mukavemeti ve DIN 3990 / AGMA normlarına uygun dişli optimizasyonu alanlarında doğrulanmış formüller sunar.",
+        lead: "Endüstriyel mekanik tasarımda güç ve hareket iletimi, elektrik motorlarından tahrik millerine, redüktör dişli çiftlerinden kayış-kasnak mekanizmalarına kadar enerji akışının kesintisiz ve güvenli şekilde aktarılmasını hedefler. Bu sayfadaki hesaplayıcılar; tork-güç-devir bağıntıları, ISO 281 rulman yorulma ömrü, mil burulma mukavemeti ve DIN 3990 / AGMA normlarına uygun dişli optimizasyonu alanlarında mühendislik formülleri sunar.",
         sections: [
           {
             title: "Dönel Güç ve Tork Dinamiği",
@@ -149,8 +149,8 @@ export const TOOL_CATEGORIES: CategoryDefinition[] = [
       en: "Fasteners & Strength Calculators | TORQYX",
     },
     seoDescription: {
-      tr: "ISO 898-1 cıvata ön yükü ve tork hesabı, VDI 2230 bağlantı güvenliği, Eurocode 3 köşe kaynak boyutlandırma ve Euler-Bernoulli kiriş sehim analizleri.",
-      en: "ISO 898-1 bolt sizing, tightening torque, VDI 2230 joint safety, Eurocode 3 fillet weld sizing, and Euler-Bernoulli beam deflection calculations.",
+      tr: "ISO 898-1 cıvata ön yükü ve nut-factor tork hesabı, Eurocode 3 köşe kaynak boyutlandırma ve Euler-Bernoulli kiriş sehim analizleri.",
+      en: "ISO 898-1 bolt sizing, nut-factor tightening torque, Eurocode 3 fillet weld sizing, and Euler-Bernoulli beam deflection calculations.",
     },
     toolIds: [
       "bolt-calculator",
@@ -165,13 +165,13 @@ export const TOOL_CATEGORIES: CategoryDefinition[] = [
       tr: {
         eyebrow: "Bağlantı Elemanları, Kaynak ve Mukavemet Analizi",
         heading: "Cıvatalı Bağlantılar, Kaynaklı Konstrüksiyon ve Yapısal Mukavemet Rehberi",
-        lead: "Mekanik yapıların güvenilirliği, münferit elemanların mukavemetine olduğu kadar onları birleştiren cıvata ve kaynak bağlantılarının doğru boyutlandırılmasına bağlıdır. Bu kategoride; ISO 898-1 cıvata malzeme sınıflarına göre gerilme alanı ve montaj ön yükü hesabı, VDI 2230 ilkelerine dayalı sıkma torku, Eurocode 3 uyumlu köşe kaynak dayanımı ve Euler-Bernoulli kiriş eğilme-sehim analizleri yer almaktadır.",
+        lead: "Mekanik yapıların güvenilirliği, münferit elemanların mukavemetine olduğu kadar onları birleştiren cıvata ve kaynak bağlantılarının doğru boyutlandırılmasına bağlıdır. Bu kategoride; ISO 898-1 cıvata malzeme sınıflarına göre gerilme alanı ve montaj ön yükü hesabı, T = K·F·d nut-factor sıkma torku, Eurocode 3 uyumlu köşe kaynak dayanımı ve Euler-Bernoulli kiriş eğilme-sehim analizleri yer almaktadır.",
         sections: [
           {
-            title: "Cıvata Boyutlandırma, Ön Yük ve Tork Bağıntıları (ISO 898-1 & VDI 2230)",
+            title: "Cıvata Boyutlandırma, Ön Yük ve Tork Bağıntıları (ISO 898-1 & Nut-Factor K)",
             content: [
-              "Metrik cıvatalı bağlantılarda yük taşıma kapasitesi, diş açılmış bölümün çekme gerilme alanına (tensile stress area, As) dayanır. ISO 965 uyarınca nominal çap (d) ve diş adımı (P) kullanılarak gerilme alanı As = (π / 4) · [d - 0.9382 · P]^2 formülüyle hesaplanır. Cıvata kaliteleri (örneğin 8.8, 10.9, 12.9), ilk rakamın 100 ile çarpılmasıyla nominal çekme dayanımını (Rm, MPa), iki rakamın çarpımının 10 ile çarpılmasıyla da akma sınırını (Rp0.2, MPa) verir.",
-              "VDI 2230 normuna göre kritik cıvatalı bağlantılar, işletme yükleri altında açılmayı (gap separation) ve yorulma kırılmasını önlemek amacıyla akma sınırının %70 ila %90'ı mertebesinde kontrollü bir montaj ön yüküyle (FM) sıkılmalıdır. Gerekli sıkma torku MA = FM · [(0.16 · P) + (0.58 · d2 · μth) + (0.5 · dw · μb)] formülüyle hesaplanır. Diş sürtünme katsayısı (μth) ve cıvata başı altı sürtünme katsayısı (μb), uygulanan torkun ön yüke dönüşme verimini doğrudan belirler.",
+              "Metrik cıvatalı bağlantılarda yük taşıma kapasitesi, diş açılmış bölümün çekme gerilme alanına (tensile stress area, As) dayanır. ISO 965 uyarınca nominal çap (d) ve diş adımı (P) kullanılarak gerilme alanı As = (π / 4) · [d - 0.9382 · P]^2 formülüyle hesaplanır. Cıvata kaliteleri (örneğin 8.8, 10.9, 12.9), ISO 898-1 kapsamında çekme dayanımını (Rm) ve kalıcı şekil değişimi olmadan taşınabilen proof gerilmesini (Sp) tanımlar.",
+              "Ön boyutlandırmada montaj ön yükü F_i = c · A_s · S_p (sökülüp tekrar takılan bağlantılarda c = 0.75, kalıcı bağlantılarda c = 0.90) ve sıkma torku T = K · F_i · d (Shigley / Machinery's Handbook nut-factor yöntemi) ile hesaplanır. K faktörü sahada ±%25 ve üzeri dağılım gösterebilir; kritik bağlantılarda tam VDI 2230 hesabı (%90 eşdeğer akma oranı bu araçtaki proof yük oranıyla doğrudan aynı değildir) veya üretici verisi kullanılmalıdır.",
             ],
           },
           {
@@ -200,13 +200,13 @@ export const TOOL_CATEGORIES: CategoryDefinition[] = [
       en: {
         eyebrow: "Structural Fasteners, Welded Joints, and Strength Analysis",
         heading: "Engineering Guide to Bolted Joints, Welds, and Structural Strength",
-        lead: "The structural integrity of mechanical equipment relies heavily on the engineering design of its primary joints and structural members. This section features verified calculation tools for ISO 898-1 tensile stress area and bolt preload, VDI 2230 systematic torque requirements, Eurocode 3 fillet weld sizing, and Euler-Bernoulli beam deflection and bending stress evaluations.",
+        lead: "The structural integrity of mechanical equipment relies heavily on the engineering design of its primary joints and structural members. This section features calculation tools for ISO 898-1 tensile stress area and proof-stress bolt preload, T = K·F·d nut-factor torque estimation, Eurocode 3 fillet weld sizing, and Euler-Bernoulli beam deflection and bending stress evaluations.",
         sections: [
           {
-            title: "Bolt Sizing, Preload, and Tightening Torque (ISO 898-1 & VDI 2230)",
+            title: "Bolt Sizing, Preload, and Tightening Torque (ISO 898-1 & Nut-Factor K)",
             content: [
-              "In metric threaded fastener design, load capacity is governed by the thread tensile stress area (As). Defined under ISO 965 from nominal diameter (d) and thread pitch (P), As = (π / 4) · [d - 0.9382 · P]^2. Metric property classes (e.g., 8.8, 10.9, 12.9) specify nominal ultimate tensile strength (Rm) and yield strength (Rp0.2).",
-              "Per VDI 2230 guidelines, high-integrity bolted joints must be preloaded to 70%–90% of bolt proof strength to prevent joint separation, fatigue cycling, and self-loosening under service loads. Required tightening torque MA is computed considering thread lead, thread friction coefficient (μth), and under-head friction coefficient (μb). Friction coefficient scatter is the predominant cause of clamp load variation.",
+              "In metric threaded fastener design, load capacity is governed by the thread tensile stress area (As). Defined under ISO 965 from nominal diameter (d) and thread pitch (P), As = (π / 4) · [d - 0.9382 · P]^2. Metric property classes (e.g., 8.8, 10.9, 12.9) define nominal tensile strength (Rm) and ISO 898-1 proof stress (Sp).",
+              "For preliminary sizing, assembly preload is calculated via F_i = c · A_s · S_p (c = 0.75 default for reusable joints; c = 0.90 for permanent joints) and tightening torque via T = K · F_i · d (Shigley / Machinery's Handbook nut-factor method). Because empirical K exhibits ±25%+ field scatter, critical joints require a full VDI 2230 analysis (whose 90% equivalent-stress utilization is not directly comparable to the uniaxial proof ratio here) or manufacturer data.",
             ],
           },
           {
@@ -349,7 +349,7 @@ export const TOOL_CATEGORIES: CategoryDefinition[] = [
     },
     seoDescription: {
       tr: "1D Worst-Case ve RSS tolerans yığını analizi, ISO 286 geçme toleransları, malzeme mekanik özellikleri, ısıl işlem adımları ve kaplama korozyon koruması.",
-      en: "1D Worst-Case and RSS tolerance stackup analysis, ISO 286 limits and fits, material mechanical properties, heat treatment steps, and coating corrosion protection.",
+      en: "1D Worst-Case & RSS tolerance stackup analysis, ISO 286 fits, material mechanical properties, heat treatment, and coating corrosion protection.",
     },
     toolIds: [
       "tolerance-lab",
@@ -488,7 +488,7 @@ export const TOOL_CATEGORIES: CategoryDefinition[] = [
             title: "Hızlı Referans Merkezi ve Atölye Pratik Tabloları",
             content: [
               "Tasarım ve imalat aşamalarında standart metrik vida kılavuz çekme delik çapları, metal-metal ve metal-polimer sürtünme katsayıları, yaygın çeliklerin mekanik eşdeğerlikleri ve yüzey pürüzlülük sınıfları gibi kritik referans verilerine anlık erişim gerekir.",
-              "Hızlı Referans Merkezimiz, dağınık kataloglar arasında kaybolmadan ihtiyaç duyduğunuz tüm doğrulanmış mühendislik verilerini tek bir ekranda toplayarak tasarım sürecinizi hızlandırır.",
+              "Hızlı Referans Merkezimiz, dağınık kataloglar arasında kaybolmadan ihtiyaç duyduğunuz mühendislik verilerini tek bir ekranda toplayarak tasarım sürecinizi hızlandırır.",
             ],
           },
         ],
@@ -496,7 +496,7 @@ export const TOOL_CATEGORIES: CategoryDefinition[] = [
       en: {
         eyebrow: "General Engineering, Units, and Verification",
         heading: "Engineering Guide to Unit Conversions, Sanity Verification, and Reference Data",
-        lead: "Minimizing calculation risk requires uncompromising dimensional consistency, mathematical boundary testing, and instant access to verified workshop data. This utilities suite features our multidimensional SI/Imperial unit converter, the Monte Carlo powered Engineering Sanity Check Lab, EN 13906 linear spring force curve generator, and the comprehensive quick reference center.",
+        lead: "Minimizing calculation risk requires uncompromising dimensional consistency, boundary testing, and quick access to workshop reference data. This utilities suite features our multidimensional SI/Imperial unit converter, the Monte Carlo powered Engineering Sanity Check Lab, EN 13906 linear spring force curve generator, and the comprehensive quick reference center.",
         sections: [
           {
             title: "Dimensional Homogeneity and Multi-Unit Conversion (SI & Imperial)",

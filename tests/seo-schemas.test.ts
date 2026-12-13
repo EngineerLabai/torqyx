@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { getAuthorJsonLd, getPublisherJsonLdRef } from "@/config/author";
 import { buildToolSchema } from "@/tools/_shared/seo";
 import {
   buildInternalLinkingMap,
@@ -6,14 +7,14 @@ import {
 } from "@/utils/internal-linking";
 
 describe("structured-data policy", () => {
-  it("verifies Person author and dateModified structure for articles", () => {
-    const author = {
-      "@type": "Person",
-      name: "Şükrü Erdem Çitil",
-      jobTitle: "Makine Mühendisi",
-    };
-    expect(author["@type"]).toBe("Person");
-    expect(author.name).toBe("Şükrü Erdem Çitil");
+  it("verifies Organization author and publisher reference for articles and tools", () => {
+    const author = getAuthorJsonLd("tr");
+    const publisher = getPublisherJsonLdRef();
+
+    expect(author["@type"]).toBe("Organization");
+    expect(author["@id"]).toBe("https://torqyx.com/#engineering-team");
+    expect(author.name).toBe("TORQYX Mühendislik Ekibi");
+    expect(publisher).toEqual({ "@id": "https://torqyx.com/#organization" });
 
     const articleJsonLd = {
       "@type": "TechArticle",
@@ -21,9 +22,10 @@ describe("structured-data policy", () => {
       datePublished: "2026-05-16",
       dateModified: "2026-05-16",
       author,
+      publisher,
     };
     expect(articleJsonLd.dateModified).toBeDefined();
-    expect(articleJsonLd.author["@type"]).toBe("Person");
+    expect(articleJsonLd.author["@type"]).toBe("Organization");
   });
 
   it("emits WebApplication JSON-LD for a calculator", () => {

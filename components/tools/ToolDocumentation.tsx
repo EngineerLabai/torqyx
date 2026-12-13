@@ -1,6 +1,10 @@
 import Link from "next/link";
 import type { Locale } from "@/utils/locale";
-import type { ToolDocumentationExample } from "@/data/tool-documentation";
+import {
+  formatToolVersionBadge,
+  formatVerifiedDate,
+  type ToolDocumentationExample,
+} from "@/data/tool-documentation";
 import { withLocalePrefix } from "@/utils/locale-path";
 
 export type ToolDocumentationProps = {
@@ -12,7 +16,9 @@ export type ToolDocumentationProps = {
   referenceStandards: string[];
   validationExamples: ToolDocumentationExample[];
   version: string;
+  verifiedAt: string;
   lastUpdated: string;
+  hasAutomatedTests?: boolean;
 };
 
 const LABELS: Record<
@@ -79,7 +85,9 @@ export default function ToolDocumentation({
   referenceStandards,
   validationExamples,
   version,
+  verifiedAt,
   lastUpdated,
+  hasAutomatedTests = false,
 }: ToolDocumentationProps) {
   const label = LABELS[locale];
   const changelogHref = withLocalePrefix("/changelog", locale);
@@ -155,12 +163,15 @@ export default function ToolDocumentation({
 
         <details className="group rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
           <summary className="cursor-pointer list-none text-sm font-semibold text-slate-900">{label.release}</summary>
+          <p className="mt-2 text-xs font-medium text-emerald-700">
+            {formatToolVersionBadge(locale, version, verifiedAt, hasAutomatedTests)}
+          </p>
           <dl className="mt-2 grid gap-1 text-sm text-slate-700 sm:grid-cols-2">
             <div>
               <dt className="font-semibold text-slate-600">{label.version}</dt>
               <dd>
                 <Link href={changelogHref} className="underline decoration-slate-300 underline-offset-2 hover:text-slate-900">
-                  {version}
+                  {`v${version.replace(/^v/i, "")}`}
                 </Link>
               </dd>
             </div>
@@ -168,7 +179,7 @@ export default function ToolDocumentation({
               <dt className="font-semibold text-slate-600">{label.lastUpdated}</dt>
               <dd>
                 <Link href={changelogHref} className="underline decoration-slate-300 underline-offset-2 hover:text-slate-900">
-                  {lastUpdated}
+                  {formatVerifiedDate(verifiedAt || lastUpdated, locale)}
                 </Link>
               </dd>
             </div>

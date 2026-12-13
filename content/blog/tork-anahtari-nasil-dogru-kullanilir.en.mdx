@@ -16,6 +16,7 @@ category: "Power & Drivetrain"
 draft: false
 readingTime: 5
 canonical: 'https://torqyx.com/en/blog/how-to-use-torque-wrench-correctly'
+seoTitle: "How to Use a Torque Wrench Correctly"
 ---
 
 <Image src="/images/blog/tork-anahtari-nasil-dogru-kullanilir.webp" alt="Correct torque wrench usage and calibration guide" width={1200} height={900} caption="Proper manual torque wrench operation, grip positioning, and multi-pass tightening." />
@@ -29,8 +30,8 @@ Treating a torque wrench as an ordinary ratchet or breaker bar leads to uncontro
 ## Establishing the True Target Torque
 
 Before picking up a tool, verify that the tightening specification matches the physical fastener condition:
-- **Fastener Property Class:** An M12 Grade 8.8 bolt and an M12 Grade 10.9 bolt require very different torque values to reach their designated proof load targets (84  N *  m vs. 120  N *  m).
-- **Lubrication and Surface State:** Torque values quoted in generic handbooks usually assume dry as-received fasteners (μ  ≈  0.14 - 0.16). Applying that dry torque to a lubricated fastener (μ  ≈  0.08 - 0.10) increases bolt clamping force by 40 --60%, frequently shearing the fastener during assembly.
+- **Fastener Property Class:** An M12 Class 8.8 bolt (S_p = 580 MPa) and an M12 Class 10.9 bolt (S_p = 830 MPa) require very different torque values at c = 0.75 and baseline K = 0.20 (**88.0 N·m** vs. **125.9 N·m**).
+- **Lubrication and Surface State:** Torque values depend directly on nut factor K (e.g. K = 0.30 uncoated black-oxide vs. K = 0.20 zinc-plated/unknown vs. K = 0.18 lubricated). Applying uncoated torque (K = 0.30) to a lubricated fastener (K = 0.18) increases clamping force by 67%, frequently yielding or shearing the bolt during assembly.
 - **Wrench Scale Range:** Operate the torque wrench between 20% and 80% of its full-scale capacity. Using a 200  N *  m wrench to tighten a delicate 15  N *  m M6 bolt falls into the nonlinear bottom of the spring scale, where calibration uncertainty spikes.
 
 ## Proper Tightening Technique and Ergonomics
@@ -67,7 +68,7 @@ Always apply a multi-pass cross or star pattern:
 
 Calculate target tightening torque, preload force, and stress utilization for standard metric bolts:
 
-<ToolLink href="/en/tools/bolt-calculator" title="Bolt Size & Preload Calculator" description="Compute required tightening torque and clamping force based on thread size, grade, and friction." badge="Calculator" />
+<ToolLink href="/en/tools/bolt-calculator" title="Bolt Preload & Tightening Torque Calculator" description="Compute tightening torque, proof preload limits (c = 0.75 / 0.90), and surface nut-factor K." badge="Calculator" />
 
 ## Related Engineering Guides
 

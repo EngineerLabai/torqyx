@@ -151,7 +151,7 @@ const CHECKLIST_IDS: ChecklistId[] = [
 const clampingCopy: Record<"tr" | "en", ClampingCopy> = {
   tr: {
     badge: "Sıkıştırma",
-    beta: "Beta",
+    beta: "v1.0 · Son güncelleme: 6 Aralık 2026",
     title: "Sıkıştırma Planlama Kartı",
     description:
       "Sürtünme tabanlı sıkıştırma kuvveti hesabı, reaksiyon planı ve operasyon sırası için yazdırılabilir mühendislik kartı.",
@@ -234,7 +234,7 @@ const clampingCopy: Record<"tr" | "en", ClampingCopy> = {
   },
   en: {
     badge: "Clamping",
-    beta: "Beta",
+    beta: "v1.0 · Last updated: 6 Dec 2026",
     title: "Clamping Planning Card",
     description:
       "Printable engineering card for friction-based clamp force calculation, reaction planning, and operation sequence.",

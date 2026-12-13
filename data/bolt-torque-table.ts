@@ -1,4 +1,9 @@
 import { calculateBolt } from "@/tools/bolt-calculator/logic";
+import {
+  DEFAULT_PRELOAD_FACTOR_VALUE,
+  TABLE_BOLT_GRADES,
+  type TableBoltGradeKey,
+} from "@/data/bolt-torque-policy";
 
 export interface BoltThreadDefinition {
   size: string;
@@ -26,10 +31,10 @@ export const BOLT_THREAD_DEFINITIONS: BoltThreadDefinition[] = [
   { size: "M36", d: 36, coarsePitch: 4.0, finePitches: [3.0] },
 ];
 
-export const BOLT_PROPERTY_CLASSES = ["8.8", "10.9", "12.9"] as const;
-export type BoltPropertyClass = (typeof BOLT_PROPERTY_CLASSES)[number];
+export const BOLT_PROPERTY_CLASSES = TABLE_BOLT_GRADES;
+export type BoltPropertyClass = TableBoltGradeKey;
 
-export const DEFAULT_PRELOAD_PERCENT = "70";
+export const DEFAULT_PRELOAD_FACTOR_STR = DEFAULT_PRELOAD_FACTOR_VALUE;
 
 export interface BoltTorqueRow {
   id: string;
@@ -39,11 +44,13 @@ export interface BoltTorqueRow {
   pitchType: "coarse" | "fine";
   threadLabel: string;
   grade: BoltPropertyClass;
+  proofStrength: number;
   yieldStrength: number;
   As: number;
   Fv: number;
-  torqueDry: number;
-  torqueOiled: number;
+  torqueUncoated: number;
+  torqueStandard: number;
+  torqueLubricated: number;
   calculatorUrlTr: string;
   calculatorUrlEn: string;
 }
@@ -59,32 +66,41 @@ export function generateBoltTorqueTable(): BoltTorqueRow[] {
 
     for (const { pitch, pitchType } of pitchEntries) {
       for (const grade of BOLT_PROPERTY_CLASSES) {
-        // Compute Dry torque (K = 0.25)
-        const dryRes = calculateBolt({
+        const uncoatedRes = calculateBolt({
           presetId: "custom",
           d: String(def.d),
           P: String(pitch),
           grade,
-          preloadPercent: DEFAULT_PRELOAD_PERCENT,
-          friction: "dry",
+          preloadFactor: DEFAULT_PRELOAD_FACTOR_STR,
+          nutFactorPreset: "uncoated",
         });
 
-        // Compute Oiled torque (K = 0.20)
-        const oiledRes = calculateBolt({
+        const standardRes = calculateBolt({
           presetId: "custom",
           d: String(def.d),
           P: String(pitch),
           grade,
-          preloadPercent: DEFAULT_PRELOAD_PERCENT,
-          friction: "oiled",
+          preloadFactor: DEFAULT_PRELOAD_FACTOR_STR,
+          nutFactorPreset: "zinc",
+        });
+
+        const lubricatedRes = calculateBolt({
+          presetId: "custom",
+          d: String(def.d),
+          P: String(pitch),
+          grade,
+          preloadFactor: DEFAULT_PRELOAD_FACTOR_STR,
+          nutFactorPreset: "lubricated",
         });
 
         if (
-          dryRes.As === null ||
-          dryRes.Fv === null ||
-          dryRes.torque === null ||
-          oiledRes.torque === null ||
-          dryRes.yieldStrength === null
+          uncoatedRes.As === null ||
+          uncoatedRes.Fv === null ||
+          uncoatedRes.torque === null ||
+          standardRes.torque === null ||
+          lubricatedRes.torque === null ||
+          uncoatedRes.proofStrength === null ||
+          uncoatedRes.yieldStrength === null
         ) {
           throw new Error(`Failed to calculate bolt torque for ${def.size} P=${pitch} grade=${grade}`);
         }
@@ -92,7 +108,7 @@ export function generateBoltTorqueTable(): BoltTorqueRow[] {
         const id = `${def.size}-${pitch}-${grade}`;
         const formattedPitch = Number.isInteger(pitch) ? pitch.toFixed(1) : String(pitch);
         const threadLabel = `${def.size} × ${formattedPitch}`;
-        const query = `presetId=custom&d=${def.d}&P=${pitch}&grade=${grade}&friction=dry&preloadPercent=${DEFAULT_PRELOAD_PERCENT}`;
+        const query = `presetId=custom&d=${def.d}&P=${pitch}&grade=${grade}&nutFactorPreset=unknown&preloadFactor=${DEFAULT_PRELOAD_FACTOR_STR}`;
 
         rows.push({
           id,
@@ -102,11 +118,13 @@ export function generateBoltTorqueTable(): BoltTorqueRow[] {
           pitchType,
           threadLabel,
           grade,
-          yieldStrength: dryRes.yieldStrength,
-          As: dryRes.As,
-          Fv: dryRes.Fv,
-          torqueDry: dryRes.torque,
-          torqueOiled: oiledRes.torque,
+          proofStrength: uncoatedRes.proofStrength,
+          yieldStrength: uncoatedRes.yieldStrength,
+          As: uncoatedRes.As,
+          Fv: uncoatedRes.Fv,
+          torqueUncoated: uncoatedRes.torque,
+          torqueStandard: standardRes.torque,
+          torqueLubricated: lubricatedRes.torque,
           calculatorUrlTr: `/tr/tools/bolt-calculator?${query}`,
           calculatorUrlEn: `/en/tools/bolt-calculator?${query}`,
         });

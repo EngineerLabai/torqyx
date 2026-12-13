@@ -86,7 +86,7 @@ export default function ToolPage<TInput extends ToolInputRecord, TResult extends
   const toolCopy = catalogEntry ? getToolCopy(catalogEntry, locale) : null;
   const access = catalogEntry?.access ?? "free";
   const accessLabel = accessLabels?.[access] ?? accessLabels?.free ?? "";
-  const status = catalogEntry?.status ?? "beta";
+  const status = catalogEntry?.status ?? "verified";
   const validationStandard = catalogEntry?.validationStandard;
   const toolTitle = toolCopy?.title ?? tool.title;
   const toolDescription = toolCopy?.description ?? tool.description;
@@ -217,7 +217,7 @@ export default function ToolPage<TInput extends ToolInputRecord, TResult extends
   const gatedResult = dailyLimitReached ? null : result;
 
   const reportData = useMemo((): ReportData | null => {
-    if (!showAdvanced || !gatedResult || !validation.success) return null;
+    if (!gatedResult || !validation.success) return null;
 
     try {
       // Tool-specific converter kullan
@@ -227,7 +227,7 @@ export default function ToolPage<TInput extends ToolInputRecord, TResult extends
       console.error("PDF report data generation error:", error);
       return null;
     }
-  }, [showAdvanced, gatedResult, validation.success, validation.data, tool.id, toolTitle, system]);
+  }, [gatedResult, validation.success, validation.data, tool.id, toolTitle, system]);
 
   useEffect(() => {
     if (!hasTrackedInitial.current) {
@@ -309,7 +309,7 @@ export default function ToolPage<TInput extends ToolInputRecord, TResult extends
               <span className="inline-flex items-center rounded-full bg-slate-900 px-3 py-1 text-[10px] font-semibold uppercase tracking-wide text-white">
                 {toolPageCopy.badge}
               </span>
-              <ToolBadge status={status} standard={validationStandard} locale={locale} />
+              <ToolBadge toolId={tool.id} status={status} standard={validationStandard} locale={locale} />
               {accessLabel ? <AccessBadge access={access} label={accessLabel} size="sm" /> : null}
             </div>
             <div className="flex flex-wrap items-center gap-2">
@@ -331,6 +331,18 @@ export default function ToolPage<TInput extends ToolInputRecord, TResult extends
             {gatedResult ? (
               <>
                 <ResultSection result={gatedResult} />
+                {reportData ? (
+                  <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3">
+                    <PdfExportButton toolId={tool.id} reportData={reportData} variant="default" size="sm" />
+                    <ShareButton
+                      toolId={tool.id}
+                      currentInput={input}
+                      currentResult={gatedResult}
+                      variant="outline"
+                      size="sm"
+                    />
+                  </div>
+                ) : null}
               </>
             ) : dailyLimitReached ? (
               <p className="text-xs text-red-600">

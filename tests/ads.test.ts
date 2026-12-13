@@ -1,7 +1,19 @@
-import { describe, expect, it } from "vitest";
-import { isAdsAllowedPath, normalizeAdPath } from "@/utils/ads";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it, vi } from "vitest";
+import { canRenderAdUnit, isAdsAllowedPath, normalizeAdPath } from "@/utils/ads";
 import { isBlogPostAdEligible, BLOG_AD_MIN_WORDS } from "@/utils/blog-ad-eligibility";
 import { isToolAdEligible, DEEP_CONTENT_TOOL_IDS } from "@/utils/tool-ad-eligibility";
+
+let mockedPathname = "/tr/blog/example";
+let mockedLocale: "tr" | "en" = "tr";
+
+vi.mock("next/navigation", () => ({
+  usePathname: () => mockedPathname,
+}));
+vi.mock("@/components/i18n/LocaleProvider", () => ({
+  useLocale: () => ({ locale: mockedLocale }),
+}));
 
 describe("AdSense route policy and content eligibility", () => {
   it("normalizes localized public paths", () => {
@@ -79,5 +91,60 @@ describe("AdSense route policy and content eligibility", () => {
     expect(isToolAdEligible("compressor-cc", "en")).toBe(false);
     expect(isToolAdEligible("unknown-tool", "tr")).toBe(false);
     expect(isToolAdEligible(null, "tr")).toBe(false);
+  });
+
+  it("blocks ads on 404/notFound, auth/account, empty search, paid plans, contact, thank-you, and inside form/result cards", () => {
+    expect(canRenderAdUnit({ pathname: "/tr/blog/example" })).toBe(true);
+    expect(canRenderAdUnit({ pathname: "/tr/tools/bolt-calculator" })).toBe(true);
+
+    expect(canRenderAdUnit({ pathname: "/tr/blog/example", isNotFound: true })).toBe(false);
+    expect(canRenderAdUnit({ pathname: "/tr/blog/example", hasEmptySearchResults: true })).toBe(false);
+    expect(canRenderAdUnit({ pathname: "/tr/blog/example", isThankYouScreen: true })).toBe(false);
+    expect(canRenderAdUnit({ pathname: "/tr/tools/bolt-calculator", insideInteractiveCard: true })).toBe(false);
+
+    expect(canRenderAdUnit({ pathname: "/tr/login" })).toBe(false);
+    expect(canRenderAdUnit({ pathname: "/tr/dashboard" })).toBe(false);
+    expect(canRenderAdUnit({ pathname: "/tr/saved-calculations" })).toBe(false);
+    expect(canRenderAdUnit({ pathname: "/tr/iletisim" })).toBe(false);
+    expect(canRenderAdUnit({ pathname: "/en/contact" })).toBe(false);
+    expect(canRenderAdUnit({ pathname: "/tr/pricing" })).toBe(false);
+    expect(canRenderAdUnit({ pathname: "/tr/premium" })).toBe(false);
+    expect(canRenderAdUnit({ pathname: "/tr/satis-iade-teslimat" })).toBe(false);
+  });
+
+  it("renders AdSlotWrapper with localized label and 24px vertical spacing only on allowed contexts", async () => {
+    const { default: AdSlotWrapper } = await import("@/components/ads/AdSlotWrapper");
+
+    mockedPathname = "/tr/blog/example";
+    mockedLocale = "tr";
+    const trHtml = renderToStaticMarkup(
+      createElement(AdSlotWrapper, { enabled: true, useGoogleCmp: true }, "ad-body"),
+    );
+    expect(trHtml).toContain("Reklam");
+    expect(trHtml).toContain("my-6");
+
+    mockedPathname = "/en/tools/bolt-calculator";
+    mockedLocale = "en";
+    const enHtml = renderToStaticMarkup(
+      createElement(AdSlotWrapper, { enabled: true, useGoogleCmp: true }, "ad-body"),
+    );
+    expect(enHtml).toContain("Advertisement");
+    expect(enHtml).toContain("my-6");
+
+    // Disabled by default or disallowed context renders nothing
+    expect(
+      renderToStaticMarkup(
+        createElement(AdSlotWrapper, { enabled: false, useGoogleCmp: true }, "ad-body"),
+      ),
+    ).toBe("");
+    expect(
+      renderToStaticMarkup(
+        createElement(
+          AdSlotWrapper,
+          { enabled: true, useGoogleCmp: true, insideInteractiveCard: true },
+          "ad-body",
+        ),
+      ),
+    ).toBe("");
   });
 });

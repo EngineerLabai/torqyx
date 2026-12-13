@@ -11,13 +11,19 @@ export default function JsonLd<TType extends StructuredDataType = StructuredData
   data,
   id,
 }: JsonLdProps<TType>) {
+  const raw = data as Record<string, unknown>;
   const payload: Record<string, unknown> = type
     ? {
-        ...(data as Record<string, unknown>),
+        ...raw,
         "@context": "https://schema.org",
         "@type": type,
       }
-    : (data as Record<string, unknown>);
+    : "@context" in raw
+      ? raw
+      : {
+          "@context": "https://schema.org",
+          ...raw,
+        };
 
   return (
     // Google Rich Results Test: https://search.google.com/test/rich-results

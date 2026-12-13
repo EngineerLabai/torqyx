@@ -1,27 +1,118 @@
 {
   "id": "bolt-grades",
   "title": {
-    "tr": "Cıvata Sınıfları (Özet)",
-    "en": "Bolt Property Classes (Summary)"
+    "tr": "Cıvata Mukavemet Sınıfları (ISO 898-1)",
+    "en": "Bolt Property Classes (ISO 898-1)"
   },
   "description": {
-    "tr": "Akma ve çekme dayanımı için tipik değerler.",
-    "en": "Typical yield and tensile values."
+    "tr": "ISO 898-1 kapsamındaki min. akma (min. R_p0.2), nominal akma (nominal R_p0.2), min. çekme (min. R_m) ve proof gerilmesi (S_p) değerleri.",
+    "en": "ISO 898-1 minimum yield (min. R_p0.2), nominal yield (nominal R_p0.2), minimum tensile (min. R_m), and proof stress (S_p) values."
   },
   "columns": [
     { "key": "grade", "label": { "tr": "Sınıf", "en": "Class" } },
-    { "key": "yield", "label": { "tr": "Akma Re (MPa)", "en": "Yield Re (MPa)" } },
-    { "key": "uts", "label": { "tr": "Çekme Rm (MPa)", "en": "UTS Rm (MPa)" } },
+    { "key": "diameterRange", "label": { "tr": "Çap Aralığı", "en": "Diameter Range" } },
+    { "key": "minYield", "label": { "tr": "min. R_p0.2 (MPa)", "en": "min. R_p0.2 (MPa)" } },
+    { "key": "nominalYield", "label": { "tr": "nominal R_p0.2 (MPa)", "en": "nominal R_p0.2 (MPa)" } },
+    { "key": "minTensile", "label": { "tr": "min. R_m (MPa)", "en": "min. R_m (MPa)" } },
+    { "key": "proofStress", "label": { "tr": "S_p (proof, MPa)", "en": "S_p (proof, MPa)" } },
+    { "key": "hardness", "label": { "tr": "Sertlik", "en": "Hardness" } },
     { "key": "note", "label": { "tr": "Not", "en": "Note" } }
   ],
   "rows": [
-    { "grade": "8.8", "yield": 640, "uts": 800, "note": { "tr": "Genel amaç", "en": "General purpose" } },
-    { "grade": "10.9", "yield": 940, "uts": 1040, "note": { "tr": "Yüksek dayanım", "en": "High strength" } },
-    { "grade": "12.9", "yield": 1100, "uts": 1220, "note": { "tr": "Ağır yük", "en": "Heavy duty" } }
+    {
+      "grade": "4.8",
+      "diameterRange": { "tr": "Tümü", "en": "All" },
+      "minYield": 340,
+      "nominalYield": 320,
+      "minTensile": 420,
+      "proofStress": 310,
+      "hardness": "71–95 HRB",
+      "note": {
+        "tr": "Düşük karbonlu çelik; hafif bağlantılar (ISO 898-1'de min. R_eL = 340 MPa)",
+        "en": "Low-carbon steel; light-duty joints (ISO 898-1 min. R_eL = 340 MPa)"
+      }
+    },
+    {
+      "grade": "5.8",
+      "diameterRange": { "tr": "Tümü", "en": "All" },
+      "minYield": 420,
+      "nominalYield": 400,
+      "minTensile": 520,
+      "proofStress": 380,
+      "hardness": "82–95 HRB",
+      "note": {
+        "tr": "Düşük/orta karbonlu çelik; yardımcı elemanlar (ISO 898-1'de min. R_eL = 420 MPa)",
+        "en": "Low/medium-carbon steel; secondary hardware (ISO 898-1 min. R_eL = 420 MPa)"
+      }
+    },
+    {
+      "grade": "6.8",
+      "diameterRange": { "tr": "Tümü", "en": "All" },
+      "minYield": 480,
+      "nominalYield": 480,
+      "minTensile": 600,
+      "proofStress": 440,
+      "hardness": "89–99 HRB",
+      "note": {
+        "tr": "Orta dayanımlı genel bağlantı elemanları (ISO 898-1'de min. R_eL = 480 MPa)",
+        "en": "Medium-strength general fasteners (ISO 898-1 min. R_eL = 480 MPa)"
+      }
+    },
+    {
+      "grade": "8.8",
+      "diameterRange": "d ≤ 16 mm",
+      "minYield": 640,
+      "nominalYield": 640,
+      "minTensile": 800,
+      "proofStress": 580,
+      "hardness": "22–32 HRC",
+      "note": {
+        "tr": "Genel makine imalatı ve yapısal bağlantılar (d ≤ 16 mm)",
+        "en": "General industrial machinery and structural joints (d ≤ 16 mm)"
+      }
+    },
+    {
+      "grade": "8.8",
+      "diameterRange": "d > 16 mm",
+      "minYield": 660,
+      "nominalYield": 640,
+      "minTensile": 830,
+      "proofStress": 600,
+      "hardness": "23–34 HRC",
+      "note": {
+        "tr": "Büyük çaplı 8.8 cıvatalar (d > 16 mm için daha yüksek min. sınırlar)",
+        "en": "Larger-diameter Class 8.8 bolts (higher minimum limits for d > 16 mm)"
+      }
+    },
+    {
+      "grade": "10.9",
+      "diameterRange": { "tr": "Tümü", "en": "All" },
+      "minYield": 940,
+      "nominalYield": 900,
+      "minTensile": 1040,
+      "proofStress": 830,
+      "hardness": "32–39 HRC",
+      "note": {
+        "tr": "Yüksek ön yük ve kompakt bağlantılar; sınıf 10 somun (ISO 898-2) gerekir",
+        "en": "High preload and compact joints; pair with Class 10 nuts (ISO 898-2)"
+      }
+    },
+    {
+      "grade": "12.9",
+      "diameterRange": { "tr": "Tümü", "en": "All" },
+      "minYield": 1100,
+      "nominalYield": 1080,
+      "minTensile": 1220,
+      "proofStress": 970,
+      "hardness": "39–44 HRC",
+      "note": {
+        "tr": "Çok yüksek statik ön yük; hidrojen gevrekliği ve sınıf 12 somun kontrolü gerekir",
+        "en": "Very high static preload; check hydrogen embrittlement and Class 12 nut match"
+      }
+    }
   ],
   "note": {
-    "tr": "Değerler ISO 898-1 tipik sınıf değerleridir.",
-    "en": "Values are typical per ISO 898-1."
+    "tr": "Tasarım ve ön yük hesaplarında nominal R_p0.2 değil, ISO 898-1 min. R_p0.2, min. R_m ve S_p (proof) değerleri esas alınır. 4.8–6.8 sınıflarında tablodaki min. akma sütunu alt akma sınırı min. R_eL değerini gösterir.",
+    "en": "Design and preload calculations use ISO 898-1 min. R_p0.2, min. R_m, and S_p (proof), not nominal R_p0.2. For classes 4.8–6.8, the min. yield column represents minimum lower yield strength R_eL."
   }
 }
-

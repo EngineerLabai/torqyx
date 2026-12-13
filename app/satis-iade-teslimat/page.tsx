@@ -1,6 +1,8 @@
+import { notFound } from "next/navigation";
 import PageHero from "@/components/layout/PageHero";
+import { PAID_PLANS_ENABLED } from "@/config/features";
 import PageShell from "@/components/layout/PageShell";
-import { getBrandCopy, SITE_CONTACT_EMAIL } from "@/config/brand";
+import { getBrandCopy } from "@/config/brand";
 import { getHeroImageSrc } from "@/lib/assets";
 import { getLocaleFromCookies } from "@/utils/locale-server";
 import { buildPageMetadata, NOINDEX_FOLLOW_ROBOTS } from "@/utils/metadata";
@@ -76,7 +78,7 @@ const sectionsTr: PolicySection[] = [
   {
     title: "7. Destek ve iletişim",
     paragraphs: [
-      `Satış, iptal, iade, teslimat veya fatura niteliğindeki talepler için ${SITE_CONTACT_EMAIL} adresine e-posta gönderebilir ya da İletişim sayfasındaki destek formunu kullanabilirsiniz.`,
+      `Satış, iptal, iade, teslimat veya fatura niteliğindeki talepler için İletişim sayfasındaki destek formunu kullanabilirsiniz.`,
       "Başvurunuzda işlem e-postası, işlem tarihi, ilgili plan veya sayfa adı ve talebin kısa açıklaması yer alırsa inceleme daha hızlı tamamlanır.",
     ],
   },
@@ -130,13 +132,22 @@ const sectionsEn: PolicySection[] = [
   {
     title: "7. Support and contact",
     paragraphs: [
-      `For sales, cancellation, refund, delivery, or billing-related requests, email ${SITE_CONTACT_EMAIL} or use the support form on the Contact page.`,
+      `For sales, cancellation, refund, delivery, or billing-related requests, use the support form on the Contact page.`,
       "Including the transaction email, transaction date, plan or page name, and a short explanation helps us review the request faster.",
     ],
   },
 ];
 
 export async function generateMetadata() {
+  if (!PAID_PLANS_ENABLED) {
+    return buildPageMetadata({
+      title: "404",
+      description: "",
+      path: "/satis-iade-teslimat",
+      locale: await getLocaleFromCookies(),
+      robots: NOINDEX_FOLLOW_ROBOTS,
+    });
+  }
   const locale = await getLocaleFromCookies();
   const brandContent = getBrandCopy(locale);
   const copy = locale === "en" ? pageCopyEn : pageCopy;
@@ -151,6 +162,9 @@ export async function generateMetadata() {
 }
 
 export default async function SalesRefundDeliveryPage() {
+  if (!PAID_PLANS_ENABLED) {
+    notFound();
+  }
   const locale = await getLocaleFromCookies();
   const copy = locale === "en" ? pageCopyEn : pageCopy;
   const sections = locale === "en" ? sectionsEn : sectionsTr;

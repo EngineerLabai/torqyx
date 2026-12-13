@@ -12,17 +12,18 @@ Cıvatanın eksenel çekme ve ön yük kuvvetini taşıyan efektif mukavemet ala
 A_s = (π / 4) · [ d - 0.9382 · P ]²
 </Formula>
 
-### 2. ISO 898-1 Mukavemet Sınıfı Gösterim Kuralı
+### 2. ISO 898-1 Mukavemet Sınıfı Gösterim Kuralı ve Tasarım Sınırları
 Metrik cıvatalarda kalite sınıfı (örn: 8.8, 10.9, 12.9) iki rakamdan oluşur:
-- **Birinci Rakam:** Nominal çekme mukavemetinin ($R_m$) yüzde biridir (`R_m = ilk rakam × 100 MPa`).
-- **İkinci Rakam:** Akma dayanımının ($R_e$ veya `R_p0.2`) çekme mukavemetine oranının onda biridir (`R_e = R_m × (ikinci rakam / 10)`).
+- **Birinci Rakam (nominal):** Nominal çekme mukavemetinin ($R_m$) yüzde biridir (`R_m,nominal = ilk rakam × 100 MPa`; ISO 898-1 min. $R_m$ değerleri 8.8 `d ≤ 16 mm` için 800, 8.8 `d > 16 mm` için 830, 10.9 için 1040, 12.9 için 1220 MPa'dır).
+- **İkinci Rakam (nominal):** Nominal kod akma değerini verir (`nominal R_p0.2 = R_m,nominal × (ikinci rakam / 10)`: 8.8 = 640 MPa, 10.9 = 900 MPa, 12.9 = 1080 MPa).
+- **Tasarım Hesapları (min. ve proof):** Mühendislik ve ön yük hesaplarında nominal değerler yerine ISO 898-1 **min. R_p0.2** (8.8 = 640/660 MPa, 10.9 = 940 MPa, 12.9 = 1100 MPa) ve **S_p (proof)** (8.8 = 580/600 MPa, 10.9 = 830 MPa, 12.9 = 970 MPa) esas alınır.
 
-<Formula label="Cıvata Mukavemet Değerleri">
-8.8 Sınıfı: R_m = 800 MPa, R_e = 640 MPa | 10.9 Sınıfı: R_m = 1000 MPa, R_e = 900 MPa | 12.9 Sınıfı: R_m = 1200 MPa, R_e = 1080 MPa
+<Formula label="Cıvata Mukavemet Değerleri (Nominal Kod vs. ISO 898-1 Min / Proof)">
+8.8 (`d ≤ 16 / > 16`): min. R_m = 800 / 830, min. R_p0.2 = 640 / 660 (nominal 640), S_p (proof) = 580 / 600 MPa | 10.9: min. R_m = 1040, min. R_p0.2 = 940 (nominal 900), S_p (proof) = 830 MPa | 12.9: min. R_m = 1220, min. R_p0.2 = 1100 (nominal 1080), S_p (proof) = 970 MPa
 </Formula>
 
-### 3. İzin Verilen Maksimum Ön Yük (Preload) Kapasitesi
-VDI 2230 standardına göre sıkma esnasında cıvata gerilme alanının akma sınırının %90'ına kadar zorlanması önerilir:
+### 3. Ön Yük Kapasitesi ve VDI 2230 Notu
+Ön boyutlandırmada montaj ön yükü ISO 898-1 proof gerilmesi ($S_p$) üzerinden $F_i = c \cdot A_s \cdot S_p$ ($c = 0.75$ sökülür, $c = 0.90$ kalıcı) olarak belirlenir; VDI 2230 kılavuzundaki %90 oranı ise çekme ve burulmayı birleştiren eşdeğer akma gerilmesi sınırı olup kritik bağlantılarda tam VDI 2230 hesabı veya üretici verisi gerektirir:
 
 <Formula label="Maksimum Eksenel Ön Yük">
 F_0.2 = A_s · R_p0.2 [N] | F_v,max ≈ 0.90 · F_0.2 / √(1 + 3·(katsayı)²)
@@ -37,8 +38,8 @@ F_0.2 = A_s · R_p0.2 [N] | F_v,max ≈ 0.90 · F_0.2 / √(1 + 3·(katsayı)²)
       <th>Standart Adım (P)</th>
       <th>Gerilme Alanı (As)</th>
       <th>Anahtar Ağzı (s)</th>
-      <th>8.8 Akma Yükü (kN)</th>
-      <th>10.9 Akma Yükü (kN)</th>
+      <th>8.8 Min. Akma Yükü (kN)</th>
+      <th>10.9 Min. Akma Yükü (kN)</th>
     </tr>
   </thead>
   <tbody>
@@ -48,7 +49,7 @@ F_0.2 = A_s · R_p0.2 [N] | F_v,max ≈ 0.90 · F_0.2 / √(1 + 3·(katsayı)²)
       <td>20.1 mm²</td>
       <td>10 mm</td>
       <td>12.9 kN</td>
-      <td>18.1 kN</td>
+      <td>18.9 kN</td>
     </tr>
     <tr>
       <td>M8</td>
@@ -56,7 +57,7 @@ F_0.2 = A_s · R_p0.2 [N] | F_v,max ≈ 0.90 · F_0.2 / √(1 + 3·(katsayı)²)
       <td>36.6 mm²</td>
       <td>13 mm</td>
       <td>23.4 kN</td>
-      <td>32.9 kN</td>
+      <td>34.4 kN</td>
     </tr>
     <tr>
       <td>M10</td>
@@ -64,7 +65,7 @@ F_0.2 = A_s · R_p0.2 [N] | F_v,max ≈ 0.90 · F_0.2 / √(1 + 3·(katsayı)²)
       <td>58.0 mm²</td>
       <td>16 / 17 mm</td>
       <td>37.1 kN</td>
-      <td>52.2 kN</td>
+      <td>54.5 kN</td>
     </tr>
     <tr>
       <td>M12</td>
@@ -72,7 +73,7 @@ F_0.2 = A_s · R_p0.2 [N] | F_v,max ≈ 0.90 · F_0.2 / √(1 + 3·(katsayı)²)
       <td>84.3 mm²</td>
       <td>18 / 19 mm</td>
       <td>54.0 kN</td>
-      <td>75.9 kN</td>
+      <td>79.2 kN</td>
     </tr>
     <tr>
       <td>M16</td>
@@ -80,26 +81,27 @@ F_0.2 = A_s · R_p0.2 [N] | F_v,max ≈ 0.90 · F_0.2 / √(1 + 3·(katsayı)²)
       <td>157.0 mm²</td>
       <td>24 mm</td>
       <td>100.5 kN</td>
-      <td>141.3 kN</td>
+      <td>147.6 kN</td>
     </tr>
     <tr>
       <td>M20</td>
       <td>2.50 mm</td>
       <td>245.0 mm²</td>
       <td>30 mm</td>
-      <td>156.8 kN</td>
-      <td>220.5 kN</td>
+      <td>161.7 kN</td>
+      <td>230.3 kN</td>
     </tr>
     <tr>
       <td>M24</td>
       <td>3.00 mm</td>
       <td>353.0 mm²</td>
       <td>36 mm</td>
-      <td>225.9 kN</td>
-      <td>317.7 kN</td>
+      <td>233.0 kN</td>
+      <td>331.8 kN</td>
     </tr>
   </tbody>
 </Table>
+*Not: Tablodaki akma yükleri ISO 898-1 **min. R_p0.2** esas alınarak hesaplanmıştır (8.8 M6–M16: 640 MPa, M20–M24 `d > 16 mm`: 660 MPa; 10.9: 940 MPa). Ön yük hesabında ise **S_p (proof)** gerilmesi kullanılır.*
 
 ## Kullanım Senaryoları ve Tasarım Akışı
 

@@ -1,6 +1,9 @@
+import { CANONICAL_AUTHOR } from "@/config/author";
+
 export type AuthorProfile = {
   slug: string;
   name: string;
+  nameEn: string;
   title: string;
   titleEn: string;
   specialties: string[];
@@ -13,10 +16,11 @@ export type AuthorProfile = {
 
 export const authors: AuthorProfile[] = [
   {
-    slug: "torqyx-muhendislik",
-    name: "TORQYX Mühendislik",
-    title: "Bağımsız Makine Mühendisi & Platform Geliştiricisi",
-    titleEn: "Independent Mechanical Engineer & Platform Developer",
+    slug: CANONICAL_AUTHOR.slug,
+    name: CANONICAL_AUTHOR.name.tr,
+    nameEn: CANONICAL_AUTHOR.name.en,
+    title: CANONICAL_AUTHOR.name.tr,
+    titleEn: CANONICAL_AUTHOR.name.en,
     specialties: [
       "Makine Elemanları ve Güç Aktarma",
       "ISO Tolerans Sistemleri ve Bağlantı Elemanları",
@@ -31,8 +35,8 @@ export const authors: AuthorProfile[] = [
     ],
     scopeNote: "Ön tasarım, formül doğrulama ve standart referans tabloları",
     scopeNoteEn: "Preliminary sizing, formula verification, and standard reference tables",
-    bio: "TORQYX içerikleri ve hesaplama modülleri bağımsız bir makine mühendisi/geliştirici tarafından hazırlanır; her formül uluslararası standartlar ve çözümlü mühendislik örnekleriyle test edilir.",
-    bioEn: "TORQYX calculators and technical documentation are authored and maintained by an independent mechanical engineer and software developer, cross-checked against governing standards and automated unit tests.",
+    bio: CANONICAL_AUTHOR.shortBio.tr,
+    bioEn: CANONICAL_AUTHOR.shortBio.en,
   },
 ];
 

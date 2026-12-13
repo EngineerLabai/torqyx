@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
+import { permanentRedirect } from "next/navigation";
 import { getLocaleFromCookies } from "@/utils/locale-server";
 import { withLocalePrefix } from "@/utils/locale-path";
 import { buildPageMetadata } from "@/utils/metadata";
@@ -22,6 +22,6 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function BoltSizeTorqueRedirect() {
   const locale = await getLocaleFromCookies();
-  redirect(withLocalePrefix("/tools/bolt-calculator", locale));
+  permanentRedirect(withLocalePrefix("/tools/bolt-calculator", locale));
 }
 

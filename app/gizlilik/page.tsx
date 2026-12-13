@@ -1,11 +1,14 @@
+import Link from "next/link";
 import CookiePreferencesButton from "@/components/consent/CookiePreferencesButton";
 import PageHero from "@/components/layout/PageHero";
 import PageShell from "@/components/layout/PageShell";
 import JsonLd from "@/components/seo/JsonLd";
 import { buildBreadcrumbJsonLd } from "@/utils/seo";
-import { getBrandCopy } from "@/config/brand";
+import { getBrandCopy, SITE_CONTACT_EMAIL } from "@/config/brand";
+import { AI_FEATURES_ENABLED, COMMENTS_ENABLED } from "@/config/features";
 import { getHeroImageSrc } from "@/lib/assets";
 import { getLocaleFromCookies } from "@/utils/locale-server";
+import { withLocalePrefix } from "@/utils/locale-path";
 import { buildPageMetadata } from "@/utils/metadata";
 
 const pageCopy = {
@@ -40,14 +43,22 @@ const PrivacyContentTr = () => (
       <p>
         Veri sorumlusu TORQYX platform işletmecisidir. Bu metin, TORQYX web sitesi, hesaplayıcılar,
         hesap alanı, destek formları, çerez tercihleri ve raporlama yüzeylerinde işlenen kişisel verileri kapsar.
-        Başvuru ve iletişim talepleri için İletişim sayfasını kullanabilirsiniz.
+        Başvuru ve iletişim talepleri için{" "}
+        <Link href={withLocalePrefix("/iletisim", "tr")} className="text-emerald-700 underline underline-offset-2 hover:text-emerald-600">
+          İletişim sayfasını
+        </Link>{" "}
+        veya{" "}
+        <a href={`mailto:${SITE_CONTACT_EMAIL}`} className="text-emerald-700 underline underline-offset-2 hover:text-emerald-600">
+          {SITE_CONTACT_EMAIL}
+        </a>{" "}
+        adresini kullanabilirsiniz.
       </p>
     </section>
 
     <section className="space-y-2">
       <h2 className="text-lg font-semibold text-slate-900">2. İşlenen veri kategorileri</h2>
       <ul className="list-disc space-y-1 pl-5">
-        <li>Destek ve iletişim formlarında paylaştığınız ad, e-posta, mesaj içeriği ve ek dosya bilgileri.</li>
+        <li>Destek ve iletişim formlarında paylaştığınız ad, e-posta ve mesaj içeriği bilgileri.</li>
         <li>Hesap kullanıyorsanız kimlik doğrulama, tercih, favori araç ve son kullanılan araç bilgileri.</li>
         <li>Tarayıcıda tutulan dil, çerez tercihi, yerel hesap geçmişi ve proje aracı kayıtları.</li>
         <li>Güvenlik ve performans için IP adresi, cihaz, tarayıcı, zaman damgası ve teknik günlük verileri.</li>
@@ -86,7 +97,7 @@ const PrivacyContentTr = () => (
       <h2 className="text-lg font-semibold text-slate-900">5. Aktarım ve üçüncü taraflar</h2>
       <p>
         Kişisel verilerinizi satmayız. Hizmetin işletilmesi için barındırma, güvenlik, kimlik doğrulama,
-        veritabanı, dosya depolama, destek, analitik ve reklam tedarikçileriyle sınırlı aktarım yapılabilir.
+        veritabanı, destek, analitik ve reklam tedarikçileriyle sınırlı aktarım yapılabilir.
         Analitik ve reklam tedarikçileri yalnızca ilgili çerez kategorisine izin verdiğinizde çalışır.
         Yurt dışı aktarım gerektiren tedarikçilerde uygulanabilir güvenceler ve ilgili mevzuat şartları dikkate alınır.
       </p>
@@ -111,7 +122,105 @@ const PrivacyContentTr = () => (
     </section>
 
     <section className="space-y-2">
-      <h2 className="text-lg font-semibold text-slate-900">6. Haklarınız ve tercih yönetimi</h2>
+      <h2 className="text-lg font-semibold text-slate-900">6. Kullandığımız hizmetler</h2>
+      <p>
+        Sitede kodlanan özelliklerin çalışması için aşağıda listelenen üçüncü taraf ve altyapı hizmetleri kullanılır.
+        Her hizmet yalnızca ilgili özellik etkinleştirildiğinde veya sayfa/uç nokta çağrıldığında çalışır:
+      </p>
+      <ul className="list-disc space-y-2 pl-5">
+        <li>
+          <strong>Vercel ve Vercel Speed Insights (@vercel/speed-insights) — Vercel Inc.:</strong> Amaç: barındırma ve
+          sayfa hızı / Web Vitals performans ölçümü. Gönderilen veri: HTTP istek bilgileri (IP adresi, kullanıcı aracısı,
+          sayfa yolu) ve üretim ortamında Web Vitals performans metrikleri. Yükleme/çağrı zamanı: her site ziyaretinde
+          (barındırma) ve üretim ortamında sayfa yüklendiğinde. Rızaya bağlılık: barındırma için zorunludur; Speed Insights
+          analitik çerez rızasından sonra yüklenir.
+        </li>
+        <li>
+          <strong>Google Analytics 4 (G-JF8DP32BN4) — Google LLC:</strong> Amaç: ziyaretçi trafiği ve sayfa
+          görüntüleme analitiği. Gönderilen veri: sayfa adresi, başlık, yönlendiren, teknik tarayıcı/cihaz bilgileri ve
+          etkileşim olayları. Yükleme zamanı: yalnızca istemcide analitik izni verildiğinde (<code>gtag.js</code>).
+          Rızaya bağlılık: evet — çerez panelinde analitik kategorisi kabul edilene kadar betik yüklenmez ve Consent Mode
+          v2 varsayılanları reddedilmiş (<code>denied</code>) durumdadır.
+        </li>
+        <li>
+          <strong>Google AdSense (ca-pub-8444187117761223) — Google LLC:</strong> Amaç: reklam gösterimi ve reklam
+          performans ölçümü. Gönderilen veri: sayfa adresi, tarayıcı/cihaz bilgileri ve Google reklam tanımlayıcıları.
+          Yükleme zamanı: yalnızca üretim ortamında ilgili AdSense/CMP özellik bayrakları açıkken, reklam gösterimine
+          izin verilen sayfalarda. Rızaya bağlılık: evet — site çerez panelinde reklam rızası verilene kadar (bölgesel
+          Google CMP etkinleştirildiğinde ise Google CMP onayı sağlanana kadar) yüklenmez.
+        </li>
+        <li>
+          <strong>Firebase Authentication ve Cloud Firestore — Google LLC (Firebase):</strong> Amaç: Google hesabı ile
+          istemci oturumu açma, dil ve son kullanılan araç senkronizasyonu (<code>/api/user-state</code>)
+          {COMMENTS_ENABLED ? (
+            <>
+              , yorum akışı (<code>comments</code>)
+            </>
+          ) : null}
+          , destek talebi kaydı (<code>supportRequests</code>), performans telemetrisi (<code>rumMetrics</code>) ve
+          istemci hata günlükleri (<code>clientErrors</code>). Gönderilen veri: oturum açıldığında Google hesap
+          bilgileri/Firebase kimlik belirteci, dil ve son kullanılan araç listesi
+          {COMMENTS_ENABLED ? "; yorum gönderildiğinde metin ve görünen ad" : ""}; destek formunda ad, e-posta, konu,
+          mesaj ve tarayıcı kullanıcı aracısı; performans/hata bildirimlerinde ölçüm metrikleri, ekran boyutu, hata
+          mesajı/yığını, sayfa adresi ve kullanıcı aracısı. Yükleme/çağrı zamanı: korumalı hesap rotalarında hemen,
+          genel sayfalarda gecikmeli olarak veya giriş{COMMENTS_ENABLED ? ", yorum" : ""}, destek formu gönderimi, Web
+          Vitals ve hata olaylarında. Rızaya bağlılık: hayır — talep edilen kimlik doğrulama, destek talebi veya teknik
+          hata teşhisi kapsamında çalışır.
+        </li>
+        <li>
+          <strong>NextAuth (Auth.js) ve Google OAuth — NextAuth / Google LLC:</strong> Amaç: sunucu tarafı kimlik
+          doğrulama ve JWT oturum yönetimi (kimlik bilgileri ve yapılandırıldığında Google OAuth). Gönderilen veri: ad,
+          e-posta ve hesap/oturum tanımlayıcıları. Çağrı zamanı: yalnızca oturum açma veya oturum kontrolü yapan sunucu
+          API uçları çağrıldığında. Rızaya bağlılık: hayır — oturum işlevi için gereklidir.
+        </li>
+        <li>
+          <strong>PostgreSQL (Prisma ORM):</strong> Amaç: kullanıcı hesapları, kaydedilen ve paylaşılan hesaplamalar
+          {AI_FEATURES_ENABLED
+            ? ", favoriler ve yapay zekâ açıklama geri bildirimlerini saklamak"
+            : " ve favorileri saklamak"}
+          . Gönderilen veri: kullanıcı kimlik/oturum alanları, karma parola, hesaplama aracı giriş/çıktı verileri ve
+          paylaşım kodu
+          {AI_FEATURES_ENABLED ? " (etkinken geri bildirim oyu ve metinleri dahil)" : ""}. Çağrı zamanı: ilgili hesap
+          {AI_FEATURES_ENABLED ? ", paylaşım veya geri bildirim" : " veya paylaşım"} API uçları çağrıldığında. Rızaya
+          bağlılık: hayır — kullanıcının başlattığı hesap ve paylaşım işlemleri sırasında çağrılır.
+        </li>
+        <li>
+          <strong>Gmail SMTP (Nodemailer) — Google LLC:</strong> Amaç: iletişim/destek formu iletilerini destek e-posta
+          adresine göndermek. Gönderilen veri: formda paylaştığınız ad, e-posta, konu, mesaj içeriği ve talep numarası.
+          Çağrı zamanı: yalnızca iletişim formu gönderildiğinde (<code>POST /api/support</code>). Rızaya bağlılık: hayır —
+          destek talebinizi iletmek için form gönderimiyle tetiklenir.
+        </li>
+        <li>
+          <strong>Sunucu Tarafı PDF Rapor Üretimi (<code>/api/generate-pdf</code>):</strong> Amaç: hesaplama sonuçları için
+          indirilebilir PDF raporu oluşturmak. Gönderilen veri: araç kimliği/adı, hesaplama girdileri, çıktılar, formüller,
+          birim sistemi ve standart referansları (yanıt oluşturulduktan sonra sunucuda kalıcı olarak saklanmaz). Çağrı
+          zamanı: yalnızca kullanıcı &quot;PDF Rapor İndir&quot; düğmesine tıkladığında. Rızaya bağlılık: hayır —
+          kullanıcının başlattığı PDF indirme işlemiyle tetiklenir.
+        </li>
+        {AI_FEATURES_ENABLED ? (
+          <>
+            <li>
+              <strong>OpenAI (gpt-4o) — OpenAI:</strong> Amaç: hesaplama sonucu açıklaması ve takip yanıtı üretmek (
+              <code>/api/ai/explain-result</code>). Gönderilen veri: dil, araç kimliği/adı, hesap girişleri ve
+              çıktıları, varsa denetim notları, sohbet geçmişi ve soru metni; kullanıcı adı, e-posta, kullanıcı kimliği ve
+              IP adresi OpenAI&apos;a gönderilmez. Çağrı zamanı: yalnızca kullanıcının açıklama başlatma veya soru sorma
+              düğmesine tıklamasıyla. Rızaya bağlılık: hayır — açık kullanıcı eylemiyle tetiklenir.
+            </li>
+            <li>
+              <strong>Google Gemini (gemini-2.0-flash) ve Groq (llama-3.1-8b-instant yedek sağlayıcı) — Google LLC / Groq
+              Inc.:</strong> Amaç: hesaplama sonucu için kısa teknik özet üretmek (<code>/api/ai/tool-summary</code>).
+              Gönderilen veri: yalnızca dil, araç kimliği/adı, hesap girişleri, çıktılar ve varsa birimler/notlar;
+              kullanıcı kimliği, e-posta ve IP adresi gönderilmez. Çağrı zamanı: yalnızca kullanıcı teknik özet düğmesine
+              tıkladığında (Gemini başarısız olursa yapılandırılan Groq yedeği denenir). Rızaya bağlılık: hayır — kullanıcı
+              tıklamasıyla tetiklenir.
+            </li>
+          </>
+        ) : null}
+      </ul>
+    </section>
+
+    <section className="space-y-2">
+      <h2 className="text-lg font-semibold text-slate-900">7. Haklarınız ve tercih yönetimi</h2>
       <p>
         Verilerinize erişme, düzeltme, silme, işlemeyi sınırlandırma, itiraz etme ve uygulanabilir olduğu ölçüde
         veri taşınabilirliği haklarınızı kullanabilirsiniz. Taleplerinizi İletişim sayfasından iletebilirsiniz.
@@ -120,12 +229,18 @@ const PrivacyContentTr = () => (
     </section>
 
     <section className="space-y-2">
-      <h2 className="text-lg font-semibold text-slate-900">7. KVKK ve GDPR kapsamında haklarınız</h2>
+      <h2 className="text-lg font-semibold text-slate-900">8. KVKK ve GDPR kapsamında haklarınız</h2>
       <p>
         Türkiye&apos;de ikamet eden kullanıcılar için 6698 sayılı KVKK (Kişisel Verilerin Korunması Kanunu),
         Avrupa Ekonomik Alanı&apos;nda ikamet eden kullanıcılar için ise GDPR (AB 2016/679) kapsamındaki
         haklarınız geçerlidir.{" "}
-        <strong>Veri sorumlusu: TORQYX Platform Yönetimi (İletişim sayfası: /iletisim).</strong>{" "}
+        <strong>
+          Veri sorumlusu: TORQYX Platform Yönetimi (
+          <a href={`mailto:${SITE_CONTACT_EMAIL}`} className="underline underline-offset-2 hover:text-emerald-700">
+            {SITE_CONTACT_EMAIL}
+          </a>
+          ).
+        </strong>{" "}
       </p>
       <p>
         Google reklam ayarlarınızı yönetmek için{" "}
@@ -150,7 +265,7 @@ const PrivacyContentTr = () => (
       </p>
     </section>
 
-    <p className="text-xs text-slate-500">Son güncelleme: 2026-11-30</p>
+    <p className="text-xs text-slate-500">Son güncelleme: 2026-12-07</p>
   </>
 );
 
@@ -160,15 +275,22 @@ const PrivacyContentEn = () => (
       <h2 className="text-lg font-semibold text-slate-900">1. Controller and scope</h2>
       <p>
         The controller is the TORQYX platform operator. This notice covers personal data processed on the TORQYX
-        website, calculators, account area, support forms, cookie preferences, and reporting surfaces. Use the Contact
-        page for privacy requests.
+        website, calculators, account area, support forms, cookie preferences, and reporting surfaces. Use the{" "}
+        <Link href={withLocalePrefix("/iletisim", "en")} className="text-emerald-700 underline underline-offset-2 hover:text-emerald-600">
+          Contact page
+        </Link>{" "}
+        or email{" "}
+        <a href={`mailto:${SITE_CONTACT_EMAIL}`} className="text-emerald-700 underline underline-offset-2 hover:text-emerald-600">
+          {SITE_CONTACT_EMAIL}
+        </a>{" "}
+        for privacy requests.
       </p>
     </section>
 
     <section className="space-y-2">
       <h2 className="text-lg font-semibold text-slate-900">2. Data categories</h2>
       <ul className="list-disc space-y-1 pl-5">
-        <li>Name, email, message content, and attachment data submitted through support or contact forms.</li>
+        <li>Name, email, and message content submitted through support or contact forms.</li>
         <li>Authentication, preference, favorite tool, and recently used tool data if you use an account.</li>
         <li>Language, cookie consent, local calculation history, and project-tool records stored in your browser.</li>
         <li>IP address, device, browser, timestamp, and technical logs for security and performance.</li>
@@ -207,7 +329,7 @@ const PrivacyContentEn = () => (
       <h2 className="text-lg font-semibold text-slate-900">5. Sharing and transfers</h2>
       <p>
         We do not sell personal data. Limited sharing may occur with hosting, security, authentication, database,
-        file storage, support, analytics, and advertising providers. Analytics and advertising providers are used only
+        support, analytics, and advertising providers. Analytics and advertising providers are used only
         after you consent to the relevant category. Where vendors involve international transfers, we consider applicable
         safeguards and legal requirements.
       </p>
@@ -231,7 +353,101 @@ const PrivacyContentEn = () => (
     </section>
 
     <section className="space-y-2">
-      <h2 className="text-lg font-semibold text-slate-900">6. Your rights and preference management</h2>
+      <h2 className="text-lg font-semibold text-slate-900">6. Services we use</h2>
+      <p>
+        The site uses the third-party and infrastructure services listed below to operate implemented features. Each
+        service runs only when the corresponding feature is enabled or when the relevant page or endpoint is called:
+      </p>
+      <ul className="list-disc space-y-2 pl-5">
+        <li>
+          <strong>Vercel and Vercel Speed Insights (@vercel/speed-insights) — Vercel Inc.:</strong> Purpose: hosting and
+          page speed / Web Vitals performance measurement. Data sent: HTTP request metadata (IP address, user agent, page
+          path) and Web Vitals metrics in production. When loaded/called: on every site visit (hosting) and on page
+          load in production. Consent-dependent: required for hosting; Speed Insights loads in production only after
+          analytics cookie consent is granted.
+        </li>
+        <li>
+          <strong>Google Analytics 4 (G-JF8DP32BN4) — Google LLC:</strong> Purpose: traffic and page-view analytics. Data
+          sent: page URL, title, referrer, technical browser/device details, and interaction events. When loaded: on the
+          client only after analytics consent is granted (<code>gtag.js</code>). Consent-dependent: yes — the script
+          does not load until analytics is allowed in the cookie panel, and Consent Mode v2 defaults are set to{" "}
+          <code>denied</code>.
+        </li>
+        <li>
+          <strong>Google AdSense (ca-pub-8444187117761223) — Google LLC:</strong> Purpose: ad delivery and ad
+          performance measurement. Data sent: page URL, browser/device information, and Google advertising identifiers.
+          When loaded: only in production when the AdSense/CMP feature flags are enabled on eligible pages.
+          Consent-dependent: yes — does not load until advertising consent is granted in the cookie panel (or via Google
+          CMP when regional Google CMP is enabled).
+        </li>
+        <li>
+          <strong>Firebase Authentication and Cloud Firestore — Google LLC (Firebase):</strong> Purpose: client-side
+          Google sign-in, language and recent-tool sync (<code>/api/user-state</code>)
+          {COMMENTS_ENABLED ? (
+            <>
+              , comment stream (<code>comments</code>)
+            </>
+          ) : null}
+          , support request storage (<code>supportRequests</code>), performance telemetry (<code>rumMetrics</code>), and
+          client error logs (<code>clientErrors</code>). Data sent: Google account details/Firebase ID token, language,
+          and recent-tool IDs when signed in{COMMENTS_ENABLED ? "; comment text and display name" : ""}; name, email,
+          subject, message, and browser user agent in the support form; Web Vitals metrics, viewport size, error
+          message/stack, page URL, and user agent in telemetry/error reports. When loaded/called: immediately on
+          protected account routes or delayed on public pages, and upon sign-in
+          {COMMENTS_ENABLED ? ", commenting" : ""}, support form submission, Web Vitals, or client error events.
+          Consent-dependent: no — runs for requested authentication, support submission, or technical diagnostics.
+        </li>
+        <li>
+          <strong>NextAuth (Auth.js) and Google OAuth — NextAuth / Google LLC:</strong> Purpose: server-side
+          authentication and JWT session handling (credentials and, when configured, Google OAuth). Data sent: name,
+          email, and account/session identifiers. When called: only when authentication routes or server endpoints reading
+          sessions are called. Consent-dependent: no — necessary for login functionality.
+        </li>
+        <li>
+          <strong>PostgreSQL (Prisma ORM):</strong> Purpose: store user accounts, saved and shared calculations
+          {AI_FEATURES_ENABLED ? ", favorites, and AI explanation feedback" : ", and favorites"}. Data sent: user
+          account/session fields, password hash, calculator input/output JSON, and share codes
+          {AI_FEATURES_ENABLED ? " (plus feedback vote/text fields when enabled)" : ""}. When called: when account
+          {AI_FEATURES_ENABLED ? ", share, or feedback" : " or share"} API endpoints are called. Consent-dependent: no
+          — called during user-initiated account and sharing actions.
+        </li>
+        <li>
+          <strong>Gmail SMTP (Nodemailer) — Google LLC:</strong> Purpose: deliver contact/support form submissions to
+          the support inbox. Data sent: name, email, subject, message content, and generated request ID. When called:
+          only when submitting the contact form (<code>POST /api/support</code>). Consent-dependent: no — triggered by
+          your form submission to deliver your support request.
+        </li>
+        <li>
+          <strong>Server-Side PDF Report Generation (<code>/api/generate-pdf</code>):</strong> Purpose: generate a
+          downloadable PDF calculation report. Data sent: tool ID/name, calculation inputs, outputs, formulas, unit
+          system, and reference standards (processed transiently to build the PDF and not stored on the server after the
+          response). When called: only when clicking &quot;Download PDF Report&quot;. Consent-dependent: no — triggered
+          by your explicit PDF export action.
+        </li>
+        {AI_FEATURES_ENABLED ? (
+          <>
+            <li>
+              <strong>OpenAI (gpt-4o) — OpenAI:</strong> Purpose: generate calculation result explanations and
+              follow-up answers (<code>/api/ai/explain-result</code>). Data sent: locale, tool ID/name, inputs and
+              outputs, optional audit summary, conversation history, and question text; name, email, user ID, and IP
+              address are not sent to OpenAI. When called: only when clicking the explain or follow-up button.
+              Consent-dependent: no — triggered by explicit user button action.
+            </li>
+            <li>
+              <strong>Google Gemini (gemini-2.0-flash) and Groq (llama-3.1-8b-instant fallback) — Google LLC / Groq
+              Inc.:</strong>{" "}
+              Purpose: generate a concise technical summary of calculation results (<code>/api/ai/tool-summary</code>).
+              Data sent: only locale, tool ID/name, inputs, outputs, and optional units/notes; user ID, email, and IP
+              address are not sent. When called: only when clicking the technical summary button (Groq fallback is tried
+              if configured and Gemini fails). Consent-dependent: no — triggered by user click.
+            </li>
+          </>
+        ) : null}
+      </ul>
+    </section>
+
+    <section className="space-y-2">
+      <h2 className="text-lg font-semibold text-slate-900">7. Your rights and preference management</h2>
       <p>
         You can request access, correction, deletion, restriction, objection, and data portability where applicable.
         Submit requests through the Contact page.
@@ -240,11 +456,17 @@ const PrivacyContentEn = () => (
     </section>
 
     <section className="space-y-2">
-      <h2 className="text-lg font-semibold text-slate-900">7. GDPR and applicable rights</h2>
+      <h2 className="text-lg font-semibold text-slate-900">8. GDPR and applicable rights</h2>
       <p>
         Users in the European Economic Area have rights under GDPR (EU 2016/679). Users in Turkey have rights under
         Law No. 6698 (KVKK).{" "}
-        <strong>Data controller: TORQYX Platform Administration (Contact page: /en/contact).</strong>{" "}
+        <strong>
+          Data controller: TORQYX Platform Administration (
+          <a href={`mailto:${SITE_CONTACT_EMAIL}`} className="underline underline-offset-2 hover:text-emerald-700">
+            {SITE_CONTACT_EMAIL}
+          </a>
+          ).
+        </strong>{" "}
       </p>
       <p>
         To manage your Google ad preferences, visit{" "}
@@ -269,7 +491,7 @@ const PrivacyContentEn = () => (
       </p>
     </section>
 
-    <p className="text-xs text-slate-500">Last updated: 2026-11-30</p>
+    <p className="text-xs text-slate-500">Last updated: 2026-12-07</p>
   </>
 );
 

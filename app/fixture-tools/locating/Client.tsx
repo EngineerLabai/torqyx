@@ -161,7 +161,7 @@ const INITIAL_FORM: LocatingForm = {
 const locatingCopy: Record<"tr" | "en", LocatingCopy> = {
   tr: {
     badge: "Referanslama",
-    beta: "Beta",
+    beta: "v1.0 · Son güncelleme: 6 Aralık 2026",
     title: "3-2-1 Referanslama ve Pim Yerleşimi Kartı",
     description:
       "3-2-1 prensibi, sabit/kayan pim stratejisi ve referans doğrulaması için yazdırılabilir mühendislik kartı.",
@@ -257,7 +257,7 @@ const locatingCopy: Record<"tr" | "en", LocatingCopy> = {
   },
   en: {
     badge: "Locating",
-    beta: "Beta",
+    beta: "v1.0 · Last updated: 6 Dec 2026",
     title: "3-2-1 Locating and Pin Layout Card",
     description:
       "Printable engineering card for 3-2-1 referencing, fixed/floating pin strategy, and datum validation.",

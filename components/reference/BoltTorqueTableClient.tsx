@@ -30,18 +30,19 @@ const COPY = {
       grade: "Kalite",
       as: "Gerilme Alanı (As)",
       fv: "Ön Yük (Fv)",
-      torqueDry: "Kuru Tork (K=0.25)",
-      torqueOiled: "Yağlı Tork (K=0.20)",
+      torqueUncoated: "Kaplamasız (K=0,30)",
+      torqueStandard: "Çinko / Bilinmiyor (K=0,20)",
+      torqueLubricated: "Yağlanmış (K=0,18)",
       action: "Hesaplayıcı",
     },
-    tableFootnote: "* Tüm tork ve ön yük değerleri ISO 898-1 akma dayanımının %70'i üzerinden TORQYX Bolt Calculator motoru ile deterministik olarak hesaplanmıştır.",
+    tableFootnote: "* Tüm tork ve ön yük değerleri ISO 898-1 proof gerilmesinin %75'i (F_i = 0,75 · A_s · S_p) üzerinden T = K · F_i · d formülüyle TORQYX Cıvata Hesaplayıcı motoru tarafından deterministik olarak hesaplanmıştır.",
     calculateBtn: "Kendi Değerinle Hesapla",
     coarseBadge: "Kaba",
     fineBadge: "İnce",
     emptyTitle: "Eşleşen cıvata bulunamadı",
     emptyDesc: "Arama teriminizi veya filtreleri değiştirerek tekrar deneyin.",
-    calcBannerTitle: "Özel Sürtünme veya %90 Akma Sınırı mı Gerekiyor?",
-    calcBannerDesc: "Tablodaki standart kuru (K=0.25) ve yağlı (K=0.20) değerlerin ötesinde kaplamalı cıvatalar (K=0.18) veya VDI 2230 %90 montaj ön yükü için etkileşimli hesaplayıcıyı başlatın.",
+    calcBannerTitle: "Kalıcı Bağlantı (c = 0,90) veya Özel K Katsayısı mı Gerekiyor?",
+    calcBannerDesc: "Kaplamasız (K=0,30), çinko/standart (K=0,20) ve yağlanmış (K=0,18) ön ayarlarının ötesinde kadmiyum kaplı (K=0,16), özel K değeri veya kalıcı bağlantı (%90 proof yükü) için etkileşimli hesaplayıcıyı kullanın. Kritik bağlantılarda tam VDI 2230 hesabı veya üretici verisi kullanın.",
     calcBannerCta: "Bolt Calculator'ı Başlat",
   },
   en: {
@@ -60,18 +61,19 @@ const COPY = {
       grade: "Class",
       as: "Stress Area (As)",
       fv: "Preload (Fv)",
-      torqueDry: "Dry Torque (K=0.25)",
-      torqueOiled: "Oiled Torque (K=0.20)",
+      torqueUncoated: "Uncoated (K=0.30)",
+      torqueStandard: "Zinc / Unknown (K=0.20)",
+      torqueLubricated: "Lubricated (K=0.18)",
       action: "Calculator",
     },
-    tableFootnote: "* All torque and clamp load values are deterministically calculated at 70% of ISO 898-1 yield strength using the TORQYX Bolt Calculator engine.",
+    tableFootnote: "* All torque and clamp load values are deterministically calculated at 75% of ISO 898-1 proof stress (F_i = 0.75 · A_s · S_p) via T = K · F_i · d using the TORQYX Bolt Calculator engine.",
     calculateBtn: "Calculate with Own Values",
     coarseBadge: "Coarse",
     fineBadge: "Fine",
     emptyTitle: "No matching bolts found",
     emptyDesc: "Try adjusting your search query or active filter settings.",
-    calcBannerTitle: "Need Custom Friction or 90% Yield Preload?",
-    calcBannerDesc: "Beyond standard dry (K=0.25) and oiled (K=0.20) values, launch our interactive calculator for coated bolts (K=0.18) or VDI 2230 90% tightening targets.",
+    calcBannerTitle: "Need Permanent Joint (c = 0.90) or Custom K?",
+    calcBannerDesc: "Beyond uncoated (K=0.30), zinc/unknown (K=0.20), and lubricated (K=0.18) presets, launch our interactive calculator for cadmium-plated (K=0.16), custom K values, or permanent joints (90% proof). For critical joints, use a full VDI 2230 analysis or manufacturer data.",
     calcBannerCta: "Launch Bolt Calculator",
   },
 } as const;
@@ -269,7 +271,7 @@ export default function BoltTorqueTableClient() {
         {/* Counter */}
         <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-3 text-[11px] text-slate-500">
           <span>{copy.showingResults(filteredRows.length, BOLT_TORQUE_TABLE_DATA.length)}</span>
-          <span className="font-mono text-slate-400">Preload: 70% Re (ISO 898-1)</span>
+          <span className="font-mono text-slate-400">Preload: 75% Sp (ISO 898-1)</span>
         </div>
       </div>
 
@@ -308,10 +310,13 @@ export default function BoltTorqueTableClient() {
                     {copy.tableHeaders.fv} <span className="font-normal text-slate-400">[kN]</span>
                   </th>
                   <th scope="col" className="px-4 py-3.5 text-right whitespace-nowrap bg-amber-50/50 text-amber-900">
-                    {copy.tableHeaders.torqueDry} <span className="font-normal text-amber-700">[N·m]</span>
+                    {copy.tableHeaders.torqueUncoated} <span className="font-normal text-amber-700">[N·m]</span>
+                  </th>
+                  <th scope="col" className="px-4 py-3.5 text-right whitespace-nowrap bg-blue-50/50 text-blue-900">
+                    {copy.tableHeaders.torqueStandard} <span className="font-normal text-blue-700">[N·m]</span>
                   </th>
                   <th scope="col" className="px-4 py-3.5 text-right whitespace-nowrap bg-emerald-50/50 text-emerald-900">
-                    {copy.tableHeaders.torqueOiled} <span className="font-normal text-emerald-700">[N·m]</span>
+                    {copy.tableHeaders.torqueLubricated} <span className="font-normal text-emerald-700">[N·m]</span>
                   </th>
                   <th scope="col" className="px-4 py-3.5 text-center whitespace-nowrap">
                     {copy.tableHeaders.action}
@@ -372,14 +377,19 @@ export default function BoltTorqueTableClient() {
                         {formatForce(row.Fv)}
                       </td>
 
-                      {/* Dry Torque */}
+                      {/* Uncoated Torque */}
                       <td className="px-4 py-3 text-right whitespace-nowrap font-mono font-bold text-amber-800 bg-amber-50/30">
-                        {formatTorque(row.torqueDry)}
+                        {formatTorque(row.torqueUncoated)}
                       </td>
 
-                      {/* Oiled Torque */}
+                      {/* Zinc / Unknown Standard Torque */}
+                      <td className="px-4 py-3 text-right whitespace-nowrap font-mono font-bold text-blue-800 bg-blue-50/30">
+                        {formatTorque(row.torqueStandard)}
+                      </td>
+
+                      {/* Lubricated Torque */}
                       <td className="px-4 py-3 text-right whitespace-nowrap font-mono font-bold text-emerald-800 bg-emerald-50/30">
-                        {formatTorque(row.torqueOiled)}
+                        {formatTorque(row.torqueLubricated)}
                       </td>
 
                       {/* Action CTA */}

@@ -2,10 +2,16 @@
 import PageHero from "@/components/layout/PageHero";
 import PageShell from "@/components/layout/PageShell";
 import JsonLd from "@/components/seo/JsonLd";
-import { brandConfig, getBrandCopy } from "@/config/brand";
-import { VERIFIED_TEST_COUNT } from "@/config/metrics";
+import { CANONICAL_AUTHOR, getAuthorShortBio } from "@/config/author";
+import { getBrandCopy } from "@/config/brand";
+import {
+  DETAILED_TOOL_DOCUMENTATION_COUNT,
+  FORMULA_DISPLAY_TOOL_COUNT,
+  VERIFIED_TEST_COUNT,
+} from "@/config/metrics";
 import { getHeroImageSrc } from "@/lib/assets";
 import { getLocaleFromCookies } from "@/utils/locale-server";
+import { getMessages } from "@/utils/messages";
 import { withLocalePrefix } from "@/utils/locale-path";
 import { buildPageMetadata } from "@/utils/metadata";
 import { buildBreadcrumbJsonLd, buildLocalizedCanonical } from "@/utils/seo";
@@ -14,16 +20,15 @@ import { BookOpen, CheckCircle2, Cpu, FileText, Layers, ShieldCheck, Users } fro
 const pageCopy = {
   title: "TORQYX Hakkında — Mühendisler İçin Hesaplama Araçları",
   description:
-    `TORQYX'in makine mühendisliği hesaplama metodolojisi, ${VERIFIED_TEST_COUNT} vitest birim testi güvencesi, standart kaynakları ve kapsam sınırları.`,
+    `TORQYX'in makine mühendisliği hesaplama yaklaşımı, kod tabanındaki ${VERIFIED_TEST_COUNT} otomatik test, standart kaynakları ve kapsam sınırları.`,
   imageAlt: "TORQYX hakkında görsel",
   sections: {
     whyTitle: "Neden TORQYX?",
     whyBody:
       "Mekanik tasarım ve üretim hazırlık aşamalarında aynı hesap farklı Excel sayfalarında farklı sonuçlar verebiliyor; çoğu dosyada hangi standardın veya emniyet katsayısının kullanıldığı sonradan anlaşılmıyor. TORQYX, her girdiyi, varsayımı ve ara adımı açık formüllerle göstermek için kuruldu: aynı girdiye her zaman aynı sayısal çıktıyı verir ve sonucu el hesabıyla kontrol edebilmenizi sağlar.",
 
-    editorialTitle: "Geliştirici ve Çalışma Alanları",
-    editorialBody:
-      "TORQYX, bağımsız bir makine mühendisi/geliştirici tarafından hazırlanır ve sürdürülür. Her hesap modülü ISO, DIN, EN, VDI standartları ve temel mühendislik literatürü esas alınarak kodlanır.",
+    editorialTitle: "Yazar Kimliği ve Çalışma Alanları",
+    editorialBody: CANONICAL_AUTHOR.shortBio.tr,
     editorialDesks: [
       {
         title: "Mekanik Tasarım ve Mukavemet",
@@ -42,8 +47,7 @@ const pageCopy = {
       },
       {
         title: "Algoritmik Doğrulama ve Test",
-        description:
-          `Hesaplama motoru, ${VERIFIED_TEST_COUNT} otomatik birim test (Vitest) ile doğrulanmakta; birim dönüşümleri ve sınır şartları her değişiklikte kontrol edilmektedir.`,
+        description: `Kod tabanında hesap motorlarını kontrol eden ${VERIFIED_TEST_COUNT} otomatik test bulunur.`,
       },
     ],
 
@@ -51,11 +55,11 @@ const pageCopy = {
     methodologyItems: [
       {
         title: "Açık Formül ve İzlenebilirlik",
-        text: "Hiçbir araçta formüller kapalı kutu değildir; uygulanan fiziksel eşitlikler ve ara adımlar matematiksel notasyonla açıkça gösterilir.",
+        text: `Araç sayfalarının ${FORMULA_DISPLAY_TOOL_COUNT} tanesinde hesapta kullanılan formüller gösterilir. Formül, varsayım ve doğrulama örneğini birlikte içeren ayrıntılı dokümantasyon şu anda ${DETAILED_TOOL_DOCUMENTATION_COUNT} araçta bulunur.`,
       },
       {
         title: `${VERIFIED_TEST_COUNT} Otomatik Birim Test`,
-        text: "Tüm hesaplayıcılar, akademik literatürdeki çözümlü örnek senaryolarla kod seviyesinde test edilerek sürüm güncellemelerinde geriye dönük tutarlılık korunur.",
+        text: `Kod tabanında hesap motorlarını kontrol eden ${VERIFIED_TEST_COUNT} otomatik test bulunur. Kullanıcılardan gelen hata bildirimleri incelenir; doğrulanan hatalar düzeltilir ve gerektiğinde otomatik test olarak eklenir.`,
       },
       {
         title: "Çift Yönlü Birim Tutarlılığı",
@@ -97,16 +101,15 @@ const pageCopy = {
 const pageCopyEn = {
   title: "About TORQYX — Engineering Calculators Built for Traceable Design",
   description:
-    `TORQYX mechanical engineering calculation methodology, ${VERIFIED_TEST_COUNT} automated Vitest unit tests, standard references, and application boundaries.`,
+    `TORQYX mechanical engineering calculation approach, ${VERIFIED_TEST_COUNT} automated unit tests in the codebase, standard references, and application boundaries.`,
   imageAlt: "About TORQYX visual",
   sections: {
     whyTitle: "Why TORQYX?",
     whyBody:
       "During mechanical design and production preparation, identical inputs often produce conflicting numbers across legacy spreadsheets because assumptions and cited standards are hidden inside cell formulas. TORQYX publishes every governing equation, assumption, and unit conversion openly so you can cross-check any calculated value by hand.",
 
-    editorialTitle: "Developer & Core Disciplines",
-    editorialBody:
-      "TORQYX is developed and maintained by an independent mechanical engineer and software developer. Every calculation module is authored from governing international standards (ISO, DIN, EN, VDI) and foundational engineering textbooks.",
+    editorialTitle: "Authorship & Core Disciplines",
+    editorialBody: CANONICAL_AUTHOR.shortBio.en,
     editorialDesks: [
       {
         title: "Mechanical Design & Strength",
@@ -125,8 +128,7 @@ const pageCopyEn = {
       },
       {
         title: "Algorithmic Verification & Testing",
-        description:
-          `The calculation engine is continuously verified by ${VERIFIED_TEST_COUNT} automated unit tests (Vitest), locking dimensional units and boundary condition integrity.`,
+        description: `The codebase includes ${VERIFIED_TEST_COUNT} automated tests that check the calculation engines.`,
       },
     ],
 
@@ -134,11 +136,11 @@ const pageCopyEn = {
     methodologyItems: [
       {
         title: "Transparent Formulas & Traceability",
-        text: "Calculations are never black boxes; governing physical equations and intermediate variables are published with clear mathematical notation.",
+        text: `${FORMULA_DISPLAY_TOOL_COUNT} of our calculator pages show the formulas used in the calculation. Detailed documentation combining formulas, assumptions and validation examples is currently available for ${DETAILED_TOOL_DOCUMENTATION_COUNT} calculators.`,
       },
       {
         title: `${VERIFIED_TEST_COUNT} Automated Unit Tests`,
-        text: "Every calculator is continuously tested against textbook benchmark problems and boundary conditions to ensure zero regression across deployments.",
+        text: `The codebase includes ${VERIFIED_TEST_COUNT} automated tests that check the calculation engines. Bug reports from users are reviewed; confirmed errors are fixed and, where appropriate, added as automated tests.`,
       },
       {
         title: "Bidirectional Dimensional Consistency",
@@ -193,6 +195,8 @@ export async function generateMetadata() {
 export default async function AboutPage() {
   const locale = await getLocaleFromCookies();
   const copy = locale === "en" ? pageCopyEn : pageCopy;
+  const { adSupportNotice } = getMessages(locale).common;
+  const shortBio = getAuthorShortBio(locale);
   const heroImage = getHeroImageSrc("about");
 
   const aboutJsonLd = {
@@ -201,26 +205,6 @@ export default async function AboutPage() {
     name: copy.title,
     description: copy.description,
     url: buildLocalizedCanonical("/hakkinda", locale),
-    mainEntity: {
-      "@type": "Person",
-      name: "TORQYX",
-      jobTitle:
-        locale === "en"
-          ? "Independent Mechanical Engineer & Software Developer"
-          : "Bağımsız Makine Mühendisi ve Yazılım Geliştirici",
-      url: "https://torqyx.com",
-      description: copy.sections.whyBody,
-      email: brandConfig.supportEmail,
-      knowsAbout: [
-        "Mechanical Engineering",
-        "Deterministic Engineering Calculations",
-        "Bolted Joint Design (VDI 2230, ISO 898-1)",
-        "Bearing Life Rating (ISO 281)",
-        "Shaft Torsion and Power Transmission",
-        "Pipe Pressure Loss (Darcy-Weisbach)",
-        "Manufacturing Tolerances (ISO 286, ISO 2768)",
-      ],
-    },
   };
 
   return (
@@ -251,19 +235,28 @@ export default async function AboutPage() {
             <Users className="h-6 w-6" />
             <h2 className="text-xl font-bold text-slate-900">{copy.sections.editorialTitle}</h2>
           </div>
-          <p className="leading-relaxed text-slate-600">{copy.sections.editorialBody}</p>
+          <p className="leading-relaxed text-slate-600">{shortBio}</p>
+          <p className="rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-3 text-xs leading-relaxed text-slate-600 md:text-sm">
+            {adSupportNotice}
+          </p>
           <div className="flex flex-wrap gap-3 text-xs font-semibold">
-            <Link
-              href={withLocalePrefix("/yazar/torqyx-muhendislik", locale)}
-              className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-slate-800 transition hover:border-brand hover:text-brand"
-            >
-              {locale === "tr" ? "Yazar Profili" : "Author Profile"}
-            </Link>
             <Link
               href={withLocalePrefix("/editoryal-politika", locale)}
               className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-slate-800 transition hover:border-brand hover:text-brand"
             >
               {locale === "tr" ? "Editoryal Politika" : "Editorial Policy"}
+            </Link>
+            <Link
+              href={withLocalePrefix("/metodoloji", locale)}
+              className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-slate-800 transition hover:border-brand hover:text-brand"
+            >
+              {locale === "tr" ? "Hesaplama Metodolojisi" : "Calculation Methodology"}
+            </Link>
+            <Link
+              href={withLocalePrefix("/iletisim", locale)}
+              className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-slate-800 transition hover:border-brand hover:text-brand"
+            >
+              {locale === "tr" ? "İletişim" : "Contact"}
             </Link>
           </div>
 

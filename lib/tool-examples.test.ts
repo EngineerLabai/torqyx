@@ -39,32 +39,32 @@ describe("tool example outputs", () => {
   });
 
   describe("bolt calculator", () => {
-    it("calculates M8 dry joint outputs", () => {
+    it("calculates M8 uncoated joint outputs (c = 0.75, K = 0.30)", () => {
       const result = calculateBolt({
         presetId: "M8",
         d: "8",
         P: "1.25",
         grade: "8.8",
-        preloadPercent: "70",
-        friction: "dry",
+        preloadFactor: "0.75",
+        nutFactorPreset: "uncoated",
       });
       expect(result.As).toBeCloseTo(36.61, 2);
-      expect(result.Fv).toBeCloseTo(16.40, 2);
-      expect(result.torque).toBeCloseTo(32.8, 1);
+      expect(result.Fv).toBeCloseTo(15.92, 2);
+      expect(result.torque).toBeCloseTo(38.2, 1);
     });
 
-    it("calculates M10 oiled joint outputs", () => {
+    it("calculates M12 zinc-plated joint outputs (c = 0.75, K = 0.20)", () => {
       const result = calculateBolt({
-        presetId: "M10",
-        d: "10",
-        P: "1.5",
+        presetId: "M12",
+        d: "12",
+        P: "1.75",
         grade: "10.9",
-        preloadPercent: "70",
-        friction: "oiled",
+        preloadFactor: "0.75",
+        nutFactorPreset: "zinc",
       });
-      expect(result.As).toBeCloseTo(57.99, 2);
-      expect(result.Fv).toBeCloseTo(38.16, 2);
-      expect(result.torque).toBeCloseTo(76.3, 1);
+      expect(result.As).toBeCloseTo(84.27, 2);
+      expect(result.Fv).toBeCloseTo(52.46, 2);
+      expect(result.torque).toBeCloseTo(125.9, 1);
     });
   });
 

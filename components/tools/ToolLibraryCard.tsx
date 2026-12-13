@@ -80,7 +80,7 @@ export default function ToolLibraryCard({
           </div>
 
           <div>
-            <ToolBadge status={status} standard={validationStandard} locale={locale} />
+            <ToolBadge toolId={toolId} status={status} standard={validationStandard} locale={locale} />
           </div>
 
           {accessLabel ? (

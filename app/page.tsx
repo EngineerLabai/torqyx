@@ -1,4 +1,5 @@
 import WebPageJsonLd from "@/components/seo/WebPageJsonLd";
+import { PAID_PLANS_ENABLED } from "@/config/features";
 import HeroSection from "@/sections/home/HeroSection";
 import FeaturedGuidesSection from "@/sections/home/FeaturedGuidesSection";
 import PopularCalculatorsSection from "@/sections/home/PopularCalculatorsSection";
@@ -55,7 +56,7 @@ export default async function Home() {
     <main className="relative min-h-screen w-full overflow-x-hidden">
       <WebPageJsonLd />
       <HeroSection locale={locale} />
-      <ValuePropsSection locale={locale} />
+      {PAID_PLANS_ENABLED ? <ValuePropsSection locale={locale} /> : null}
       <FeaturedGuidesSection locale={locale} />
       <PopularCalculatorsSection locale={locale} />
       <PopularToolsSection locale={locale} />

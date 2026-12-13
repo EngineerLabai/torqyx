@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useConsentRegion } from "@/components/consent/ConsentRegionProvider";
 import {
   CONSENT_COOKIE,
   CONSENT_CHANGE_EVENT,
@@ -24,9 +25,12 @@ const DEFAULT_PREFS: ConsentPrefs = {
 
 type ConsentBannerProps = {
   copy: Messages["components"]["consent"];
+  showBanner?: boolean;
 };
 
-export default function ConsentBanner({ copy }: ConsentBannerProps) {
+export default function ConsentBanner({ copy, showBanner: showBannerProp }: ConsentBannerProps) {
+  const { showSiteBanner } = useConsentRegion();
+  const canShowBanner = showBannerProp ?? showSiteBanner;
   const [mounted, setMounted] = useState(false);
   const [bannerVisible, setBannerVisible] = useState(false);
   const [prefsOpen, setPrefsOpen] = useState(false);
@@ -38,6 +42,10 @@ export default function ConsentBanner({ copy }: ConsentBannerProps) {
   useEffect(() => {
     const frameId = window.requestAnimationFrame(() => {
       setMounted(true);
+      if (!canShowBanner) {
+        setBannerVisible(false);
+        return;
+      }
       const status = readConsentStatus();
       const storedPrefs = readConsentPrefs();
       if (!status) {
@@ -52,7 +60,7 @@ export default function ConsentBanner({ copy }: ConsentBannerProps) {
     return () => {
       window.cancelAnimationFrame(frameId);
     };
-  }, []);
+  }, [canShowBanner]);
 
   useEffect(() => {
     if (!prefsOpen) return;
@@ -234,34 +242,39 @@ export default function ConsentBanner({ copy }: ConsentBannerProps) {
         </div>
       ) : null}
 
-      {bannerVisible ? (
-        <div className="fixed inset-x-0 bottom-4 z-40 px-4">
-          <div className="mx-auto flex max-w-4xl flex-col gap-3 rounded-2xl border border-slate-200 bg-white/95 px-4 py-3 shadow-lg backdrop-blur sm:flex-row sm:items-center sm:justify-between">
+      {canShowBanner && bannerVisible ? (
+        <div
+          data-testid="consent-banner"
+          role="region"
+          aria-label={copy.title}
+          className="fixed inset-x-0 bottom-2 z-40 px-3 sm:bottom-4 sm:px-4"
+        >
+          <div className="mx-auto flex max-h-[120px] max-w-4xl flex-col gap-2 rounded-2xl border border-slate-200 bg-white/95 px-3.5 py-2.5 shadow-lg backdrop-blur sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-4 sm:py-3">
             <div className="min-w-0">
-              <h2 className="inline-block text-sm font-semibold text-slate-900">{copy.title}</h2>
+              <h2 className="inline-block text-xs font-semibold text-slate-900 sm:text-sm">{copy.title}</h2>
               <p className="sr-only">{copy.description}</p>
             </div>
-            <div className="grid grid-cols-3 items-center gap-2 sm:flex sm:flex-wrap">
+            <div className="flex items-center justify-between gap-2 sm:justify-end">
               <button
                 type="button"
-                className="rounded-full border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:text-slate-900"
+                className="min-h-9 flex-1 whitespace-nowrap rounded-full border border-slate-900 bg-slate-900 px-3.5 py-1.5 text-center text-xs font-semibold text-white transition hover:bg-slate-800 sm:flex-initial"
                 onClick={handleReject}
               >
                 {copy.reject}
               </button>
               <button
                 type="button"
-                className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-700 hover:bg-emerald-100"
-                onClick={() => setPrefsOpen(true)}
-              >
-                {copy.preferences}
-              </button>
-              <button
-                type="button"
-                className="rounded-full bg-emerald-600 px-3 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-emerald-500"
+                className="min-h-9 flex-1 whitespace-nowrap rounded-full border border-slate-900 bg-slate-900 px-3.5 py-1.5 text-center text-xs font-semibold text-white transition hover:bg-slate-800 sm:flex-initial"
                 onClick={handleAccept}
               >
                 {copy.accept}
+              </button>
+              <button
+                type="button"
+                className="shrink-0 whitespace-nowrap px-2 py-1 text-xs font-medium text-slate-600 underline underline-offset-2 transition hover:text-slate-900"
+                onClick={() => setPrefsOpen(true)}
+              >
+                {copy.preferences}
               </button>
             </div>
           </div>

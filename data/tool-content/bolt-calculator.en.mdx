@@ -4,7 +4,7 @@
 
 - **Flanged and Pressure Vessel Connections:** Use this calculator whenever you need to determine the clamping force and tightening torque for bolted covers, pipe flanges, pump casings, and heat exchanger heads where a gasket must be compressed and joint separation must be prevented under operating pressure.
 - **Structural Steel and Chassis Assembly:** Ideal for metric bolts (ISO 898-1 property classes 8.8, 10.9, 12.9) in vehicle frames, machine bodies, and column-beam connections where the fastener must be tightened safely to a known fraction of its yield strength.
-- **Assembly Instruction Preparation:** Use to generate torque wrench set-point values for manufacturing line technicians when the lubrication condition varies between dry, lightly oiled, and coated fasteners.
+- **Assembly Instruction Preparation:** Use to generate torque wrench set-point values for manufacturing line technicians based on surface condition and coating presets (uncoated, zinc-plated, lubricated, cadmium-plated).
 - **Property Class Upgrade Comparison:** Quickly evaluate the additional preload gained and the new torque required when upgrading from class 8.8 to 10.9, allowing the engineer to compare clamping force vs. available wrench capacity.
 - **Vibration-Loosening Prevention:** Suitable for checking that the initial clamping force is high enough to generate the friction-locking force that resists self-loosening under dynamic vibration.
 
@@ -41,17 +41,19 @@ The circular cross-sectional area of this mean diameter gives the stress area:
 As = (pi / 4) * (d - 0.9382 * P)^2  [mm²]
 </Formula>
 
-### 2. Allowable Axial Preload Force (Fv)
+### 2. Allowable Axial Preload Force (Fi)
 
-Under ISO 898-1, the property class is coded as two digits (e.g., 8.8):
-- First digit: nominal tensile strength in units of 100 MPa, so 8 × 100 = 800 MPa
-- Second digit: ratio of yield to tensile strength, so 0.8 × 800 = 640 MPa yield
+Under ISO 898-1, property classes specify both nominal tensile strength and **proof stress (S_p)** sustained without permanent set (for example: Class 8.8 has S_p = 580 MPa for d ≤ 16 mm and 600 MPa for d > 16 mm; Class 10.9 has 830 MPa; Class 12.9 has 970 MPa).
 
-VDI 2230 recommends selecting a preload at a specified percentage of the yield strength, leaving headroom for the combined effect of bending, torsion, and wrench scatter. The standard 70-percent preload level for torque-controlled tightening gives:
+Following Shigley's Mechanical Engineering Design and Machinery's Handbook, assembly preload is scaled from proof stress by preload ratio c:
+- Reusable connection (default): **c = 0.75**
+- Permanent connection (bolt not reused): **c = 0.90**
 
 ```
-Fv = (preloadPercent / 100) * Re * As  [N]
+Fi = c * As * Sp  [N]
 ```
+
+Note: The 90% figure in VDI 2230 tables represents equivalent yield utilization combining axial tension and thread-friction torsion, so it is not directly comparable to the uniaxial ISO 898-1 proof load ratio c here; for critical joints, use a full VDI 2230 calculation or manufacturer data.
 
 ### 3. Tightening Torque and Nut Factor (K)
 
@@ -60,30 +62,32 @@ The applied tightening torque (T) is consumed by three distinct mechanisms:
 2. The torque overcoming thread-flank friction (roughly 40 percent)
 3. The torque overcoming bearing friction under the bolt head or nut (roughly 50 percent)
 
-This complex friction mechanism is condensed into the dimensionless nut factor (K), sometimes called the torque coefficient:
+This friction mechanism is condensed into the dimensionless empirical nut factor (K):
 
-<Formula label="Short-Form Tightening Torque">
-T = K * Fv * (d / 1000)  [N·m]
+<Formula label="Tightening Torque (Nut-Factor Method)">
+T = K * Fi * (d / 1000)  [N·m]
 </Formula>
 
-Here d is in millimetres, Fv in Newtons, and T in Newton-metres. Representative nut factor values:
-- Dry uncoated steel: K ≈ 0.25
-- Lightly oiled or phosphate-coated steel: K ≈ 0.20
-- PTFE or MoS2-lubricated coatings: K ≈ 0.15 to 0.18
+Here d is in millimetres, Fi in Newtons, and T in Newton-metres. Preset nut-factor values (Shigley / Machinery's Handbook):
+- Uncoated / black oxide: **K = 0.30**
+- Zinc-plated: **K = 0.20**
+- Lubricated: **K = 0.18**
+- Cadmium-plated: **K = 0.16**
+- Unknown (default): **K = 0.20**
 
 ---
 
 ## Worked Example — Default Calculator Inputs
 
-Step-by-step engineering verification using the calculator's factory-default parameters:
+Step-by-step engineering verification using the calculator's default parameters:
 
 ### Input Values:
 - Bolt size: **M8 × 1.25**
 - Nominal diameter (d): **8 mm**
 - Thread pitch (P): **1.25 mm**
-- Property class: **8.8** (Re = 640 MPa, Rm = 800 MPa)
-- Target preload: **70 percent of Re**
-- Lubrication condition: **Dry (K = 0.25)**
+- Property class: **8.8** (S_p = 580 MPa, Rm = 800 MPa)
+- Preload ratio (c): **0.75** (75% of S_p — Reusable connection)
+- Surface condition / nut factor: **Unknown (K = 0.20)**
 
 ### Step 1 — Stress Area (As):
 
@@ -94,42 +98,42 @@ As = (pi / 4) × (6.82725)^2 = 0.785398 × 46.6113 = 36.61 mm²
 
 The effective tensile stress area is **36.61 mm²**.
 
-### Step 2 — Target Preload Force (Fv):
+### Step 2 — Target Preload Force (Fi):
 
-Yield strength Re = 640 MPa and target fraction = 70 percent:
+Proof stress S_p = 580 MPa (d ≤ 16 mm) and preload ratio c = 0.75:
 
 ```
-σ_pre = 640 × 0.70 = 448 MPa (N/mm²)
-Fv = 448 × 36.61 = 16,401 N ≈ 16.40 kN
+σ_pre = 580 × 0.75 = 435 MPa (N/mm²)
+Fi = 435 × 36.6085 = 15,925 N ≈ 15.92 kN
 ```
 
-The axial clamping force achieved is **16.40 kN**.
+The axial clamping force achieved is **15.92 kN**.
 
 ### Step 3 — Required Tightening Torque (T):
 
-Using K = 0.25 (dry) and d = 8 mm:
+Using K = 0.20 (unknown / zinc-plated default) and d = 8 mm:
 
 ```
-T = 0.25 × 16,401 N × (8 / 1000) m = 32.80 N·m
+T = 0.20 × 15,925 N × (8 / 1000) m = 25.48 N·m
 ```
 
-The torque wrench must be set to **32.8 N·m**.
+The torque wrench baseline is **25.5 N·m** (compared to 38.22 N·m for uncoated K = 0.30, and 22.93 N·m for lubricated K = 0.18).
 
-### Step 4 — Static Safety Factor Check:
+### Step 4 — Proof Safety Ratio Check:
 
-Under pure axial tension, the yield safety factor is:
+Under pure axial tension, the proof-stress ratio is:
 
 ```
-n_static = Re / σ_pre = 640 / 448 = 1.43
+n_proof = Sp / σ_pre = 580 / 435 = 1.33
 ```
 
-The remaining 30 percent margin accommodates wrench scatter (typically ±15 percent) and the torsional stress component induced during tightening.
+Because empirical nut factor K exhibits ±25% or more field scatter, critical joints should be verified via full VDI 2230 analysis or manufacturer data.
 
 ---
 
 ## Common Engineering Mistakes
 
-1. **Applying the Dry Torque Value to a Lubricated Bolt:** If 32.8 N·m (dry, K = 0.25) is applied to a lightly oiled bolt with K = 0.20, the actual preload becomes 20.5 kN, which is 88 percent of yield. Including the simultaneous torsional stress component during tightening can push the bolt past its yield point.
+1. **Applying an Uncoated Torque Value to a Lubricated Bolt:** If 38.22 N·m (uncoated, K = 0.30) is applied to a lubricated bolt with K = 0.18, the actual preload jumps to 26.54 kN (125% of proof stress). Including the simultaneous torsional stress during tightening pushes the bolt past yield or causes thread stripping.
 2. **Ignoring the Coarse vs. Fine Thread Distinction:** M8 coarse pitch is 1.25 mm but fine-pitch variants at 1.0 mm or 0.75 mm have a larger stress area (approximately 39.2 mm²). Entering the wrong pitch overestimates the stress area and underestimates the actual stress in the bolt.
 3. **Using the Nominal Shank Area Instead of Stress Area:** Calculating pi × 8² / 4 = 50.27 mm² for an M8 bolt overestimates the cross-sectional capacity by 37 percent compared to the correct 36.61 mm², leading to an unconservative preload prediction.
 4. **Neglecting Galling in Stainless Steel Bolts:** A2-70 or A4-80 stainless bolts tightened dry will micro-weld at thread contact asperities, causing sudden seizure. Anti-galling paste (molybdenum disulfide or copper-based) must always be applied, reducing K to approximately 0.15 and requiring a corresponding torque reduction.
@@ -139,17 +143,17 @@ The remaining 30 percent margin accommodates wrench scatter (typically ±15 perc
 
 ## Frequently Asked Questions
 
-### 1. Why is the preload percentage set at 70 percent of yield rather than 100 percent?
+### 1. Why is preload set to c = 0.75 or 0.90 of proof stress rather than 100%?
 
-During torque-controlled tightening, the bolt experiences combined axial tension and torsional shear simultaneously. By the von Mises distortion-energy criterion, the equivalent stress is higher than the pure axial component alone. Factoring in typical torque wrench scatter of ±15 percent and uncertainty in the friction coefficient, a 70-percent target provides enough safety margin to avoid yielding even in the worst-case tightening scenario.
+During torque-controlled tightening, the bolt experiences combined axial tension and torsional shear from thread friction. Using c = 0.75 for reusable connections and c = 0.90 for permanent connections preserves margin against permanent set and ±25%+ scatter in K. Note that the 90% figure in VDI 2230 tables refers to equivalent yield utilization combining tension and torsion, which differs from the uniaxial ISO 898-1 proof load ratio c.
 
 ### 2. Is the nut factor K the same as the coefficient of friction?
 
-No. The coefficient of friction (mu) is the tribological property of the contact surfaces at the thread flanks and under the bearing face. The nut factor (K) is a dimensionless lumped parameter that combines the helix-angle geometry, thread-flank friction (mu_th), and bearing-face friction (mu_b) into a single multiplier. The two quantities happen to be numerically similar for typical steel-on-steel contact but they represent fundamentally different physical quantities.
+No. The coefficient of friction (mu) is the tribological property of the contact surfaces at the thread flanks and under the bearing face. The nut factor (K) is a dimensionless empirical parameter that lumps helix angle, thread friction, coating, and lubrication into one multiplier, with field scatter of ±25% or more.
 
 ### 3. How does upgrading from class 8.8 to 10.9 affect torque?
 
-Class 10.9 has a yield strength of 940 MPa versus 640 MPa for class 8.8, an increase of approximately 47 percent. Keeping the preload percentage at 70 percent, the target axial force rises from 16.4 kN to approximately 24.1 kN. The required tightening torque scales proportionally from 32.8 N·m to roughly 48.2 N·m. The engineer must verify that the mating thread or clamped component can sustain the higher compressive bearing stress.
+Class 10.9 has an ISO 898-1 proof stress of 830 MPa versus 580 MPa for class 8.8 (d ≤ 16 mm), an increase of roughly 43 percent. Keeping c = 0.75 and K = 0.20 constant, target preload on an M8 bolt rises from 15.92 kN to 22.79 kN and tightening torque scales proportionally from 25.5 N·m to 36.5 N·m. The engineer must verify that mating threads and clamped faces can sustain the higher bearing stress.
 
 ### 4. Do spring washers prevent loosening?
 

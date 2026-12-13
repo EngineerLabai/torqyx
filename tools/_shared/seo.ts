@@ -1,9 +1,11 @@
 import { getToolCopy, toolCatalog } from "./catalog";
-import { getBrandCopy } from "@/config/brand";
+import { getAuthorJsonLdRef, getPublisherJsonLdRef } from "@/config/author";
 import type { WebApplicationSchemaInput } from "@/types/structured-data";
 import type { Locale } from "@/utils/locale";
 import { DEFAULT_LOCALE } from "@/utils/locale";
+import { resolveSeoTitle } from "@/utils/metadata";
 import { buildLanguageAlternates, buildLocalizedCanonical } from "@/utils/seo";
+import { buildLocalizedToolFeatureList } from "@/utils/tool-feature-list";
 
 export type ToolSeo = {
   name: string;
@@ -16,7 +18,7 @@ export type ToolSeo = {
     en: string;
     "x-default": string;
   };
-  featureList: string[];
+  featureList?: string[];
 };
 
 const toolById = new Map(toolCatalog.map((tool) => [tool.id, tool]));
@@ -34,37 +36,6 @@ const titleize = (value: string) => {
     .join(" ");
 };
 
-const buildFeatureList = (toolId: string, locale: Locale) => {
-  const normalized = normalizePath(toolId);
-  const href = normalized ? `/tools/${normalized}` : "/tools";
-  const tool =
-    toolById.get(normalized) ??
-    toolByHref.get(href) ??
-    toolByHref.get(`/${normalized}`) ??
-    null;
-
-  const features = new Set<string>();
-  features.add("Deterministic engineering calculations");
-
-  if (tool?.type === "guide") {
-    features.add(locale === "tr" ? "Mühendislik referans rehberi" : "Engineering reference guidance");
-  }
-
-  if (tool?.category) {
-    features.add(`${tool.category} workflows`);
-  }
-
-  if (tool?.tags?.length) {
-    tool.tags.forEach((tag) => features.add(`Supports ${tag} analysis`));
-  }
-
-  if (tool?.validationStandard) {
-    features.add(`Reference baseline: ${tool.validationStandard}`);
-  }
-
-  return Array.from(features);
-};
-
 export function getToolSeo(toolPath: string, locale: Locale = DEFAULT_LOCALE): ToolSeo {
   const normalized = normalizePath(toolPath);
   const href = normalized ? `/tools/${normalized}` : "/tools";
@@ -79,20 +50,25 @@ export function getToolSeo(toolPath: string, locale: Locale = DEFAULT_LOCALE): T
       ? "Mekanik hesaplama aracı. Parametreleri girin ve sonucu adım adım inceleyin."
       : "Engineering calculator. Enter parameters and review step-by-step results.");
 
-  const brandName = getBrandCopy(locale).siteName;
-  const suffix = locale === "tr" ? "Hesaplayıcı" : "Calculator";
-  const title = tool?.id === "belt-length" ? name : `${name} ${suffix} | ${brandName}`;
+  const resolved = resolveSeoTitle({
+    title: name,
+    seoTitle: toolCopy?.seoTitle,
+    locale,
+  });
+  const metaDescription = toolCopy?.seoDescription?.trim() || description;
   const canonical = buildLocalizedCanonical(tool?.href ?? href, locale);
   const alternates = buildLanguageAlternates(tool?.href ?? href);
 
+  const featureList = buildLocalizedToolFeatureList(tool, locale);
+
   return {
     name,
-    title,
-    description,
+    title: resolved.fullTitle,
+    description: metaDescription,
     href: tool?.href ?? href,
     canonical,
     alternates,
-    featureList: buildFeatureList(normalized, locale),
+    ...(featureList ? { featureList } : {}),
   };
 }
 
@@ -113,7 +89,14 @@ export function buildToolApplicationSchema(
     operatingSystem: "Web",
     inLanguage: locale === "tr" ? "tr-TR" : "en-US",
     url: meta.canonical,
-    featureList: meta.featureList,
+    ...(meta.featureList ? { featureList: meta.featureList } : {}),
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: locale === "tr" ? "TRY" : "USD",
+    },
+    author: getAuthorJsonLdRef(),
+    publisher: getPublisherJsonLdRef(),
   };
 }
 

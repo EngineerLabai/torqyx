@@ -24,8 +24,8 @@ export default function CategoryError({
     ? "Bu kategorideki içerikler yüklenirken beklenmeyen bir hata meydana geldi. Sayfayı yenileyebilir veya kategorilere göz atabilirsiniz."
     : "An unexpected error occurred while loading content for this category. You can refresh the page or return to the categories list.";
   const refreshLabel = isTr ? "Sayfayı yenile" : "Refresh page";
-  const backLabel = isTr ? "Tüm Kategoriler" : "All Categories";
-  const backHref = withLocalePrefix("/categories", locale);
+  const backLabel = isTr ? "Makalelere Dön" : "Back to Articles";
+  const backHref = withLocalePrefix("/blog", locale);
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-12">

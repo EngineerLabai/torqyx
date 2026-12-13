@@ -4,7 +4,7 @@ import { useDeferredValue, useEffect, useMemo, useRef, useTransition } from "rea
 import { useDebouncedValue } from "@/components/search/useDebouncedValue";
 import type { BoltInput, BoltResult } from "@/tools/bolt-calculator/types";
 import type { BoltVisualizationCopy } from "@/tools/bolt-calculator/copy";
-import { getYieldStrength } from "@/tools/bolt-calculator/logic";
+import { getProofStrength } from "@/tools/bolt-calculator/logic";
 import { formatNumberFixed } from "@/utils/number-format";
 
 type ChartModule = typeof import("chart.js");
@@ -68,16 +68,17 @@ export default function BoltVisualization({ input, result, locale, copy }: BoltV
   const parsed = useMemo(() => {
     const d = Number(debouncedInput.d);
     const P = Number(debouncedInput.P);
-    const preload = Number(debouncedInput.preloadPercent);
+    const rawRatio = Number(debouncedInput.preloadFactor ?? 0.75);
+    const preload = Number.isFinite(rawRatio) ? rawRatio * 100 : 75;
     const sigma = debouncedResult.sigma ?? null;
-    const re = getYieldStrength(debouncedInput.grade);
+    const sp = getProofStrength(debouncedInput.grade, Number.isFinite(d) && d > 0 ? d : 8);
 
     return {
       d: Number.isFinite(d) ? d : 0,
       P: Number.isFinite(P) ? P : 0,
       preloadPercent: Number.isFinite(preload) ? clamp(preload, 0, 100) : 0,
       sigma: sigma !== null && Number.isFinite(sigma) ? sigma : 0,
-      re,
+      re: sp,
     };
   }, [debouncedInput, debouncedResult]);
 

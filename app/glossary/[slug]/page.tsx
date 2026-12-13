@@ -7,11 +7,13 @@ import Formula from "@/components/mdx/Formula";
 import ActionCard from "@/components/ui/ActionCard";
 import EditorialTrustLine from "@/components/content/EditorialTrustLine";
 import { getContentBySlug, getContentLocaleAvailability, getContentSlugs, getIndexableContentList } from "@/utils/content";
+import { getWebsiteJsonLdRef } from "@/config/author";
 import { BRAND_NAME } from "@/config/brand";
 import { getLocaleFromCookies } from "@/utils/locale-server";
 import { formatMessage, getMessages } from "@/utils/messages";
 import { buildLanguageAlternates, buildLocalizedCanonical } from "@/utils/seo";
 import { NOINDEX_FOLLOW_ROBOTS, buildPageMetadata } from "@/utils/metadata";
+import { buildGlossarySeoTitle, extractGlossaryFormulas } from "@/utils/glossary-seo";
 import { getRelatedForGlossaryTerm } from "@/utils/related-items";
 import { slugify } from "@/utils/slugify";
 import { withLocalePrefix } from "@/utils/locale-path";
@@ -22,29 +24,8 @@ const formatDate = (value: string, locale: "tr" | "en") =>
     new Date(value),
   );
 
-const extractFormulas = (content: string) => {
-  const regex = /<Formula(?:[^>]*label=(?:"([^"]+)"|'([^']+)'))?[^>]*>([\s\S]*?)<\/Formula>/g;
-  const formulas: Array<{ label?: string; value: string }> = [];
-  let match = regex.exec(content);
-  while (match) {
-    const label = match[1] ?? match[2] ?? undefined;
-    const value = match[3]?.trim();
-    if (value) {
-      formulas.push({ label, value });
-    }
-    match = regex.exec(content);
-  }
-  return formulas;
-};
-
 type GlossaryPageProps = {
   params: Promise<{ slug: string }>;
-};
-
-const buildGlossarySeoTitle = (title: string, description: string) => {
-  const definitionLead = description.split(/[,.!?]/)[0]?.replace(/\$/g, "").trim();
-  if (!definitionLead) return title;
-  return `${title} - ${definitionLead}`;
 };
 
 export async function generateStaticParams() {
@@ -80,8 +61,14 @@ export async function generateMetadata({ params }: GlossaryPageProps) {
 
   const isIndexable = isContentIndexable(term);
   return buildPageMetadata({
-    title: buildGlossarySeoTitle(term.title, term.description),
+    title: buildGlossarySeoTitle({
+      title: term.title,
+      seoTitle: term.seoTitle,
+      content: term.content,
+      locale,
+    }),
     description: term.description,
+    seoDescription: term.seoDescription,
     path: `/glossary/${term.slug}`,
     locale,
     type: "article",
@@ -127,6 +114,8 @@ export default async function GlossaryPage({ params }: GlossaryPageProps) {
         name: `${term.title} | ${copy.badge}`,
         description: term.description,
         url: canonical,
+        inLanguage: locale === "tr" ? "tr-TR" : "en-US",
+        isPartOf: getWebsiteJsonLdRef(),
         mainEntity: {
           "@type": "DefinedTerm",
           name: term.title,
@@ -177,7 +166,7 @@ export default async function GlossaryPage({ params }: GlossaryPageProps) {
   const relatedTerms = related.glossary;
   const relatedTermsTitle = locale === "tr" ? "İlgili terimler" : "Related terms";
 
-  const formulas = extractFormulas(term.content);
+  const formulas = extractGlossaryFormulas(term.content);
 
   return (
     <PageShell>
@@ -223,11 +212,9 @@ export default async function GlossaryPage({ params }: GlossaryPageProps) {
               </div>
             </section>
 
-            <section className="space-y-4">
-              <h2 className="text-xl font-semibold text-slate-900">{copy.formulaTitle}</h2>
-              {formulas.length === 0 ? (
-                <p className="text-sm text-slate-600">{copy.formulaEmpty}</p>
-              ) : (
+            {formulas.length > 0 ? (
+              <section className="space-y-4">
+                <h2 className="text-xl font-semibold text-slate-900">{copy.formulaTitle}</h2>
                 <div className="space-y-4">
                   {formulas.map((formula, index) => (
                     <Formula key={`${formula.label ?? "formula"}-${index}`} label={formula.label}>
@@ -235,8 +222,8 @@ export default async function GlossaryPage({ params }: GlossaryPageProps) {
                     </Formula>
                   ))}
                 </div>
-              )}
-            </section>
+              </section>
+            ) : null}
           </div>
 
           <aside className="space-y-4">

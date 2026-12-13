@@ -51,7 +51,7 @@ Ayrıca alüminyum veya gri dökme demir bir gövdeye doğrudan diş çekilmişs
 Gerilme kesit alanı `A_s = 157 mm²` olan bir `M16` (Sınıf `8.8`, `R_p0.2 = 640 MPa`) cıvata için:
 
 - Nominal akma kuvveti: `F_y = R_p0.2 * A_s = 640 * 157 = 100.480 N ≈ 100.5 kN`
-- Yüzde 90 akma kriterine göre üst montaj ön yükü sınırı: `F_M,max = 0.90 * 100.5 = 90.4 kN`
+- VDI 2230 eşdeğer akma kriterine göre üst montaj ön yükü sınırı (çekme + diş burulması): `F_M,max = 0.90 * 100.5 = 90.4 kN` (Not: buradaki %90 oranı eşdeğer akma kullanımına dayandığı için basit `T = K·F_i·d` hesaplayıcıdaki ISO 898-1 proof yük oranı `c = 0,75 / 0,90` ile doğrudan aynı değildir; M16 8.8 için `S_p = 580 MPa` üzerinden `0,75 × 580 × 156,7 = 68,2 kN` elde edilir).
 
 `M10` çapta Sınıf `8.8`'den `10.9`'a geçildiğinde aynı geometride yaklaşık yüzde 40 daha yüksek ön yük kapasitesine ulaşılır; ancak hem tork değerinin hem pul/karşı parça yüzey basıncının yeniden hesaplanması şarttır.
 
@@ -63,7 +63,7 @@ Gerilme kesit alanı `A_s = 157 mm²` olan bir `M16` (Sınıf `8.8`, `R_p0.2 = 6
 
 ## İlgili araç ve rehberler
 
-<ToolLink href="/tr/tools/bolt-calculator" title="Cıvata Boyut ve Ön Yük Hesaplayıcı" description="Nominal çap, diş adımı, mukavemet sınıfı ve sürtünme varsayımlarını kontrol edin." badge="Hesaplayıcı" />
+<ToolLink href="/tr/tools/bolt-calculator" title="Cıvata Ön Yük ve Sıkma Torku Hesaplayıcı" description="Nominal çap, diş adımı, ISO 898-1 proof oranı (c = 0,75 / 0,90) ve yüzey K faktörü varsayımlarını kontrol edin." badge="Hesaplayıcı" />
 
 - [M3–M36 Metrik Cıvata Sıkma Torku Tablosu](/tr/referans/civata-sikma-torku-tablosu)
 - [Malzeme Seçimi Rehberi](/tr/guides/malzeme-secimi-rehberi)

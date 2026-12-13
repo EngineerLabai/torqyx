@@ -10,12 +10,6 @@ type SupportNotificationPayload = {
   email: string;
   subject: SupportSubject;
   message: string;
-  attachment?: {
-    url: string;
-    name?: string;
-    size?: number;
-    type?: string;
-  } | null;
 };
 
 type SupportNotificationResult =
@@ -89,13 +83,6 @@ const escapeHtml = (value: string) =>
     }
   });
 
-const formatBytes = (value?: number) => {
-  if (!value || !Number.isFinite(value)) return null;
-  if (value < 1024) return `${value} B`;
-  if (value < 1024 * 1024) return `${(value / 1024).toFixed(1)} KB`;
-  return `${(value / (1024 * 1024)).toFixed(1)} MB`;
-};
-
 export const isSupportEmailRequired = () => {
   const value = process.env.SUPPORT_EMAIL_REQUIRED?.trim().toLowerCase();
   return value ? truthy.has(value) : false;
@@ -115,15 +102,6 @@ export async function sendSupportNotification(
 
   const subjectLabel = SUBJECT_LABELS[payload.subject] ?? payload.subject;
   const mailSubject = `[TORQYX] ${subjectLabel} - ${payload.name}`;
-  const attachmentSize = formatBytes(payload.attachment?.size);
-  const attachmentLines = payload.attachment
-    ? [
-        `Dosya: ${payload.attachment.name ?? "Ek dosya"}`,
-        attachmentSize ? `Dosya boyutu: ${attachmentSize}` : null,
-        payload.attachment.type ? `Dosya tipi: ${payload.attachment.type}` : null,
-        `Dosya linki: ${payload.attachment.url}`,
-      ].filter(Boolean)
-    : ["Dosya: Yok"];
 
   const text = [
     "Yeni TORQYX destek talebi",
@@ -134,8 +112,6 @@ export async function sendSupportNotification(
     "",
     "Mesaj:",
     payload.message,
-    "",
-    ...attachmentLines,
   ]
     .filter((line): line is string => line !== null)
     .join("\n");
@@ -145,9 +121,6 @@ export async function sendSupportNotification(
     ["Ad Soyad", payload.name],
     ["E-posta", payload.email],
     ["Konu", subjectLabel],
-    ["Dosya", payload.attachment ? payload.attachment.name ?? "Ek dosya" : "Yok"],
-    ["Dosya boyutu", attachmentSize],
-    ["Dosya tipi", payload.attachment?.type],
   ].filter(([, value]) => Boolean(value));
 
   const html = `
@@ -166,12 +139,7 @@ export async function sendSupportNotification(
           .join("")}
       </table>
       <h3 style="margin: 0 0 8px;">Mesaj</h3>
-      <p style="white-space: pre-wrap; margin: 0 0 18px;">${escapeHtml(payload.message)}</p>
-      ${
-        payload.attachment
-          ? `<p style="margin: 0;"><a href="${escapeHtml(payload.attachment.url)}">Ek dosyayi ac</a></p>`
-          : ""
-      }
+      <p style="white-space: pre-wrap; margin: 0;">${escapeHtml(payload.message)}</p>
     </div>
   `;
 

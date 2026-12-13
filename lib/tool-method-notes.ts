@@ -67,29 +67,29 @@ export const toolMethodNotes: Record<string, ToolMethodNotesByLocale> = {
         },
         {
           name: "Kalite sınıfı",
-          range: "8.8 / 10.9 / 12.9",
-          impact: "Akma dayanımı Re üzerinden izinli ön yük seviyesini belirler.",
+          range: "4.8 / 5.8 / 6.8 / 8.8 / 10.9 / 12.9",
+          impact: "ISO 898-1 proof gerilmesi Sp üzerinden izinli ön yük seviyesini belirler.",
         },
         {
-          name: "Sürtünme durumu",
-          range: "Kuru / yağlı / kaplamalı",
-          impact: "Tork katsayısı K değişir; aynı torkta ön yük farklılaşır.",
+          name: "Tork faktörü (K)",
+          range: "0.16–0.30 (veya özel K)",
+          impact: "Yüzey ve yağlama durumunu temsil eder; ±%25 ve üzeri dağılım gösterebilir.",
         },
         {
-          name: "Ön yük seviyesi",
-          unit: "%Re",
-          range: "60–80",
-          impact: "Hedef ön yük ve tork doğrudan bu yüzde ile ölçeklenir.",
+          name: "Ön yük oranı (c)",
+          unit: "c · Sp",
+          range: "0.75 (sökülür) / 0.90 (kalıcı)",
+          impact: "Hedef ön yük Fi ve tork T doğrudan bu oranla ölçeklenir.",
         },
       ],
       formula: {
-        summary: "Gerilme alanı ISO metrik yaklaşımıyla hesaplanır, ön yük ise akma dayanımının seçilen yüzdesidir.",
+        summary: "Gerilme alanı ISO metrik yaklaşımıyla, ön yük ISO 898-1 proof gerilmesiyle (F_i = c·A_s·S_p), tork ise nut-factor yöntemiyle (T = K·F_i·d) hesaplanır.",
         expressions: [
           "As = (π/4) · (d - 0.9382·P)^2",
-          "Fv = (ön yük %) · Re · As",
-          "T ≈ K · Fv · d",
+          "Fi = c · As · Sp (c = 0.75 veya 0.90)",
+          "T = K · Fi · d",
         ],
-        notes: ["Tork hesabında K sürtünme etkisini temsil eder, d metre cinsinden alınır."],
+        notes: ["Tork hesabında K kaplama/yağlama etkisini tek ampirik sabitte toplar; ±%25+ dağılım nedeniyle kritik bağlantılarda tam VDI 2230 veya üretici verisi gerekir."],
       },
       assumptions: [
         "ISO metrik diş profili ve standart hatve varsayılır.",
@@ -99,33 +99,33 @@ export const toolMethodNotes: Record<string, ToolMethodNotesByLocale> = {
       example: {
         inputs: {
           "Nominal çap": "M10 (d=10 mm, P=1.5 mm)",
-          "Kalite": "8.8",
-          "Sürtünme": "Kuru",
-          "Ön yük": "%70 Re",
+          "Kalite": "8.8 (Sp=580 MPa)",
+          "Tork faktörü K": "0.20 (Bilinmiyor / Çinko kaplı)",
+          "Ön yük oranı c": "0.75 (Sökülüp tekrar takılan)",
         },
         outputs: {
-          "As": "≈ 58 mm²",
-          "Ön yük Fv": "≈ 26 kN",
-          "Tork T": "≈ 65 Nm",
-          "Emniyet katsayısı": "≈ 1.4",
+          "As": "57.99 mm²",
+          "Ön yük Fi": "25.23 kN",
+          "Tork T": "50.5 N·m",
+          "Proof emniyet oranı": "1.33",
         },
-        interpretation: "Ön yük hedefi sağlanır ancak emniyet katsayısı sınırlıdır; kritik bağlantılarda daha yüksek emniyet gerekebilir.",
+        interpretation: "Ön yük hedefi proof yükünün %75'i seviyesinde sağlanır; kritik bağlantılarda tam VDI 2230 hesabı veya üretici verisi önerilir.",
       },
       faqs: [
         {
           question: "Neden tork tek başına yeterli değil?",
           answer:
-            "Sürtünme değişimi nedeniyle aynı tork farklı ön yükler doğurur. Kritik bağlantılarda tork+angle veya gerinim ölçümü tercih edilir.",
+            "Tork faktörü K sahada ±%25 ve üzeri dağılım gösterebildiğinden aynı tork farklı ön yükler doğurur. Kritik bağlantılarda tam VDI 2230 hesabı, tork+açı veya gerinim ölçümü tercih edilir.",
         },
         {
-          question: "Ön yük yüzdesi kaç olmalı?",
+          question: "Ön yük oranı c = 0.75 mi 0.90 mı olmalı?",
           answer:
-            "Statik bağlantılarda genellikle %60–75 Re aralığı kullanılır. Titreşimli bağlantılarda daha yüksek ön yük gerekebilir.",
+            "Sökülüp tekrar takılan bağlantılarda varsayılan c = 0.75, kalıcı (yeniden kullanılmayan) bağlantılarda c = 0.90 alınır. VDI 2230'daki %90 oranı eşdeğer akma gerilmesi kullanımına dayandığı için proof yükü oranıyla doğrudan aynı değildir.",
         },
         {
           question: "Yağlama torku nasıl etkiler?",
           answer:
-            "Yağlama K katsayısını düşürür; aynı torkla daha yüksek ön yük oluşur. Yağlı durumda tork düşürülmelidir.",
+            "Yağlama K katsayısını düşürür (ör. 0.30'dan 0.18'e); aynı torkla çok daha yüksek ön yük oluşur ve cıvata aşırı gerilebilir.",
         },
         {
           question: "İnç (UNC/UNF) cıvatalar için geçerli mi?",
@@ -134,8 +134,8 @@ export const toolMethodNotes: Record<string, ToolMethodNotesByLocale> = {
         },
       ],
       references: [
-        { title: "ISO 898-1 (Cıvata mekanik özellikleri)" },
-        { title: "VDI 2230 (Cıvata bağlantıları tasarımı)" },
+        { title: "ISO 898-1 (Cıvata mekanik özellikleri ve proof gerilmesi Sp)" },
+        { title: "Shigley / Machinery's Handbook (Nut-factor K); VDI 2230 (kritik bağlantılar için)" },
       ],
     },
   },

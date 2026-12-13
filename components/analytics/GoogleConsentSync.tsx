@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useConsentRegion } from "@/components/consent/ConsentRegionProvider";
 import { CONSENT_CHANGE_EVENT, isAdvertisingAllowed, isAnalyticsAllowed } from "@/utils/consent";
 
 declare global {
@@ -21,10 +22,14 @@ const sendCurrentPageView = () => {
   });
 };
 
-export default function GoogleConsentSync() {
+export default function GoogleConsentSync({ useGoogleCmp: useGoogleCmpProp }: { useGoogleCmp?: boolean }) {
   const analyticsAllowedRef = useRef<boolean | null>(null);
+  const region = useConsentRegion();
+  const useGoogleCmp = useGoogleCmpProp ?? region.useGoogleCmp;
 
   useEffect(() => {
+    if (useGoogleCmp) return;
+
     const syncConsent = () => {
       const analyticsAllowed = isAnalyticsAllowed();
       const advertisingAllowed = isAdvertisingAllowed();
@@ -53,7 +58,7 @@ export default function GoogleConsentSync() {
       window.removeEventListener("storage", syncConsent);
       window.removeEventListener(CONSENT_CHANGE_EVENT, syncConsent);
     };
-  }, []);
+  }, [useGoogleCmp]);
 
   return null;
 }

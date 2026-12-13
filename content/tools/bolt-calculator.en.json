@@ -2,85 +2,85 @@
   "version": "1.0",
   "lastUpdated": "2026-02-07",
   "howTo": [
-    "Select the bolt size (d, P) and grade.",
-    "Set preload percentage and friction condition.",
-    "Check stress area, preload, and torque outputs."
+    "Select the bolt size (d, P) and ISO 898-1 property class.",
+    "Choose preload ratio c (0.75 or 0.90) and nut-factor preset K for the surface condition.",
+    "Check tensile stress area A_s, proof stress S_p, preload F_i, and tightening torque T."
   ],
-  "formula": "As = (π/4)·(d - 0.9382·P)^2 | Fv = (preload/100)·Re·As | T = K·Fv·d",
+  "formula": "As = (π/4)·(d - 0.9382·P)^2 | Fi = c·As·Sp | T = K·Fi·d",
   "examples": [
     {
-      "title": "M8 dry joint",
-      "description": "Grade 8.8, 70% preload, dry friction.",
+      "title": "M8 uncoated joint",
+      "description": "Class 8.8 (Sp=580 MPa), reusable joint (c=0.75), uncoated/black oxide (K=0.30).",
       "inputs": {
         "Bolt": "M8 x 1.25",
-        "Grade": "8.8",
-        "Preload": "70%",
-        "Friction": "Dry (K=0.25)"
+        "Class": "8.8",
+        "Preload ratio c": "0.75 (75% Sp)",
+        "Nut factor K": "Uncoated (K=0.30)"
       },
       "outputs": {
         "As": "36.61 mm²",
-        "Preload Fv": "16.40 kN",
-        "Torque": "32.8 N·m"
+        "Preload Fi": "15.92 kN",
+        "Torque": "38.22 N·m"
       },
       "inputValues": {
         "presetId": "M8",
         "d": "8",
         "P": "1.25",
         "grade": "8.8",
-        "preloadPercent": "70",
-        "friction": "dry"
+        "preloadFactor": "0.75",
+        "nutFactorPreset": "uncoated"
       },
       "expected": {
         "As": 36.61,
-        "Fv": 16.40,
-        "torque": 32.8
+        "Fv": 15.92,
+        "torque": 38.22
       }
     },
     {
       "title": "M10 lubricated joint",
-      "description": "Grade 10.9, 70% preload, oiled friction.",
+      "description": "Class 10.9 (Sp=830 MPa), reusable joint (c=0.75), lubricated (K=0.18).",
       "inputs": {
         "Bolt": "M10 x 1.5",
-        "Grade": "10.9",
-        "Preload": "70%",
-        "Friction": "Oiled (K=0.20)"
+        "Class": "10.9",
+        "Preload ratio c": "0.75 (75% Sp)",
+        "Nut factor K": "Lubricated (K=0.18)"
       },
       "outputs": {
         "As": "57.99 mm²",
-        "Preload Fv": "38.16 kN",
-        "Torque": "76.3 N·m"
+        "Preload Fi": "36.10 kN",
+        "Torque": "64.98 N·m"
       },
       "inputValues": {
         "presetId": "M10",
         "d": "10",
         "P": "1.5",
         "grade": "10.9",
-        "preloadPercent": "70",
-        "friction": "oiled"
+        "preloadFactor": "0.75",
+        "nutFactorPreset": "lubricated"
       },
       "expected": {
         "As": 57.99,
-        "Fv": 38.16,
-        "torque": 76.3141
+        "Fv": 36.10,
+        "torque": 64.98
       }
     }
   ],
   "references": [
     {
-      "title": "ISO 898-1 (Mechanical properties of bolts)"
+      "title": "ISO 898-1 (Mechanical properties and proof stress S_p of bolts)"
     },
     {
-      "title": "VDI 2230",
-      "note": "Practical reference for preload and torque."
+      "title": "Shigley's Mechanical Engineering Design & Machinery's Handbook",
+      "note": "Nut-factor method T = K·F_i·d; for critical joints, use a full VDI 2230 calculation or manufacturer data."
     }
   ],
   "commonMistakes": [
-    "Entering preload as 0.70 instead of 70%.",
-    "Picking the wrong friction condition.",
+    "Confusing proof stress S_p preload ratio c with VDI 2230 90% equivalent yield utilization.",
+    "Picking a nut factor K that does not match the actual coating or lubrication (field scatter is ±25% or more).",
     "Mixing units for d and pitch."
   ],
   "assumptions": [
-    "Preload is static and axial.",
-    "Friction factors are typical values."
+    "Preload is static and axial (F_i = c·A_s·S_p).",
+    "Empirical nut factor K lumps thread and underhead friction into a single constant."
   ]
 }

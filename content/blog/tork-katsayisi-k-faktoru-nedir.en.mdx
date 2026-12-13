@@ -14,6 +14,7 @@ category: "Fasteners & Strength"
 draft: false
 readingTime: 5
 canonical: 'https://torqyx.com/en/blog/what-is-nut-factor-k-factor'
+seoTitle: "What Is Nut Factor (K Factor) in Bolt Torque?"
 ---
 
 <Image src="/images/blog/tork-katsayisi-k-faktoru-nedir.webp" alt="Nut factor K in bolt tightening calculations diagram" width={1200} height={900} caption="Decomposition of tightening torque into friction dissipation and elastic clamping preload." />
@@ -49,31 +50,30 @@ The table below summarizes empirical K-factor ranges commonly observed in indust
 
 | Fastener Condition & Plating | Typical K-Factor Range | Assembly Implications |
 | :--- | :--- | :--- |
-| **As-Received Plain Black Steel (Dry)** | 0.20 - 0.30 | High scatter; wide variance in clamping force |
-| **Light Machine Oil (As-Received)** | 0.15 - 0.18 | Standard general engineering benchmark |
-| **Electro-Zinc Plated (Dry / Unwaxed)** | 0.22 - 0.35 | Risk of thread galling and severe stick-slip |
-| **Zinc Plated with Wax Sealant / Lubricant** | 0.12 - 0.15 | High consistency for automated multi-spindle assembly |
-| **Cadmium Plated** | 0.12 - 0.14 | Excellent lubricity (restricted due to environmental toxicity) |
-| **Stainless Steel (A2 / A4, Dry)** | 0.25 - 0.35 | Extreme risk of galling and cold welding |
-| **Anti-Seize Moly / PTFE Paste** | 0.09 - 0.12 | Low friction; risk of overstretching if torque is not reduced |
+| **Uncoated / Black Oxide Steel** | 0.25 - 0.35 (0.30 typ.) | High scatter; greater torque needed for same preload |
+| **Zinc-Plated or Unknown Baseline** | 0.20 (baseline) | Common default when exact lubrication state is unverified |
+| **Lubricated (Machine Oil / Grease)** | 0.15 - 0.18 (0.18 typ.) | Lower scatter; reduce torque proportionally |
+| **Cadmium-Plated** | 0.14 - 0.16 (0.16 typ.) | Low thread and collar friction |
+| **Stainless Steel (A2 / A4, Unlubricated)** | 0.25 - 0.35 | Extreme risk of galling and cold welding |
+| **Anti-Seize Moly / PTFE Paste** | 0.09 - 0.14 | Very low friction; high risk of over-stretching if torque is not reduced |
 
-## The Critical Risk: Applying Dry Torque to Lubricated Bolts
+## The Critical Risk: Applying High-K Torque to Lubricated Bolts
 
-The greatest practical danger in field assembly is applying a handbook "dry" tightening torque to a fastener that has been coated with anti-seize paste, grease, or threadlocker.
+The greatest practical danger in field assembly is applying an uncoated or baseline handbook torque value to a fastener coated with anti-seize paste, grease, or threadlocker.
 
-Consider an M16 Grade 8.8 bolt (d = 16  mm):
-- Specified dry torque (K = 0.20): T  ≈  175  N *  m to achieve a target preload of F_M  ≈  54.7  kN.
-- If a technician applies moly paste (K = 0.11) but continues tightening to 175  N *  m:
-
-
-`F_M = (T / K  *  d) = (175 / 0.11  *  0.016)  ≈  99.4  kN`
+Consider an M16 Grade 8.8 bolt (d = 16 mm, A_s = 156.67 mm², ISO 898-1 proof stress S_p = 580 MPa, reusable ratio c = 0.75):
+- Baseline zinc-plated / unknown torque (K = 0.20): T = 0.20 * 68,151 N * 0.016 m ≈ **218 N * m** for target preload **F_i ≈ 68.2 kN** (327 N * m if uncoated K = 0.30 is assumed).
+- If a technician applies moly paste (K = 0.11) but continues tightening to 218 N * m:
 
 
-The actual clamping force surges to 99.4  kN—far exceeding the bolt's yield strength (R_p0.2  ≈  640  MPa, yield force ≈  100  kN). The fastener stretches past its elastic limit and strips threads or snaps during assembly.
+`F_i = T / (K * d) = 218 / (0.11 * 0.016) ≈ 123.9 kN`
 
-## Rigorous Calculation: The VDI 2230 Approach
 
-For mission-critical bolted connections (pressure containment, rotating machinery, aerospace mounts), the simplified K-factor equation is replaced by the rigorous VDI 2230 thread physics formulation:
+The actual clamping force surges to 123.9 kN—far exceeding both the proof load (90.9 kN) and yield load (F_y ≈ 100.3 kN). The fastener stretches past its elastic limit and strips threads or snaps during assembly.
+
+## Rigorous Calculation: Critical Joints & VDI 2230
+
+Empirical nut factor K can vary by ±25% or more in field conditions. For mission-critical bolted connections (pressure containment, rotating machinery, aerospace mounts), preliminary T = K·F_i·d estimates are replaced by a full VDI 2230 thread physics formulation or certified manufacturer data:
 
 
 `T = F_M ( (d_2 / 2) tan(φ + ρ') + (D_m / 2) μ_b )`
@@ -90,7 +90,7 @@ Where:
 
 Calculate preload force, torque targets, and thread friction sensitivity in seconds:
 
-<ToolLink href="/en/tools/bolt-calculator" title="Bolt Size & Preload Calculator" description="Compute required tightening torque and clamping force based on thread size, grade, and friction." badge="Calculator" />
+<ToolLink href="/en/tools/bolt-calculator" title="Bolt Preload & Tightening Torque Calculator" description="Compute preliminary clamp preload (c = 0.75 / 0.90 of proof stress) and tightening torque via T = K·F·d." badge="Calculator" />
 
 ## Related Engineering Guides
 

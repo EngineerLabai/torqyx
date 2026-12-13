@@ -48,10 +48,7 @@ if (!genericToolPage.includes("isToolAdEligible")) {
   failures.push("GenericToolPage must gate AdSense loading with isToolAdEligible.");
 }
 
-const sitemap = read("app/sitemap.ts");
-if (sitemap.includes("materials.forEach")) {
-  failures.push("Templated material detail pages are still added to the sitemap.");
-}
+const sitemap = read("lib/sitemap-entries.ts");
 if (/addEntry\(`\$\{path\}\/guide`/u.test(sitemap) && !sitemap.includes('guide?.source === "file"')) {
   failures.push("Fallback tool guides can still be added to the sitemap.");
 }

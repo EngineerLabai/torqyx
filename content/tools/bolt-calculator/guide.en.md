@@ -25,23 +25,23 @@ Step 1: Compute stress area `As` from nominal diameter and thread pitch:
 
 `As = (pi / 4) * (d - 0.9382 * P)^2`
 
-Step 2: Establish the target clamping preload `F_preload` as a percentage of bolt yield strength (typically 65% to 85% of proof/yield stress).
+Step 2: Establish the target clamping preload `F_i = c * A_s * S_p` from ISO 898-1 proof stress `S_p` (`c = 0.75` default for reusable joints; `c = 0.90` for permanent joints).
 
-Step 3: Calculate the estimated tightening torque using the empirical torque factor relation:
+Step 3: Calculate the tightening torque using the empirical nut-factor relation (Shigley / Machinery's Handbook):
 
-`T = K * F_preload * d`
+`T = K * F_i * d`
 
 - `T`: tightening torque (N·m)
-- `K`: dimensionless torque factor (nut factor representing combined thread and under-head friction)
-- `F_preload`: clamp preload force (N)
+- `K`: dimensionless nut factor representing combined thread and underhead friction, lubrication, and coating (subject to ±25%+ field scatter)
+- `F_i`: clamp preload force (N)
 - `d`: nominal bolt diameter (m)
 
-Step 4: Check resulting bolt tensile stress against material yield limits to determine the safety factor.
+Step 4: Check resulting bolt tensile stress against ISO 898-1 proof stress `S_p` to determine the safety margin.
 
 Decision workflow:
 
 ```text
-Material & Geometry -> Stress Area As -> Target Preload -> Tightening Torque -> Stress Verification
+Material & Geometry -> Stress Area As -> Target Preload (c·As·Sp) -> Tightening Torque (K·Fi·d) -> Stress Verification
 ```
 
 ## Worked Example
@@ -50,15 +50,15 @@ Example inputs:
 
 - Nominal diameter: `M12`
 - Thread pitch: `1.75 mm`
-- Property class: `8.8` (Yield strength ~ 640 MPa)
-- Target preload: `35 kN`
-- Torque factor: `K = 0.20` (as-received standard steel bolt)
+- Property class: `8.8` (`S_p = 580 MPa`)
+- Preload ratio `c`: `0.75` (`A_s = 84.27 mm² -> F_i = 36.66 kN`)
+- Nut factor: `K = 0.20` (zinc-plated or unknown)
 
 Calculations:
 
 1. Nominal diameter in meters: `d = 0.012 m`
-2. Tightening torque: `T = 0.20 * 35000 * 0.012 = 84 N·m`
-3. Result: Required assembly tightening torque is approximately `84 N·m`.
+2. Tightening torque: `T = 0.20 * 36656 * 0.012 = 87.98 N·m`
+3. Result: Required assembly tightening torque is approximately `88.0 N·m`.
 
 In field assembly, verify this value using calibrated torque wrenches according to lubricant and surface conditions.
 

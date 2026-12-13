@@ -3,7 +3,7 @@ import {
   BOLT_PROPERTY_CLASSES,
   BOLT_THREAD_DEFINITIONS,
   BOLT_TORQUE_TABLE_DATA,
-  DEFAULT_PRELOAD_PERCENT,
+  DEFAULT_PRELOAD_FACTOR_STR,
   generateBoltTorqueTable,
 } from "@/data/bolt-torque-table";
 import { calculateBolt } from "@/tools/bolt-calculator/logic";
@@ -56,44 +56,55 @@ describe("Bolt Tightening Torque Table (M3 - M36)", () => {
     expect(tableData.length).toBe(BOLT_TORQUE_TABLE_DATA.length);
 
     for (const row of tableData) {
-      const independentDry = calculateBolt({
+      const independentUncoated = calculateBolt({
         presetId: "custom",
         d: String(row.d),
         P: String(row.pitch),
         grade: row.grade,
-        preloadPercent: DEFAULT_PRELOAD_PERCENT,
-        friction: "dry",
+        preloadFactor: DEFAULT_PRELOAD_FACTOR_STR,
+        nutFactorPreset: "uncoated",
       });
 
-      const independentOiled = calculateBolt({
+      const independentStandard = calculateBolt({
         presetId: "custom",
         d: String(row.d),
         P: String(row.pitch),
         grade: row.grade,
-        preloadPercent: DEFAULT_PRELOAD_PERCENT,
-        friction: "oiled",
+        preloadFactor: DEFAULT_PRELOAD_FACTOR_STR,
+        nutFactorPreset: "unknown",
       });
 
-      expect(independentDry.error).toBeUndefined();
-      expect(independentOiled.error).toBeUndefined();
+      const independentLubricated = calculateBolt({
+        presetId: "custom",
+        d: String(row.d),
+        P: String(row.pitch),
+        grade: row.grade,
+        preloadFactor: DEFAULT_PRELOAD_FACTOR_STR,
+        nutFactorPreset: "lubricated",
+      });
+
+      expect(independentUncoated.error).toBeUndefined();
+      expect(independentStandard.error).toBeUndefined();
+      expect(independentLubricated.error).toBeUndefined();
 
       // Tensile stress area As must match calculateBolt exactly
-      expect(row.As).toBe(independentDry.As);
+      expect(row.As).toBe(independentStandard.As);
 
-      // Preload Fv must match calculateBolt exactly
-      expect(row.Fv).toBe(independentDry.Fv);
+      // Preload Fv must match calculateBolt exactly (75% proof stress)
+      expect(row.Fv).toBe(independentStandard.Fv);
 
-      // Yield strength must match calculateBolt exactly
-      expect(row.yieldStrength).toBe(independentDry.yieldStrength);
+      // Proof strength and nominal yield strength must match calculateBolt exactly
+      expect(row.proofStrength).toBe(independentStandard.proofStrength);
+      expect(row.yieldStrength).toBe(independentStandard.yieldStrength);
 
-      // Dry tightening torque must match calculateBolt exactly
-      expect(row.torqueDry).toBe(independentDry.torque);
+      // Nut-factor torques must match calculateBolt exactly
+      expect(row.torqueUncoated).toBe(independentUncoated.torque);
+      expect(row.torqueStandard).toBe(independentStandard.torque);
+      expect(row.torqueLubricated).toBe(independentLubricated.torque);
 
-      // Oiled tightening torque must match calculateBolt exactly
-      expect(row.torqueOiled).toBe(independentOiled.torque);
-
-      // Verify dry torque is strictly 25% higher than oiled torque (K=0.25 vs K=0.20)
-      expect(row.torqueDry).toBeCloseTo(row.torqueOiled * 1.25, 4);
+      // Verify exact ratios: K=0.30 / K=0.20 = 1.5 and K=0.18 / K=0.20 = 0.9
+      expect(row.torqueUncoated).toBeCloseTo(row.torqueStandard * 1.5, 4);
+      expect(row.torqueLubricated).toBeCloseTo(row.torqueStandard * 0.9, 4);
 
       // Verify prefilled calculator URLs
       expect(row.calculatorUrlTr).toContain(`/tr/tools/bolt-calculator?presetId=custom&d=${row.d}&P=${row.pitch}&grade=${row.grade}`);
@@ -113,11 +124,14 @@ describe("Bolt Tightening Torque Table (M3 - M36)", () => {
     expect(m12Coarse109.Fv).toBeGreaterThan(m12Coarse88.Fv);
     expect(m12Coarse129.Fv).toBeGreaterThan(m12Coarse109.Fv);
 
-    expect(m12Coarse109.torqueDry).toBeGreaterThan(m12Coarse88.torqueDry);
-    expect(m12Coarse129.torqueDry).toBeGreaterThan(m12Coarse109.torqueDry);
+    expect(m12Coarse109.torqueUncoated).toBeGreaterThan(m12Coarse88.torqueUncoated);
+    expect(m12Coarse129.torqueUncoated).toBeGreaterThan(m12Coarse109.torqueUncoated);
 
-    expect(m12Coarse109.torqueOiled).toBeGreaterThan(m12Coarse88.torqueOiled);
-    expect(m12Coarse129.torqueOiled).toBeGreaterThan(m12Coarse109.torqueOiled);
+    expect(m12Coarse109.torqueStandard).toBeGreaterThan(m12Coarse88.torqueStandard);
+    expect(m12Coarse129.torqueStandard).toBeGreaterThan(m12Coarse109.torqueStandard);
+
+    expect(m12Coarse109.torqueLubricated).toBeGreaterThan(m12Coarse88.torqueLubricated);
+    expect(m12Coarse129.torqueLubricated).toBeGreaterThan(m12Coarse109.torqueLubricated);
   });
 
   it("verifies fine pitch stress area As is greater than coarse pitch for same nominal diameter", () => {
@@ -159,11 +173,12 @@ describe("Bolt Tightening Torque Table (M3 - M36)", () => {
     expect(trWords).toBeGreaterThanOrEqual(500);
     expect(enWords).toBeGreaterThanOrEqual(500);
 
-    // Verify worked example
+    // Verify worked example (M12 8.8 at c=0.75, Sp=580 MPa)
     expect(fileContent).toContain("84.27");
-    expect(fileContent).toContain("37.75");
-    expect(fileContent).toContain("113.26");
-    expect(fileContent).toContain("90.61");
+    expect(fileContent).toContain("36.66");
+    expect(fileContent).toContain("131.96");
+    expect(fileContent).toContain("87.98");
+    expect(fileContent).toContain("79.18");
 
     // Verify pitfalls
     expect(fileContent).toContain("Pitfall");

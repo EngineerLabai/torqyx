@@ -50,8 +50,8 @@ export async function generateMetadata(): Promise<Metadata> {
       ? "ISO VG Viskozite Sınıfları Tablosu (ISO 3448)"
       : "ISO VG Viscosity Grades Table (ISO 3448)",
     description: isTr
-      ? "ISO 3448 standardına göre ISO VG 2'den ISO VG 1500'e kadar 40 °C kinematik viskozite orta değerleri, ±%10 alt-üst sınırları (cSt / mm²/s) ve hidrolik-dişli kullanım alanları."
-      : "Complete ISO 3448 kinematic viscosity grade table from ISO VG 2 to ISO VG 1500 at 40 °C (midpoint, ±10% min/max limits in cSt / mm²/s) and industrial gear/hydraulic uses.",
+      ? "ISO 3448'e göre ISO VG 2–1500 için 40 °C kinematik viskozite değerleri, ±%10 sınırları (cSt / mm²/s) ve hidrolik-dişli kullanım alanları."
+      : "ISO 3448 kinematic viscosity table from ISO VG 2 to ISO VG 1500 at 40 °C with ±10% limits (cSt / mm²/s) and gear/hydraulic uses.",
     path: ROUTE_PATH,
     locale,
   });

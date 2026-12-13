@@ -1,6 +1,6 @@
 ﻿---
-title: "Bolt Preload Force and Tightening Torque Guide: VDI 2230"
-description: "Calculate bolt preload force F_M, tightening torque M_A, thread and underhead friction sensitivity, embedment loss, and joint sizing under VDI 2230."
+title: "Bolt Preload and Tightening Torque: VDI 2230 Summary"
+description: "Overview of bolt preload force F_M, tightening torque M_A, thread and underhead friction sensitivity, embedment loss, and joint sizing under VDI 2230 guidelines."
 date: "2026-05-19"
 dateModified: "2026-11-30"
 tags: ["bolt preload", "tightening torque", "VDI 2230", "ISO 898-1", "fasteners"]
@@ -8,12 +8,13 @@ category: "Fasteners & Strength"
 draft: false
 readingTime: 7
 canonical: "https://torqyx.com/en/blog/bolt-preload-vdi-2230"
+seoDescription: "Metric bolt preload F_M, tightening torque M_A, thread and underhead friction sensitivity, embedment loss, and VDI 2230 rules."
 ---
 
 <Image src="/images/blog/civata-on-yuk-kuvveti-nedir.webp" alt="Diagram illustrating bolt clamp preload elongation and joint compression" width={1200} height={900} caption="Elastic tension spring behavior of the bolt and compression spring behavior of the clamped plates." />
 
 <Callout type="info" title="Engineering Scope">
-This article summarizes metric fastener preload sizing, torque distribution, friction sensitivity, and embedment relaxation under VDI 2230 Part 1 and ISO 898-1.
+This article summarizes metric fastener preload sizing, torque distribution, friction sensitivity, and embedment relaxation under VDI 2230 Part 1 and ISO 898-1. Note that our site's interactive bolt calculator uses the Shigley / Machinery's Handbook nut-factor method (`T = K · F_i · d`) and ISO 898-1 proof stress (`F_i = c · A_s · S_p`) for preliminary sizing; the 90% ratio in VDI 2230 tables represents equivalent yield utilization rather than uniaxial proof load ratio, so critical joints require full VDI 2230 verification or manufacturer data.
 </Callout>
 
 A bolted joint is rarely designed for the fastener shank to carry external loads directly in unassisted tension. Its main job is to generate an axial clamping force (`F_M`) that holds mating interfaces together against separation, transverse shear slip, and vibration. During tightening, the bolt stretches like an elastic tension spring while the clamped flanges compress. When an external load acts on a properly preloaded joint, the clamped interface absorbs most of the cyclic force through decompression; only a small load factor (`Φ_K`, governed by joint stiffness) reaches the bolt shank. If preload is lost and the interface separates, cyclic working loads act directly on the bolt threads and trigger rapid fatigue failure.
@@ -75,7 +76,7 @@ That contrast shows why specifying torque values without specifying thread and u
 - [Metric Bolt Tightening Torque Table (M3–M36)](/en/reference/bolt-tightening-torque-table)
 - [Bolt Head Styles and Drive Types](/en/guides/bolt-head-styles-and-types)
 
-<ToolLink href="/en/tools/bolt-calculator" title="Bolt Strength and Preload Calculator" description="Verify thread diameter, pitch, property class, friction coefficient, and tightening torque." badge="Calculator" />
+<ToolLink href="/en/tools/bolt-calculator" title="Bolt Preload & Tightening Torque Calculator" description="Compute preliminary clamp preload (c = 0.75 / 0.90 of proof stress) and tightening torque via T = K·F·d." badge="Calculator" />
 
 ## Technical references
 

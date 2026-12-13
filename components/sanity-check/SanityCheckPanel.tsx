@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { goalSeek } from "@/components/community/goal-seek";
 import { evaluateFormula } from "@/lib/sanityCheck/engine";
+import { formatToolVersionBadge } from "@/data/tool-documentation";
 import type { LabSession } from "@/lib/sanityCheck/types";
 
 export default function SanityCheckPanel() {
@@ -49,7 +50,9 @@ export default function SanityCheckPanel() {
   return (
     <div className="w-full max-w-2xl mx-auto p-5 border border-slate-200 rounded-xl bg-white shadow-sm mt-8">
       <div className="flex items-center gap-2 mb-1">
-        <span className="bg-sky-100 text-sky-700 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider">BETA Motoru</span>
+        <span className="bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded text-[10px] font-bold tracking-wider">
+          {formatToolVersionBadge("tr", undefined, undefined, true)}
+        </span>
         <h2 className="text-lg font-bold text-slate-800">Hedef Arama (Goal Seek)</h2>
       </div>
       <p className="text-sm text-slate-500 mb-6">

@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import ActionCard from "@/components/ui/ActionCard";
+import AuthorByline from "@/components/content/AuthorByline";
 import ToolFavoriteButton from "@/components/tools/ToolFavoriteButton";
 import ToolDocStandard from "@/components/tools/ToolDocStandard";
 import ToolDocumentation from "@/components/tools/ToolDocumentation";
@@ -16,7 +17,7 @@ import { formatMessage, getMessages } from "@/utils/messages";
 import { withLocalePrefix } from "@/utils/locale-path";
 import { trackEvent } from "@/utils/analytics";
 import { addRecent } from "@/utils/tool-storage";
-import { getToolCopy, toolCatalog } from "@/tools/_shared/catalog";
+import { getToolCopy, isToolAutomatedTested, toolCatalog } from "@/tools/_shared/catalog";
 import type { ToolDocsResponse } from "@/lib/toolDocs/types";
 
 const TAB_IDS = ["calculator", "explanation", "examples"] as const;
@@ -261,13 +262,14 @@ export default function ToolDocTabs({ slug, children, initialDocs = null }: Tool
         ) : null}
       </div>
 
-      {docsMetaLine ? (
-        <p className="text-xs text-slate-500">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+        <AuthorByline locale={locale} />
+        {docsMetaLine ? (
           <Link href={changelogHref} className="underline decoration-slate-300 underline-offset-2 hover:text-slate-700">
             {docsMetaLine}
           </Link>
-        </p>
-      ) : null}
+        ) : null}
+      </div>
 
       <div className={activeTab === "calculator" ? "space-y-6" : "hidden"}>
         {children}
@@ -288,7 +290,9 @@ export default function ToolDocTabs({ slug, children, initialDocs = null }: Tool
             referenceStandards={documentation.referenceStandards}
             validationExamples={documentation.validationExamples}
             version={documentation.version}
+            verifiedAt={documentation.verifiedAt}
             lastUpdated={documentation.lastUpdated}
+            hasAutomatedTests={isToolAutomatedTested(resolvedTool?.id ?? slug)}
           />
         ) : null}
       </div>

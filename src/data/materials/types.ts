@@ -12,6 +12,11 @@ export type MaterialCategory =
   | "elastomer"
   | "composites";
 
+export type MaterialLocalizedNotes = {
+  tr: string;
+  en: string;
+};
+
 export type MaterialEntry = {
   id: string;
   name: string;
@@ -23,6 +28,6 @@ export type MaterialEntry = {
   yield: number | null;
   UTS: number | null;
   alpha: number;
-  notes?: string;
+  notes?: string | MaterialLocalizedNotes;
   sources?: string[];
 };

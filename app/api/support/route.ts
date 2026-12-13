@@ -13,15 +13,6 @@ const supportSchema = z.object({
   email: z.string().trim().email().max(254).transform((value) => value.toLowerCase()),
   subject: z.enum(["technical", "feature", "bug", "other"]).default("technical"),
   message: z.string().trim().min(20).max(5000),
-  attachment: z
-    .object({
-      url: z.string().trim().url().max(1000),
-      name: z.string().trim().max(200).optional(),
-      size: z.number().max(25 * 1024 * 1024).optional(),
-      type: z.string().trim().max(100).optional(),
-    })
-    .optional()
-    .nullable(),
 });
 
 export async function POST(request: NextRequest) {
@@ -46,7 +37,6 @@ export async function POST(request: NextRequest) {
     const db = getAdminFirestore();
     requestRef = await db.collection("supportRequests").add({
       ...parsed.data,
-      attachment: parsed.data.attachment ?? null,
       status: "new",
       createdAt: FieldValue.serverTimestamp(),
       source: "support-form",

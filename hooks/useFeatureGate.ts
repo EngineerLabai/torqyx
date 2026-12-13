@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { PAID_PLANS_ENABLED } from "@/config/features";
 import { type FeatureName } from "@/constants/plans";
 import { useBillingStatus } from "@/hooks/useBillingStatus";
 import { toolCatalog } from "@/tools/_shared/catalog";
@@ -100,9 +101,10 @@ export function useFeatureGate(featureName: FeatureName, options: UseFeatureGate
     const toolAccess = resolveToolAccess(options.toolId, limits.maxTools);
 
     if (featureName === "pdf_export") {
+      const hasAccess = !PAID_PLANS_ENABLED || limits.pdfExport;
       return {
-        hasAccess: limits.pdfExport,
-        reason: limits.pdfExport ? null : ("plan_required" as const),
+        hasAccess,
+        reason: hasAccess ? null : ("plan_required" as const),
         limit: null,
         used: null,
         remaining: null,
@@ -201,10 +203,12 @@ export function useFeatureGate(featureName: FeatureName, options: UseFeatureGate
     }
   }, [consume, featureName, isLoading, options.autoConsume, options.consumeKey]);
 
+  const effectiveIsLoading = !PAID_PLANS_ENABLED && featureName === "pdf_export" ? false : isLoading;
+
   return {
-    hasAccess: isLoading ? true : featureSnapshot.hasAccess,
-    isLoading,
-    reason: isLoading ? null : featureSnapshot.reason,
+    hasAccess: effectiveIsLoading ? true : featureSnapshot.hasAccess,
+    isLoading: effectiveIsLoading,
+    reason: effectiveIsLoading ? null : featureSnapshot.reason,
     planId: status.effectivePlan,
     planLabel: status.plan.label,
     isTrialActive: status.trial.isActive,

@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { auth } from "@/auth";
+import { PAID_PLANS_ENABLED } from "@/config/features";
 import { generatePdfReport } from "@/lib/pdf/generatePdfReport";
-import type { ReportData } from "@/lib/pdf/types";
+import type { ReportData, User as PdfUser } from "@/lib/pdf/types";
 import { apiError, zodIssueDetails } from "@/utils/api-response";
 
 export const runtime = "nodejs";
@@ -77,28 +78,47 @@ const safeFilenamePart = (value: string) =>
 
 export async function POST(request: NextRequest) {
   try {
-    const session = await auth();
-    if (!session?.user?.id) {
-      return apiError("unauthorized", 401);
-    }
+    let pdfUser: PdfUser = {
+      id: "guest",
+      name: "TORQYX",
+      email: null,
+    };
 
-    const billingResponse = await fetch(`${request.nextUrl.origin}/api/billing/status`, {
-      headers: {
-        cookie: request.headers.get("cookie") || "",
-      },
-    });
+    if (PAID_PLANS_ENABLED) {
+      const session = await auth();
+      if (!session?.user?.id) {
+        return apiError("unauthorized", 401);
+      }
 
-    if (!billingResponse.ok) {
-      return apiError("billing_check_failed", 500);
-    }
+      const billingResponse = await fetch(`${request.nextUrl.origin}/api/billing/status`, {
+        headers: {
+          cookie: request.headers.get("cookie") || "",
+        },
+      });
 
-    const billingStatus = billingStatusSchema.safeParse(await billingResponse.json());
-    if (!billingStatus.success) {
-      return apiError("billing_check_failed", 500);
-    }
+      if (!billingResponse.ok) {
+        return apiError("billing_check_failed", 500);
+      }
 
-    if (billingStatus.data.effectivePlan === "free") {
-      return apiError("pdf_export_unavailable", 403);
+      const billingStatus = billingStatusSchema.safeParse(await billingResponse.json());
+      if (!billingStatus.success) {
+        return apiError("billing_check_failed", 500);
+      }
+
+      if (billingStatus.data.effectivePlan === "free") {
+        return apiError("pdf_export_unavailable", 403);
+      }
+
+      pdfUser = session.user;
+    } else {
+      try {
+        const session = await auth();
+        if (session?.user?.id) {
+          pdfUser = session.user;
+        }
+      } catch {
+        // Guest export proceeds cleanly if session resolution fails (e.g., localhost Host checks).
+      }
     }
 
     let rawPayload: unknown;
@@ -116,7 +136,7 @@ export async function POST(request: NextRequest) {
     }
 
     const { toolId, reportData } = parsed.data;
-    const pdfBuffer = await generatePdfReport(toolId, reportData, session.user);
+    const pdfBuffer = await generatePdfReport(toolId, reportData, pdfUser);
     const pdfBytes = new Uint8Array(pdfBuffer);
     const date = new Date().toISOString().split("T")[0];
     const filename = `${safeFilenamePart(toolId)}-report-${date}.pdf`;

@@ -89,6 +89,13 @@ Notes:
 6) Birimler ve varsayımlar için `content/_templates/writing-standard.md` dokümanını uygula.
 7) Slug otomatik üretilir (title alanından). Canonical opsiyonel.
 
+## IndexNow
+
+Yalnızca canlıya alınan içerik değişikliklerinden sonra elle çalıştırın (build/deploy sırasında otomatik çalışmaz):
+- Tüm sitemap URL'leri: `npm run indexnow -- --all` (öncesinde `--dry-run` ile listeyi kontrol edin)
+- Dosyadan URL listesi: `npm run indexnow -- --urls urls.txt`
+- Son ref'ten beri değişen `content/` dosyaları: `npm run indexnow -- --changed HEAD~1`
+
 ## Learn More
 
 - Next.js Documentation: https://nextjs.org/docs

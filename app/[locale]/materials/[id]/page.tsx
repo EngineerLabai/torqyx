@@ -2,11 +2,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageShell from "@/components/layout/PageShell";
 import { getBrandCopy } from "@/config/brand";
-import { materials } from "@/src/data/materials";
+import { localizeMaterialSource, localizeMaterialStandard, materials, resolveMaterialNotes } from "@/src/data/materials";
 import type { MaterialEntry } from "@/src/data/materials/types";
 import { DEFAULT_LOCALE, isLocale, type Locale } from "@/utils/locale";
 import { getMessages } from "@/utils/messages";
 import { NOINDEX_FOLLOW_ROBOTS, buildPageMetadata } from "@/utils/metadata";
+import { buildLanguageAlternates, buildLocalizedCanonical } from "@/utils/seo";
+import { isMaterialIndexable } from "@/utils/material-indexing";
 import { withLocalePrefix } from "@/utils/locale-path";
 import { encodeToolState } from "@/utils/tool-share";
 import { encodeSession } from "@/lib/sanityCheck/share";
@@ -126,13 +128,33 @@ export async function generateMetadata({ params }: PageProps) {
       ? `${material.name} için tipik malzeme özellikleri, yoğunluk, elastisite modülü ve dayanım değerleri.`
       : `Typical properties for ${material.name}, including density, modulus, and strength values.`;
 
+  const detailPath = `/materials/${material.id}`;
+  const isIndexable = isMaterialIndexable(material, locale);
+  const trIndexable = isMaterialIndexable(material, "tr");
+  const enIndexable = isMaterialIndexable(material, "en");
+  const alternatesLanguages =
+    trIndexable && enIndexable
+      ? buildLanguageAlternates(detailPath)
+      : trIndexable
+        ? {
+            tr: buildLocalizedCanonical(detailPath, "tr"),
+            "x-default": buildLocalizedCanonical(detailPath, "tr"),
+          }
+        : enIndexable
+          ? {
+              en: buildLocalizedCanonical(detailPath, "en"),
+              "x-default": buildLocalizedCanonical(detailPath, "en"),
+            }
+          : null;
+
   return buildPageMetadata({
     title: `${material.name} | ${copy.title}`,
     description,
-    path: `/materials/${material.id}`,
+    path: detailPath,
     locale,
     useLocalizedCanonical: true,
-    robots: NOINDEX_FOLLOW_ROBOTS,
+    robots: isIndexable ? undefined : NOINDEX_FOLLOW_ROBOTS,
+    alternatesLanguages,
   });
 }
 
@@ -187,7 +209,7 @@ export default async function MaterialDetailPage({ params }: PageProps) {
             <h1 className="text-balance text-2xl font-semibold text-slate-900 md:text-3xl">{material.name}</h1>
             <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600">
               <span className="rounded-full bg-slate-100 px-3 py-1 text-[11px] text-slate-700">
-                {copy.labels.standard}: {material.standard}
+                {copy.labels.standard}: {localizeMaterialStandard(material.standard, locale)}
               </span>
               <span className="rounded-full bg-slate-100 px-3 py-1 text-[11px] text-slate-700">
                 {copy.labels.category}: {categoryLabel}
@@ -229,12 +251,15 @@ export default async function MaterialDetailPage({ params }: PageProps) {
                 value={formatWithUnit(material.alpha, "µm/m-K", locale, { maximumFractionDigits: 2 })}
               />
             </dl>
+            <p className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-[11px] leading-relaxed text-amber-800">
+              {copy.disclaimer}
+            </p>
           </section>
 
           <div className="space-y-4">
             <section className="rounded-2xl border border-slate-200 bg-slate-50 p-5 text-xs text-slate-700 shadow-sm">
               <h2 className="text-sm font-semibold text-slate-900">{copy.detail.notesTitle}</h2>
-              <p className="mt-2">{material.notes || copy.detail.notesEmpty}</p>
+              <p className="mt-2">{resolveMaterialNotes(material.notes, locale) || copy.detail.notesEmpty}</p>
             </section>
 
             <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
@@ -277,7 +302,7 @@ export default async function MaterialDetailPage({ params }: PageProps) {
           {material.sources && material.sources.length > 0 ? (
             <ul className="mt-3 list-disc space-y-1 pl-4 text-xs text-slate-700">
               {material.sources.map((source) => (
-                <li key={source}>{source}</li>
+                <li key={source}>{localizeMaterialSource(source, locale)}</li>
               ))}
             </ul>
           ) : (

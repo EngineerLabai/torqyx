@@ -64,7 +64,7 @@ export const kaizenCopy: Record<Locale, KaizenCopy> = {
   tr: {
     badges: {
       title: "Kaizen",
-      beta: "Beta",
+      beta: "v1.0 · Son güncelleme: 6 Aralık 2026",
     },
     title: "Kaizen / Sürekli İyileştirme Kartı",
     description:
@@ -159,7 +159,7 @@ export const kaizenCopy: Record<Locale, KaizenCopy> = {
   en: {
     badges: {
       title: "Kaizen",
-      beta: "Beta",
+      beta: "v1.0 · Last updated: 6 Dec 2026",
     },
     title: "Kaizen / Continuous Improvement Card",
     description:

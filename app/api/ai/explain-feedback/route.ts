@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { auth } from "@/auth";
+import { AI_FEATURES_ENABLED } from "@/config/features";
 import { prisma } from "@/lib/prisma";
 
 export const runtime = "nodejs";
@@ -13,6 +14,10 @@ const feedbackSchema = z.object({
 });
 
 export async function POST(request: Request) {
+  if (!AI_FEATURES_ENABLED) {
+    return NextResponse.json({ error: "not_found" }, { status: 404 });
+  }
+
   let rawPayload: unknown;
 
   try {

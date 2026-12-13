@@ -87,7 +87,7 @@ export const pokaYokeCopy: Record<Locale, PokaYokeCopy> = {
     badges: {
       title: "Poka-Yoke",
       subtitle: "Hata Önleme",
-      beta: "Beta",
+      beta: "v1.0 · Son güncelleme: 6 Aralık 2026",
     },
     title: "Poka-Yoke Fikir Kartı",
     description:
@@ -222,7 +222,7 @@ export const pokaYokeCopy: Record<Locale, PokaYokeCopy> = {
     badges: {
       title: "Poka-Yoke",
       subtitle: "Error Proofing",
-      beta: "Beta",
+      beta: "v1.0 · Last updated: 6 Dec 2026",
     },
     title: "Poka-Yoke Idea Card",
     description:

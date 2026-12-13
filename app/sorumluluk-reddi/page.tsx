@@ -5,6 +5,7 @@ import { buildBreadcrumbJsonLd } from "@/utils/seo";
 import { getBrandCopy } from "@/config/brand";
 import { getHeroImageSrc } from "@/lib/assets";
 import { getLocaleFromCookies } from "@/utils/locale-server";
+import { getMessages } from "@/utils/messages";
 import { buildPageMetadata } from "@/utils/metadata";
 
 const pageCopyTr = {
@@ -75,7 +76,7 @@ const contentTr = {
       id: "contact",
       title: "İletişim ve Bildirim",
       paragraphs: [
-        "Hesaplama sonuçlarında hata veya tutarsızlık tespit ettiğinizde lütfen iletişim sayfamız üzerinden bildirin. Her bildirim 10 iş günü içinde incelenir ve gerektiğinde düzeltme yapılır.",
+        "Hesaplama sonuçlarında hata veya tutarsızlık tespit ettiğinizde lütfen iletişim sayfamız üzerinden bildirin. Her bildirim {responseTimeSla} içinde incelenir ve gerektiğinde düzeltme yapılır.",
         "Bu sorumluluk reddi beyanının güncel sürümü her zaman bu sayfada yayımlanmaktadır.",
       ],
     },
@@ -123,7 +124,7 @@ const contentEn = {
       id: "contact",
       title: "Contact and Reporting",
       paragraphs: [
-        "If you detect an error or inconsistency in calculation results, please report it through our contact page. Every report is reviewed within 10 business days and corrections are made where necessary.",
+        "If you detect an error or inconsistency in calculation results, please report it through our contact page. Every report is reviewed {responseTimeSla} and corrections are made where necessary.",
         "The current version of this disclaimer is always published on this page.",
       ],
     },
@@ -132,6 +133,7 @@ const contentEn = {
 
 export default async function SorumlulukReddiPage() {
   const locale = await getLocaleFromCookies();
+  const { responseTimeSla } = getMessages(locale).common;
   const content = locale === "en" ? contentEn : contentTr;
 
   return (
@@ -154,7 +156,7 @@ export default async function SorumlulukReddiPage() {
             <h2 className="text-lg font-semibold text-slate-900">{section.title}</h2>
             {section.paragraphs.map((paragraph, i) => (
               <p key={i} className="leading-relaxed">
-                {paragraph}
+                {paragraph.replace("{responseTimeSla}", responseTimeSla)}
               </p>
             ))}
           </section>

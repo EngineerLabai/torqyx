@@ -11,7 +11,7 @@ import { useLocale } from "@/components/i18n/LocaleProvider";
 import useDevRenderLogger from "@/components/monitoring/useDevRenderLogger";
 import { openCommandPalette } from "@/components/search/commandPaletteEvents";
 import { UnitSystemSwitcher } from "@/components/units/UnitSystemSwitcher";
-import { getBrandCopy, SITE_CONTACT_EMAIL } from "@/config/brand";
+import { getBrandCopy } from "@/config/brand";
 import { getRoute } from "@/config/routes";
 import { navConfig, type NavLinkConfig } from "@/config/nav";
 import { INDEXING_CONFIG } from "@/config/indexing";
@@ -49,6 +49,7 @@ type SidebarSection = {
 export type SiteShellMessages = {
   nav: Messages["nav"];
   languageSwitcher: Messages["languageSwitcher"];
+  common: Pick<Messages["common"], "adSupportNotice">;
   components: Pick<Messages["components"], "search" | "consent">;
 };
 
@@ -228,7 +229,6 @@ export default function SiteShell({ children, messages }: { children: ReactNode;
       : []),
     { label: navCopy.labels.linkDisclaimer, href: getRoute("disclaimer", locale) },
   ];
-  const contactEmail = SITE_CONTACT_EMAIL;
 
   return (
     <div className="flex min-h-screen w-full flex-col overflow-x-hidden bg-[radial-gradient(circle_at_15%_10%,rgba(16,185,129,0.08),transparent_40%),radial-gradient(circle_at_80%_0%,rgba(14,165,233,0.08),transparent_35%)]">
@@ -430,11 +430,11 @@ export default function SiteShell({ children, messages }: { children: ReactNode;
       </header>
 
       {isHome ? (
-        <main id="main-content" className="w-full flex-1">
+        <main id="main-content" className="w-full min-w-0 flex-1 overflow-x-clip">
           {children}
         </main>
       ) : (
-        <main id="main-content" className="w-full flex-1">
+        <main id="main-content" className="w-full min-w-0 flex-1 overflow-x-clip">
           <div className="site-container flex w-full min-w-0 flex-col gap-6 py-6 lg:flex-row">
             <aside className="hidden min-w-0 lg:block lg:w-56 lg:shrink-0 xl:w-64">
               <div className="sticky top-4 space-y-3 text-xs">
@@ -451,9 +451,7 @@ export default function SiteShell({ children, messages }: { children: ReactNode;
 
       {showAdDisclosure ? (
         <aside className="border-t border-slate-100 bg-white/80 py-3 text-center text-[11px] text-slate-500">
-          {locale === "tr"
-            ? "Ücretsiz araçlar bu reklamların desteğiyle sunulmaktadır."
-            : "Free tools are supported by these ads."}
+          {messages.common.adSupportNotice}
         </aside>
       ) : null}
 
@@ -478,13 +476,13 @@ export default function SiteShell({ children, messages }: { children: ReactNode;
                 ? "Görünür formüller ve araca özgü referanslarla mekanik hesap motoru."
                 : "A mechanical calculation engine with visible formulas and tool-specific references."}
             </p>
-            {contactEmail.includes("[DOLDUR") ? (
-              <span className="block text-sm font-semibold text-slate-600">{contactEmail}</span>
-            ) : (
-              <a className="block text-sm font-semibold text-brand hover:brightness-90" href={`mailto:${contactEmail}`}>
-                {contactEmail}
-              </a>
-            )}
+            <Link
+              href={getRoute("contact", locale)}
+              prefetch={false}
+              className="inline-block text-sm font-semibold text-brand hover:brightness-90"
+            >
+              {navCopy.labels.linkContact}
+            </Link>
           </div>
 
           {/* Column 2: Calculator Categories */}

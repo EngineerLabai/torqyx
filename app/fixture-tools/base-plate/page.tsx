@@ -104,7 +104,7 @@ const INITIAL_FORM: BasePlateForm = {
 const basePlateCopy: Record<"tr" | "en", BasePlateCopy> = {
   tr: {
     badge: "Taban Plaka",
-    beta: "Beta",
+    beta: "v1.0 · Son güncelleme: 6 Aralık 2026",
     title: "Taban Plaka Boyutlandırma Kartı",
     description:
       "Basit rijitlik yaklaşımıyla kalınlık tahmini, standart kalınlığa yuvarlama ve tabla uyumluluğu kontrolü.",
@@ -160,7 +160,7 @@ const basePlateCopy: Record<"tr" | "en", BasePlateCopy> = {
   },
   en: {
     badge: "Base Plate",
-    beta: "Beta",
+    beta: "v1.0 · Last updated: 6 Dec 2026",
     title: "Base Plate Sizing Card",
     description:
       "Estimate thickness with a simple stiffness model, round to standard thickness, and check machine-table compatibility.",

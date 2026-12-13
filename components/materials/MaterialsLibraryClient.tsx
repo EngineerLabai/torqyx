@@ -6,6 +6,7 @@ import type { Locale } from "@/utils/locale";
 import { formatMessage, getMessages } from "@/utils/messages";
 import { withLocalePrefix } from "@/utils/locale-path";
 import type { MaterialCategory, MaterialEntry } from "@/src/data/materials/types";
+import { localizeMaterialStandard, resolveMaterialNotes } from "@/src/data/materials";
 
 const CATEGORY_ALL = "all" as const;
 
@@ -31,6 +32,7 @@ type MaterialsLibraryClientProps = {
 
 type IndexedMaterial = MaterialEntry & {
   categoryLabel: string;
+  standardLabel: string;
   searchText: string;
 };
 
@@ -64,18 +66,21 @@ export default function MaterialsLibraryClient({ materials, locale }: MaterialsL
   const indexedMaterials = useMemo<IndexedMaterial[]>(() => {
     return materials.map((material) => {
       const categoryLabel = copy.categories[material.category] ?? material.category;
+      const standardLabel = localizeMaterialStandard(material.standard, locale);
+      const localizedNotes = resolveMaterialNotes(material.notes, locale);
       const searchText = [
         material.name,
         material.standard,
+        standardLabel,
         material.category,
         categoryLabel,
-        material.notes ?? "",
+        localizedNotes,
       ]
         .join(" ")
         .toLocaleLowerCase(localeLower);
-      return { ...material, categoryLabel, searchText };
+      return { ...material, categoryLabel, standardLabel, searchText };
     });
-  }, [materials, copy.categories, localeLower]);
+  }, [materials, copy.categories, locale, localeLower]);
 
   const filtered = useMemo(() => {
     const matches = indexedMaterials.filter((material) => {
@@ -134,7 +139,7 @@ export default function MaterialsLibraryClient({ materials, locale }: MaterialsL
                 value={category}
                 onChange={(event) => setCategory(event.target.value as typeof CATEGORY_ALL | MaterialCategory)}
                 className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs outline-none focus:border-slate-900 focus:ring-1 focus:ring-slate-900/30"
-               aria-label="Select field">
+               aria-label={copy.filters.categoryLabel}>
                 <option value={CATEGORY_ALL}>{copy.filters.allCategories}</option>
                 {CATEGORY_ORDER.map((value) => (
                   <option key={value} value={value}>
@@ -223,7 +228,7 @@ export default function MaterialsLibraryClient({ materials, locale }: MaterialsL
                   <div>
                     <h3 className="text-base font-semibold text-slate-900">{material.name}</h3>
                     <p className="text-xs text-slate-500">
-                      {copy.card.standard}: {material.standard}
+                      {copy.card.standard}: {material.standardLabel}
                     </p>
                   </div>
                   <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-600">
