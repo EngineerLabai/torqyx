@@ -33,7 +33,7 @@ export default function ToolTrustPanel({
       ? [
           {
             src: getBlueprintImageSrc("fea"),
-            alt: "Torqyx Engineering - FEA",
+            alt: locale === "tr" ? "TORQYX sonlu elemanlar analizi teknik görseli" : "TORQYX Engineering FEA visual",
           },
         ]
       : []),
@@ -41,7 +41,7 @@ export default function ToolTrustPanel({
       ? [
           {
             src: getBlueprintImageSrc("exploded"),
-            alt: "Torqyx Engineering - Exploded View",
+            alt: locale === "tr" ? "TORQYX patlatılmış montaj şeması görseli" : "TORQYX Engineering exploded view",
           },
         ]
       : []),

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ReferenceTableShell from "@/components/reference/ReferenceTableShell";
+import { getReferenceTableDates } from "@/data/reference-tables-meta";
 import { getLocaleFromCookies } from "@/utils/locale-server";
 import { withLocalePrefix } from "@/utils/locale-path";
 import { buildPageMetadata } from "@/utils/metadata";
@@ -60,6 +61,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function IsoVgViscosityTablePage() {
   const locale = await getLocaleFromCookies();
   const isTr = locale === "tr";
+  const tableDates = getReferenceTableDates(ROUTE_PATH);
 
   return (
     <ReferenceTableShell
@@ -83,8 +85,8 @@ export default async function IsoVgViscosityTablePage() {
           ? "ISO 3448 standardında tanımlanan 18 endüstriyel sıvı yağ viskozite sınıfının 40 °C referans sıcaklığındaki orta viskozite değeri ve ±%10 izin verilen alt-üst sınırları (1 cSt = 1 mm²/s)."
           : "All 18 industrial liquid lubricant viscosity grades defined in ISO 3448 at the 40 °C reference temperature, showing nominal midpoint kinematic viscosity and ±10% limits (1 cSt = 1 mm²/s)."
       }
-      datePublished="2026-12-01T00:00:00Z"
-      dateModified="2026-12-01T00:00:00Z"
+      datePublished={tableDates?.schemaPublished ?? "2026-12-01T00:00:00Z"}
+      dateModified={tableDates?.schemaModified ?? "2026-12-13T00:00:00Z"}
     >
       <section aria-labelledby="iso-vg-table-heading" className="space-y-4">
         <h2 id="iso-vg-table-heading" className="text-lg font-bold text-slate-900 sm:text-xl">

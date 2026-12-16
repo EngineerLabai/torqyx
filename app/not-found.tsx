@@ -33,7 +33,7 @@ export default async function NotFound() {
         <div className="mb-6 flex justify-center">
           <Image
             src="/images/broken-gear%20(404).webp"
-            alt="404 Broken Gear"
+            alt={locale === "tr" ? "Sayfa bulunamadı görseli" : "404 broken gear illustration"}
             width={240}
             height={240}
             className="opacity-90"

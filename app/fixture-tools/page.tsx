@@ -116,7 +116,11 @@ export default async function FixtureToolsPage() {
         title={copy.title}
         subtitle={copy.description}
         imageSrc={heroImage}
-        imageAlt="Torqyx Engineering - Fixture Tools Hero"
+        imageAlt={
+          locale === "tr"
+            ? "TORQYX fikstür tasarım araçları görseli"
+            : "TORQYX fixture tools visual"
+        }
       />
 
       <section className="w-full min-w-0 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">

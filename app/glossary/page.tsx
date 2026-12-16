@@ -117,7 +117,11 @@ export default async function GlossaryIndexPage() {
         description={copy.description}
         eyebrow={copy.badge}
         imageSrc={heroImage}
-        imageAlt="Torqyx Engineering - Glossary Hero"
+        imageAlt={
+          locale === "tr"
+            ? "TORQYX teknik terimler sözlüğü görseli"
+            : "TORQYX engineering glossary visual"
+        }
       />
 
       <section className="grid gap-4">

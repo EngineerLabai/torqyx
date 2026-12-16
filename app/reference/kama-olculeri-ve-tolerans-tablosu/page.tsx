@@ -5,6 +5,8 @@ import KeyTableClient from "@/components/reference/KeyTableClient";
 import KeyTableContent from "@/components/reference/KeyTableContent";
 import JsonLd from "@/components/seo/JsonLd";
 import { getAuthorJsonLdRef, getPublisherJsonLdRef } from "@/config/author";
+import { getReferenceTableDates } from "@/data/reference-tables-meta";
+import { formatVerifiedDate } from "@/data/tool-documentation";
 import { getLocaleFromCookies } from "@/utils/locale-server";
 import { buildPageMetadata } from "@/utils/metadata";
 import { buildLocalizedCanonical, buildOgImageUrl, clampSchemaHeadline, SITE_URL } from "@/utils/seo";
@@ -73,6 +75,10 @@ export default async function ParallelKeyTablePage() {
     path: "/reference/kama-olculeri-ve-tolerans-tablosu",
   });
 
+  const tableDates = getReferenceTableDates("/reference/kama-olculeri-ve-tolerans-tablosu");
+  const modifiedIso = tableDates?.dateModified ?? "2026-12-13";
+  const visibleUpdated = formatVerifiedDate(modifiedIso, locale);
+
   const articleData = {
     "@context": "https://schema.org",
     "@type": "TechArticle",
@@ -81,8 +87,8 @@ export default async function ParallelKeyTablePage() {
     url: canonicalUrl,
     image: [articleImage],
     inLanguage: isTr ? "tr-TR" : "en-US",
-    datePublished: "2026-05-15T00:00:00Z",
-    dateModified: "2026-11-22T00:00:00Z",
+    datePublished: tableDates?.schemaPublished ?? "2026-05-15T00:00:00Z",
+    dateModified: tableDates?.schemaModified ?? `${modifiedIso}T00:00:00Z`,
     author: getAuthorJsonLdRef(),
     publisher: getPublisherJsonLdRef(),
     mainEntityOfPage: {
@@ -136,6 +142,9 @@ export default async function ParallelKeyTablePage() {
             {isTr
               ? "DIN 6885-1 ve ISO 773 standartlarına göre 6 mm'den 500 mm'ye kadar tüm metrik şaft çapları için paralel kama (feder) kesitleri (b × h), şaft kanalı derinliği (t₁), göbek kanalı derinliği (t₂), ISO geçme toleransları (h9, P9, JS9) ve izin verilen yüzey ezilme torku değerleri. Tüm veriler DIN 6885-1 ve Niemann makine elemanları formülleri ile deterministik olarak hesaplanmıştır."
               : "Standard metric parallel key (feather key) dimensions per DIN 6885-1 and ISO 773 for shaft diameters from 6 mm to 500 mm. Includes cross-sections (b × h), shaft keyway depth (t₁), hub keyway depth (t₂), ISO tolerance classes (h9, P9, JS9), and allowable torque ratings. All values are deterministically derived from DIN 6885-1 and Niemann machine element standards."}
+          </p>
+          <p className="text-xs font-medium text-slate-500">
+            {isTr ? `Son güncelleme: ${visibleUpdated}` : `Last updated: ${visibleUpdated}`}
           </p>
         </header>
 

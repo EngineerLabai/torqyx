@@ -9,9 +9,11 @@ import {
   VERIFIED_TEST_COUNT,
 } from "@/config/metrics";
 import {
+  TOOL_LAST_UPDATED_BY_ID,
   TOOL_RELEASE_VERSION,
   TOOL_VERIFIED_AT,
   formatToolVersionBadge,
+  getToolLastUpdated,
 } from "@/data/tool-documentation";
 import { toolCatalog } from "@/tools/_shared/catalog";
 import { getMessages } from "@/utils/messages";
@@ -62,10 +64,17 @@ describe("IP-3 policy cleanup & consistency", () => {
     expect(testedCount).toBe(22);
 
     for (const tool of toolCatalog) {
+      const expectedDate = getToolLastUpdated(tool.id);
       expect(tool.access).toBe("free");
       expect(tool.status).not.toBe("beta");
       expect(tool.version).toBe("1.0");
-      expect(tool.verifiedAt).toBe("2026-12-06");
+      expect(TOOL_LAST_UPDATED_BY_ID[tool.id]).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(tool.verifiedAt).toBe(expectedDate);
+      expect(tool.lastUpdated).toBe(expectedDate);
+    }
+
+    for (const id of ["bolt-calculator", "bolt-database", "bearing-life", "shaft-torsion", "hydraulic-cylinder", "fillet-weld", "torque-power", "compressor-cc", "sanity-check", "tolerance-lab", "simple-stress", "bending-stress"]) {
+      expect(getToolLastUpdated(id) >= "2026-12-06", id).toBe(true);
     }
 
     const inventoryMd = fs.readFileSync(

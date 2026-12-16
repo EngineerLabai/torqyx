@@ -100,7 +100,11 @@ export default async function GuidesIndexPage() {
         description={copy.description}
         eyebrow={copy.badge}
         imageSrc={heroImage}
-        imageAlt="Torqyx Engineering - Guides Hero"
+        imageAlt={
+          locale === "tr"
+            ? "TORQYX teknik mühendislik rehberleri görseli"
+            : "TORQYX engineering guides visual"
+        }
       />
 
       <section className="space-y-8">

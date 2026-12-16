@@ -67,7 +67,11 @@ export default async function ToolsIndexPage({ searchParams }: ToolsIndexPagePro
         description={copy.description}
         eyebrow={copy.badge}
         imageSrc={heroImage}
-        imageAlt="Torqyx Engineering - Tool Library"
+        imageAlt={
+          locale === "tr"
+            ? "TORQYX hesaplayıcı kütüphanesi görseli"
+            : "TORQYX engineering tool library visual"
+        }
         priority
       />
 

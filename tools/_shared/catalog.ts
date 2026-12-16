@@ -139,7 +139,6 @@ const toolCatalogBase: ToolCatalogBaseItem[] = [
     href: "/tools/sanity-check",
     category: "General Engineering",
     tags: ["units", "validation", "sensitivity", "montecarlo", "engineering"],
-    lastUpdated: "2026-02-02",
   },
   {
     id: "basic-engineering",
@@ -163,7 +162,6 @@ const toolCatalogBase: ToolCatalogBaseItem[] = [
     href: "/tools/tolerance-lab",
     category: "Mechanical",
     tags: ["validation", "sensitivity", "engineering"],
-    lastUpdated: "2026-09-21",
   },
   {
     id: "param-chart",
@@ -228,7 +226,6 @@ const toolCatalogBase: ToolCatalogBaseItem[] = [
     href: "/tools/belt-length",
     category: "Mechanical",
     tags: ["engineering"],
-    lastUpdated: "2026-05-17",
   },
   {
     id: "torque-power",
@@ -241,7 +238,6 @@ const toolCatalogBase: ToolCatalogBaseItem[] = [
     href: "/tools/torque-power",
     category: "Mechanical",
     tags: ["torque"],
-    lastUpdated: "2026-01-29",
   },
   {
     id: "bearing-life",
@@ -253,7 +249,6 @@ const toolCatalogBase: ToolCatalogBaseItem[] = [
     href: "/tools/bearing-life",
     category: "Mechanical",
     tags: ["engineering"],
-    lastUpdated: "2026-02-07",
   },
   {
     id: "shaft-torsion",
@@ -265,7 +260,6 @@ const toolCatalogBase: ToolCatalogBaseItem[] = [
     href: "/tools/shaft-torsion",
     category: "Mechanical",
     tags: ["torque"],
-    lastUpdated: "2026-02-07",
   },
   {
     id: "fillet-weld",
@@ -277,7 +271,6 @@ const toolCatalogBase: ToolCatalogBaseItem[] = [
     href: "/tools/fillet-weld",
     category: "Mechanical",
     tags: ["engineering"],
-    lastUpdated: "2026-02-07",
   },
   {
     id: "pipe-pressure-loss",
@@ -290,7 +283,6 @@ const toolCatalogBase: ToolCatalogBaseItem[] = [
     href: "/tools/pipe-pressure-loss",
     category: "General Engineering",
     tags: ["flow", "pressure"],
-    lastUpdated: "2026-02-07",
   },
   {
     id: "hydraulic-cylinder",
@@ -302,7 +294,6 @@ const toolCatalogBase: ToolCatalogBaseItem[] = [
     href: "/tools/hydraulic-cylinder",
     category: "Mechanical",
     tags: ["pressure", "flow"],
-    lastUpdated: "2026-02-07",
   },
   {
     id: "strength-statics",
@@ -519,7 +510,6 @@ const toolCatalogBase: ToolCatalogBaseItem[] = [
     href: "/reference",
     category: "General Engineering",
     tags: ["engineering", "units"],
-    lastUpdated: "2026-02-07",
   },
   {
     id: "heat-treatment",
@@ -541,6 +531,7 @@ export const toolCatalog: ToolCatalogItem[] = toolCatalogBase.map((tool) => {
     status: toolStatusById[tool.id] ?? "verified",
     version: versionInfo.version,
     verifiedAt: versionInfo.verifiedAt,
+    lastUpdated: versionInfo.lastUpdated,
     validationStandard: toolValidationStandardById[tool.id],
     hasAutomatedTests: TOOLS_WITH_AUTOMATED_TESTS.has(tool.id),
     showsFormula: !TOOLS_WITHOUT_FORMULAS.has(tool.id),

@@ -62,7 +62,11 @@ export default async function QualityToolsPage() {
         title={copy.title}
         subtitle={copy.description}
         imageSrc={heroImage}
-        imageAlt="Torqyx Engineering - Quality Tools Hero"
+        imageAlt={
+          locale === "tr"
+            ? "TORQYX kalite mühendisliği araçları görseli"
+            : "TORQYX quality tools visual"
+        }
       />
 
       <section className="w-full min-w-0 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">

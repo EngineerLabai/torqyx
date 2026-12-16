@@ -59,9 +59,7 @@ const PRIMARY_SITE_URL = (() => {
 })();
 
 const PRODUCTION_REDIRECT_HOSTS = [
-  "www.torqyx.com",
   "torqyx.xyz",
-  "www.torqyx.xyz",
   "torqyx.vercel.app",
 ] as const;
 

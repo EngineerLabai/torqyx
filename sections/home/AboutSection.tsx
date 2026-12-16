@@ -23,7 +23,7 @@ export default function AboutSection({ locale }: AboutSectionProps) {
             <div className="relative mb-4 h-40 w-full overflow-hidden rounded-xl">
               <Image
                 src="/images/general-machine-diagram.webp"
-                alt="Workspace flatlay"
+                alt={locale === "tr" ? "Mühendislik çalışma masası görseli" : "Engineering workspace visual"}
                 fill
                 className="object-cover opacity-80 transition-opacity hover:opacity-100"
               />
@@ -35,7 +35,7 @@ export default function AboutSection({ locale }: AboutSectionProps) {
             <div className="relative mb-4 h-40 w-full overflow-hidden rounded-xl">
               <Image
                 src="/images/dashboard-planning-visualization.webp"
-                alt="Office atmosphere"
+                alt={locale === "tr" ? "Mühendislik ofis ortamı görseli" : "Engineering office environment visual"}
                 fill
                 className="object-cover opacity-80 transition-opacity hover:opacity-100"
               />

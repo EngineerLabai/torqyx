@@ -47,6 +47,26 @@ describe("SEO canonicalization, domain redirects, and sitemap integrity", () => 
       expect(res.headers.get("location")).toBe("https://torqyx.com/tr/tools/bolt-calculator?unit=metric");
     }
 
+    const wwwToolsReq = new NextRequest("https://www.torqyx.com/tr/tools?x=1", {
+      headers: { host: "www.torqyx.com" },
+    });
+    const wwwToolsRes = proxy(wwwToolsReq);
+    expect(wwwToolsRes.status).toBe(308);
+    expect(wwwToolsRes.headers.get("location")).toBe("https://torqyx.com/tr/tools?x=1");
+
+    const vercelConfig = JSON.parse(
+      fs.readFileSync(path.join(process.cwd(), "vercel.json"), "utf8"),
+    ) as { redirects?: Array<{ has?: Array<{ type: string; value: string }> }> };
+    const nextConfigSource = fs.readFileSync(path.join(process.cwd(), "next.config.ts"), "utf8");
+    const vercelRedirectHosts = (vercelConfig.redirects ?? [])
+      .flatMap((rule) => rule.has ?? [])
+      .filter((cond) => cond.type === "host")
+      .map((cond) => cond.value);
+    expect(vercelRedirectHosts).not.toContain("www.torqyx.com");
+    expect(vercelRedirectHosts).not.toContain("www.torqyx.xyz");
+    expect(nextConfigSource).not.toContain('"www.torqyx.com"');
+    expect(nextConfigSource).not.toContain('"www.torqyx.xyz"');
+
     const previewReq = new NextRequest("https://aiengineerslab-git-feat-demo.vercel.app/tr/tools", {
       headers: { host: "aiengineerslab-git-feat-demo.vercel.app" },
     });

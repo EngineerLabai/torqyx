@@ -3,6 +3,7 @@ import Link from "next/link";
 import PageShell from "@/components/layout/PageShell";
 import JsonLd from "@/components/seo/JsonLd";
 import { getAuthorJsonLdRef, getPublisherJsonLdRef } from "@/config/author";
+import { formatVerifiedDate } from "@/data/tool-documentation";
 import type { Locale } from "@/utils/locale";
 import { withLocalePrefix } from "@/utils/locale-path";
 import { buildLocalizedCanonical, buildOgImageUrl, clampSchemaHeadline, SITE_URL } from "@/utils/seo";
@@ -86,6 +87,9 @@ export default function ReferenceTableShell({
     },
   };
 
+  const effectiveDateIso = (dateModified || datePublished).slice(0, 10);
+  const visibleUpdated = formatVerifiedDate(effectiveDateIso, locale);
+
   return (
     <PageShell>
       <JsonLd data={breadcrumbsData} id={`${schemaIdPrefix}-breadcrumbs-schema`} />
@@ -128,6 +132,9 @@ export default function ReferenceTableShell({
           </h1>
 
           <p className="max-w-4xl text-sm leading-relaxed text-slate-600 sm:text-base">{description}</p>
+          <p className="text-xs font-medium text-slate-500">
+            {isTr ? `Son güncelleme: ${visibleUpdated}` : `Last updated: ${visibleUpdated}`}
+          </p>
         </header>
 
         {children}

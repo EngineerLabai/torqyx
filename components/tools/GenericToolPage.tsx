@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, useCallback, Suspense, type ComponentProps } from "react";
-import dynamic from "next/dynamic";
+import PdfExportButton from "@/components/pdf/PdfExportButton";
 import { usePathname, useSearchParams } from "next/navigation";
 import PageShell from "@/components/layout/PageShell";
 import ToolDocTabs from "@/components/tools/ToolDocTabs";
@@ -36,10 +36,6 @@ type GenericToolPageProps = {
   toolId: string;
   initialDocs?: ComponentProps<typeof ToolDocTabs>["initialDocs"];
 };
-
-const PdfExportButton = dynamic(() => import("@/components/pdf/PdfExportButton"), {
-  ssr: false,
-});
 
 function buildGenericPdfReportData(
   tool: ToolDefinition<GenericToolInputs, Record<string, unknown>> | null,
@@ -423,20 +419,13 @@ function GenericToolPageContent({ toolId, initialDocs }: GenericToolPageProps) {
           <div className="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 text-xs shadow-sm">
             <h2 className="mb-3 text-sm font-semibold text-slate-900">{copy.results}</h2>
             {normalizedInputs && gatedResults ? (
-              <>
-                <div className="space-y-2">
-                  {Object.entries(gatedResults)
-                    .filter(([, value]) => isPrimitive(value))
-                    .map(([key, value]) => (
-                    <ResultRow key={key} label={formatKey(key)} value={formatValue(value, locale, common)} />
-                  ))}
-                </div>
-                {pdfReportData ? (
-                  <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3">
-                    <PdfExportButton toolId={tool?.id ?? toolId} reportData={pdfReportData} variant="default" size="sm" />
-                  </div>
-                ) : null}
-              </>
+              <div className="space-y-2">
+                {Object.entries(gatedResults)
+                  .filter(([, value]) => isPrimitive(value))
+                  .map(([key, value]) => (
+                  <ResultRow key={key} label={formatKey(key)} value={formatValue(value, locale, common)} />
+                ))}
+              </div>
             ) : dailyLimitReached ? (
               <p className="text-[11px] text-red-600">
                 {locale === "tr"
@@ -446,6 +435,12 @@ function GenericToolPageContent({ toolId, initialDocs }: GenericToolPageProps) {
             ) : (
               <p className="text-[11px] text-red-600">{calcError || copy.resultEmpty}</p>
             )}
+            <div
+              data-testid="tool-result-pdf-actions"
+              className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3"
+            >
+              <PdfExportButton toolId={tool?.id ?? toolId} reportData={pdfReportData} variant="default" size="sm" />
+            </div>
           </div>
         </section>
 

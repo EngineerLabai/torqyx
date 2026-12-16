@@ -28,7 +28,11 @@ export default function HeroSection({ locale }: HeroSectionProps) {
           subtitle={copy.subtitle}
           eyebrow={copy.eyebrow ?? brandContent.siteName}
           imageSrc={heroImage}
-          imageAlt="Torqyx Engineering - Home Hero"
+          imageAlt={
+            locale === "tr"
+              ? "TORQYX mühendislik hesaplayıcıları ana görseli"
+              : "TORQYX engineering calculators hero image"
+          }
           headingLevel="h2"
           priority
         >

@@ -258,7 +258,7 @@ export default function SiteShell({ children, messages }: { children: ReactNode;
             >
               <Image
                 src="/images/logo.png"
-                alt={`${brandContent.siteName} logo`}
+                alt={locale === "tr" ? `${brandContent.siteName} logosu` : `${brandContent.siteName} logo`}
                 width={36}
                 height={40}
                 className="h-8 max-h-9 w-auto flex-shrink-0 object-contain md:h-9"
@@ -463,7 +463,7 @@ export default function SiteShell({ children, messages }: { children: ReactNode;
             <Link href={getRoute("home", locale)} className="inline-flex items-center gap-2" aria-label={brandContent.siteName}>
               <Image
                 src="/images/logo.png"
-                alt={`${brandContent.siteName} logo`}
+                alt={locale === "tr" ? `${brandContent.siteName} logosu` : `${brandContent.siteName} logo`}
                 width={40}
                 height={44}
                 loading="lazy"

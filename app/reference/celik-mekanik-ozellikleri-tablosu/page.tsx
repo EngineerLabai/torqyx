@@ -3,6 +3,7 @@ import Link from "next/link";
 import ReferenceTableShell from "@/components/reference/ReferenceTableShell";
 import materialsData from "@/data/reference/materials.json";
 import steelEquivalents from "@/data/standards/steel-equivalents.json";
+import { getReferenceTableDates } from "@/data/reference-tables-meta";
 import { getLocaleFromCookies } from "@/utils/locale-server";
 import { withLocalePrefix } from "@/utils/locale-path";
 import { buildPageMetadata } from "@/utils/metadata";
@@ -28,6 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function SteelMechanicalPropertiesPage() {
   const locale = await getLocaleFromCookies();
   const isTr = locale === "tr";
+  const tableDates = getReferenceTableDates(ROUTE_PATH);
 
   return (
     <ReferenceTableShell
@@ -51,8 +53,8 @@ export default async function SteelMechanicalPropertiesPage() {
           ? "Ön boyutlandırma ve mukavemet doğrulamalarında kullanılan başlıca yapı çelikleri (S235, S355), ıslah çelikleri (C45, 42CrMo4), paslanmaz çelikler (304, 316L) ve karşılaştırmalı alüminyum alaşımlarının oda sıcaklığı tipik değerleri."
           : "Typical room-temperature mechanical and physical properties for structural steels (S235, S355), quenched-and-tempered steels (C45, 42CrMo4), stainless grades (304, 316L), and aluminum alloys used in preliminary sizing."
       }
-      datePublished="2026-12-01T00:00:00Z"
-      dateModified="2026-12-01T00:00:00Z"
+      datePublished={tableDates?.schemaPublished ?? "2026-12-01T00:00:00Z"}
+      dateModified={tableDates?.schemaModified ?? "2026-12-13T00:00:00Z"}
     >
       <section aria-labelledby="materials-table-heading" className="space-y-4">
         <h2 id="materials-table-heading" className="text-lg font-bold text-slate-900 sm:text-xl">

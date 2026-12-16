@@ -70,7 +70,7 @@ export default async function ContactPage() {
         title={isEn ? pageCopyEn.title : pageCopy.title}
         description={isEn ? pageCopyEn.description : pageCopy.description}
         imageSrc={heroImage}
-        imageAlt="Torqyx Engineering - Contact Hero"
+        imageAlt={isEn ? pageCopyEn.imageAlt : pageCopy.imageAlt}
       />
 
       <section className="grid gap-4 md:grid-cols-3">

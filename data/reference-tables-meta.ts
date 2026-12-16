@@ -5,6 +5,8 @@ export type ReferenceTableMeta = {
     | "/reference/celik-mekanik-ozellikleri-tablosu"
     | "/reference/metrik-dis-olculeri-tablosu"
     | "/reference/iso-vg-viskozite-siniflari-tablosu";
+  datePublished: string;
+  dateModified: string;
   title: { tr: string; en: string };
   description: { tr: string; en: string };
 };
@@ -12,6 +14,8 @@ export type ReferenceTableMeta = {
 export const REFERENCE_TABLE_METADATA: readonly ReferenceTableMeta[] = [
   {
     path: "/reference/civata-sikma-torku-tablosu",
+    datePublished: "2026-04-15",
+    dateModified: "2026-12-13",
     title: {
       tr: "Cıvata Sıkma Torku Tablosu (M3–M36)",
       en: "Metric Bolt Tightening Torque Table (M3–M36)",
@@ -23,6 +27,8 @@ export const REFERENCE_TABLE_METADATA: readonly ReferenceTableMeta[] = [
   },
   {
     path: "/reference/kama-olculeri-ve-tolerans-tablosu",
+    datePublished: "2026-05-15",
+    dateModified: "2026-12-13",
     title: {
       tr: "Paralel Kama Ölçüleri ve Tolerans Tablosu (DIN 6885-1)",
       en: "Parallel Key Size & Tolerance Table (DIN 6885-1)",
@@ -34,6 +40,8 @@ export const REFERENCE_TABLE_METADATA: readonly ReferenceTableMeta[] = [
   },
   {
     path: "/reference/celik-mekanik-ozellikleri-tablosu",
+    datePublished: "2026-12-01",
+    dateModified: "2026-12-13",
     title: {
       tr: "Yapı ve Makine Çelikleri Mekanik Özellikler Tablosu",
       en: "Structural & Engineering Steels Mechanical Properties Table",
@@ -45,6 +53,8 @@ export const REFERENCE_TABLE_METADATA: readonly ReferenceTableMeta[] = [
   },
   {
     path: "/reference/metrik-dis-olculeri-tablosu",
+    datePublished: "2026-12-01",
+    dateModified: "2026-12-01",
     title: {
       tr: "ISO Metrik Vida Diş Ölçüleri Tablosu (M3–M24)",
       en: "ISO Metric Screw Thread Dimensions Table (M3–M24)",
@@ -56,6 +66,8 @@ export const REFERENCE_TABLE_METADATA: readonly ReferenceTableMeta[] = [
   },
   {
     path: "/reference/iso-vg-viskozite-siniflari-tablosu",
+    datePublished: "2026-12-01",
+    dateModified: "2026-12-13",
     title: {
       tr: "ISO VG Viskozite Sınıfları Tablosu (ISO 3448)",
       en: "ISO VG Viscosity Grades Table (ISO 3448)",
@@ -66,3 +78,14 @@ export const REFERENCE_TABLE_METADATA: readonly ReferenceTableMeta[] = [
     },
   },
 ] as const;
+
+export const getReferenceTableDates = (path: ReferenceTableMeta["path"]) => {
+  const entry = REFERENCE_TABLE_METADATA.find((item) => item.path === path);
+  if (!entry) return null;
+  return {
+    datePublished: entry.datePublished,
+    dateModified: entry.dateModified,
+    schemaPublished: `${entry.datePublished}T00:00:00Z`,
+    schemaModified: `${entry.dateModified}T00:00:00Z`,
+  };
+};

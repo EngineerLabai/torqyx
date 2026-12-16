@@ -1,6 +1,10 @@
+"use client";
+
 import Link from "next/link";
 import { getMessages } from "@/utils/messages";
 import { withLocalePrefix } from "@/utils/locale-path";
+import { formatVerifiedDate } from "@/data/tool-documentation";
+import { useToolContextDate } from "@/components/tools/ToolDateContext";
 
 type ConfidenceProps = {
   locale?: "tr" | "en";
@@ -17,6 +21,9 @@ export default function Confidence({
   assumptions,
   references,
 }: ConfidenceProps) {
+  const contextDate = useToolContextDate();
+  const effectiveUpdated = contextDate ?? lastUpdated;
+  const displayUpdated = effectiveUpdated ? formatVerifiedDate(effectiveUpdated, locale) : null;
   const copy = getMessages(locale).components.confidence;
   const hasAssumptions = assumptions && assumptions.length > 0;
   const hasReferences = references && references.length > 0;
@@ -38,11 +45,11 @@ export default function Confidence({
 
       <div className="mt-3 grid gap-3 md:grid-cols-2">
         <div className="space-y-2">
-          {lastUpdated ? (
+          {displayUpdated ? (
             <p>
               <span className="font-semibold text-slate-900">{copy.updated}:</span>{" "}
               <Link href={changelogHref} className="underline decoration-slate-300 underline-offset-2 hover:text-slate-900">
-                {lastUpdated}
+                {displayUpdated}
               </Link>
             </p>
           ) : null}

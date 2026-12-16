@@ -11,6 +11,7 @@ import AccessBadge from "@/components/tools/AccessBadge";
 import ToolBadge from "@/components/tools/ToolBadge";
 import InfoTooltip from "@/components/ui/InfoTooltip";
 import { ShareButton } from "@/components/share/ShareButton";
+import PdfExportButton from "@/components/pdf/PdfExportButton";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import type { ToolDefinition, ToolInputMeta } from "@/tools/_shared/types";
 import type { ReportData } from "@/lib/pdf/types";
@@ -57,9 +58,6 @@ const AdvisorPanel = dynamic(() => import("@/src/components/tools/AdvisorPanel")
   loading: () => <AdvancedLoading />,
 });
 const CalculationAuditPanel = dynamic(() => import("@/components/tools/CalculationAuditPanel"), {
-  loading: () => <AdvancedLoading />,
-});
-const PdfExportButton = dynamic(() => import("@/components/pdf/PdfExportButton"), {
   loading: () => <AdvancedLoading />,
 });
 const PdfPreviewModal = dynamic(() => import("@/components/pdf/PdfPreviewModal"), {
@@ -329,21 +327,7 @@ export default function ToolPage<TInput extends ToolInputRecord, TResult extends
           </div>
           <div className="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             {gatedResult ? (
-              <>
-                <ResultSection result={gatedResult} />
-                {reportData ? (
-                  <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3">
-                    <PdfExportButton toolId={tool.id} reportData={reportData} variant="default" size="sm" />
-                    <ShareButton
-                      toolId={tool.id}
-                      currentInput={input}
-                      currentResult={gatedResult}
-                      variant="outline"
-                      size="sm"
-                    />
-                  </div>
-                ) : null}
-              </>
+              <ResultSection result={gatedResult} />
             ) : dailyLimitReached ? (
               <p className="text-xs text-red-600">
                 {locale === "tr"
@@ -353,6 +337,21 @@ export default function ToolPage<TInput extends ToolInputRecord, TResult extends
             ) : (
               <p className="text-xs text-red-600">{calcError}</p>
             )}
+            <div
+              data-testid="tool-result-pdf-actions"
+              className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3"
+            >
+              <PdfExportButton toolId={tool.id} reportData={reportData} variant="default" size="sm" />
+              {gatedResult ? (
+                <ShareButton
+                  toolId={tool.id}
+                  currentInput={input}
+                  currentResult={gatedResult}
+                  variant="outline"
+                  size="sm"
+                />
+              ) : null}
+            </div>
           </div>
         </section>
 
@@ -397,7 +396,6 @@ export default function ToolPage<TInput extends ToolInputRecord, TResult extends
                       </button>
                     }
                   />
-                  <PdfExportButton toolId={tool.id} reportData={reportData} variant="default" size="sm" />
                   <ShareButton
                     toolId={tool.id}
                     currentInput={input}

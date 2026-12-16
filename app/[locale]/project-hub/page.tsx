@@ -170,7 +170,7 @@ export default async function ProjectHubPage({ params }: PageProps) {
         description={copy.hero.description}
         eyebrow={copy.hero.eyebrow}
         imageSrc={heroImage}
-        imageAlt="Torqyx Engineering - Project Page"
+        imageAlt={locale === "tr" ? "TORQYX proje merkezi görseli" : "TORQYX project hub visual"}
       />
 
       <section className="grid gap-4 md:grid-cols-2">

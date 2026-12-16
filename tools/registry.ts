@@ -1,4 +1,5 @@
 import type { LocalizedValue } from "@/utils/locale-values";
+import { getToolLastUpdated } from "@/data/tool-documentation";
 
 export type ToolInputType = "number" | "select" | "slider";
 
@@ -97,7 +98,7 @@ export const torquePowerTool: ToolDefinition<TorquePowerInputs, TorquePowerResul
   description: "kW, hp ve rpm ilişkisine göre tork veya güç hesabını yap.",
   categories: ["Mechanical"],
   tags: ["torque"],
-  lastUpdated: "2026-01-29",
+  lastUpdated: getToolLastUpdated("torque-power"),
   inputs: [
     {
       key: "powerKw",

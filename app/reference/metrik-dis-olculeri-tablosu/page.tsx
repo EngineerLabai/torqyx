@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ReferenceTableShell from "@/components/reference/ReferenceTableShell";
 import threadsData from "@/data/reference/threads.json";
+import { getReferenceTableDates } from "@/data/reference-tables-meta";
 import { getLocaleFromCookies } from "@/utils/locale-server";
 import { withLocalePrefix } from "@/utils/locale-path";
 import { buildPageMetadata } from "@/utils/metadata";
@@ -27,6 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function MetricThreadDimensionsPage() {
   const locale = await getLocaleFromCookies();
   const isTr = locale === "tr";
+  const tableDates = getReferenceTableDates(ROUTE_PATH);
 
   return (
     <ReferenceTableShell
@@ -50,8 +52,8 @@ export default async function MetricThreadDimensionsPage() {
           ? "ISO 261/724 kaba diş serisi için M3'ten M24'e kadar anma çapı, hatve (P), çekme gerilme kesit alanı (As), diş açma kılavuz matkap çapı ve ISO 273 yakın/normal/geniş geçiş deliği değerleri."
           : "Standard ISO 261/724 coarse metric thread dimensions from M3 to M24: pitch (P), tensile stress area (As), tap drill diameter, and ISO 273 close/normal/loose clearance holes."
       }
-      datePublished="2026-12-01T00:00:00Z"
-      dateModified="2026-12-01T00:00:00Z"
+      datePublished={tableDates?.schemaPublished ?? "2026-12-01T00:00:00Z"}
+      dateModified={tableDates?.schemaModified ?? "2026-12-01T00:00:00Z"}
     >
       <section aria-labelledby="threads-table-heading" className="space-y-4">
         <h2 id="threads-table-heading" className="text-lg font-bold text-slate-900 sm:text-xl">

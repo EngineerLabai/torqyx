@@ -11,7 +11,8 @@ import ToolDocStandard from "@/components/tools/ToolDocStandard";
 import ToolDocumentation from "@/components/tools/ToolDocumentation";
 import Callout from "@/components/mdx/Callout";
 import MDXClient from "@/components/mdx/MDXClient";
-import { getToolDocumentation } from "@/data/tool-documentation";
+import { formatVerifiedDate, getToolDocumentation } from "@/data/tool-documentation";
+import { ToolDateContext } from "@/components/tools/ToolDateContext";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { formatMessage, getMessages } from "@/utils/messages";
 import { withLocalePrefix } from "@/utils/locale-path";
@@ -113,19 +114,19 @@ export default function ToolDocTabs({ slug, children, initialDocs = null }: Tool
     !shouldSuppressDocs &&
     Boolean(docs?.examples && (docs.examples.kind !== "json" || docs.examples.items.length > 0));
   const docsMetaLine = useMemo(() => {
+    const docVersion = docs?.metaInfo?.version;
     if (!docs?.metaInfo || shouldSuppressDocs) return null;
     const segments: string[] = [];
-    if (docs.metaInfo.version) {
-      segments.push(formatMessage(copy.metaDocVersion, { value: docs.metaInfo.version }));
+    if (docVersion) {
+      segments.push(formatMessage(copy.metaDocVersion, { value: docVersion }));
     }
-    if (docs.metaInfo.lastUpdated && !documentation.isSpecific) {
-      segments.push(formatMessage(copy.metaUpdated, { value: docs.metaInfo.lastUpdated }));
-    }
-    if (docs.metaInfo.lastTranslatedAt && docs.docsLocale && docs.docsLocale !== "tr") {
-      segments.push(formatMessage(copy.metaTranslated, { value: docs.metaInfo.lastTranslatedAt }));
+    if (documentation.lastUpdated && !documentation.isSpecific) {
+      segments.push(
+        formatMessage(copy.metaUpdated, { value: formatVerifiedDate(documentation.lastUpdated, locale) }),
+      );
     }
     return segments.length ? segments.join(" | ") : null;
-  }, [copy.metaDocVersion, copy.metaTranslated, copy.metaUpdated, docs, documentation.isSpecific, shouldSuppressDocs]);
+  }, [copy.metaDocVersion, copy.metaUpdated, docs?.metaInfo, documentation.isSpecific, documentation.lastUpdated, locale, shouldSuppressDocs]);
 
   const availableTabs = useMemo(() => {
     const calculatorTab = allTabs.find((tab) => tab.id === "calculator");
@@ -236,6 +237,7 @@ export default function ToolDocTabs({ slug, children, initialDocs = null }: Tool
   };
 
   return (
+    <ToolDateContext.Provider value={documentation.lastUpdated}>
     <div className="space-y-6">
       <div className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-2">
@@ -363,6 +365,7 @@ export default function ToolDocTabs({ slug, children, initialDocs = null }: Tool
         </section>
       ) : null}
     </div>
+    </ToolDateContext.Provider>
   );
 }
 

@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getIndexableContentList } from "@/utils/content";
+import { getReferenceTableDates, type ReferenceTableMeta } from "@/data/reference-tables-meta";
+import { getToolLastUpdated } from "@/data/tool-documentation";
 import { toolCatalog } from "@/tools/_shared/catalog";
 import { standardsManifest } from "@/data/standards";
 import { materials } from "@/src/data/materials";
@@ -170,6 +172,10 @@ export async function buildSitemapEntries(localeFilter?: SitemapLocale): Promise
   };
 
   staticPaths.forEach((path) => {
+    const refDates = path.startsWith("/reference/")
+      ? getReferenceTableDates(path as ReferenceTableMeta["path"])
+      : null;
+    const refLastModified = toOptionalDate(refDates?.dateModified);
     SITEMAP_LOCALES.forEach((locale) => {
       const localeContent = localizedContent.find((content) => content.locale === locale);
       if (path === "/glossary" && (localeContent?.glossary.length ?? 0) < 3) return;
@@ -179,7 +185,10 @@ export async function buildSitemapEntries(localeFilter?: SitemapLocale): Promise
               .filter((content) => content.glossary.length >= 3)
               .map((content) => content.locale)
           : undefined;
-      addEntry(path, locale, { supportedLocales });
+      addEntry(path, locale, {
+        supportedLocales,
+        ...(refLastModified ? { lastModified: refLastModified } : {}),
+      });
     });
   });
 
@@ -250,7 +259,7 @@ export async function buildSitemapEntries(localeFilter?: SitemapLocale): Promise
 
     for (const tool of toolRoutes) {
       const path = tool.href;
-      const lastModified = toOptionalDate(tool.lastUpdated);
+      const lastModified = toOptionalDate(tool.lastUpdated ?? getToolLastUpdated(tool.id));
       const supportedToolLocales = getToolIndexReadyLocales(tool.id);
       if (!supportedToolLocales.includes(locale)) continue;
       addEntry(path, locale, {

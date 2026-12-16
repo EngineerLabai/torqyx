@@ -24,7 +24,11 @@ export default function ValuePropsSection({ locale }: ValuePropsSectionProps) {
             <div className="relative aspect-[16/9] w-full">
               <OptimizedImage
                 src="/images/dashboard-planning-visualization.webp"
-                alt="Torqyx Engineering - Dashboard"
+                alt={
+                  locale === "tr"
+                    ? "TORQYX mühendislik hesaplama paneli görseli"
+                    : "TORQYX engineering dashboard visual"
+                }
                 fill
                 sizes="(max-width: 1024px) 100vw, 48vw"
                 className="object-cover"

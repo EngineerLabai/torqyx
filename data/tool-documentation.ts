@@ -6,6 +6,56 @@ import { BOLT_VALIDATION_EXAMPLE, getNutFactorPreset } from "@/data/bolt-torque-
 export const TOOL_RELEASE_VERSION = "1.0";
 export const TOOL_VERIFIED_AT = "2026-12-06";
 
+/**
+ * Git-derived lastUpdated dates (YYYY-MM-DD) for each catalog tool based on the
+ * most recent commit modifying the tool's calculation logic, UI, content, or docs
+ * (excluding badge-only commits).
+ */
+export const TOOL_LAST_UPDATED_BY_ID: Record<string, string> = {
+  "bolt-calculator": "2026-12-13",
+  "unit-converter": "2026-11-30",
+  "sanity-check": "2026-12-13",
+  "basic-engineering": "2026-12-13",
+  "tolerance-lab": "2026-12-13",
+  "param-chart": "2026-12-13",
+  "simple-stress": "2026-12-13",
+  "bending-stress": "2026-12-13",
+  "bolt-database": "2026-12-13",
+  "compressor-cc": "2026-12-13",
+  "belt-length": "2026-11-30",
+  "torque-power": "2026-12-13",
+  "bearing-life": "2026-12-13",
+  "shaft-torsion": "2026-12-13",
+  "fillet-weld": "2026-12-13",
+  "pipe-pressure-loss": "2026-11-14",
+  "hydraulic-cylinder": "2026-12-13",
+  "strength-statics": "2026-12-13",
+  "machine-elements": "2026-12-13",
+  "fluids-hvac": "2026-12-13",
+  "heat-energy": "2026-12-13",
+  "materials-manufacturing": "2026-12-13",
+  "production-project": "2026-12-13",
+  "gear-design": "2026-12-13",
+  "gear-calculators": "2026-12-13",
+  "gear-backlash": "2026-12-03",
+  "gear-contact-ratio": "2026-12-03",
+  "gear-force-torque": "2026-11-30",
+  "gear-helix-axial": "2026-11-30",
+  "gear-module": "2026-12-03",
+  "gear-ratio": "2026-12-13",
+  "gear-viscosity": "2026-12-03",
+  "gear-weight": "2026-12-03",
+  "gear-simulations": "2026-12-13",
+  "sealing-guide": "2026-12-13",
+  "coating-guide": "2026-12-13",
+  "material-cards": "2026-12-03",
+  reference: "2026-12-13",
+  "heat-treatment": "2026-12-13",
+};
+
+export const getToolLastUpdated = (toolId?: string | null): string =>
+  (toolId && TOOL_LAST_UPDATED_BY_ID[toolId]) || TOOL_VERIFIED_AT;
+
 const TR_MONTHS = [
   "Ocak",
   "Şubat",
@@ -198,8 +248,8 @@ export const toolDocumentationById: Partial<Record<string, ToolDocumentationEntr
       ],
     },
     version: TOOL_RELEASE_VERSION,
-    verifiedAt: TOOL_VERIFIED_AT,
-    lastUpdated: "2026-03-04",
+    verifiedAt: TOOL_LAST_UPDATED_BY_ID["bolt-calculator"],
+    lastUpdated: TOOL_LAST_UPDATED_BY_ID["bolt-calculator"],
   },
   "bearing-life": {
     scope: {
@@ -253,8 +303,8 @@ export const toolDocumentationById: Partial<Record<string, ToolDocumentationEntr
       ],
     },
     version: TOOL_RELEASE_VERSION,
-    verifiedAt: TOOL_VERIFIED_AT,
-    lastUpdated: "2026-02-07",
+    verifiedAt: TOOL_LAST_UPDATED_BY_ID["bearing-life"],
+    lastUpdated: TOOL_LAST_UPDATED_BY_ID["bearing-life"],
   },
   "hydraulic-cylinder": {
     scope: {
@@ -308,8 +358,8 @@ export const toolDocumentationById: Partial<Record<string, ToolDocumentationEntr
       ],
     },
     version: TOOL_RELEASE_VERSION,
-    verifiedAt: TOOL_VERIFIED_AT,
-    lastUpdated: "2026-02-07",
+    verifiedAt: TOOL_LAST_UPDATED_BY_ID["hydraulic-cylinder"],
+    lastUpdated: TOOL_LAST_UPDATED_BY_ID["hydraulic-cylinder"],
   },
   "shaft-torsion": {
     scope: {
@@ -363,8 +413,8 @@ export const toolDocumentationById: Partial<Record<string, ToolDocumentationEntr
       ],
     },
     version: TOOL_RELEASE_VERSION,
-    verifiedAt: TOOL_VERIFIED_AT,
-    lastUpdated: "2026-02-07",
+    verifiedAt: TOOL_LAST_UPDATED_BY_ID["shaft-torsion"],
+    lastUpdated: TOOL_LAST_UPDATED_BY_ID["shaft-torsion"],
   },
   "unit-converter": {
     scope: {
@@ -418,8 +468,8 @@ export const toolDocumentationById: Partial<Record<string, ToolDocumentationEntr
       ],
     },
     version: TOOL_RELEASE_VERSION,
-    verifiedAt: TOOL_VERIFIED_AT,
-    lastUpdated: "2026-03-04",
+    verifiedAt: TOOL_LAST_UPDATED_BY_ID["unit-converter"],
+    lastUpdated: TOOL_LAST_UPDATED_BY_ID["unit-converter"],
   },
   "pipe-pressure-loss": {
     scope: {
@@ -479,18 +529,23 @@ export const toolDocumentationById: Partial<Record<string, ToolDocumentationEntr
       ],
     },
     version: TOOL_RELEASE_VERSION,
-    verifiedAt: TOOL_VERIFIED_AT,
-    lastUpdated: "2026-03-04",
+    verifiedAt: TOOL_LAST_UPDATED_BY_ID["pipe-pressure-loss"],
+    lastUpdated: TOOL_LAST_UPDATED_BY_ID["pipe-pressure-loss"],
   },
 };
 
-const buildFallbackDocumentation = (toolTitle: string): ToolDocumentationEntry => ({
-  ...TOOL_DOCUMENTATION_TEMPLATE,
-  scope: {
-    tr: `${toolTitle} aracı bu araç tipine ait temel mühendislik hesabını yapar ve sonucu izlenebilir formatta sunar.`,
-    en: `${toolTitle} performs the core engineering calculation for this tool type and presents results in a traceable format.`,
-  },
-});
+const buildFallbackDocumentation = (toolTitle: string, toolId: string): ToolDocumentationEntry => {
+  const unifiedDate = getToolLastUpdated(toolId);
+  return {
+    ...TOOL_DOCUMENTATION_TEMPLATE,
+    verifiedAt: unifiedDate,
+    lastUpdated: unifiedDate,
+    scope: {
+      tr: `${toolTitle} aracı bu araç tipine ait temel mühendislik hesabını yapar ve sonucu izlenebilir formatta sunar.`,
+      en: `${toolTitle} performs the core engineering calculation for this tool type and presents results in a traceable format.`,
+    },
+  };
+};
 
 export const getToolDocumentation = ({
   toolId,
@@ -501,7 +556,8 @@ export const getToolDocumentation = ({
   locale: Locale;
   toolTitle: string;
 }): ResolvedToolDocumentation => {
-  const entry = toolDocumentationById[toolId] ?? buildFallbackDocumentation(toolTitle);
+  const entry = toolDocumentationById[toolId] ?? buildFallbackDocumentation(toolTitle, toolId);
+  const unifiedDate = getToolLastUpdated(toolId);
   return {
     isSpecific: Boolean(toolDocumentationById[toolId]),
     scope: resolveLocalizedValue(entry.scope, locale) ?? "",
@@ -510,17 +566,19 @@ export const getToolDocumentation = ({
     referenceStandards: resolveLocalizedValue(entry.referenceStandards, locale) ?? [],
     validationExamples: resolveLocalizedValue(entry.validationExamples, locale) ?? [],
     version: entry.version,
-    verifiedAt: entry.verifiedAt,
-    lastUpdated: entry.lastUpdated,
+    verifiedAt: unifiedDate,
+    lastUpdated: unifiedDate,
   };
 };
 
 export const DETAILED_TOOL_DOCUMENTATION_COUNT = Object.keys(toolDocumentationById).length;
 
-export const getToolVersionInfo = (toolId?: string): { version: string; verifiedAt: string } => {
+export const getToolVersionInfo = (toolId?: string): { version: string; verifiedAt: string; lastUpdated: string } => {
   const entry = toolId ? toolDocumentationById[toolId] : undefined;
+  const unifiedDate = getToolLastUpdated(toolId);
   return {
     version: entry?.version ?? TOOL_DOCUMENTATION_TEMPLATE.version,
-    verifiedAt: entry?.verifiedAt ?? TOOL_DOCUMENTATION_TEMPLATE.verifiedAt,
+    verifiedAt: unifiedDate,
+    lastUpdated: unifiedDate,
   };
 };

@@ -8,7 +8,6 @@ import { VERIFIED_TEST_COUNT } from "@/config/metrics";
 import { getHeroImageSrc } from "@/lib/assets";
 import { getLocaleFromCookies } from "@/utils/locale-server";
 import { withLocalePrefix } from "@/utils/locale-path";
-import { getMessages } from "@/utils/messages";
 import { buildPageMetadata } from "@/utils/metadata";
 import { buildBreadcrumbJsonLd } from "@/utils/seo";
 
@@ -39,7 +38,7 @@ export async function generateMetadata() {
   });
 }
 
-const ContentTr = ({ adSupportNotice }: { adSupportNotice: string }) => (
+const ContentTr = () => (
   <>
     <section className="space-y-2">
       <h2 className="text-lg font-semibold text-slate-900">1. Kapsam ve amaç</h2>
@@ -54,8 +53,8 @@ const ContentTr = ({ adSupportNotice }: { adSupportNotice: string }) => (
       <h2 className="text-lg font-semibold text-slate-900">2. İçerik standartları</h2>
       <ul className="list-disc space-y-1 pl-5">
         <li>
-          Tüm hesaplamalar; ISO, DIN, EN, VDI veya ASME gibi uluslararası kabul görmüş standartlara ya da
-          akademik mühendislik kaynaklarına dayandırılır. Kaynak gösterilemeyen bilgi yayınlanmaz.
+          Hesaplamalarda kullanılan yöntemler ve değerler için ilgili standart veya kaynak eser araç ve referans
+          sayfalarının büyük bölümünde adıyla belirtilir.
         </li>
         <li>
           Kod tabanında hesap motorlarını kontrol eden {VERIFIED_TEST_COUNT} otomatik test bulunur.
@@ -95,8 +94,8 @@ const ContentTr = ({ adSupportNotice }: { adSupportNotice: string }) => (
     <section className="space-y-2">
       <h2 className="text-lg font-semibold text-slate-900">5. Reklam ve bağımsızlık</h2>
       <p>
-        {adSupportNotice} Reklam geliri editoryal kararlara etki etmez; hesaplama sonuçları ve içerik
-        seçimi ticari kaygıdan bağımsız olarak belirlenir. Sponsorlu içerik yayınlanmaz.
+        TORQYX ücretsizdir ve giderleri reklam gelirleriyle karşılanır; reklamlar hesaplama sonuçlarını, içerik
+        seçimini ve editoryal kararları etkilemez. Sponsorlu içerik yayınlanmaz.
       </p>
     </section>
 
@@ -104,7 +103,7 @@ const ContentTr = ({ adSupportNotice }: { adSupportNotice: string }) => (
   </>
 );
 
-const ContentEn = ({ adSupportNotice }: { adSupportNotice: string }) => (
+const ContentEn = () => (
   <>
     <section className="space-y-2">
       <h2 className="text-lg font-semibold text-slate-900">1. Scope and purpose</h2>
@@ -119,8 +118,8 @@ const ContentEn = ({ adSupportNotice }: { adSupportNotice: string }) => (
       <h2 className="text-lg font-semibold text-slate-900">2. Content standards</h2>
       <ul className="list-disc space-y-1 pl-5">
         <li>
-          All calculations are grounded in internationally recognised standards (ISO, DIN, EN, VDI, ASME) or
-          established engineering literature.
+          On most calculator and reference pages, the standard or reference work behind the methods and values
+          used in calculations is named on the page.
         </li>
         <li>
           The codebase includes {VERIFIED_TEST_COUNT} automated tests that check the calculation engines.
@@ -160,8 +159,8 @@ const ContentEn = ({ adSupportNotice }: { adSupportNotice: string }) => (
     <section className="space-y-2">
       <h2 className="text-lg font-semibold text-slate-900">5. Advertising and independence</h2>
       <p>
-        {adSupportNotice} Ad revenue does not influence editorial decisions; calculation results and content
-        selection are determined independently of commercial considerations. Sponsored content is not published.
+        TORQYX is free to use and supported by advertising; ads never influence calculation results, content
+        selection, or editorial decisions. Sponsored content is not published.
       </p>
     </section>
 
@@ -172,7 +171,6 @@ const ContentEn = ({ adSupportNotice }: { adSupportNotice: string }) => (
 export default async function EditorialPolicyPage() {
   const locale = await getLocaleFromCookies();
   const copy = locale === "en" ? pageCopyEn : pageCopyTr;
-  const { adSupportNotice } = getMessages(locale).common;
 
   return (
     <PageShell>
@@ -194,12 +192,7 @@ export default async function EditorialPolicyPage() {
       />
 
       <article className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-700 shadow-sm md:text-base">
-        <h2 className="text-2xl font-semibold tracking-tight text-slate-900">{copy.title}</h2>
-        {locale === "en" ? (
-          <ContentEn adSupportNotice={adSupportNotice} />
-        ) : (
-          <ContentTr adSupportNotice={adSupportNotice} />
-        )}
+        {locale === "en" ? <ContentEn /> : <ContentTr />}
       </article>
     </PageShell>
   );

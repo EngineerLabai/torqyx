@@ -88,7 +88,7 @@ const contentTr = {
       title: "4. Hata İnceleme Süreci ve Sınır Koşulları",
       paragraphs: [
         "Kullanıcılardan gelen hata bildirimleri incelenir; doğrulanan hatalar düzeltilir ve gerektiğinde otomatik test olarak eklenir.",
-        "Araçlarımız ön boyutlandırma ve mühendislik fizibilite hesapları içindir. Hooke yasasının elastik sınırları, akış rejimleri veya malzeme akma eşikleri gibi fiziksel geçerlilik limitleri arayüzde uyarı ve bilgi notlarıyla kullanıcıya iletilir.",
+        "Araçlarımız ön boyutlandırma ve mühendislik fizibilite hesapları içindir. Hooke yasasının elastik sınırları, akış rejimleri veya malzeme akma eşikleri gibi fiziksel geçerlilik sınırları bazı araçlarda arayüzdeki uyarı ve bilgi notlarıyla kullanıcıya iletilir.",
       ],
     },
     {
@@ -96,15 +96,33 @@ const contentTr = {
       title: "5. Yazarlık ve Hata Bildirme Kanalı",
       paragraphs: [
         getAuthorShortBio("tr"),
-        "Kullanıcılardan gelen hata bildirimleri incelenir; doğrulanan hatalar düzeltilir ve gerektiğinde otomatik test olarak eklenir. Bir hata veya tutarsızlık bildirmek için İletişim sayfamızı kullanabilirsiniz.",
+        "Bir hata veya tutarsızlık bildirmek için İletişim sayfamızı kullanabilirsiniz.",
       ],
     },
     {
       id: "versioning",
       title: "6. Sürüm, Güncelleme ve İzlenebilirlik Politikası",
       paragraphs: [
-        "TORQYX sürekli geliştirilen dinamik bir mühendislik kütüphanesidir. Araçlarda yapılan formül optimizasyonları, yeni eklenen hesaplayıcılar ve standart revizyonları Changelog sayfamızda sürüm numaralarıyla kayıt altına alınır.",
-        "Tüm değişiklik geçmişi sürüm kontrol kayıtlarında ve Changelog sayfamızda izlenebilir şekilde tutulur. Kritik bir formül güncellemesi yapıldığında değişiklik gerekçesi ve eski hesap davranışı yayın notlarında belgelenir.",
+        <>
+          TORQYX sürekli geliştirilen dinamik bir mühendislik kütüphanesidir. Araçlarda yapılan formül optimizasyonları, yeni eklenen hesaplayıcılar ve standart revizyonları{" "}
+          <Link
+            href={withLocalePrefix("/changelog", "tr")}
+            className="font-semibold text-emerald-700 underline underline-offset-2 hover:text-emerald-600"
+          >
+            Sürüm notları sayfamızda
+          </Link>{" "}
+          sürüm numaralarıyla kayıt altına alınır.
+        </>,
+        <>
+          Tüm değişiklik geçmişi sürüm kontrol kayıtlarında ve{" "}
+          <Link
+            href={withLocalePrefix("/changelog", "tr")}
+            className="font-semibold text-emerald-700 underline underline-offset-2 hover:text-emerald-600"
+          >
+            Sürüm notları sayfamızda
+          </Link>{" "}
+          izlenebilir şekilde tutulur. Kritik bir formül güncellemesi yapıldığında değişiklik gerekçesi ve eski hesap davranışı yayın notlarında belgelenir.
+        </>,
       ],
     },
   ],
@@ -156,7 +174,7 @@ const contentEn = {
       title: "4. Bug Review Process and Application Limits",
       paragraphs: [
         "Bug reports from users are reviewed; confirmed errors are fixed and, where appropriate, added as automated tests.",
-        "Our tools are intended for preliminary sizing, screening, and design feasibility reviews. Physical limits of applicability (such as linear elastic limits, flow regime transitions, or yield stress thresholds) are communicated through interface notes and warnings.",
+        "Our tools are intended for preliminary sizing, screening, and design feasibility reviews. Physical validity boundaries (such as linear elastic limits, flow regime transitions, or yield stress thresholds) are communicated through interface notes and warnings on some calculators.",
       ],
     },
     {
@@ -164,15 +182,33 @@ const contentEn = {
       title: "5. Authorship & Issue Reporting Channel",
       paragraphs: [
         getAuthorShortBio("en"),
-        "Bug reports from users are reviewed; confirmed errors are fixed and, where appropriate, added as automated tests. Use our Contact page to submit an issue report.",
+        "Use our Contact page to submit an issue report.",
       ],
     },
     {
       id: "versioning",
       title: "6. Versioning, Updates, and Traceability Policy",
       paragraphs: [
-        "TORQYX is a continuously improving engineering platform. All algorithm optimizations, new calculator additions, and standard references are documented with version numbers on our Changelog page.",
-        "Full revision history is maintained transparently through version control records and our Changelog page. Whenever a governing equation or standard edition is updated, the rationale and historical calculation behavior are preserved in release notes.",
+        <>
+          TORQYX is a continuously improving engineering platform. All algorithm optimizations, new calculator additions, and standard references are documented with version numbers on our{" "}
+          <Link
+            href={withLocalePrefix("/changelog", "en")}
+            className="font-semibold text-emerald-700 underline underline-offset-2 hover:text-emerald-600"
+          >
+            Release Notes page
+          </Link>
+          .
+        </>,
+        <>
+          Full revision history is maintained transparently through version control records and our{" "}
+          <Link
+            href={withLocalePrefix("/changelog", "en")}
+            className="font-semibold text-emerald-700 underline underline-offset-2 hover:text-emerald-600"
+          >
+            Release Notes page
+          </Link>
+          . Whenever a governing equation or standard edition is updated, the rationale and historical calculation behavior are preserved in release notes.
+        </>,
       ],
     },
   ],

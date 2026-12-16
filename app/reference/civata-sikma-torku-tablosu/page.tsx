@@ -5,6 +5,8 @@ import BoltTorqueTableClient from "@/components/reference/BoltTorqueTableClient"
 import BoltTorqueContent from "@/components/reference/BoltTorqueContent";
 import JsonLd from "@/components/seo/JsonLd";
 import { getAuthorJsonLdRef, getPublisherJsonLdRef } from "@/config/author";
+import { getReferenceTableDates } from "@/data/reference-tables-meta";
+import { formatVerifiedDate } from "@/data/tool-documentation";
 import { getLocaleFromCookies } from "@/utils/locale-server";
 import { buildPageMetadata } from "@/utils/metadata";
 import { buildLocalizedCanonical, buildOgImageUrl, clampSchemaHeadline, SITE_URL } from "@/utils/seo";
@@ -71,6 +73,10 @@ export default async function BoltTorqueTablePage() {
     path: "/reference/civata-sikma-torku-tablosu",
   });
 
+  const tableDates = getReferenceTableDates("/reference/civata-sikma-torku-tablosu");
+  const modifiedIso = tableDates?.dateModified ?? "2026-12-13";
+  const visibleUpdated = formatVerifiedDate(modifiedIso, locale);
+
   const articleData = {
     "@context": "https://schema.org",
     "@type": "TechArticle",
@@ -79,8 +85,8 @@ export default async function BoltTorqueTablePage() {
     url: canonicalUrl,
     image: [articleImage],
     inLanguage: isTr ? "tr-TR" : "en-US",
-    datePublished: "2026-04-15T00:00:00Z",
-    dateModified: "2026-11-21T00:00:00Z",
+    datePublished: tableDates?.schemaPublished ?? "2026-04-15T00:00:00Z",
+    dateModified: tableDates?.schemaModified ?? `${modifiedIso}T00:00:00Z`,
     author: getAuthorJsonLdRef(),
     publisher: getPublisherJsonLdRef(),
     mainEntityOfPage: {
@@ -134,6 +140,9 @@ export default async function BoltTorqueTablePage() {
             {isTr
               ? "ISO 898-1 proof gerilmesi S_p ve sökülüp tekrar takılan bağlantılar için varsayılan c = 0,75 oranı (F_i = 0,75·A_s·S_p) ile M3–M36 metrik cıvataların kaplamasız/siyah (K=0,30), çinko kaplı/bilinmiyor (K=0,20) ve yağlanmış (K=0,18) koşullardaki sıkma torkları. Tüm değerler TORQYX Cıvata Hesaplayıcı motoru ile üretilmiştir; kritik bağlantılarda tam VDI 2230 hesabı veya üretici verisi kullanın."
               : "Standard metric bolt tightening torque table from M3 to M36 for property classes 8.8, 10.9, and 12.9 calculated at ISO 898-1 proof load ratio c = 0.75 (F_i = 0.75·A_s·S_p) across uncoated/black (K=0.30), zinc-plated/unknown (K=0.20), and lubricated (K=0.18) conditions. For critical joints, use a full VDI 2230 calculation or manufacturer test data."}
+          </p>
+          <p className="text-xs font-medium text-slate-500">
+            {isTr ? `Son güncelleme: ${visibleUpdated}` : `Last updated: ${visibleUpdated}`}
           </p>
         </header>
 

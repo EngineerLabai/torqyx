@@ -101,7 +101,7 @@ export default function SavedCalculations() {
           <div className="mb-4 flex justify-center">
             <Image
               src="/images/empty-state.webp"
-              alt="Empty State"
+              alt={locale === "tr" ? "Kayıtlı hesaplama bulunamadı görseli" : "No saved calculations"}
               width={160}
               height={160}
               loading="lazy"

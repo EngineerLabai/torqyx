@@ -118,7 +118,7 @@ export default function CommissioningClient({ locale, heroImage }: { locale: Loc
         description={copy.hero.description}
         eyebrow={copy.hero.eyebrow}
         imageSrc={heroImage}
-        imageAlt="Torqyx Engineering - Project Page"
+        imageAlt={locale === "tr" ? "TORQYX devreye alma kontrol listesi görseli" : "TORQYX commissioning checklist visual"}
       />
 
       <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">

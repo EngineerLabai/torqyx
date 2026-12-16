@@ -9,7 +9,7 @@ import { getMessages } from "@/utils/messages";
 
 interface PdfExportButtonProps {
   toolId: string;
-  reportData: ReportData;
+  reportData: ReportData | null;
   disabled?: boolean;
   variant?: "default" | "outline" | "secondary";
   size?: "default" | "sm" | "lg";
@@ -37,6 +37,7 @@ export default function PdfExportButton({
   });
 
   const handleExport = () => {
+    if (!reportData) return;
     exportPdf(reportData);
   };
 
@@ -49,7 +50,7 @@ export default function PdfExportButton({
       variant={variant}
       size={size}
       onClick={handleExport}
-      disabled={disabled || isExporting || !canExport}
+      disabled={disabled || !reportData || isExporting || !canExport}
       className={className}
     >
       {isExporting ? (

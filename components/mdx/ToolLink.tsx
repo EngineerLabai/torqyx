@@ -14,6 +14,14 @@ type ToolLinkProps = {
 export default function ToolLink({ href, title, description, badge }: ToolLinkProps) {
   const { locale } = useLocale();
   const resolvedHref = localePath(locale, href);
+  const trimmedTitle = title.trim();
+  const trimmedBadge = badge?.trim();
+  const showBadge =
+    Boolean(trimmedBadge) &&
+    !(/hesaplayıcı$/i.test(trimmedTitle) && /^hesaplayıcı$/i.test(trimmedBadge!)) &&
+    !(/calculator$/i.test(trimmedTitle) && /^calculator$/i.test(trimmedBadge!)) &&
+    !trimmedTitle.toLocaleLowerCase(locale).endsWith(trimmedBadge!.toLocaleLowerCase(locale));
+
   return (
     <Link
       href={resolvedHref}
@@ -21,9 +29,9 @@ export default function ToolLink({ href, title, description, badge }: ToolLinkPr
     >
       <div className="flex items-start justify-between gap-3">
         <h3 className="text-sm font-semibold text-emerald-900 group-hover:text-emerald-950">{title}</h3>
-        {badge ? (
+        {showBadge ? (
           <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-emerald-700">
-            {badge}
+            {trimmedBadge}
           </span>
         ) : null}
       </div>

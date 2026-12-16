@@ -94,7 +94,11 @@ export default async function BlogIndexPage({ searchParams }: BlogIndexPageProps
         description={copy.description}
         eyebrow={copy.badge}
         imageSrc={heroImage}
-        imageAlt="Torqyx Engineering - Blog Hero"
+        imageAlt={
+          locale === "tr"
+            ? "TORQYX teknik mühendislik blogu görseli"
+            : "TORQYX engineering blog visual"
+        }
       />
 
       <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
