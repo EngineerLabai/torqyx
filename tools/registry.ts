@@ -54,6 +54,8 @@ export type ToolDefinition<TInputs extends Record<string, unknown>, TResult> = {
   lastUpdated: string;
   inputs: ToolInputDefinition[];
   calculate: (inputs: TInputs, locale?: "tr" | "en") => TResult;
+  /** Only results listed here are shown; without a label a raw key such as `torqueNmEff` would reach the page. */
+  resultLabels: Record<string, { tr: string; en: string; unit?: string }>;
   chartConfig?: (results: TResult, inputs: TInputs, locale?: "tr" | "en") => ToolChartConfig | null;
   formulaDisplay?: string;
   formula?: LocalizedValue<string>;
@@ -167,21 +169,26 @@ export const torquePowerTool: ToolDefinition<TorquePowerInputs, TorquePowerResul
       efficiency,
     };
   },
+  resultLabels: {
+    torqueNm: { tr: "Giriş torku", en: "Input torque", unit: "N·m" },
+    torqueNmEff: { tr: "Çıkış torku (verim dahil)", en: "Output torque (with efficiency)", unit: "N·m" },
+    inputPowerKw: { tr: "Giriş gücü", en: "Input power", unit: "kW" },
+    outputPowerKw: { tr: "Çıkış gücü", en: "Output power", unit: "kW" },
+    powerHp: { tr: "Giriş gücü", en: "Input power", unit: "hp" },
+    efficiency: { tr: "Verim (η)", en: "Efficiency (η)" },
+  },
   chartConfig: (results, _inputs, locale = "tr") => ({
     type: "bar",
-    labels:
-      locale === "en"
-        ? ["Input torque (ideal)", "Output torque (effective)", "Input power (hp)"]
-        : ["Giriş torku (ideal)", "Çıkış torku (verimli)", "Giriş gücü (hp)"],
+    labels: locale === "en" ? ["Input torque", "Output torque"] : ["Giriş torku", "Çıkış torku"],
     datasets: [
       {
-        label: locale === "en" ? "Value" : "Değer",
-        data: [results.torqueNm, results.torqueNmEff, results.powerHp],
+        label: locale === "en" ? "Torque (N·m)" : "Tork (N·m)",
+        data: [results.torqueNm, results.torqueNmEff],
         backgroundColor: "rgba(16, 185, 129, 0.25)",
         borderColor: "#10b981",
       },
     ],
-    yLabel: locale === "en" ? "Value" : "Değer",
+    yLabel: "N·m",
   }),
   formulaDisplay:
     "T_in = 9550 * P_in / n | P_out = η * P_in | T_out = η * T_in | P = T * n / 9550 | n = 9550 * P / T",

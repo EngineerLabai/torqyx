@@ -341,7 +341,7 @@ export default function KeyTableClient() {
 
                   const activeTorque = material === "steel" ? cap.torqueSteelNm : cap.torqueCastIronNm;
 
-                  const calcUrl = `/${locale}/tools/shaft-torsion?diameter=${def.dNominal}&torque=${Math.round(activeTorque)}`;
+                  const calcUrl = `/${locale}/tools/shaft-torsion#diameter=${def.dNominal}&torque=${Math.round(activeTorque)}`;
 
                   return (
                     <tr

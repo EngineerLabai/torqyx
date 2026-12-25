@@ -1,5 +1,3 @@
-import { Suspense } from "react";
-import ToolPageClient from "@/components/tools/ToolPageClient";
 import ToolPageIntro from "@/components/tools/ToolPageIntro";
 import ToolPageWithDocs from "@/components/tools/ToolPageWithDocs";
 import { getLocaleFromCookies } from "@/utils/locale-server";
@@ -17,9 +15,7 @@ export default async function ParamChartPage() {
     <>
       <ToolSeo toolId="param-chart" locale={locale} />
       <ToolPageIntro toolId="param-chart" locale={locale} />
-      <Suspense fallback={<ToolPageClient toolId="param-chart" hideIntro />}>
-        <ToolPageWithDocs toolId="param-chart" locale={locale} />
-      </Suspense>
+      <ToolPageWithDocs toolId="param-chart" locale={locale} />
     </>
   );
 }

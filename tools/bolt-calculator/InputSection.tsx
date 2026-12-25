@@ -1,6 +1,7 @@
 "use client";
 
 import { useLocale } from "@/components/i18n/LocaleProvider";
+import FormulaText from "@/components/tools/FormulaText";
 import type { ToolInputProps } from "@/tools/_shared/types";
 import type { BoltInput, BoltPresetId, GradeKey, NutFactorPresetKey } from "./types";
 import { BOLT_PRESETS, getTorqueFactor } from "./logic";
@@ -104,7 +105,9 @@ export default function InputSection({ input, onChange, errors }: ToolInputProps
     <div className="space-y-4 text-sm">
       <div className="space-y-1">
         <h2 className="text-sm font-semibold text-slate-900">{copy.title}</h2>
-        <p className="text-xs text-slate-500">{copy.description}</p>
+        <p className="text-xs text-slate-500">
+          <FormulaText text={copy.description} prose />
+        </p>
       </div>
 
       <div className="space-y-3 text-xs">

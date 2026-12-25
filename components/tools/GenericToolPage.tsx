@@ -89,34 +89,6 @@ const getDefaultValues = (inputs: ToolInputDefinition[]) =>
 
 type GenericToolInputs = Record<string, unknown>;
 
-const formatKey = (value: string) =>
-  value
-    .replace(/[_-]+/g, " ")
-    .replace(/([a-z])([A-Z])/g, "$1 $2")
-    .replace(/\s+/g, " ")
-    .trim()
-    .replace(/^./, (char) => char.toUpperCase());
-
-const isPrimitive = (value: unknown) =>
-  value === null ||
-  value === undefined ||
-  typeof value === "string" ||
-  typeof value === "number" ||
-  typeof value === "boolean";
-
-function GenericToolSkeleton() {
-  return (
-    <div aria-hidden="true" className="space-y-6 p-6 animate-pulse" role="status">
-      <div className="h-8 w-48 rounded-lg bg-slate-200" />
-      <div className="h-4 w-96 max-w-full rounded bg-slate-100" />
-      <div className="grid gap-6 lg:grid-cols-2">
-        <div className="h-64 rounded-2xl border border-slate-200 bg-slate-50" />
-        <div className="h-64 rounded-2xl border border-slate-200 bg-slate-50" />
-      </div>
-    </div>
-  );
-}
-
 function SearchParamsLoader({
   tool,
   onApplyShared,
@@ -145,15 +117,7 @@ function SearchParamsLoader({
   return null;
 }
 
-export default function GenericToolPage(props: GenericToolPageProps) {
-  return (
-    <Suspense fallback={<GenericToolSkeleton />}>
-      <GenericToolPageContent {...props} />
-    </Suspense>
-  );
-}
-
-function GenericToolPageContent({ toolId, initialDocs }: GenericToolPageProps) {
+export default function GenericToolPage({ toolId, initialDocs }: GenericToolPageProps) {
   const { locale } = useLocale();
   const { system } = useUnitSystem();
   const messages = getMessages(locale);
@@ -420,10 +384,15 @@ function GenericToolPageContent({ toolId, initialDocs }: GenericToolPageProps) {
             <h2 className="mb-3 text-sm font-semibold text-slate-900">{copy.results}</h2>
             {normalizedInputs && gatedResults ? (
               <div className="space-y-2">
-                {Object.entries(gatedResults)
-                  .filter(([, value]) => isPrimitive(value))
-                  .map(([key, value]) => (
-                  <ResultRow key={key} label={formatKey(key)} value={formatValue(value, locale, common)} />
+                {typeof gatedResults.error === "string" ? (
+                  <p className="text-[11px] text-red-600">{gatedResults.error}</p>
+                ) : null}
+                {Object.entries(tool.resultLabels).map(([key, meta]) => (
+                  <ResultRow
+                    key={key}
+                    label={meta[locale]}
+                    value={formatValue(gatedResults[key], locale, common, meta.unit)}
+                  />
                 ))}
               </div>
             ) : dailyLimitReached ? (
@@ -657,14 +626,20 @@ function ResultRow({ label, value }: { label: string; value: string }) {
   );
 }
 
-function formatValue(value: unknown, locale: "tr" | "en", common: { yes: string; no: string }) {
+function formatValue(
+  value: unknown,
+  locale: "tr" | "en",
+  common: { yes: string; no: string },
+  unit?: string,
+) {
   if (value === null || value === undefined || value === "") return "-";
   if (typeof value === "boolean") {
     return value ? common.yes : common.no;
   }
   if (typeof value === "number") {
     if (!Number.isFinite(value)) return "-";
-    return value.toLocaleString(locale === "en" ? "en-US" : "tr-TR", { maximumFractionDigits: 4 });
+    const formatted = value.toLocaleString(locale === "en" ? "en-US" : "tr-TR", { maximumFractionDigits: 2 });
+    return unit ? `${formatted} ${unit}` : formatted;
   }
   return String(value);
 }

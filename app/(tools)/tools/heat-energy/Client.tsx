@@ -197,7 +197,8 @@ function HxBlock({ t }: { t: (typeof COPY)["tr"] | (typeof COPY)["en"] }) {
     const dT1 = thIn - tcOut;
     const dT2 = thOut - tcIn;
     if (dT1 <= 0 || dT2 <= 0) return null;
-    const lmtd = (dT1 - dT2) / Math.log(dT1 / dT2);
+    // Equal end differences make the logarithmic formula 0/0; its limit is the difference itself.
+    const lmtd = Math.abs(dT1 - dT2) < 1e-6 ? dT1 : (dT1 - dT2) / Math.log(dT1 / dT2);
     const A = q / (U * lmtd);
     return { lmtd, A };
   }, [inp]);

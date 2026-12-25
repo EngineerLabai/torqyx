@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import ToolLibraryCard from "@/components/tools/ToolLibraryCard";
 import RecentToolsStrip from "@/components/tools/RecentToolsStripLazy";
 import InlineSearch from "@/components/search/InlineSearch";
@@ -215,6 +216,10 @@ export default function ToolLibrary({ locale, searchParams }: ToolLibraryProps) 
 
   const typeOptions: TypeFilter[] = [...toolTypes, TYPE_ALL];
   const filterState: FilterState = { type: typeFilter, category, tag, status, quick, query: query.trim() };
+  // Filters are buttons, not links: as links, crawlers saw every combination as a separate page.
+  const router = useRouter();
+  const applyFilter = (next: Partial<FilterState>) =>
+    router.push(buildHref(basePath, { ...filterState, ...next }), { scroll: false });
 
   const toolById = useMemo(() => new Map(toolCatalog.map((tool) => [tool.id, tool])), []);
 
@@ -362,18 +367,13 @@ export default function ToolLibrary({ locale, searchParams }: ToolLibraryProps) 
 
           <div className="mt-5 flex flex-wrap gap-2">
             {QUICK_FILTERS_TR.map((item) => {
-              const href = buildHref(basePath, {
-                ...filterState,
-                quick: item.id,
-                category: CATEGORY_ALL,
-                tag: TAG_ALL,
-              });
               const isActive = quick === item.id;
               return (
-                <Link
+                <button
                   key={item.id}
-                  href={href}
-                  prefetch={false}
+                  type="button"
+                  onClick={() => applyFilter({ quick: item.id, category: CATEGORY_ALL, tag: TAG_ALL })}
+                  aria-pressed={isActive}
                   className={`inline-flex min-h-10 items-center rounded-full border px-4 py-2 text-xs font-semibold transition ${
                     isActive
                       ? "border-brand bg-brand text-white shadow-sm"
@@ -381,7 +381,7 @@ export default function ToolLibrary({ locale, searchParams }: ToolLibraryProps) 
                   }`}
                 >
                   {item.label}
-                </Link>
+                </button>
               );
             })}
           </div>
@@ -471,23 +471,21 @@ export default function ToolLibrary({ locale, searchParams }: ToolLibraryProps) 
             {copy.filterSection.typeLabel}
           </label>
           <div className="flex flex-wrap gap-2">
-            {typeOptions.map((value) => {
-              const href = buildHref(basePath, { ...filterState, type: value });
-              return (
-                <Link
-                  key={value}
-                  href={href}
-                  prefetch={false}
-                  className={`rounded-full border px-4 py-2 text-[11px] font-semibold transition ${
-                    typeFilter === value
-                      ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-                      : "border-slate-200 bg-white text-slate-600 hover:border-slate-300"
-                  }`}
-                >
-                  {labels.typeFilter[value]}
-                </Link>
-              );
-            })}
+            {typeOptions.map((value) => (
+              <button
+                key={value}
+                type="button"
+                onClick={() => applyFilter({ type: value })}
+                aria-pressed={typeFilter === value}
+                className={`rounded-full border px-4 py-2 text-[11px] font-semibold transition ${
+                  typeFilter === value
+                    ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+                    : "border-slate-200 bg-white text-slate-600 hover:border-slate-300"
+                }`}
+              >
+                {labels.typeFilter[value]}
+              </button>
+            ))}
           </div>
         </div>
 

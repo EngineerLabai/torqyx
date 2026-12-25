@@ -146,13 +146,12 @@ describe("Structured data integrity, root @graph, logo, and schema policies", ()
     }
   });
 
-  it("validates JSON-LD across all page types (home, blog, guide, tool, tool-guide, reference tables, glossary, faq, about, contact)", async () => {
+  it("validates JSON-LD across all page types (home, blog, guide, tool, reference tables, glossary, faq, about, contact)", async () => {
     const [
       { LocaleProvider },
       { default: HomePage },
       { default: BlogPostPage },
       { default: GuidePage },
-      { default: ToolGuideOrReportRoute },
       { default: ToolSeo },
       { default: BoltTorqueTablePage },
       { default: MetricThreadDimensionsPage },
@@ -165,7 +164,6 @@ describe("Structured data integrity, root @graph, logo, and schema policies", ()
       import("@/app/page"),
       import("@/app/(blog)/blog/[slug]/page"),
       import("@/app/guides/[slug]/page"),
-      import("@/app/(tools)/tools/[...slug]/page"),
       import("@/components/tools/ToolSeo"),
       import("@/app/reference/civata-sikma-torku-tablosu/page"),
       import("@/app/reference/metrik-dis-olculeri-tablosu/page"),
@@ -211,11 +209,6 @@ describe("Structured data integrity, root @graph, logo, and schema policies", ()
           label: "tool",
           node: createElement(ToolSeo, { toolId: "bolt-calculator", locale }),
           expectedTypes: ["WebApplication", "BreadcrumbList"],
-        },
-        {
-          label: "tool-guide",
-          node: await ToolGuideOrReportRoute({ params: Promise.resolve({ slug: ["bolt-calculator", "guide"] }) }),
-          expectedTypes: ["Article", "BreadcrumbList"],
         },
         {
           label: "ref-bolt-torque",

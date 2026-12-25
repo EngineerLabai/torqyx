@@ -92,11 +92,11 @@ const referenceLinks: HubLink[] = [
     },
   },
   {
-    href: "/standards",
-    title: { tr: "Standartlar", en: "Standards" },
+    href: "/standards/threads",
+    title: { tr: "Vida ve diş standartları", en: "Thread standards" },
     description: {
-      tr: "Mevcut standart özetleri ve ilgili teknik tablolar.",
-      en: "Available standards overviews and related technical tables.",
+      tr: "Metrik diş serileri, delik çapları ve cıvata sınıfları için standart özeti.",
+      en: "Standards summary for metric thread series, hole diameters, and bolt classes.",
     },
   },
 ];

@@ -53,8 +53,8 @@ const gearRatioTool: ReportTool = {
     en: "i = z2 / z1 | n2 = n1 / i | T2 = T1 * i * η",
   },
   assumptions: {
-    tr: ["Dişli oranı ideal, boşluk ve elastikiyet ihmal edilir.", "Verim ? tek bir katsayı ile temsil edilir."],
-    en: ["Ideal gear ratio; backlash and elasticity are neglected.", "Efficiency ? is represented by a single factor."],
+    tr: ["Dişli oranı ideal, boşluk ve elastikiyet ihmal edilir.", "Verim η tek bir katsayı ile temsil edilir."],
+    en: ["Ideal gear ratio; backlash and elasticity are neglected.", "Efficiency η is represented by a single factor."],
   },
   references: {
     tr: [{ title: "AGMA 2001 (Dişli tasarım temelleri)" }, { title: "ISO 6336 (Silindirik dişliler)" }],

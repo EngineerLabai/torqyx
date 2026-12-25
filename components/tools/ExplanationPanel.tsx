@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { useLocale } from "@/components/i18n/LocaleProvider";
+import FormulaText from "@/components/tools/FormulaText";
 import { getMessages } from "@/utils/messages";
 
 export type ExplanationVariable = {
@@ -39,7 +40,7 @@ export default function ExplanationPanel({
           <div className="space-y-1">
             {formulas.map((formula) => (
               <p key={formula} className="font-mono text-[12px] text-slate-900">
-                {formula}
+                <FormulaText text={formula} />
               </p>
             ))}
           </div>
@@ -50,8 +51,12 @@ export default function ExplanationPanel({
           <dl className="grid gap-1">
             {variables.map((variable) => (
               <div key={variable.symbol} className="flex items-start gap-2">
-                <dt className="font-mono text-[12px] font-semibold text-slate-900">{variable.symbol}</dt>
-                <dd className="text-[11px] text-slate-600">{variable.description}</dd>
+                <dt className="font-mono text-[12px] font-semibold text-slate-900">
+                  <FormulaText text={variable.symbol} />
+                </dt>
+                <dd className="text-[11px] text-slate-600">
+                  <FormulaText text={variable.description} prose />
+                </dd>
               </div>
             ))}
           </dl>

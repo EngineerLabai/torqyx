@@ -1,5 +1,3 @@
-import { Suspense } from "react";
-import ToolPageClient from "@/components/tools/ToolPageClient";
 import ToolPageIntro from "@/components/tools/ToolPageIntro";
 import ToolPageWithDocs from "@/components/tools/ToolPageWithDocs";
 import { getLocaleFromCookies } from "@/utils/locale-server";
@@ -17,9 +15,7 @@ export default async function BearingLifePage() {
     <>
       <ToolSeo toolId="bearing-life" locale={locale} />
       <ToolPageIntro toolId="bearing-life" locale={locale} />
-      <Suspense fallback={<ToolPageClient toolId="bearing-life" hideIntro />}>
-        <ToolPageWithDocs toolId="bearing-life" locale={locale} />
-      </Suspense>
+      <ToolPageWithDocs toolId="bearing-life" locale={locale} />
     </>
   );
 }

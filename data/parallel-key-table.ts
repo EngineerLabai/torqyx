@@ -620,8 +620,8 @@ export function generateParallelKeyTable(): ParallelKeyRow[] {
       torqueSteelDefaultNm: capA.torqueSteelNm,
       torqueCastIronDefaultNm: capA.torqueCastIronNm,
       lengthsList: def.standardLengths,
-      calculatorUrlTr: `/tr/tools/shaft-torsion?${params.toString()}`,
-      calculatorUrlEn: `/en/tools/shaft-torsion?${params.toString()}`,
+      calculatorUrlTr: `/tr/tools/shaft-torsion#${params.toString()}`,
+      calculatorUrlEn: `/en/tools/shaft-torsion#${params.toString()}`,
     };
   });
 }

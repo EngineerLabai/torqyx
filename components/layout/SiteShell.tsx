@@ -17,6 +17,7 @@ import { navConfig, type NavLinkConfig } from "@/config/nav";
 import { INDEXING_CONFIG } from "@/config/indexing";
 import { stripLocaleFromPath } from "@/utils/locale-path";
 import { isAdsAllowedPath } from "@/utils/ads";
+import { rememberReportedPage } from "@/utils/reported-page";
 import type { Messages } from "@/utils/messages";
 
 type NavSectionLink = {
@@ -269,7 +270,7 @@ export default function SiteShell({ children, messages }: { children: ReactNode;
                 <span className="whitespace-nowrap text-sm font-semibold text-gray-900 md:text-base">
                   {brandContent.siteName}
                 </span>
-                <span className="hidden whitespace-nowrap text-[11px] text-gray-500 sm:block">
+                <span className="hidden whitespace-nowrap text-[11px] text-gray-500 sm:block lg:hidden 2xl:block">
                   {brandContent.tagline}
                 </span>
               </div>
@@ -300,7 +301,7 @@ export default function SiteShell({ children, messages }: { children: ReactNode;
                 value={headerSearchQuery}
                 onChange={(event) => setHeaderSearchQuery(event.target.value)}
                 placeholder={searchCopy.palettePlaceholder}
-                className="h-10 w-56 min-w-[14rem] rounded-2xl border border-slate-200 bg-white px-3 text-sm text-slate-700 shadow-sm outline-none transition focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100"
+                className="h-10 w-56 rounded-2xl lg:w-32 xl:w-56 border border-slate-200 bg-white px-3 text-sm text-slate-700 shadow-sm outline-none transition focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100"
                 aria-label={searchCopy.palettePlaceholder}
               />
               <button
@@ -501,8 +502,9 @@ export default function SiteShell({ children, messages }: { children: ReactNode;
         <div className="site-container flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 py-4 text-[11px] text-slate-500">
           <span>© 2026 {brandContent.siteName}. {locale === "tr" ? "Tüm hesaplamalar referans amaçlıdır." : "All calculations are for reference only."}</span>
           <Link
-            href={`${getRoute("contact", locale)}?subject=bug&page=${encodeURIComponent(pathname)}#support-form`}
+            href={`${getRoute("contact", locale)}#support-form`}
             prefetch={false}
+            onClick={() => rememberReportedPage(pathname)}
             className="font-semibold text-slate-600 underline-offset-2 transition hover:text-brand hover:underline"
           >
             {locale === "tr" ? "Hata bildir" : "Report an issue"}

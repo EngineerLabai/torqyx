@@ -241,7 +241,7 @@ export default function BoltDatabasePage({ initialDocs }: BoltDatabaseClientProp
   const calculatorHref =
     thread.category === "metric" && isIsoSelected
       ? withLocalePrefix(
-          `/tools/bolt-calculator?presetId=custom&d=${thread.majorDia}&P=${thread.pitch}&grade=${selectedGrade}&preloadFactor=${preloadFactor}&nutFactorPreset=${nutFactorPreset}`,
+          `/tools/bolt-calculator#presetId=custom&d=${thread.majorDia}&P=${thread.pitch}&grade=${selectedGrade}&preloadFactor=${preloadFactor}&nutFactorPreset=${nutFactorPreset}`,
           locale,
         )
       : null;

@@ -107,8 +107,8 @@ describe("Bolt Tightening Torque Table (M3 - M36)", () => {
       expect(row.torqueLubricated).toBeCloseTo(row.torqueStandard * 0.9, 4);
 
       // Verify prefilled calculator URLs
-      expect(row.calculatorUrlTr).toContain(`/tr/tools/bolt-calculator?presetId=custom&d=${row.d}&P=${row.pitch}&grade=${row.grade}`);
-      expect(row.calculatorUrlEn).toContain(`/en/tools/bolt-calculator?presetId=custom&d=${row.d}&P=${row.pitch}&grade=${row.grade}`);
+      expect(row.calculatorUrlTr).toContain(`/tr/tools/bolt-calculator#presetId=custom&d=${row.d}&P=${row.pitch}&grade=${row.grade}`);
+      expect(row.calculatorUrlEn).toContain(`/en/tools/bolt-calculator#presetId=custom&d=${row.d}&P=${row.pitch}&grade=${row.grade}`);
     }
   });
 

@@ -1,5 +1,3 @@
-import { Suspense } from "react";
-import ToolPageClient from "@/components/tools/ToolPageClient";
 import ToolPageIntro from "@/components/tools/ToolPageIntro";
 import ToolPageWithDocs from "@/components/tools/ToolPageWithDocs";
 import { getLocaleFromCookies } from "@/utils/locale-server";
@@ -17,9 +15,7 @@ export default async function BoltCalculatorPage() {
     <>
       <ToolSeo toolId="bolt-calculator" locale={locale} />
       <ToolPageIntro toolId="bolt-calculator" locale={locale} />
-      <Suspense fallback={<ToolPageClient toolId="bolt-calculator" hideIntro />}>
-        <ToolPageWithDocs toolId="bolt-calculator" locale={locale} />
-      </Suspense>
+      <ToolPageWithDocs toolId="bolt-calculator" locale={locale} />
     </>
   );
 }

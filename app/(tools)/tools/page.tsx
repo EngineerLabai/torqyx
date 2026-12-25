@@ -3,7 +3,7 @@ import PageHero from "@/components/layout/PageHero";
 import PageShell from "@/components/layout/PageShell";
 import JsonLd from "@/components/seo/JsonLd";
 import { buildBreadcrumbJsonLd } from "@/utils/seo";
-import ToolLibraryLazy from "@/components/tools/ToolLibraryLazy";
+import ToolLibrary from "@/components/tools/ToolLibrary";
 import { getBrandCopy } from "@/config/brand";
 import { FORMULA_DISPLAY_TOOL_COUNT, VERIFIED_TEST_COUNT } from "@/config/metrics";
 import { TOOL_CATEGORIES } from "@/data/tool-categories";
@@ -158,7 +158,7 @@ export default async function ToolsIndexPage({ searchParams }: ToolsIndexPagePro
         )}
       </section>
 
-      <ToolLibraryLazy locale={locale} searchParams={resolvedSearchParams} />
+      <ToolLibrary locale={locale} searchParams={resolvedSearchParams} />
     </PageShell>
   );
 }

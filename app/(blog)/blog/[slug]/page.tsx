@@ -7,6 +7,7 @@ import ActionCard from "@/components/ui/ActionCard";
 import EditorialTrustLine from "@/components/content/EditorialTrustLine";
 import AuthorBox from "@/components/content/AuthorBox";
 import { getAuthorJsonLdRef, getPublisherJsonLdRef } from "@/config/author";
+import FormulaText from "@/components/tools/FormulaText";
 import { extractToc, getContentBySlug, getContentLocaleAvailability, getContentSlugs, getIndexableContentList } from "@/utils/content";
 import { getRelatedForBlogPost } from "@/utils/related-items";
 import { getLocaleFromCookies } from "@/utils/locale-server";
@@ -204,7 +205,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                   {toc.map((item) => (
                     <li key={item.id} className={item.level === 3 ? "pl-4" : item.level === 4 ? "pl-7" : "pl-0"}>
                       <a href={`#${item.id}`} className="hover:text-emerald-700">
-                        {item.text}
+                        <FormulaText text={item.text} prose />
                       </a>
                     </li>
                   ))}

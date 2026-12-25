@@ -5,6 +5,7 @@ import { getMessages } from "@/utils/messages";
 import { withLocalePrefix } from "@/utils/locale-path";
 import { formatVerifiedDate } from "@/data/tool-documentation";
 import { useToolContextDate } from "@/components/tools/ToolDateContext";
+import FormulaText from "@/components/tools/FormulaText";
 
 type ConfidenceProps = {
   locale?: "tr" | "en";
@@ -71,7 +72,9 @@ export default function Confidence({
             <p className="font-semibold text-slate-900">{copy.assumptions}</p>
             <ul className="list-disc space-y-1 pl-4">
               {assumptions?.map((item) => (
-                <li key={item}>{item}</li>
+                <li key={item}>
+                  <FormulaText text={item} prose />
+                </li>
               ))}
             </ul>
           </div>

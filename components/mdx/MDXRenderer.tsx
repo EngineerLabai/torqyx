@@ -1,6 +1,5 @@
 import { MDXRemote } from "next-mdx-remote/rsc";
-import remarkGfm from "remark-gfm";
-import rehypeSlug from "rehype-slug";
+import { mdxSerializeOptions } from "@/lib/mdx/plugins";
 import { getMdxComponents } from "./index";
 import type { Locale } from "@/utils/locale";
 
@@ -14,12 +13,7 @@ export default function MDXRenderer({ source, locale }: MDXRendererProps) {
     <MDXRemote
       source={source}
       components={getMdxComponents(locale)}
-      options={{
-        mdxOptions: {
-          remarkPlugins: [remarkGfm],
-          rehypePlugins: [rehypeSlug],
-        },
-      }}
+      options={mdxSerializeOptions}
     />
   );
 }

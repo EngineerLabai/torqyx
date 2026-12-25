@@ -1,5 +1,3 @@
-import { Suspense } from "react";
-import ToolPageClient from "@/components/tools/ToolPageClient";
 import ToolPageIntro from "@/components/tools/ToolPageIntro";
 import ToolPageWithDocs from "@/components/tools/ToolPageWithDocs";
 import { getLocaleFromCookies } from "@/utils/locale-server";
@@ -17,9 +15,7 @@ export default async function UnitConverterPage() {
     <>
       <ToolSeo toolId="unit-converter" locale={locale} />
       <ToolPageIntro toolId="unit-converter" locale={locale} />
-      <Suspense fallback={<ToolPageClient toolId="unit-converter" hideIntro />}>
-        <ToolPageWithDocs toolId="unit-converter" locale={locale} />
-      </Suspense>
+      <ToolPageWithDocs toolId="unit-converter" locale={locale} />
     </>
   );
 }

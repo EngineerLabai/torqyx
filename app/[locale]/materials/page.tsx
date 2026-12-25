@@ -1,6 +1,6 @@
 import PageHero from "@/components/layout/PageHero";
 import PageShell from "@/components/layout/PageShell";
-import MaterialsLibraryClientLazy from "@/components/materials/MaterialsLibraryClientLazy";
+import MaterialsLibraryClient from "@/components/materials/MaterialsLibraryClient";
 import { getBrandCopy } from "@/config/brand";
 import { MATERIALS_LIST_INDEXABLE } from "@/config/indexing";
 import { getHeroImageSrc } from "@/lib/assets";
@@ -47,7 +47,7 @@ export default async function MaterialsLibraryPage({ params }: PageProps) {
         imageAlt={copy.imageAlt}
       />
 
-      <MaterialsLibraryClientLazy materials={materials} locale={locale} />
+      <MaterialsLibraryClient materials={materials} locale={locale} />
     </PageShell>
   );
 }

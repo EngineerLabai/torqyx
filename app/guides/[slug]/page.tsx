@@ -7,6 +7,7 @@ import ActionCard from "@/components/ui/ActionCard";
 import EditorialTrustLine from "@/components/content/EditorialTrustLine";
 import AuthorBox from "@/components/content/AuthorBox";
 import { getAuthorJsonLdRef, getPublisherJsonLdRef } from "@/config/author";
+import FormulaText from "@/components/tools/FormulaText";
 import { extractToc, getContentBySlug, getContentLocaleAvailability, getContentSlugs } from "@/utils/content";
 import { getLocaleFromCookies } from "@/utils/locale-server";
 import { formatMessage, getMessages } from "@/utils/messages";
@@ -206,7 +207,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
                   {toc.map((item) => (
                     <li key={item.id} className={item.level === 3 ? "pl-4" : item.level === 4 ? "pl-7" : "pl-0"}>
                       <a href={`#${item.id}`} className="hover:text-sky-700">
-                        {item.text}
+                        <FormulaText text={item.text} prose />
                       </a>
                     </li>
                   ))}

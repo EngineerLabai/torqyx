@@ -125,8 +125,8 @@ export function generateBoltTorqueTable(): BoltTorqueRow[] {
           torqueUncoated: uncoatedRes.torque,
           torqueStandard: standardRes.torque,
           torqueLubricated: lubricatedRes.torque,
-          calculatorUrlTr: `/tr/tools/bolt-calculator?${query}`,
-          calculatorUrlEn: `/en/tools/bolt-calculator?${query}`,
+          calculatorUrlTr: `/tr/tools/bolt-calculator#${query}`,
+          calculatorUrlEn: `/en/tools/bolt-calculator#${query}`,
         });
       }
     }

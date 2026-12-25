@@ -86,7 +86,7 @@ const countH1InFile = (source) => {
 
 const hasDelegatedH1Signal = (source) =>
   /(?:permanentRedirect|redirect)\(/.test(source) ||
-  /<(?:Hero|HeroSection|PageHero|ToolPageClient|GenericToolPage|SanityCheckLab|RequestToolForm|DashboardClient|LocatingCardClient|MaterialsLibraryClientLazy|Client)[\s/>]/.test(source) ||
+  /<(?:Hero|HeroSection|PageHero|ToolPageClient|GenericToolPage|SanityCheckLab|RequestToolForm|DashboardClient|LocatingCardClient|MaterialsLibraryClient|Client)[\s/>]/.test(source) ||
   /<H1[\s/>]/.test(source) ||
   /<PageTitle[\s/>]/.test(source) ||
   /Heading[^>]*as=["']h1["']/.test(source);

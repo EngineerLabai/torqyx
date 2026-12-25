@@ -2,6 +2,7 @@
 
 import type { ToolMethodNotes } from "@/lib/tool-method-notes";
 import { useLocale } from "@/components/i18n/LocaleProvider";
+import FormulaText from "@/components/tools/FormulaText";
 import { getMessages } from "@/utils/messages";
 
 type ToolMethodNotesProps = {
@@ -56,7 +57,9 @@ export default function ToolMethodNotes({ notes }: ToolMethodNotesProps) {
           {notes.formula.expressions.length > 0 ? (
             <div className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 font-mono text-xs text-slate-700">
               {notes.formula.expressions.map((expression) => (
-                <div key={expression}>{expression}</div>
+                <div key={expression}>
+                  <FormulaText text={expression} />
+                </div>
               ))}
             </div>
           ) : null}

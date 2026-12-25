@@ -10,10 +10,7 @@ import { getLocaleFromCookies } from "@/utils/locale-server";
 import { formatMessage, getMessages } from "@/utils/messages";
 import { buildPageMetadata } from "@/utils/metadata";
 import { withLocalePrefix } from "@/utils/locale-path";
-
-type BlogIndexPageProps = {
-  searchParams?: Record<string, string | string[] | undefined> | Promise<Record<string, string | string[] | undefined>>;
-};
+import { slugify } from "@/utils/slugify";
 
 export async function generateMetadata() {
   const locale = await getLocaleFromCookies();
@@ -28,18 +25,6 @@ export async function generateMetadata() {
   });
 }
 
-const getParam = (value?: string | string[]) => (Array.isArray(value) ? value[0] : value);
-
-const normalizeText = (value: string) =>
-  value
-    .toLowerCase()
-    .replace(/ı/g, "i")
-    .normalize("NFKD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9\s-]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-
 const uniqueSorted = (items: string[], locale: "tr" | "en") =>
   Array.from(new Set(items)).sort((a, b) => a.localeCompare(b, locale === "en" ? "en-US" : "tr-TR"));
 
@@ -48,43 +33,19 @@ const formatDate = (value: string, locale: "tr" | "en") =>
     new Date(value),
   );
 
-export default async function BlogIndexPage({ searchParams }: BlogIndexPageProps) {
+export default async function BlogIndexPage() {
   const locale = await getLocaleFromCookies();
   const copy = getMessages(locale).pages.blog;
   const heroImage = getHeroImageSrc("blog");
   const posts = await getIndexableContentList("blog", { locale });
-  const basePath = withLocalePrefix("/blog", locale);
-  const resolvedSearchParams = (await searchParams) ?? undefined;
+  const postGroups = uniqueSorted(posts.map((post) => post.category), locale).map((category) => ({
+    category,
+    id: slugify(category),
+    posts: posts.filter((post) => post.category === category),
+  }));
 
-  const activeCategory = getParam(resolvedSearchParams?.category)?.trim() ?? "";
-  const normalizedCategory = normalizeText(activeCategory);
-  const categories = uniqueSorted(posts.map((post) => post.category), locale);
-  const visiblePosts = activeCategory
-    ? posts.filter((post) => normalizeText(post.category) === normalizedCategory)
-    : posts;
-
-  const applyParam = (params: URLSearchParams, key: string, value?: string) => {
-    if (!value) {
-      params.delete(key);
-      return;
-    }
-    params.set(key, value);
-  };
-
-  const buildQuery = (updates: Record<string, string | undefined>) => {
-    const params = new URLSearchParams();
-    applyParam(params, "category", activeCategory || undefined);
-
-    Object.entries(updates).forEach(([key, value]) => applyParam(params, key, value));
-
-    const query = params.toString();
-    return query ? `?${query}` : "";
-  };
-
-  const chipBase =
-    "inline-flex items-center gap-1 rounded-full border px-3 py-1 text-[11px] font-semibold transition md:text-xs";
-  const chipActive = "border-brand bg-brand/10 text-brand";
-  const chipInactive = "border-slate-200 bg-white text-slate-600 hover:border-brand hover:text-brand";
+  const chipClass =
+    "inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-3 py-1 text-[11px] font-semibold text-slate-600 transition hover:border-brand hover:text-brand md:text-xs";
 
   return (
     <PageShell>
@@ -101,71 +62,48 @@ export default async function BlogIndexPage({ searchParams }: BlogIndexPageProps
         }
       />
 
-      <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-        <div className="space-y-5">
-          <div className="grid gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
-            <div className="space-y-3">
-              <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">{copy.categoriesTitle}</div>
-              <div className="flex flex-wrap gap-2">
-                <Link href={basePath} className={`${chipBase} ${activeCategory ? chipInactive : chipActive}`}>
-                  {copy.allCategories}
-                </Link>
-                {categories.map((category) => (
-                  <Link
-                    key={category}
-                    href={`${basePath}${buildQuery({ category })}`}
-                    className={`${chipBase} ${normalizeText(category) === normalizedCategory ? chipActive : chipInactive}`}
-                  >
-                    {category}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-500">
-            {activeCategory ? (
-              <Link href={basePath} className="text-brand hover:underline">
-                {copy.clearFilters}
-              </Link>
-            ) : null}
+      <nav
+        aria-label={copy.categoriesTitle}
+        className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm"
+      >
+        <div className="space-y-3">
+          <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">{copy.categoriesTitle}</div>
+          <div className="flex flex-wrap gap-2">
+            {postGroups.map((group) => (
+              <a key={group.id} href={`#${group.id}`} className={chipClass}>
+                {group.category} ({group.posts.length})
+              </a>
+            ))}
           </div>
         </div>
-      </section>
+      </nav>
 
-      <section className="grid gap-4 md:grid-cols-2">
-        {visiblePosts.length > 0 ? (
-          visiblePosts.map((post) => (
-            <Link
-              key={post.slug}
-              href={withLocalePrefix(`/blog/${post.slug}`, locale)}
-              className="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-brand hover:shadow-md"
-            >
-              <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-500">
-                <span className="rounded-full bg-brand/10 px-2 py-0.5 font-semibold text-brand">{post.category}</span>
-                <span>{formatDate(post.date, locale)}</span>
-                <span>|</span>
-                <span>{formatMessage(copy.readingTime, { count: post.readingTimeMinutes })}</span>
-              </div>
-              <h2 className="mt-3 text-lg font-semibold leading-snug text-slate-900 group-hover:text-brand">
-                {post.title}
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">{post.description}</p>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {post.tags.slice(0, 4).map((tag) => (
-                  <span key={tag} className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] text-slate-600">
-                    #{tag}
-                  </span>
-                ))}
-              </div>
-            </Link>
-          ))
-        ) : (
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-600 shadow-sm md:col-span-2">
-            {copy.empty}
+      {postGroups.map((group) => (
+        <section key={group.id} id={group.id} aria-labelledby={`${group.id}-title`} className="scroll-mt-24 space-y-4">
+          <h2 id={`${group.id}-title`} className="text-xl font-semibold text-slate-900">
+            {group.category}
+          </h2>
+          <div className="grid gap-4 md:grid-cols-2">
+            {group.posts.map((post) => (
+              <Link
+                key={post.slug}
+                href={withLocalePrefix(`/blog/${post.slug}`, locale)}
+                className="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-brand hover:shadow-md"
+              >
+                <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-500">
+                  <span>{formatDate(post.date, locale)}</span>
+                  <span>|</span>
+                  <span>{formatMessage(copy.readingTime, { count: post.readingTimeMinutes })}</span>
+                </div>
+                <h3 className="mt-3 text-lg font-semibold leading-snug text-slate-900 group-hover:text-brand">
+                  {post.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{post.description}</p>
+              </Link>
+            ))}
           </div>
-        )}
-      </section>
+        </section>
+      ))}
     </PageShell>
   );
 }

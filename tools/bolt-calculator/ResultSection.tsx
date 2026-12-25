@@ -1,6 +1,7 @@
 "use client";
 
 import ExplanationPanel from "@/components/tools/ExplanationPanel";
+import FormulaText from "@/components/tools/FormulaText";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { formatNumberFixed } from "@/utils/number-format";
 import type { ToolResultProps } from "@/tools/_shared/types";
@@ -58,7 +59,9 @@ export default function ResultSection({ result }: ToolResultProps<BoltResult>) {
     <div className="space-y-4 text-sm">
       <div className="space-y-1">
         <h2 className="text-sm font-semibold text-slate-900">{copy.title}</h2>
-        <p className="text-xs text-slate-500">{copy.description}</p>
+        <p className="text-xs text-slate-500">
+          <FormulaText text={copy.description} prose />
+        </p>
       </div>
 
       {result.error && (
@@ -84,7 +87,9 @@ export default function ResultSection({ result }: ToolResultProps<BoltResult>) {
           <h3 className="text-xs font-semibold text-slate-900">{methodCopy.heading}</h3>
           <div className="rounded-lg border border-slate-200 bg-white px-3 py-2 font-mono text-[11px] text-slate-800">
             {methodCopy.formulas.map((formula) => (
-              <div key={formula}>{formula}</div>
+              <div key={formula}>
+                <FormulaText text={formula} />
+              </div>
             ))}
           </div>
         </div>
@@ -167,7 +172,9 @@ type ResultRowProps = {
 function ResultRow({ label, value }: ResultRowProps) {
   return (
     <div className="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2">
-      <span className="text-[11px] text-slate-600">{label}</span>
+      <span className="text-[11px] text-slate-600">
+        <FormulaText text={label} prose />
+      </span>
       <span className="font-mono text-[11px] font-semibold text-slate-900">{value}</span>
     </div>
   );

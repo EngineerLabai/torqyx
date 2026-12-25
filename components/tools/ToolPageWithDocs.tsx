@@ -8,9 +8,8 @@ type ToolPageWithDocsProps = {
 };
 
 /**
- * Loads the documentation payload behind a Suspense boundary so the
- * server-rendered tool introduction can stream without waiting for related
- * content lookups.
+ * Render this without a Suspense boundary. Large boundaries are streamed as a hidden block at the end
+ * of the page, so crawlers that do not run scripts saw the calculators without their main text.
  */
 export default async function ToolPageWithDocs({ toolId, locale }: ToolPageWithDocsProps) {
   const initialDocs = await getToolDocsResponse(toolId, locale);

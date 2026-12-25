@@ -1,5 +1,3 @@
-import { Suspense } from "react";
-import ToolPageClient from "@/components/tools/ToolPageClient";
 import ToolPageIntro from "@/components/tools/ToolPageIntro";
 import ToolPageWithDocs from "@/components/tools/ToolPageWithDocs";
 import { getLocaleFromCookies } from "@/utils/locale-server";
@@ -17,9 +15,7 @@ export default async function HydraulicCylinderPage() {
     <>
       <ToolSeo toolId="hydraulic-cylinder" locale={locale} />
       <ToolPageIntro toolId="hydraulic-cylinder" locale={locale} />
-      <Suspense fallback={<ToolPageClient toolId="hydraulic-cylinder" hideIntro />}>
-        <ToolPageWithDocs toolId="hydraulic-cylinder" locale={locale} />
-      </Suspense>
+      <ToolPageWithDocs toolId="hydraulic-cylinder" locale={locale} />
     </>
   );
 }

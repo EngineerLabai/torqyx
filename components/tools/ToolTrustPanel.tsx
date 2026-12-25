@@ -1,6 +1,7 @@
 "use client";
 
 import OptimizedImage from "@/components/media/OptimizedImage";
+import FormulaText from "@/components/tools/FormulaText";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { getMessages } from "@/utils/messages";
 import { getBlueprintImageSrc } from "@/lib/assets";
@@ -53,7 +54,13 @@ export default function ToolTrustPanel({
         {hasFormula ? (
           <div className="rounded-2xl border border-slate-200 bg-white p-5 text-xs shadow-sm">
             <h2 className="mb-2 text-sm font-semibold text-slate-900">{copy.formula}</h2>
-            <p className="rounded-lg bg-slate-50 px-3 py-2 font-mono text-[11px] text-slate-700">{formula}</p>
+            <div className="space-y-1 rounded-lg bg-slate-50 px-3 py-2 font-mono text-[11px] text-slate-700">
+              {formula?.split(" | ").map((line) => (
+                <p key={line}>
+                  <FormulaText text={line} />
+                </p>
+              ))}
+            </div>
           </div>
         ) : null}
 

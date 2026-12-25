@@ -1,5 +1,3 @@
-import { Suspense } from "react";
-import ToolPageClient from "@/components/tools/ToolPageClient";
 import ToolPageIntro from "@/components/tools/ToolPageIntro";
 import ToolPageWithDocs from "@/components/tools/ToolPageWithDocs";
 import { getLocaleFromCookies } from "@/utils/locale-server";
@@ -17,9 +15,7 @@ export default async function ShaftTorsionPage() {
     <>
       <ToolSeo toolId="shaft-torsion" locale={locale} />
       <ToolPageIntro toolId="shaft-torsion" locale={locale} />
-      <Suspense fallback={<ToolPageClient toolId="shaft-torsion" hideIntro />}>
-        <ToolPageWithDocs toolId="shaft-torsion" locale={locale} />
-      </Suspense>
+      <ToolPageWithDocs toolId="shaft-torsion" locale={locale} />
     </>
   );
 }

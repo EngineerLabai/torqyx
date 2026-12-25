@@ -1,4 +1,5 @@
 import Link from "next/link";
+import FormulaText from "@/components/tools/FormulaText";
 import dynamic from "next/dynamic";
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -381,7 +382,7 @@ export default async function ToolReportRoute({ params, searchParams }: PageProp
                         className={item.level === 3 ? "pl-4" : item.level === 4 ? "pl-7" : "pl-0"}
                       >
                         <a href={`#${item.id}`} className="hover:text-sky-700">
-                          {item.text}
+                          <FormulaText text={item.text} prose />
                         </a>
                       </li>
                     ))}

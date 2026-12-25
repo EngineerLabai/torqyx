@@ -28,6 +28,7 @@ import { getToolCopy, toolCatalog } from "@/tools/_shared/catalog";
 import { useUnitSystem } from "@/contexts/UnitSystemContext";
 import type { TraceSource } from "@/hooks/useCalculationTrace";
 import { parseEngineeringNumber } from "@/utils/number-parser";
+import { readHashParams } from "@/utils/prefill-params";
 import type { Locale } from "@/utils/locale";
 
 type ToolInputRecord = Record<string, unknown>;
@@ -127,11 +128,12 @@ export default function ToolPage<TInput extends ToolInputRecord, TResult extends
         } catch {
           // ignore invalid shared data
         }
-      } else if (searchParams) {
+      } else {
+        const hashParams = readHashParams(window.location.hash);
         const directParams: ToolInputRecord = {};
         let hasDirect = false;
         Object.keys(tool.initialInput as ToolInputRecord).forEach((key) => {
-          const val = searchParams.get(key);
+          const val = searchParams?.get(key) ?? hashParams.get(key);
           if (val !== null) {
             directParams[key] = val;
             hasDirect = true;

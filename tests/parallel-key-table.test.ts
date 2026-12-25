@@ -90,10 +90,10 @@ describe("DIN 6885-1 Parallel Key Reference Table", () => {
 
       // Verify prefilled calculator URLs
       expect(row.calculatorUrlTr).toContain(
-        `/tr/tools/shaft-torsion?diameter=${row.dNominal}&torque=${Math.round(row.torqueSteelDefaultNm)}`,
+        `/tr/tools/shaft-torsion#diameter=${row.dNominal}&torque=${Math.round(row.torqueSteelDefaultNm)}`,
       );
       expect(row.calculatorUrlEn).toContain(
-        `/en/tools/shaft-torsion?diameter=${row.dNominal}&torque=${Math.round(row.torqueSteelDefaultNm)}`,
+        `/en/tools/shaft-torsion#diameter=${row.dNominal}&torque=${Math.round(row.torqueSteelDefaultNm)}`,
       );
     }
   });
@@ -181,7 +181,7 @@ describe("DIN 6885-1 Parallel Key Reference Table", () => {
     const clientSrc = fs.readFileSync(clientPath, "utf8");
     const jsxPart = clientSrc.slice(clientSrc.indexOf("export default function KeyTableClient"));
 
-    expect(jsxPart).toContain("/tools/shaft-torsion?diameter=");
+    expect(jsxPart).toContain("/tools/shaft-torsion#diameter=");
     expect(jsxPart).not.toContain("(anma:");
     expect(jsxPart).not.toContain("pah:");
     expect(jsxPart).not.toContain("Çelik pem");

@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState, type ChangeEvent, type FormEvent } from "react";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { getMessages } from "@/utils/messages";
+import { takeReportedPage } from "@/utils/reported-page";
 
 type SubjectValue = "technical" | "feature" | "bug" | "other";
 
@@ -29,8 +30,9 @@ export default function SupportForm() {
   useEffect(() => {
     if (typeof window === "undefined") return;
     const params = new URLSearchParams(window.location.search);
-    const subjectParam = params.get("subject");
-    const pageParam = params.get("page");
+    const reportedPage = takeReportedPage();
+    const subjectParam = params.get("subject") ?? (reportedPage ? "bug" : null);
+    const pageParam = params.get("page") ?? reportedPage;
     if (!subjectParam && !pageParam) return;
     setForm((prev) => ({
       ...prev,

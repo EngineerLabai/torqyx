@@ -3,8 +3,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import matter from "gray-matter";
 import { serialize } from "next-mdx-remote/serialize";
-import remarkGfm from "remark-gfm";
-import rehypeSlug from "rehype-slug";
+import { mdxSerializeOptions } from "@/lib/mdx/plugins";
 import type { Locale } from "@/utils/locale";
 import { getRelatedForTool } from "@/utils/related-items";
 import { getToolCopy, toolCatalog } from "@/tools/_shared/catalog";
@@ -324,12 +323,7 @@ export const loadToolDoc = async ({
 
 const serializeMdx = async (source: string) => {
   try {
-    return await serialize(source, {
-      mdxOptions: {
-        remarkPlugins: [remarkGfm],
-        rehypePlugins: [rehypeSlug],
-      },
-    });
+    return await serialize(source, mdxSerializeOptions);
   } catch (error) {
     console.error("[loadToolDoc] MDX serialization failed:", error);
     return null;

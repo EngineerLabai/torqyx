@@ -1,5 +1,3 @@
-import { Suspense } from "react";
-import ToolPageClient from "@/components/tools/ToolPageClient";
 import ToolPageIntro from "@/components/tools/ToolPageIntro";
 import ToolPageWithDocs from "@/components/tools/ToolPageWithDocs";
 import { getLocaleFromCookies } from "@/utils/locale-server";
@@ -17,9 +15,7 @@ export default async function BasicEngineeringPage() {
     <>
       <ToolSeo toolId="basic-engineering" locale={locale} />
       <ToolPageIntro toolId="basic-engineering" locale={locale} />
-      <Suspense fallback={<ToolPageClient toolId="basic-engineering" hideIntro />}>
-        <ToolPageWithDocs toolId="basic-engineering" locale={locale} />
-      </Suspense>
+      <ToolPageWithDocs toolId="basic-engineering" locale={locale} />
     </>
   );
 }

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Confidence from "@/components/mdx/Confidence";
+import FormulaText from "@/components/tools/FormulaText";
 import type { ToolDocReference } from "@/lib/tool-docs/schema";
 
 type FaqItem = { question: string; answer: string };
@@ -80,7 +81,9 @@ export default function ToolDocStandard({ doc, locale, copy }: ToolDocStandardPr
       <section className="space-y-3">
         <h3 className="text-sm font-semibold text-slate-900">{copy.formulaTitle}</h3>
         <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-xs text-slate-700">
-          <code className="font-mono">{doc.formula}</code>
+          <code className="font-mono">
+            <FormulaText text={doc.formula} />
+          </code>
         </div>
       </section>
 
@@ -90,7 +93,9 @@ export default function ToolDocStandard({ doc, locale, copy }: ToolDocStandardPr
           <h3 className="text-sm font-semibold text-slate-900">{derivationTitle}</h3>
           <ol className="list-decimal space-y-2 pl-5 text-sm text-slate-700">
             {doc.formulaDerivation.map((step) => (
-              <li key={step}>{step}</li>
+              <li key={step}>
+                <FormulaText text={step} prose />
+              </li>
             ))}
           </ol>
         </section>

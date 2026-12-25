@@ -139,7 +139,7 @@ const basePlateCopy: Record<"tr" | "en", BasePlateCopy> = {
       roundedWeight: "Önerilen kalınlıkta tahmini ağırlık",
       deflectionAtRounded: "Önerilen kalınlıkta tahmini sehim",
       formula: "Formül",
-      invalid: "Sonuç için L, b, F ve ? değerlerini pozitif girin.",
+      invalid: "Sonuç için L, b, F ve σ değerlerini pozitif girin.",
     },
     checklistLabels: {
       tslotSpacing: "T-slot aralığı ve yönü çizimde belirtildi",
@@ -195,7 +195,7 @@ const basePlateCopy: Record<"tr" | "en", BasePlateCopy> = {
       roundedWeight: "Estimated weight at recommended thickness",
       deflectionAtRounded: "Estimated deflection at recommended thickness",
       formula: "Formula",
-      invalid: "Enter positive L, b, F, and ? values for results.",
+      invalid: "Enter positive L, b, F, and σ values for results.",
     },
     checklistLabels: {
       tslotSpacing: "T-slot spacing and orientation are defined",
