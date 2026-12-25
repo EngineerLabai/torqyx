@@ -25,24 +25,24 @@ Bu rehber, havacılık, savunma, kimya endüstrisi ve medikal implant uygulamala
 
 Hafifletme ve yüksek korozyon direncinin kritik olduğu projelerde titanyum cazip bir seçenektir. Ancak titanyumun mekanik ve termal davranışını tam kavramadan tasarım yapmak yüksek maliyet ve imalat krizlerine yol açar:
 - Çeliğe göre yarı yarıya düşük elastisite modülü sebebiyle mil ve konsollarda aşırı elastik sehim (deflection) ve titreşim,
-- Düşük ısıl iletkenlik (`k  ≈  7  W/m  *  K`) nedeniyle talaşlı imalatta kesici takım ucunda `1000  °C`'ye varan ısı birikimi ve anında takım aşınması,
+- Düşük ısıl iletkenlik ($k \approx 7\text{ W/m}\cdot\text{K}$) nedeniyle talaşlı imalatta kesici takım ucunda $1000\text{ °C}$'ye varan ısı birikimi ve anında takım aşınması,
 - Alüminyum veya çelikle temasta galvanik korozyon pili oluşumu ve sürtünmeli yüzeylerde şiddetli kaynama/yapışma (galling) hasarı.
 
 ## Varsayımlar
 
 - Alaşım Grade 5 (Ti-6Al-4V / W.Nr. 3.7165) tavlanmış (annealed) durumda kabul edilir.
-- Çalışma sıcaklığı `350 - 400  °C` sınırını aşmaz (titanyum yüksek sıcaklıkta oksijen ve hidrojen kırılganlığına maruz kalır).
+- Çalışma sıcaklığı $350 - 400\text{ °C}$ sınırını aşmaz (titanyum yüksek sıcaklıkta oksijen ve hidrojen kırılganlığına maruz kalır).
 - Karbon fiber takviyeli polimerler (CFRP) ile temas durumunda galvanik uyumluluk avantajı değerlendirilir.
 
 ## Adım adım yöntem
 
 1. **Titanyum Sınıfını Uygulama Amacına Göre Seçin:**
    - **Grade 1 - Grade 4 (Ticari Saf - CP Titanium):** Üstün korozyon direnci, yüksek süneklik, kimyasal kaplama kazanları, eşanjör plakaları.
-   - **Grade 5 (Ti-6Al-4V - `α+β` Alaşımı):** Yüksek akma mukavemeti (`R_e  >=  830  MPa`), havacılık yapısal elemanları, motor bağlantıları, medikal protezler.
+   - **Grade 5 (Ti-6Al-4V - $\alpha+\beta$ Alaşımı):** Yüksek akma mukavemeti ($R_e \ge 830\text{ MPa}$), havacılık yapısal elemanları, motor bağlantıları, medikal protezler.
    - **Grade 23 (Ti-6Al-4V ELI):** Çok düşük arayer elementi (Extra Low Interstitial), üstün kırılma tokluğu ve biyouyumluluk.
 
 2. **Özgül Mukavemet Karşılaştırmasını Yapın:**
-   Malzemelerin çekme mukavemeti (`R_m`) ile yoğunlukları (`ρ`) oranlandığında:
+   Malzemelerin çekme mukavemeti ($R_m$) ile yoğunlukları ($\rho$) oranlandığında:
    - AISI 4340 Çelik: `σ / ρ = 1000 MPa / 7.85 g/cm³ ≈ 127 kN·m/kg`
    - Al 7075-T6: `σ / ρ = 540 MPa / 2.81 g/cm³ ≈ 192 kN·m/kg`
    - Ti-6Al-4V Grade 5: `σ / ρ = 950 MPa / 4.43 g/cm³ ≈ 214 kN·m/kg`
@@ -53,7 +53,7 @@ Hafifletme ve yüksek korozyon direncinin kritik olduğu projelerde titanyum caz
    
 `f_Ti = (E_çelik / E_Ti) × f_çelik ≈ (210 GPa / 110 GPa) × f_çelik ≈ 1.91 × f_çelik`
 
-   Rijitlik gerektiren şaftlarda titanyum kullanılıyorsa atalet momenti (`I`) kesit büyütülerek dengelenmelidir.
+   Rijitlik gerektiren şaftlarda titanyum kullanılıyorsa atalet momenti ($I$) kesit büyütülerek dengelenmelidir.
 
 4. **CNC Talaşlı İmalat Parametrelerini Optimize Edin:**
    - Düşük kesme hızı: `v_c = 40–70 m/dak` (karbür takımlar ile).
@@ -61,7 +61,7 @@ Hafifletme ve yüksek korozyon direncinin kritik olduğu projelerde titanyum caz
    - Yüksek basınçlı soğutma: Minimum 20–70 bar kesme sıvısı doğrudan kesme kenarına yönlendirilmelidir.
 
 5. **Çözümlü Endüstriyel Tasarım Karşılaştırması:**
-   Bir havacılık bağlantı braketi 45 kN çekme kuvveti taşımaktadır (`S_g = 1.5`):
+   Bir havacılık bağlantı braketi 45 kN çekme kuvveti taşımaktadır ($S_g = 1.5$):
    - Gereken emniyetli kesit alanı:
      
 `A_req = (45,000 × 1.5) / 830 MPa = 81.3 mm²`
@@ -78,7 +78,7 @@ Hafifletme ve yüksek korozyon direncinin kritik olduğu projelerde titanyum caz
 
 ## Sık hatalar
 
-- **Titanyumu Çelik Gibi Yüksek Hızda İşlemek:** `v_c > 100  m/dak` hızlara çıkıldığında takım ucu aşırı ısınıp yanar veya iş parçasına kaynar.
+- **Titanyumu Çelik Gibi Yüksek Hızda İşlemek:** $v_c > 100\text{ m/dak}$ hızlara çıkıldığında takım ucu aşırı ısınıp yanar veya iş parçasına kaynar.
 - **Yaylanmayı (Springback) Büküm Kalıbında İhmal Etmek:** Düşük elastisite modülü nedeniyle sac bükümünde geri yaylanma açısı çeliğin 2 katıdır.
 - **Dişli Bağlantılarda Kaynama (Galling) Koruması Yapmamak:** Titanyum cıvatanın titanyum somuna kuru takılması durumunda ilk sıkmada soğuk kaynak (seizure) gerçekleşir; MoS2 kaplama veya gümüş kaplama şarttır.
 - **Karbon Fiber ile Temasta Yanlış Malzeme Eşleştirmesi:** Alüminyum CFRP ile temas ettiğinde hızla korozyona uğrarken, titanyum elektrokimyasal potansiyeli sebebiyle karbon fiber ile mükemmel uyumludur.

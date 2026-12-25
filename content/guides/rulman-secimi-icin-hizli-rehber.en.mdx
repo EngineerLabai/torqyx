@@ -87,13 +87,13 @@ n = rotational speed (rpm)
 - L10 = (35/10)³ = 42.875 million revolutions
 - Lh = (42.875 × 10⁶) / (60 × 1,500) = 476 hours
 
-Note: This basic calculation excludes lubrication, temperature, and contamination factors. Modified L10m calculation requires ISO 281 Annex A.
+Note: This basic calculation excludes lubrication, temperature, and contamination factors. ISO 281 covers those with the modified rating life: `L_nm = a_1 * a_ISO * L_10`.
 
 ### Step 4 — Check speed limit and lubrication viscosity
 
 Every bearing has two speed limits:
-- **Thermal speed limit (catalog):** Maximum operating speed under standard lubrication conditions
-- **Kinematic speed limit:** The limit where oil drag force exceeds acceleration forces
+- **Thermal reference speed (ISO 15312):** The speed at which the bearing settles at 70 °C under the standard load and lubrication conditions
+- **Kinematic (mechanical) speed limit:** A speed not to exceed, set by cage strength, cage lubrication and the centrifugal force on the rolling elements
 
 Lubrication viscosity: The ISO VG grade must meet the required minimum kinematic viscosity `ν1` at operating temperature. The viscosity ratio `κ = ν / ν1` from the SKF catalog; `κ ≥ 1` indicates optimal film thickness.
 

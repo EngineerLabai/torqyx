@@ -31,38 +31,38 @@ DIN 6885 parallel keys (feather keys) are the most prevalent mechanical coupling
 
 - Key material is medium-carbon or alloy engineering steel (e.g., C45E or 16MnCr5) with yield strength equal to or greater than shaft and hub materials.
 - Tangential force is uniformly distributed along the effective key engagement length (shaft torsional twist distortion is neglected).
-- In round-ended keys (DIN 6885 Form A), the semicircular ends do not bear load; effective length is `l_k = l - b`.
-- The friction coefficient (`μ`) between steel wedge surfaces is assumed constant for dry or lubricated contact.
+- In round-ended keys (DIN 6885 Form A), the semicircular ends do not bear load; effective length is $l_k = l - b$.
+- The friction coefficient ($\mu$) between steel wedge surfaces is assumed constant for dry or lubricated contact.
 
 ## Step by step method
 
 <GuideDiagram variant="keyway-shear-bearing" />
 
-1. **Calculate Transmitted Tangential Force (`F_t`):**
-   From shaft diameter `d` [`m`] and nominal operating torque `T` [`Nm`]:
+1. **Calculate Transmitted Tangential Force ($F_t$):**
+   From shaft diameter $d$ [$\text{m}$] and nominal operating torque $T$ [$\text{Nm}$]:
    
-`F_t = (2  *  T / d)`
+   $$F_t = \frac{2 \cdot T}{d}$$
 
 
 2. **Select Standard Key Cross-Section (DIN 6885-1 / ISO 773):**
-   Standard dimensions for key width (`b`), height (`h`), and shaft seat depth (`t_1`) are selected based on shaft diameter (`d`):
+   Standard dimensions for key width ($b$), height ($h$), and shaft seat depth ($t_1$) are selected based on shaft diameter ($d$):
    - For `d = 38–44 mm`: `b = 12 mm`, `h = 8 mm`, `t_1 = 5.0 mm`, and hub depth `t_2 = 3.3 mm`.
 
-3. **Verify Hub Surface Bearing/Crushing Stress (`σ_p`):**
-   Because the hub is usually the softer material, check the compressive stress over the effective engagement length `l_k`:
+3. **Verify Hub Surface Bearing/Crushing Stress ($\sigma_p$):**
+   Because the hub is usually the softer material, check the compressive stress over the effective engagement length $l_k$:
    
 `σ_p = F_t / (l_k × t_2) ≤ σ_p,allow`
 
    *(Permissible crushing limits: Grey Cast Iron GG-25: `60–80 MPa`; Cast Steel GS-45: `90–120 MPa`; Quenched & Tempered C45: `120–150 MPa`)*
 
-4. **Verify Key Shear Stress (`τ_k`):**
+4. **Verify Key Shear Stress ($\tau_k$):**
    Check shear across the transverse cross-section:
    
 `τ_k = F_t / (b × l_k) ≤ τ_allow ≈ 0.6 × R_e / S_f`
 
 
 5. **Verify Wedge Clamping Angle and Self-Locking Condition:**
-   In inclined mechanical clamping wedges, self-locking occurs when the wedge taper angle `α` satisfies:
+   In inclined mechanical clamping wedges, self-locking occurs when the wedge taper angle $\alpha$ satisfies:
    
 `tan(α) ≤ μ ⇒ α ≤ arctan(μ)`
 
@@ -84,10 +84,10 @@ DIN 6885 parallel keys (feather keys) are the most prevalent mechanical coupling
 
 ## Common mistakes
 
-- **Using Total Length for Rounded-End Form A Keys:** Semicircular ends do not carry tangential load; using `l` instead of `l_k = l - b` underestimates bearing stress by 20% to 30%.
-- **Ignoring Application Peak Torque (`K_A`):** In reciprocating compressors or press drives, dynamic shock multipliers range from 1.5 to 2.5; calculations must evaluate peak torque.
-- **Overlooking Keyway Stress Concentration:** Machining a keyseat into a rotating shaft introduces a severe stress concentration factor (`K_t  ≈  2.5 - 3.0`) in fatigue bending/torsion.
-- **Insufficient Hub Wall Thickness:** The radial wall thickness of the hub above the keyway must be at least `1.5  *  h` to avoid fatigue bursting.
+- **Using Total Length for Rounded-End Form A Keys:** Semicircular ends do not carry tangential load; using $l$ instead of $l_k = l - b$ underestimates bearing stress by 20% to 30%.
+- **Ignoring Application Peak Torque ($K_A$):** In reciprocating compressors or press drives, dynamic shock multipliers range from 1.5 to 2.5; calculations must evaluate peak torque.
+- **Overlooking Keyway Stress Concentration:** Machining a keyseat into a rotating shaft introduces a severe stress concentration factor ($K_t \approx 2.5 - 3.0$) in fatigue bending/torsion.
+- **Insufficient Hub Wall Thickness:** The radial wall thickness of the hub above the keyway must be at least $1.5 \times h$ to avoid fatigue bursting.
 
 ## Related calculators
 

@@ -22,34 +22,34 @@ seoDescription: "Calculate gear ratio from tooth count, angular velocity, and to
 
 ## What Does Gear Ratio Really Represent?
 
-In mechanical power transmission, the gear ratio (i) defines the exact mathematical relationship between the rotational speed of the driver (input) element and the driven (output) element. For a standard external cylindrical gear pair, the fundamental kinematic ratio is defined by tooth numbers:
+In mechanical power transmission, the gear ratio ($i$) defines the exact mathematical relationship between the rotational speed of the driver (input) element and the driven (output) element. For a standard external cylindrical gear pair, the fundamental kinematic ratio is defined by tooth numbers:
 
 
-`i = (z_2 / z_1) = (n_1 / n_2) = (d_2 / d_1)`
+$$i = \frac{z_2}{z_1} = \frac{n_1}{n_2} = \frac{d_2}{d_1}$$
 
 
 Where:
-- z_1 and z_2 are the tooth counts of the input pinion and output gear, respectively.
-- n_1 and n_2 are the angular speeds (rpm).
-- d_1 and d_2 are the pitch circle diameters (mm).
+- $z_1$ and $z_2$ are the tooth counts of the input pinion and output gear, respectively.
+- $n_1$ and $n_2$ are the angular speeds ($\text{rpm}$).
+- $d_1$ and $d_2$ are the pitch circle diameters ($\text{mm}$).
 
-When z_2 > z_1, the ratio i > 1.0. The mechanism operates as a speed reducer: output velocity decreases while output torque increases proportionally. Conversely, if i < 1.0, the assembly functions as an overdrive or speed increaser. External gear meshes inherently reverse rotational direction, an essential geometric constraint that must be accounted for in machine frame layouts.
+When $z_2 > z_1$, the ratio $i > 1.0$. The mechanism operates as a speed reducer: output velocity decreases while output torque increases proportionally. Conversely, if $i < 1.0$, the assembly functions as an overdrive or speed increaser. External gear meshes inherently reverse rotational direction, an essential geometric constraint that must be accounted for in machine frame layouts.
 
 ## Relationship Between Speed, Torque, and Mechanical Efficiency
 
 Under the principle of mechanical power conservation, power input equals power output minus frictional dissipation:
 
 
-`P = T  *  ω = (T  *  n / 9550)   [ kW ]`
+$$P = T \cdot \omega = \frac{T \cdot n}{9550} \quad [\text{kW}]$$
 
 
-In an ideal, frictionless system (η = 1.0), torque scales exactly inverse to rotational velocity (T_2 = T_1  *  i). In real-world industrial transmissions, mechanical losses arise from sliding friction between gear tooth flanks, bearing drag, windage, and oil churning. Consequently, actual output torque must incorporate the mechanical transmission efficiency (η):
+In an ideal, frictionless system ($\eta = 1.0$), torque scales exactly inverse to rotational velocity ($T_2 = T_1 \cdot i$). In real-world industrial transmissions, mechanical losses arise from sliding friction between gear tooth flanks, bearing drag, windage, and oil churning. Consequently, actual output torque must incorporate the mechanical transmission efficiency ($\eta$):
 
 
-`T_2 = T_1  *  i  *  η`
+$$T_2 = T_1 \cdot i \cdot \eta$$
 
 
-Typical single-stage spur and helical gear pairs achieve efficiencies between 97% and 99% (η = 0.97 - 0.99). However, multi-stage transmissions or worm drives exhibit significantly higher parasitic drag (η = 0.50 - 0.90), meaning that unverified ratio calculations will severely overestimate available shaft torque if efficiency is omitted.
+Typical single-stage spur and helical gear pairs achieve efficiencies between $97\%$ and $99\%$ ($\eta = 0.97 - 0.99$). However, multi-stage transmissions or worm drives exhibit significantly higher parasitic drag ($\eta = 0.50 - 0.90$), meaning that unverified ratio calculations will severely overestimate available shaft torque if efficiency is omitted.
 
 ## Step-by-Step Gear Ratio Calculation Procedure
 
@@ -89,7 +89,7 @@ While the idler cancels out mathematically in the kinematic ratio, its tooth fla
 
 ## Common Pitfalls in Gearbox Ratio Calculations
 
-- **Using Outside Diameter Instead of Pitch Diameter:** Calculating ratios from overall outside diameters (d_a) introduces severe errors because addendum heights do not govern kinematic velocity ratios.
+- **Using Outside Diameter Instead of Pitch Diameter:** Calculating ratios from overall outside diameters ($d_a$) introduces severe errors because addendum heights do not govern kinematic velocity ratios.
 - **Ignoring Gear Pitch Errors:** Mating gears must possess identical normal modules; differing modules cannot mesh regardless of calculated theoretical ratios.
 - **Neglecting Thermal Dissipation:** High ratio reductions with lower efficiency generate significant heat, requiring thermal rating checks to prevent oil degradation.
 

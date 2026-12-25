@@ -15,7 +15,7 @@ Karşıt akışlı bir eşanjörde sıcak akışkan (T_h,in → T_h,out) ile so�
 Isı değiştiricinin hedef ısı yükünü ($Q$ [W veya kW]) transfer etmesi için gereken efektif yüzey alanı ($A$ [$m^2$]):
 
 <Formula label="Isı Değiştirici Alanı">
-A = Q / (U · ΔT_{lm})
+A = Q / (U · ΔT_lm)
 </Formula>
 
 Burada $U$ toplam ısı transfer katsayısıdır [W/(m²·K)].
@@ -24,14 +24,14 @@ Burada $U$ toplam ısı transfer katsayısıdır [W/(m²·K)].
 İç ortamdan dış ortama duvar üzerinden transfer edilen ısı akışı, iç/dış taşınım katsayıları ($h_{ic}, h_{dis}$) ve duvar iletim direnci ($s/k$) toplamıyla belirlenir:
 
 <Formula label="Toplam Isıl Direnç ve U Değeri">
-R_{toplam} = (1 / h_{ic}) + (s / k) + (1 / h_{dis}) | U = 1 / R_{toplam} | Q = U · A · (T_{ic} - T_{dis})
+R_toplam = (1 / h_ic) + (s / k) + (1 / h_dis) | U = 1 / R_toplam | Q = U · A · (T_ic - T_dis)
 </Formula>
 
 ### 3. Fotovoltaik Güç Üretim Modeli
 Güneş panelinin anlık ürettiği elektriksel güç ($P$ [W]), panel alanı ($A$), güneş ışınım şiddeti ($G$ [$\text{W/m}^2$]), standart test verimi ($\eta$) ve sıcaklık kayıp katsayısına ($\gamma$) bağlıdır:
 
 <Formula label="PV Panel Çıkış Gücü">
-P = A · G · (η / 100) · [ 1 + (γ / 100) · (T_{hucre} - 25) ]
+P = A · G · (η / 100) · [ 1 + (γ / 100) · (T_hucre - 25) ]
 </Formula>
 
 ## Değişken Açıklamaları

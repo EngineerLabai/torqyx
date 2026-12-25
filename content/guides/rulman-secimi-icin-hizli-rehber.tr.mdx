@@ -67,7 +67,7 @@ Tipik seçim kılavuzu:
 
 ### Adım 3 — L10 rulman ömrünü hesapla (ISO 281)
 
-Temel L10 ömrü (10 milyon devirde):
+Temel L10 ömrü (milyon devir cinsinden):
 
 `L10 = (C / P)^p`
 
@@ -86,13 +86,13 @@ n = devir sayısı (d/dak)
 - L10 = (35/10)³ = 42,875 milyon devir
 - Lh = (42,875 × 10⁶) / (60 × 1500) = 476 saat
 
-Not: Bu temel hesap yağlama, sıcaklık ve kirlilik faktörlerini içermez. Modifiye L10m hesabı için ISO 281 Ek A gereklidir.
+Not: Bu temel hesap yağlama, sıcaklık ve kirlilik etkisini içermez. Bunlar için ISO 281'deki modifiye ömür kullanılır: `L_nm = a_1 * a_ISO * L_10`.
 
 ### Adım 4 — Hız sınırını ve yağlama viskozitesini kontrol et
 
 Her rulmanın iki hız limiti vardır:
-- **Termal hız sınırı (katalog):** Standart yağlama koşullarında maksimum çalışma hızı
-- **Kinematik hız sınırı:** Yağ sürükleme kuvvetinin akselerasyon kuvvetini aştığı sınır
+- **Termal referans hızı (ISO 15312):** Standart yük ve yağlama koşullarında rulmanın 70 °C denge sıcaklığına ulaştığı devir
+- **Kinematik (mekanik) sınır hız:** Kafes dayanımı, kafes yağlaması ve bilyelere etkiyen merkezkaç kuvvetiyle belirlenen, aşılmaması gereken devir
 
 Yağlama viskozitesi: ISO VG sınıfı çalışma sıcaklığında gerekli minimum kinematik viskoziteyi `ν1` karşılamalıdır. SKF katalogundaki viskozite oranı `κ = ν / ν1`, `κ ≥ 1` optimum film kalınlığını gösterir.
 

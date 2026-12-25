@@ -50,7 +50,7 @@ The ratio of inertial forces to viscous forces within the flow field is governed
 Re = (rho * v * D) / mu   [dimensionless]
 </Formula>
 
-Where rho is the fluid density (kg/m³), v is mean velocity (m/s), D is internal pipe diameter (m), and mu is dynamic viscosity (Pa·s = N·s/m²). For circular closed conduits, the flow regimes are defined as:
+Where rho is the fluid density (kg/m³), v is mean velocity (m/s), D is internal pipe diameter (m), and μ is dynamic viscosity (Pa·s = N·s/m²). For circular closed conduits, the flow regimes are defined as:
 - Re less than 2300: **Laminar flow** (streamline parabolic velocity profile, completely independent of pipe roughness)
 - 2300 less than or equal to Re less than 4000: **Transition zone** (intermittent turbulent bursts)
 - Re greater than or equal to 4000: **Fully developed turbulent flow** (chaotic eddy mixing and logarithmic boundary layer profile)
@@ -195,7 +195,7 @@ The required pumping power is **2.27 kW**.
 1. **Confusing Darcy Friction Factor with Fanning Friction Factor:** In chemical engineering literature, the Fanning friction factor (f_F) is widely tabulated and is exactly one-quarter of the Darcy factor (f_Darcy = 4 · f_F). Substituting f_F directly into the Darcy-Weisbach equation underestimates pressure drop by 75 percent.
 2. **Selecting Excessively High Liquid Velocities:** Operating liquid piping above 3.0 m/s leads to quadratic escalation in pressure losses, severe erosion-corrosion on pipe walls, acoustic noise, and extreme water hammer surge pressures during rapid valve closure. Standard practice recommends keeping process water velocities between 1.5 and 2.5 m/s.
 3. **Ignoring Pipe Aging and Internal Fouling:** While newly installed drawn carbon steel has an absolute roughness of 0.045 mm, older pipes subject to scale or pitting can see roughness climb to 0.5 to 2.0 mm, doubling friction factor f and severely curtailing discharge flow.
-4. **Confusing Dynamic Viscosity and Kinematic Viscosity:** The Reynolds number formula requires dynamic viscosity mu in Pa·s (N·s/m²). If kinematic viscosity nu (in cSt or mm²/s) is taken from a fluids handbook, it must be multiplied by fluid density (mu = nu · rho / 10⁶) before substitution.
+4. **Confusing Dynamic Viscosity and Kinematic Viscosity:** The Reynolds number formula requires dynamic viscosity μ in Pa·s (N·s/m²). If kinematic viscosity ν (in cSt or mm²/s) is taken from a fluids handbook, it must be multiplied by fluid density (mu = nu · rho / 10⁶) before substitution.
 5. **Omitting Minor Fitting Losses in Compact Networks:** Neglecting the loss coefficients (K-values) of valves, elbows, reducers, and strainers in compact plant layouts can cause actual system pressure drops to exceed straight-pipe predictions by 30 to 70 percent.
 
 ---

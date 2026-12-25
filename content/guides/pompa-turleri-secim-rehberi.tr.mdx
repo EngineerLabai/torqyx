@@ -39,16 +39,16 @@ Endüstriyel akışkan transferinde yanlış pompa türü seçmek sistem verimin
 <GuideDiagram variant="pump-type-head-flow" />
 
 1. **Akışkan Viskozitesine Göre Pompa Ailesini Seçin:**
-   - **Santrifüj Pompalar:** Düşük viskoziteli sıvılar (`μ &lt; 150  cSt` / su, solvent, hafif yağlar), yüksek debi (`Q`) ve orta-düşük basınç ihtiyaçları için idealdir.
-   - **Pozitif Deplasmanlı Pompalar (Dişli, Loblu, İlerleyen Boşluklu, Pistonlu):** Yüksek viskozite (`μ > 150  cSt` / ağır yağ, reçine, macun), sabit debi gereksinimi veya yüksek basınç (`P > 25  bar`) için seçilir.
+   - **Santrifüj Pompalar:** Düşük viskoziteli sıvılar ($\mu < 150\text{ cSt}$ / su, solvent, hafif yağlar), yüksek debi ($Q$) ve orta-düşük basınç ihtiyaçları için idealdir.
+   - **Pozitif Deplasmanlı Pompalar (Dişli, Loblu, İlerleyen Boşluklu, Pistonlu):** Yüksek viskozite ($\mu > 150\text{ cSt}$ / ağır yağ, reçine, macun), sabit debi gereksinimi veya yüksek basınç ($P > 25\text{ bar}$) için seçilir.
 
-2. **Gerekli Toplam Basma Yüksekliğini (`H`) Hesaplayın:**
+2. **Gerekli Toplam Basma Yüksekliğini ($H$) Hesaplayın:**
    Statik basma kot farkı (`Δz`), sistem basınç farkı (`ΔP / (ρ·g)`) ve boru sürtünme kayıpları (`Σh_f`) toplamı:
    
 `H = Δz + (P_çıkış − P_giriş) / (ρ × g) + Σh_f [mSS]`
 
 
-3. **Hidrolik Güç (`P_h`) ve Motor Gücünü (`P_m`) Belirleyin:**
+3. **Hidrolik Güç ($P_h$) ve Motor Gücünü ($P_m$) Belirleyin:**
    Debi `Q` [`m³/s`], basma yüksekliği `H` [`m`] ve sıvı yoğunluğu `ρ` [`kg/m³`] için:
    
 `P_h = (ρ × g × Q × H) / 1000 [kW]`
@@ -59,7 +59,7 @@ Endüstriyel akışkan transferinde yanlış pompa türü seçmek sistem verimin
 
 
 4. **NPSH ve Kavitasyon Kontrolünü Yapın:**
-   Pompa emiş ağzındaki net pozitif emme yüksekliği (`NPSH_A`):
+   Pompa emiş ağzındaki net pozitif emme yüksekliği ($NPSH_A$):
    
 `NPSH_A = (P_ortam − P_buhar) / (ρ × g) ± h_statik − h_f,emiş`
 
@@ -92,7 +92,7 @@ Endüstriyel akışkan transferinde yanlış pompa türü seçmek sistem verimin
 
 - **Pozitif Deplasmanlı Pompa Basma Hattına Emniyet Ventili (PRV) Koymamak:** Santrifüj pompalar kapalı vanaya basabilirken pozitif deplasmanlı pompalar mekanik kırılma veya motor yanmasına yol açar; hatta mutlaka entegre tahliye ventili bulunmalıdır.
 - **Pompayı Yalnızca Tasarım Tepe Debisine Göre Seçmek:** Pompa sürekli olarak BEP noktasının çok solunda çalıştırılırsa çark içinde devridaim (internal recirculation) ve yüksek radyal rulman yükleri oluşur.
-- **Sıcak Su Uygulamalarında Buhar Basıncını Unutmak:** 85 °C sıcak suda buhar basıncı `0.58  bar` seviyesine çıkar; emişte pozitif basınç sağlanmazsa kavitasyon kaçınılmazdır.
+- **Sıcak Su Uygulamalarında Buhar Basıncını Unutmak:** 85 °C sıcak suda buhar basıncı $0.58\text{ bar}$ seviyesine çıkar; emişte pozitif basınç sağlanmazsa kavitasyon kaçınılmazdır.
 - **Emiş Hattı Çapını Pompa Giriş Çapıyla Aynı Tutmak:** Emiş borusu sürtünmeyi ve hız basıncını düşürmek için daima pompa emme flanşından bir boy büyük (redüksiyonlu eksantrik) seçilmelidir.
 
 ## İlgili hesaplayıcılar

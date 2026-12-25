@@ -25,15 +25,15 @@ Bu rehber, kamasız ve sürtünme esaslı tork veya eksenel kuvvet aktaran silin
 ## Problem / Amaç
 
 Sıkı geçme (press fit / shrink fit), parça üzerinde kama yuvası veya cıvata deliği açmadan yüksek tork ve dinamik yorulma mukavemeti sağlayan en rijit mekanik bağlantı türüdür. Tolerans seçiminin yanlış yapılması iki ölümcül arızaya yol açar:
-- **Yetersiz Girişim (`Δ_min`):** Servis esnasında temas basıncının düşmesiyle mil ve göbeğin birbirine göre kayması, fretting korozyonu ve bağlantının sıyrılması.
-- **Aşırı Girişim (`Δ_max`):** Göbek malzemesinin akma sınırını aşarak radyal çatlaması, montaj sırasında yüzeylerin kaynaması (galling) veya milin aşırı basma gerilmesiyle büzülmesi.
+- **Yetersiz Girişim ($\Delta_{min}$):** Servis esnasında temas basıncının düşmesiyle mil ve göbeğin birbirine göre kayması, fretting korozyonu ve bağlantının sıyrılması.
+- **Aşırı Girişim ($\Delta_{max}$):** Göbek malzemesinin akma sınırını aşarak radyal çatlaması, montaj sırasında yüzeylerin kaynaması (galling) veya milin aşırı basma gerilmesiyle büzülmesi.
 
 ## Varsayımlar
 
 - Mil ve göbek elastik, izotropik ve homojen malzemeden (Hooke yasası) üretilmiştir.
-- Temas yüzeyi boyunca basınç (`p`) eksenel olarak üniform dağılır; kenar gerilme yığılmaları tasarım katsayısıyla karşılanır.
-- Yüzey pürüzlülüğü tepe noktaları montaj esnasında plastik olarak ezilerek teorik girişimi azaltır (`Δ_eff &lt; Δ_nominal`).
-- Isıl montajda ısı transferi üniform kabul edilir ve parçada metalurjik faz değişimi sıcaklığı aşılmaz (`T &lt; 250  °C`).
+- Temas yüzeyi boyunca basınç ($p$) eksenel olarak üniform dağılır; kenar gerilme yığılmaları tasarım katsayısıyla karşılanır.
+- Yüzey pürüzlülüğü tepe noktaları montaj esnasında plastik olarak ezilerek teorik girişimi azaltır ($\Delta_{eff} < \Delta_{nominal}$).
+- Isıl montajda ısı transferi üniform kabul edilir ve parçada metalurjik faz değişimi sıcaklığı aşılmaz ($T < 250\text{ °C}$).
 
 ## Adım adım yöntem
 
@@ -42,31 +42,31 @@ Sıkı geçme (press fit / shrink fit), parça üzerinde kama yuvası veya cıva
    - **H7/s6:** Standart ağır hizmet sıkı geçmesi; yüksek tork aktarımı, kalıcı montaj.
    - **H7/u6:** Çok sıkı pres geçme; büyük torklar, yüksek radyal yükler.
 
-2. **Yüzey Ezilmesi Düzeltmeli Efektif Girişimi (`Δ_eff`) Hesaplayın:**
-   Tornalanmış veya taşlanmış yüzey pürüzlülükleri (`R_z` [`μ m`]) montaj presinde kısmen ezilir (DIN 7190 formülü):
+2. **Yüzey Ezilmesi Düzeltmeli Efektif Girişimi ($\Delta_{eff}$) Hesaplayın:**
+   Tornalanmış veya taşlanmış yüzey pürüzlülükleri ($R_z$ [$\mu\text{m}$]) montaj presinde kısmen ezilir (DIN 7190 formülü):
    
-`Δ_eff = Δ_nominal - 1.2  *  (R_z,mil + R_z,delik)   [μ m ]`
+   $$\Delta_{eff} = \Delta_{nominal} - 1.2 \cdot (R_{z,mil} + R_{z,delik}) \quad [\mu\text{m}]$$
 
 
-3. **Lamé Kalın Cidarlı Silindir Denklemiyle Temas Basıncını (`p`) Bulun:**
-   Mil (`d_i, d`) ve göbek (`d, D_o`) aynı çelik malzemeden (`E = 210,000  MPa`, `ν = 0.3`) imal edilmişse ve mil dolu ise (`d_i = 0`):
+3. **Lamé Kalın Cidarlı Silindir Denklemiyle Temas Basıncını ($p$) Bulun:**
+   Mil ($d_i, d$) ve göbek ($d, D_o$) aynı çelik malzemeden ($E = 210\,000\text{ MPa}$, $\nu = 0.3$) imal edilmişse ve mil dolu ise ($d_i = 0$):
    
 `p = (Δ_eff / d) * (E / 2) * (1 - (d^2 / D_o^2))   [MPa]`
 
 
-4. **İletilebilecek Tork (`T`) ve Eksenel Tutma Kuvvetini (`F_ax`) Kontrol Edin:**
-   Temas boyu `L`, mil çapı `d` ve sürtünme katsayısı (`μ  ≈  0.12 - 0.15` kuru pres):
+4. **İletilebilecek Tork ($T$) ve Eksenel Tutma Kuvvetini ($F_{ax}$) Kontrol Edin:**
+   Temas boyu $L$, mil çapı $d$ ve sürtünme katsayısı ($\mu \approx 0.12 - 0.15$ kuru pres):
    
-`T = (1 / 2)  *  pi  *  d^2  *  L  *  p_min  *  μ   [ N  *  m ]`
+   $$T = \frac{1}{2} \cdot \pi \cdot d^2 \cdot L \cdot p_{min} \cdot \mu \quad [\text{N}\cdot\text{m}]$$
 
    
-`F_ax = pi  *  d  *  L  *  p_min  *  μ   [ N ]`
+   $$F_{ax} = \pi \cdot d \cdot L \cdot p_{min} \cdot \mu \quad [\text{N}]$$
 
 
 5. **Göbek İç Çeperinde Maksimum von Mises Gerilmesini Doğrulayın:**
    Göbeğin iç yarıçapında oluşan teğetsel gerilme en yüksek seviyededir:
    
-`σ_t,max = p_max  *  (D_o^2 + d^2 / D_o^2 - d^2)`
+   $$\sigma_{t,max} = p_{max} \cdot \frac{D_o^2 + d^2}{D_o^2 - d^2}$$
 
    von Mises eşdeğer gerilmesi:
    
@@ -75,22 +75,22 @@ Sıkı geçme (press fit / shrink fit), parça üzerinde kama yuvası veya cıva
 <GuideDiagram variant="lame-shrink-fit-stress" />
 
 6. **Isıl Montaj (Shrink Fit) Isıtma Sıcaklığını Hesaplayın:**
-   Pres kullanmadan montaj boşluğu (`delta_m  ≈  0.001  *  d`) sağlayarak montaj için gereken sıcaklık artışı:
+   Pres kullanmadan montaj boşluğu ($\delta_m \approx 0.001 \cdot d$) sağlayarak montaj için gereken sıcaklık artışı:
    
 `ΔT = (Δ_max + delta_m) / (α * d)`
 
 
 7. **Çözümlü Endüstriyel Sıkı Geçme Örneği:**
-   `d = 50  mm` dolu çelik mil üzerine `D_o = 100  mm` dış çaplı, `L = 60  mm` boyunda C45 çelik göbek (`R_e = 360  MPa`) H7/s6 toleransıyla takılacaktır:
-   - Delik H7 (`0 / +25 μ m`), Mil s6 (`+43 / +59 μ m`).
-   - `Δ_min = 43 - 25 = 18 μ m`, `Δ_max = 59 - 0 = 59 μ m`.
-   - Taşlanmış yüzeylerde ezilme payı: `1.2  *  (3 + 3)  ≈  7.2 μ m`.
-   - Net minimum girişim: `Δ_eff,min = 18 - 7.2 = 10.8 μ m  = 0.0108  mm`.
+   $d = 50\text{ mm}$ dolu çelik mil üzerine $D_o = 100\text{ mm}$ dış çaplı, $L = 60\text{ mm}$ boyunda C45 çelik göbek ($R_e = 360\text{ MPa}$) H7/s6 toleransıyla takılacaktır:
+   - Delik H7 ($0 / +25\ \mu\text{m}$), Mil s6 ($+43 / +59\ \mu\text{m}$).
+   - $\Delta_{min} = 43 - 25 = 18\ \mu\text{m}$, $\Delta_{max} = 59 - 0 = 59\ \mu\text{m}$.
+   - Taşlanmış yüzeylerde ezilme payı: $1.2 \times (3 + 3) \approx 7.2\ \mu\text{m}$.
+   - Net minimum girişim: $\Delta_{eff,min} = 18 - 7.2 = 10.8\ \mu\text{m} = 0.0108\text{ mm}$.
    - Minimum temas basıncı:
      
 `p_min = (0.0108 / 50) × (210,000 / 2) × (1 − 50² / 100²) = 0.000216 × 105,000 × 0.75 = 17.0 MPa`
 
-   - Minimum iletilebilir tork (`μ = 0.14`):
+   - Minimum iletilebilir tork ($\mu = 0.14$):
      
 `T = 0.5 × π × 0.050² × 0.060 × (17.0 × 10⁶) × 0.14 = 560.7 N·m`
 
@@ -103,7 +103,7 @@ Sıkı geçme (press fit / shrink fit), parça üzerinde kama yuvası veya cıva
 ## Sık hatalar
 
 - **Yüzey Ezilme Kaybını Hesaba Katmamak:** Taşlanmamış kaba tornalanmış parçalarda yüzey tepeleri ezildiğinde efektif girişimin %40'ı yok olur ve bağlantı kayar.
-- **Kuru Pres Montajında Yağlayıcı Kullanıp Sürtünme Katsayısını Düşürmek:** Montajı kolaylaştırmak için sürülen gres yağı sürtünme katsayısını `0.15`'ten `0.06`'ya düşürerek tork kapasitesini %60 azaltır.
+- **Kuru Pres Montajında Yağlayıcı Kullanıp Sürtünme Katsayısını Düşürmek:** Montajı kolaylaştırmak için sürülen gres yağı sürtünme katsayısını $0.15$'ten $0.06$'ya düşürerek tork kapasitesini %60 azaltır.
 - **Isıl Montajda Sıcaklığı 250 °C Üzerine Çıkarmak:** Islah edilmiş çelik gövdeler aşırı ısıtıldığında menevişlenir (temper dökülür) ve sertliklerini kaybeder.
 - **Montaj Pahlarını Çok Dik Açılı Yapmak:** Presleme ekseninde minimum `15°–20°` giriş pahı verilmezse kenarlar metali kazıyarak (shaving) yüzeyi bozar.
 

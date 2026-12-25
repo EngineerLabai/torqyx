@@ -24,29 +24,29 @@ seoTitle: "What Is Nut Factor (K Factor) in Bolt Torque?"
 In industrial fastener assembly, engineers and assembly technicians frequently calculate tightening torque using the simplified "short-form" empirical formula:
 
 
-`T = K  *  F_M  *  d`
+$$T = K \cdot F_M \cdot d$$
 
 
 Where:
-- T is the applied tightening torque (N *  m).
-- K is the dimensionless **torque coefficient** or **nut factor**.
-- F_M is the target clamp preload force (N).
-- d is the nominal major thread diameter (m).
+- $T$ is the applied tightening torque ($\text{N}\cdot\text{m}$).
+- $K$ is the dimensionless **torque coefficient** or **nut factor**.
+- $F_M$ is the target clamp preload force ($\text{N}$).
+- $d$ is the nominal major thread diameter ($\text{m}$).
 
-While elegant in its simplicity, the nut factor K is often misunderstood as a simple synonym for the coefficient of friction (μ). In reality, K is an empirical catch-all constant that bundles thread pitch angle, thread flank friction (μ_th), underhead/nut bearing face friction (μ_b), washer interaction, surface roughness, and plating compliance into a single dimensionless number.
+While elegant in its simplicity, the nut factor $K$ is often misunderstood as a simple synonym for the coefficient of friction ($\mu$). In reality, $K$ is an empirical catch-all constant that bundles thread pitch angle, thread flank friction ($\mu_{th}$), underhead/nut bearing face friction ($\mu_b$), washer interaction, surface roughness, and plating compliance into a single dimensionless number.
 
 ## Where Does Applied Tightening Torque Really Go?
 
-When a mechanic applies 100  N *  m to a standard metric bolt:
-- **Only ≈  10% - 15%** of the energy converts into useful axial tension (F_M) that elastically stretches the bolt shank and clamps the joint together.
-- **≈  40% - 45%** is dissipated as sliding friction between the mating male and female thread flanks.
-- **≈  45% - 50%** is dissipated as rotational friction between the rotating bolt head (or nut) underside and the stationary washer/flange surface.
+When a mechanic applies $100\text{ N}\cdot\text{m}$ to a standard metric bolt:
+- **Only $\approx 10\% - 15\%$** of the energy converts into useful axial tension ($F_M$) that elastically stretches the bolt shank and clamps the joint together.
+- **$\approx 40\% - 45\%$** is dissipated as sliding friction between the mating male and female thread flanks.
+- **$\approx 45\% - 50\%$** is dissipated as rotational friction between the rotating bolt head (or nut) underside and the stationary washer/flange surface.
 
-Because nearly 90% of the torque is consumed entirely by friction, even a minor change in surface chemistry, lubricant, or plating finish dramatically swings the resulting clamp force.
+Because nearly $90\%$ of the torque is consumed entirely by friction, even a minor change in surface chemistry, lubricant, or plating finish dramatically swings the resulting clamp force.
 
 ## Typical K-Factor Values Across Fastener Finishes
 
-The table below summarizes empirical K-factor ranges commonly observed in industrial assemblies:
+The table below summarizes empirical $K$-factor ranges commonly observed in industrial assemblies:
 
 | Fastener Condition & Plating | Typical K-Factor Range | Assembly Implications |
 | :--- | :--- | :--- |
@@ -76,15 +76,15 @@ The actual clamping force surges to 123.9 kN—far exceeding both the proof load
 Empirical nut factor K can vary by ±25% or more in field conditions. For mission-critical bolted connections (pressure containment, rotating machinery, aerospace mounts), preliminary T = K·F_i·d estimates are replaced by a full VDI 2230 thread physics formulation or certified manufacturer data:
 
 
-`T = F_M ( (d_2 / 2) tan(φ + ρ') + (D_m / 2) μ_b )`
+$$T = F_M \left( \frac{d_2}{2} \tan(\phi + \rho') + \frac{D_m}{2} \mu_b \right)$$
 
 
 Where:
-- d_2 is thread pitch diameter.
-- φ is thread lead angle (tanφ = P / (pi  *  d_2)).
-- ρ' is friction angle on thread flanks (tanρ' = μ_th / cos(α/2)).
-- D_m is mean diameter of the bolt head contact face.
-- μ_b is friction coefficient under the bolt head or nut.
+- $d_2$ is thread pitch diameter.
+- $\phi$ is thread lead angle ($\tan\phi = P / (\pi \cdot d_2)$).
+- $\rho'$ is friction angle on thread flanks ($\tan\rho' = \mu_{th} / \cos(\alpha/2)$).
+- $D_m$ is mean diameter of the bolt head contact face.
+- $\mu_b$ is friction coefficient under the bolt head or nut.
 
 ## Related Torqyx Calculation Tool
 

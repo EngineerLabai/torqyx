@@ -50,7 +50,7 @@ Atalet kuvvetlerinin viskoz sürtünme kuvvetlerine oranı Reynolds sayısı (Re
 Re = (rho * v * D) / mu   [boyutsuz]
 </Formula>
 
-Burada rho akışkan yoğunluğu (kg/m³), v hız (m/s), D boru iç çapı (m) ve mu dinamik viskozitedir (Pa·s = N·s/m²). Dairesel borularda akış rejimi şu eşiklerle sınıflandırılır:
+Burada rho akışkan yoğunluğu (kg/m³), v hız (m/s), D boru iç çapı (m) ve μ dinamik viskozitedir (Pa·s = N·s/m²). Dairesel borularda akış rejimi şu eşiklerle sınıflandırılır:
 - Re küçüktür 2300: **Laminar akış** (parabolik hız profili, pürüzlülükten bağımsız)
 - 2300 küçük veya eşittir Re küçüktür 4000: **Geçiş bölgesi (Transition)**
 - Re büyük veya eşittir 4000: **Tam gelişmiş türbülanslı akış**
@@ -195,7 +195,7 @@ Pompa gücü **2,27 kW** olarak hesaplanır.
 1. **Fanning ile Darcy Sürtünme Faktörünü Karıştırmak:** Kimya mühendisliğinde sıkça Fanning katsayısı (f_F) kullanılır ve Darcy katsayısının dörtte birine eşittir (f_Darcy = 4 · f_F). Yanlış katsayı seçimi basınç kaybının 4 kat eksik veya 4 kat fazla hesaplanmasına yol açar.
 2. **5 m/s Üzeri Aşırı Yüksek Hız Seçimi:** Sıvı hatlarında hızın 2,5 ila 3 m/s'yi aşması durumunda basınç kaybı hızın karesiyle katlanarak artar, boru cidarlarında erozyon-korozyon başlar ve koç darbesi (water hammer) riski tehlikeli seviyelere çıkar. Genel su tesisatlarında ekonomik hız 1,5 ile 2,5 m/s aralığında tutulmalıdır.
 3. **Eski Borularda Pürüzlülük Artışını İhmal Etmek:** Yeni çekme çelik boruda pürüzlülük 0,045 mm iken 10 yıllık korozyonlu veya kireçli bir boruda pürüzlülük 0,5 ila 2,0 mm seviyesine çıkabilir; bu durum sürtünme faktörünü ve dolayısıyla basınç düşüşünü iki katına çıkarabilir.
-4. **Dinamik Viskozite ile Kinematik Viskoziteyi Birbirine Karıştırmak:** Formülde dinamik viskozite mu (Pa·s) kullanılır. Akışkan tablosundan kinematik viskozite nu (cSt veya m²/s) alınmışsa, dinamik viskoziteye geçmek için yoğunlukla çarpılmalıdır (mu = nu · rho).
+4. **Dinamik Viskozite ile Kinematik Viskoziteyi Birbirine Karıştırmak:** Formülde dinamik viskozite μ (Pa·s) kullanılır. Akışkan tablosundan kinematik viskozite ν (cSt veya m²/s) alınmışsa, dinamik viskoziteye geçmek için yoğunlukla çarpılmalıdır (mu = nu · rho).
 5. **Yerel Ekipman Kayıplarını Unutmak:** Tesisat boyunca yer alan çekvalf, pislik tutucu ve dirseklerin eşdeğer uzunlukları veya K katsayıları eklenmezse gerçek tesisat basınç kaybı hesaplanandan yüzde 30 ila yüzde 60 daha yüksek gerçekleşir.
 
 ---
