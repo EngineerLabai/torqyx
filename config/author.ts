@@ -23,8 +23,8 @@ export const CANONICAL_AUTHOR = {
     en: "By the TORQYX Engineering Team",
   },
   shortBio: {
-    tr: "Bu sitedeki hesaplayıcıları, tabloları ve yazıları TORQYX Mühendislik Ekibi hazırlar. TORQYX 2026 yılında, en az beş yıldır otomotiv sektöründe çalışan bir kurucu tarafından başlatıldı.",
-    en: "The TORQYX Engineering Team prepares the calculators, tables, and articles on this site. TORQYX was started in 2026 by a founder who has worked in the automotive industry for at least five years.",
+    tr: "Bu sitedeki hesaplayıcıları, tabloları ve yazıları TORQYX Mühendislik Ekibi hazırlar. TORQYX 2026 yılında, en az beş yıldır otomotiv sektöründe çalışan bir makine mühendisi tarafından kuruldu.",
+    en: "The TORQYX Engineering Team prepares the calculators, tables, and articles on this site. TORQYX was founded in 2026 by a mechanical engineer who has worked in the automotive industry for at least five years.",
   },
 } as const;
 
