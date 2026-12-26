@@ -97,12 +97,12 @@ export default function SiteShell({ children, messages }: { children: ReactNode;
   const {
     calculatorSection,
     referenceSection,
+    aboutSection,
     guidesLink,
     blogLink,
-    aboutLink,
-    contactLink,
     sidebarSections,
     footerCategoryLinks,
+    footerTableLinks,
     footerMainLinks,
   } = useMemo(() => {
     const resolveLabel = (key: string) => navCopy.labels?.[key] ?? key;
@@ -134,7 +134,7 @@ export default function SiteShell({ children, messages }: { children: ReactNode;
       ],
     };
 
-    // 2. Reference Dropdown
+    // 2. Tables Dropdown
     const refSection: NavSection = {
       id: "reference",
       label: resolveLabel("sectionReference"),
@@ -146,7 +146,19 @@ export default function SiteShell({ children, messages }: { children: ReactNode;
       })),
     };
 
-    // 3. Direct Header Links
+    // 3. About Dropdown
+    const aboutMenu: NavSection = {
+      id: "about",
+      label: resolveLabel("sectionAbout"),
+      description: resolveDescription("sectionAbout"),
+      links: navConfig.aboutLinks.map((item) => ({
+        label: resolveLabel(item.labelKey),
+        href: resolveHref(item.route),
+        route: item.route,
+      })),
+    };
+
+    // 4. Direct Header Links
     const guides: DirectNavLink = {
       id: "guides",
       label: resolveLabel("linkGuides"),
@@ -161,21 +173,7 @@ export default function SiteShell({ children, messages }: { children: ReactNode;
       route: "blog",
     };
 
-    const about: DirectNavLink = {
-      id: "about",
-      label: resolveLabel("linkAbout"),
-      href: resolveHref("about"),
-      route: "about",
-    };
-
-    const contact: DirectNavLink = {
-      id: "contact",
-      label: resolveLabel("linkContact"),
-      href: resolveHref("contact"),
-      route: "contact",
-    };
-
-    // 4. Sidebar Sections
+    // 5. Sidebar Sections
     const sideSections: SidebarSection[] = navConfig.sidebar.map((section) => ({
       label: resolveLabel(section.labelKey),
       links: section.links.map((link) => ({
@@ -184,7 +182,7 @@ export default function SiteShell({ children, messages }: { children: ReactNode;
       })),
     }));
 
-    // 5. Footer Links
+    // 6. Footer Links
     const footerCats = navConfig.calculatorCategories.map((cat) => ({
       label: resolveLabel(cat.labelKey),
       href: resolveHref(cat.route),
@@ -194,6 +192,8 @@ export default function SiteShell({ children, messages }: { children: ReactNode;
       href: resolveHref("tools"),
     });
 
+    const footerTables = refSection.links.map(({ label, href }) => ({ label, href }));
+
     const footerMain = navConfig.footerLinks.map((item) => ({
       label: resolveLabel(item.labelKey),
       href: resolveHref(item.route),
@@ -202,12 +202,12 @@ export default function SiteShell({ children, messages }: { children: ReactNode;
     return {
       calculatorSection: calcSection,
       referenceSection: refSection,
+      aboutSection: aboutMenu,
       guidesLink: guides,
       blogLink: blog,
-      aboutLink: about,
-      contactLink: contact,
       sidebarSections: sideSections,
       footerCategoryLinks: footerCats,
+      footerTableLinks: footerTables,
       footerMainLinks: footerMain,
     };
   }, [locale, navCopy]);
@@ -217,7 +217,7 @@ export default function SiteShell({ children, messages }: { children: ReactNode;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileOpenSectionId, setMobileOpenSectionId] = useState<string | null>("calculators");
   const [headerSearchQuery, setHeaderSearchQuery] = useState("");
-  const mobileMenuToggleCopy = locale === "tr" ? { open: "Menu", close: "Kapat" } : { open: "Menu", close: "Close" };
+  const mobileMenuToggleCopy = locale === "tr" ? { open: "Menü", close: "Kapat" } : { open: "Menu", close: "Close" };
   const currentPath = stripLocaleFromPath(pathname);
   const showAdDisclosure = isAdsAllowedPath(pathname);
 
@@ -276,13 +276,13 @@ export default function SiteShell({ children, messages }: { children: ReactNode;
               </div>
             </Link>
 
-            {/* Desktop Navigation: Calculators ▾ | Guides | Reference ▾ | Blog | About */}
+            {/* Desktop Navigation: Calculators ▾ | Tables ▾ | Guides | Articles | About ▾ */}
             <nav className="hidden items-center gap-4 text-[13px] font-medium text-gray-600 lg:flex lg:gap-5">
               <MegaMenuItem section={calculatorSection} currentPath={currentPath} isWide />
-              <DirectNavItem link={guidesLink} currentPath={currentPath} />
               <MegaMenuItem section={referenceSection} currentPath={currentPath} />
+              <DirectNavItem link={guidesLink} currentPath={currentPath} />
               <DirectNavItem link={blogLink} currentPath={currentPath} />
-              <DirectNavItem link={aboutLink} currentPath={currentPath} />
+              <MegaMenuItem section={aboutSection} currentPath={currentPath} />
             </nav>
 
             <form
@@ -369,10 +369,7 @@ export default function SiteShell({ children, messages }: { children: ReactNode;
                     onNavigate={() => setMobileMenuOpen(false)}
                   />
 
-                  {/* Mobile Guides Link */}
-                  <MobileDirectLink link={guidesLink} currentPath={currentPath} onNavigate={() => setMobileMenuOpen(false)} />
-
-                  {/* Mobile Reference Accordion */}
+                  {/* Mobile Tables Accordion */}
                   <MobileAccordionSection
                     section={referenceSection}
                     currentPath={currentPath}
@@ -385,14 +382,24 @@ export default function SiteShell({ children, messages }: { children: ReactNode;
                     onNavigate={() => setMobileMenuOpen(false)}
                   />
 
+                  {/* Mobile Guides Link */}
+                  <MobileDirectLink link={guidesLink} currentPath={currentPath} onNavigate={() => setMobileMenuOpen(false)} />
+
                   {/* Mobile Blog Link */}
                   <MobileDirectLink link={blogLink} currentPath={currentPath} onNavigate={() => setMobileMenuOpen(false)} />
 
-                  {/* Mobile About Link */}
-                  <MobileDirectLink link={aboutLink} currentPath={currentPath} onNavigate={() => setMobileMenuOpen(false)} />
-
-                  {/* Mobile Contact Link */}
-                  <MobileDirectLink link={contactLink} currentPath={currentPath} onNavigate={() => setMobileMenuOpen(false)} />
+                  {/* Mobile About Accordion */}
+                  <MobileAccordionSection
+                    section={aboutSection}
+                    currentPath={currentPath}
+                    isOpen={mobileOpenSectionId === aboutSection.id}
+                    onToggle={() =>
+                      setMobileOpenSectionId((current) =>
+                        current === aboutSection.id ? null : aboutSection.id
+                      )
+                    }
+                    onNavigate={() => setMobileMenuOpen(false)}
+                  />
                 </div>
 
                 <div className="space-y-2 px-4 pt-1">
@@ -458,7 +465,7 @@ export default function SiteShell({ children, messages }: { children: ReactNode;
 
       {/* Footer */}
       <footer className="border-t border-slate-200 bg-white/90">
-        <div className="site-container grid gap-8 py-8 md:grid-cols-3">
+        <div className="site-container grid gap-8 py-8 sm:grid-cols-2 lg:grid-cols-4">
           {/* Column 1: Brand Info */}
           <div className="space-y-3">
             <Link href={getRoute("home", locale)} className="inline-flex items-center gap-2" aria-label={brandContent.siteName}>
@@ -492,7 +499,10 @@ export default function SiteShell({ children, messages }: { children: ReactNode;
             links={footerCategoryLinks}
           />
 
-          {/* Column 3: Corporate & Legal (About, Methodology & Validation, Contact, Privacy, Cookies, Terms, Disclaimer, Sitemap) */}
+          {/* Column 3: Lookup Tables */}
+          <FooterLinkColumn title={navCopy.labels.sectionReference} links={footerTableLinks} />
+
+          {/* Column 4: Corporate & Legal (About, Methodology & Validation, Contact, Privacy, Cookies, Terms, Disclaimer, Sitemap) */}
           <FooterLinkColumn
             title={locale === "tr" ? "Kurumsal & Yasal" : "Corporate & Legal"}
             links={footerMainLinks}
@@ -521,6 +531,13 @@ export default function SiteShell({ children, messages }: { children: ReactNode;
 function isPathActive(currentPath: string, href: string) {
   const targetPath = stripLocaleFromPath(href);
   return currentPath === targetPath || (targetPath !== "/" && currentPath.startsWith(`${targetPath}/`));
+}
+
+/** The closest match only, so "All tables" is not marked together with the open table. */
+function getActiveHref(currentPath: string, links: NavSection["links"]) {
+  return links
+    .filter((link) => isPathActive(currentPath, link.href))
+    .sort((a, b) => b.href.length - a.href.length)[0]?.href;
 }
 
 function DirectNavItem({ link, currentPath }: { link: DirectNavLink; currentPath: string }) {
@@ -576,9 +593,9 @@ function MegaMenuItem({
                 className="group/card relative block overflow-hidden rounded-xl border border-slate-200 bg-white p-3 transition-colors duration-150 hover:border-brand hover:bg-slate-50/50"
               >
                 <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-semibold text-slate-900 group-hover/card:text-brand">
+                  <span className="text-sm font-semibold text-slate-900 group-hover/card:text-brand">
                     {link.label}
-                  </h3>
+                  </span>
                   {link.badge ? (
                     <span className="inline-flex items-center rounded border border-emerald-200 bg-emerald-50 px-1.5 py-0.5 text-[9px] font-semibold text-emerald-700">
                       {link.badge}
@@ -615,13 +632,13 @@ function MobileDirectLink({
       href={link.href}
       prefetch={false}
       onClick={onNavigate}
-      className={`tap-target flex min-h-11 items-center rounded-lg border px-4 text-sm font-semibold shadow-sm transition ${
+      className={`tap-target flex min-h-11 w-full items-center rounded-lg border px-4 text-sm font-semibold shadow-sm transition ${
         isActive
           ? "border-brand bg-brand/10 text-brand"
           : "border-slate-200 bg-white text-slate-700 hover:border-brand hover:text-brand"
       }`}
     >
-      {link.label}
+      <span className="w-full text-left">{link.label}</span>
     </Link>
   );
 }
@@ -639,7 +656,8 @@ function MobileAccordionSection({
   onToggle: () => void;
   onNavigate: () => void;
 }) {
-  const isActive = section.links.some((link) => isPathActive(currentPath, link.href));
+  const activeHref = getActiveHref(currentPath, section.links);
+  const isActive = Boolean(activeHref);
 
   return (
     <div className={`overflow-hidden rounded-lg border shadow-sm transition ${isOpen || isActive ? "border-brand/30 bg-slate-50" : "border-slate-200 bg-white"}`}>
@@ -657,10 +675,11 @@ function MobileAccordionSection({
       <div
         className="overflow-hidden transition-[max-height] duration-300 ease-in-out"
         style={{ maxHeight: isOpen ? `${section.links.length * 64 + 16}px` : "0px" }}
+        inert={!isOpen}
       >
         <div className="space-y-1 px-2 pb-2">
           {section.links.map((link) => {
-            const linkActive = isPathActive(currentPath, link.href);
+            const linkActive = link.href === activeHref;
             return (
               <Link
                 key={link.href}

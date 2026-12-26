@@ -2,6 +2,7 @@
 title: "Helisel Basma Yayları Tasarımı ve Yay Kuvvet Grafiği Rehberi: EN 13906-1"
 description: "Helisel basma yaylarında yay sabiti k, strok, Wahl gerilme faktörü, blok boyu ve dinamik yorulma hesapları. EN 13906-1 standardına uygun mühendislik kılavuzu."
 date: "2026-05-20"
+dateModified: "2026-12-26"
 tags: ["yay hesabı", "EN 13906-1", "yay sabiti", "Wahl faktörü", "mekanik tasarım"]
 category: "Makine Elemanları"
 draft: false
@@ -35,25 +36,25 @@ Kalıp veya mekanizma tasarımcısı genellikle yer darlığı sebebiyle yuvaya 
    Lineer bölgede yay kuvveti ile strok ilişkisi `F = k * s` bağıntısıyla hesaplanır. Yay rijitliği:
    `k = (G * d^4) / (8 * D^3 * n)`
    - `d`: Yay tel çapı (mm)
-   - `D`: Ortalama yay çapı (`D = D_dis - d`) (mm)
+   - `D`: Ortalama yay çapı (`D = D_dış - d`) (mm)
    - `n`: Aktif sarım sayısı (adet)
    - `G`: Malzemenin kayma modülü (Yay çeliği için yaklaşık 81500 MPa)
 
 2. **Wahl Gerilme Düzeltme Faktörünü (k_w) Hesaplayın:**
    Tel iç yüzeyindeki eğrilik ve doğrudan kesme gerilmesi yığılmasını düzeltmek için:
    `C = D / d` (Yay İndeksi)
-   `k_w = [(4*C - 1) / (4*C - 4)] + (0.615 / C)`
+   `k_w = [(4*C - 1) / (4*C - 4)] + (0,615 / C)`
    Düzeltilmiş maksimum burulma gerilmesi:
    `tau = k_w * [(8 * F * D) / (pi * d^3)]`
 
 3. **Blok Boyu (L_c) ve Emniyet Açıklığı Kontrolü:**
    Taşlanmış uçlu yaylar için toplam sarım `n_t = n + 2` ve blok boyu `L_c <= n_t * d` formülüyle kontrol edilir. Maksimum strokta blok boyuna oturma yasaktır.
 
-4. **Gerçek Dünya Vaka Analizi: Sac Presi Kalıp Sıyırıcı Yayı:**
-   - 250 tonluk eksantrik preste 4 adet yay kullanılmaktadır (`d = 6 mm`, `D = 30 mm`, `n = 6`, strok `s_2 = 40 mm`).
-   - `k = 81.5 N/mm`, `F_2 = 3260 N`, `C = 5` için `k_w = 1.31`.
-   - Oluşan gerilme: `tau_2 = 1510 MPa`. Malzemenin dinamik yorulma limiti `tau_zul = 963 MPa` aşıldığı için yaylar 18.000 vuruşta kırılmıştır.
-   - Tasarım revizyonu: `D = 36 mm`, `d = 7 mm`, `n = 8.5` yapılarak gerilme 875 MPa seviyesine çekilmiş ve kalıp 1.5 milyon vuruşu hasarsız tamamlamıştır.
+4. **Örnek senaryo (kurgusal): kalıp sıyırıcı yayı:**
+   - 4 yay, `d = 6 mm`, `D = 30 mm`, `n = 6`, strok `s = 40 mm`.
+   - `k = 81,5 N/mm`, `F = 3260 N`, `C = 5`, `k_w = 1,31` ve `tau = 1511 MPa`.
+   - İzin verilen gerilme `0,56 · R_m = 963 MPa` (R_m = 1720 MPa) aşılıyor; yay daha ilk vuruşlarda kalıcı olarak kısalır veya kırılır.
+   - `d = 7 mm`, `D = 36 mm`, `n = 8,5` seçilirse `k = 61,7 N/mm`, `F = 2467 N` ve `tau = 858 MPa` olur. Aynı toplam kuvvet için 4 yerine 6 yay gerekir. Presteki tekrarlı yük için yorulma ayrıca kontrol edilir.
 
 <GuideDiagram variant="spring-force-deflection" />
 
@@ -123,6 +124,3 @@ Basma yayında bloke boyu: `L_block = n_total * d`. Açık boy: `L0 = L_block + 
 - **DIN 2095 (EN 15800):** Soğuk şekillendirilmiş helisel basma yaylarında kalite sınıfları ve toleranslar.
 - **ISO 26909:** Yay terminolojisi ve sembol standartları.
 
----
-
-*Bu rehber, TORQYX Mühendislik Ekibi tarafından EN 13906-1 normları doğrultusunda hazırlanmıştır.*

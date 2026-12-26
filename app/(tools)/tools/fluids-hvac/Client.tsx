@@ -296,7 +296,7 @@ export default function FluidsHvacPage({ initialDocs }: FluidsHvacClientProps) {
           </div>
           {ductResults ? (
             <div className="mt-3 grid gap-2 sm:grid-cols-3">
-              <ResultRow label={copy.duct.resultArea} value={`${formatNumber(ductResults.A * 1e4, 2)} dm²`} />
+              <ResultRow label={copy.duct.resultArea} value={`${formatNumber(ductResults.A * 1e4, 1)} cm²`} />
               <ResultRow label={copy.duct.resultDiameter} value={`${formatNumber(ductResults.D * 1000, 0)} mm`} />
               <ResultRow label={copy.duct.resultPressure} value={`${formatNumber(ductResults.q, 0)} Pa`} />
             </div>
@@ -380,7 +380,7 @@ function Field({
         value={value}
         onChange={(event) => onChange(event.target.value)}
         className="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-xs outline-none focus:border-slate-900 focus:ring-1 focus:ring-slate-900/40"
-       aria-label="Number input"/>
+      />
       {helper ? <span className="text-[10px] text-slate-500">{helper}</span> : null}
       {error ? <span className="text-[10px] text-red-600">{error}</span> : null}
     </label>

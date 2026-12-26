@@ -2,6 +2,7 @@
 title: "Corrosion resistance and stainless steel selection"
 description: "Engineering guide comparing 304, 316, 321, and martensitic stainless steels for chloride, temperature, welding, and cleaning chemical environments. ASTM A240 and EN 10088 referenced."
 date: "2026-05-09"
+dateModified: "2026-12-26"
 tags: ["stainless steel", "corrosion", "material selection", "ASTM", "316", "304"]
 category: "Materials"
 draft: false
@@ -10,7 +11,7 @@ seoDescription: "Compare 304, 316, 321, and martensitic stainless steels for chl
 ---
 
 <Callout type="info" title="Usage note">
-This guide is prepared for quick engineering review. Critical design decisions still require the relevant standard (ASTM A240, EN 10088, NACE MR0175), supplier data, and engineering approval.
+Critical design decisions still require the relevant standard (ASTM A240, EN 10088, NACE MR0175), supplier data, and engineering approval.
 </Callout>
 
 ## Problem / Objective
@@ -131,11 +132,17 @@ Surface geometry and roughness affect not just cleanliness but corrosion initiat
 
 The trade-off for 410's high hardness and mechanical strength is low corrosion resistance. Outside dry environments, surface protection (coating, painting) becomes mandatory.
 
-## Case summary — TORQYX Engineering Team
+## Example scenario: 304 or 316L for a CIP line?
 
-A dairy processing facility used grade 304 stainless steel for CIP (clean-in-place) connection piping. Annual inspection reported pitting and discoloration on the pipes. The facility CIP cycle included 2% NaOH + 1.5% HNO3 + occasional hypochlorite sanitizer at 80°C.
+*This scenario was made up to show how the method works. It does not describe a specific site.*
 
-Analysis: the hypochlorite sanitizer and 80°C temperature combination exceeded the critical pitting temperature (CPT) of 304 with PREN approximately 18. Solution: pipes were replaced with 316L (PREN approximately 25); post-weld electropolishing and passivation protocol was applied. Zero corrosion findings at 3-year inspection.
+A food line is washed daily with 2% sodium hydroxide at 80 °C, then with 1–1.5% nitric acid. Hypochlorite is used from time to time. The 304 pipes show pitting.
+
+- **Caustic and nitric acid are not the cause.** 304 resists both at these concentrations, and nitric acid passivates the surface.
+- **Hypochlorite plus heat is.** It carries chloride, it oxidizes, and it starts pitting quickly when hot.
+- **Moving from 304 to 316L adds margin but does not solve it.** PREN rises from about 18–20 to 23–28. Hot hypochlorite pits 316L as well.
+
+Decide in this order: use hypochlorite only cold, briefly, and with a full rinse, or switch to peracetic acid; remove heat tint from the welds and passivate them; choose 316L for new lines. Changing the material without changing the chemistry is the most expensive and least effective step.
 
 ## Related calculators
 
@@ -145,9 +152,9 @@ Analysis: the hypochlorite sanitizer and 80°C temperature combination exceeded 
 
 ## Related glossary terms
 
-- [Corrosion resistance](/en/glossary/corrosion-resistance)
-- [Stress](/en/glossary/stress)
-- [Factor of safety](/en/glossary/factor-of-safety)
+- [Corrosion resistance](/en/glossary#corrosion-resistance)
+- [Stress](/en/glossary#stress)
+- [Factor of safety](/en/glossary#factor-of-safety)
 
 ## Frequently asked questions
 
@@ -169,4 +176,4 @@ AISI 304 or 316 are common for food contact; surface Ra ≤ 0.8 μm and EHEDG-co
 
 ---
 
-*This guide was prepared by the TORQYX Engineering Team. References: ASTM A240, ASTM A380, ASTM A967, EN 10088, NACE MR0175, EHEDG guidelines.*
+*References: ASTM A240, ASTM A380, ASTM A967, EN 10088, NACE MR0175, EHEDG guidelines.*

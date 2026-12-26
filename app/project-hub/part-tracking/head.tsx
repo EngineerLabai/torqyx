@@ -5,7 +5,7 @@ import { getLocaleFromCookies } from "@/utils/locale-server";
 const copy = {
   tr: {
     title: "Parça Durumu Takip Panosu",
-    description: "Kick-off'tan SOP'a kadar parça durumlarını takip et.",
+    description: "Kick-off'tan SOP'a kadar parça durumlarını takip edin.",
   },
   en: {
     title: "Part Status Tracking",

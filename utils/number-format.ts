@@ -35,4 +35,8 @@ export const formatNumberFixed = (
     fallback,
   );
 
+/** Turkish text uses a decimal comma: "M8 × 1.25" becomes "M8 × 1,25". */
+export const localizeDecimals = (text: string, locale: Locale) =>
+  locale === "tr" ? text.replace(/(\d)\.(?=\d)/g, "$1,") : text;
+
 export { parseEngineeringNumber, type ParseEngineeringNumberOptions } from "./number-parser";

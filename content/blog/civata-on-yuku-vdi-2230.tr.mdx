@@ -10,7 +10,7 @@ readingTime: 7
 canonical: "https://torqyx.com/blog/civata-on-yuku-vdi-2230"
 ---
 
-<Image src="/images/blog/civata-on-yuk-kuvveti-nedir.webp" alt="Cıvata ön yük kuvveti ve flanş sıkıştırma davranışı diyagramı" width={1200} height={900} caption="Cıvata uzaması ve sıkılan flanşların basma yükü altındaki yay modeli." />
+<Image src="/images/blog/civata-on-yuk-kuvveti-nedir.webp" alt="Cıvata ön yük kuvveti ve flanş sıkıştırma davranışı diyagramı" width={1200} height={900} caption="Cıvata uzaması ve sıkılan flanşların basma yükü altındaki yay modeli." priority />
 
 <Callout type="info" title="Mühendislik Kullanım Notu">
 Bu yazı; metrik cıvatalarda (8.8, 10.9, 12.9) montaj ön yükü, sıkma torku dağılımı, sürtünme duyarlılığı ve yerleşme kayıplarını VDI 2230 Sayfa 1 ve ISO 898-1 çerçevesinde özetler. Sitedeki cıvata hesaplayıcı ise ön boyutlandırma için nut-factor yöntemini (`T = K · F_i · d`) ve ISO 898-1 proof gerilmesini (`F_i = c · A_s · S_p`) kullanır; VDI 2230 tablolarındaki %90 oranı eşdeğer akma gerilmesi sınırı olduğundan proof yükü oranıyla doğrudan aynı değildir ve kritik bağlantılarda tam VDI 2230 hesabı veya üretici verisi esas alınmalıdır.
@@ -30,24 +30,24 @@ Bu nedenle kuru siyah fosfatlı, hafif yağlı, sıcak daldırma galvanizli veya
 
 VDI 2230 Sayfa 1'e göre metrik cıvatalarda montaj sıkma torku (`M_A`) ile ön yük (`F_M`) ilişkisi:
 
-`M_A = F_M * ( 0.16 * P + 0.58 * d_2 * μ_th + (D_b / 2) * μ_b )`
+`M_A = F_M * ( 0,16 * P + 0,58 * d_2 * μ_th + (D_b / 2) * μ_b )`
 
 - `F_M`: Hedef montaj ön yükü (`N`)
 - `P`: Diş adımı (`mm`)
-- `d_2`: Diş böğür çapı (`d_2 = d - 0.6495 * P`, `mm`)
+- `d_2`: Diş böğür çapı (`d_2 = d - 0,6495 * P`, `mm`)
 - `μ_th`: Diş yanakları sürtünme katsayısı
 - `μ_b`: Cıvata başı veya somun altı sürtünme katsayısı
 - `D_b`: Başaltı efektif temas çapı (`(d_w + d_h) / 2`, `mm`)
 
 ### 2. Maksimum montaj ön yükü (F_Mzul) ve akma kontrolü
 
-Sıkma sırasında cıvata hem eksenel çekme gerilmesine (`σ_z`) hem diş sürtünmesinden doğan burulma gerilmesine (`τ_t`) maruz kalır. İzin verilen von Mises eşdeğer gerilmesi genellikle `0.90 * R_p0.2` ile sınırlandırılır:
+Sıkma sırasında cıvata hem eksenel çekme gerilmesine (`σ_z`) hem diş sürtünmesinden doğan burulma gerilmesine (`τ_t`) maruz kalır. İzin verilen von Mises eşdeğer gerilmesi genellikle `0,90 * R_p0.2` ile sınırlandırılır:
 
-`σ_eq = sqrt(σ_z² + 3 * τ_t²) <= ν * R_p0.2` (`ν = 0.90`)
+`σ_eq = sqrt(σ_z² + 3 * τ_t²) <= ν * R_p0.2` (`ν = 0,90`)
 
 Buna göre izin verilen maksimum montaj ön yükü gerilme kesit alanı `A_s` üzerinden şu eşitlikle belirlenir:
 
-`F_Mzul = (ν * R_p0.2 * A_s) / sqrt(1 + 3 * ( 1.5 * (d_2 / d_0) * (P / (π * d_2) + 1.155 * μ_th) )²)`
+`F_Mzul = (ν * R_p0.2 * A_s) / sqrt(1 + 3 * ( 1,5 * (d_2 / d_0) * (P / (π * d_2) + 1,155 * μ_th) )²)`
 
 Ancak gereğinden yüksek ön yük seçimi cıvata kadar karşı parçayı da zorlar; alüminyum veya ince döküm flanşlarda ezilme, gömülme ya da iç diş sıyırma riski doğabilir.
 
@@ -57,16 +57,16 @@ Montaj sonrasında temas yüzeylerindeki pürüzlülük tepeleri plastik olarak 
 
 ## Sayısal duyarlılık örneği: M30 10.9 flanşta sürtünme etkisi
 
-`A_s = 561 mm²` kesit alanına sahip `M30 x 3.5` (kalite `10.9`, `R_p0.2 = 940 MPa`) bir cıvatada `1850 Nm` tork uygulandığını varsayalım (`%90` akma hedefi için beklenen montaj ön yükü `F_M ≈ 370 kN`).
+`A_s = 561 mm²` kesit alanına sahip `M30 x 3,5` (kalite `10.9`, `R_p0.2 = 940 MPa`) bir cıvatada `1850 Nm` tork uygulandığını varsayalım (`%90` akma hedefi için beklenen montaj ön yükü `F_M ≈ 370 kN`).
 
-- **Yağlı siyah yüzey (`μ = 0.12`):** `1420 Nm` mertebesindeki torkla yaklaşık `365 kN` eksenel ön yük üretilebilir.
-- **Kuru sıcak daldırma galvanizli yüzey (`μ = 0.28`):** `1850 Nm` torkun çok büyük kısmı sürtünmede harcanacağı için cıvataya ulaşan eksenel kuvvet yaklaşık `145 kN` seviyesinde (hedefin yüzde 39'u) kalır.
+- **Yağlı siyah yüzey (`μ = 0,12`):** `1420 Nm` mertebesindeki torkla yaklaşık `365 kN` eksenel ön yük üretilebilir.
+- **Kuru sıcak daldırma galvanizli yüzey (`μ = 0,28`):** `1850 Nm` torkun çok büyük kısmı sürtünmede harcanacağı için cıvataya ulaşan eksenel kuvvet yaklaşık `145 kN` seviyesinde (hedefin yüzde 39'u) kalır.
 
 Aynı tork değerinin yağlı bağlantıda cıvatayı akmaya yaklaştırırken yüksek sürtünmeli kuru galvanizde yetersiz sıkma üretmesi, montaj talimatında sürtünme şartının mutlaka tork değeriyle birlikte tanımlanması gerektiğini gösterir.
 
 ## Sık yapılan montaj hataları ve sahadaki belirtiler
 
-- **Sürtünme şartını yazmadan tork tablosu vermek:** Yağlı (`μ ≈ 0.10`), kuru çelik (`μ ≈ 0.15`) ve kuru galvanizli (`μ ≈ 0.30`) yüzeylerde aynı torkla elde edilen ön yük 2 - 3 kat değişebilir.
+- **Sürtünme şartını yazmadan tork tablosu vermek:** Yağlı (`μ ≈ 0,10`), kuru çelik (`μ ≈ 0,15`) ve kuru galvanizli (`μ ≈ 0,30`) yüzeylerde aynı torkla elde edilen ön yük 2 - 3 kat değişebilir.
 - **DIN 127 yaylı rondela kullanmak:** `8.8` ve üzeri cıvata ön yükleri altında yaylı rondelalar düzleşip plastik deformasyona uğrar ve kilitleme işlevi görmez; yüksek mukavemetli cıvatalarda düz sertleştirilmiş rondela tercih edilmelidir.
 - **Ön yük kaybı belirtilerini yanlış okumak:** Somun çevresinde parlatılmış sürtünme izi, boya ezilmesi, conta terlemesi ve ilk diş kökünde eğilme kaynaklı yorulma kırılması çoğu zaman aşırı yükten değil, yetersiz ön yükten kaynaklanan eklem açılmasına işaret eder.
 

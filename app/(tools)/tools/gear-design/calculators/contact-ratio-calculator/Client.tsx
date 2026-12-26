@@ -94,7 +94,7 @@ function ContactRatioCalculator() {
           <p className="text-sm text-slate-700">
             {t(
               locale,
-              "ISO/DIN standart full-depth (ha* ~ 1, hf* ~ 1.25) için e_alpha (profil) ve e_beta (overlap) hesaplar. Beta = 0 için helis katkısı 0 olur.",
+              "ISO/DIN standart full-depth (ha* ~ 1, hf* ~ 1,25) için e_alpha (profil) ve e_beta (overlap) hesaplar. Beta = 0 için helis katkısı 0 olur.",
               "Computes e_alpha (profile) and e_beta (overlap) for ISO/DIN standard full-depth (ha* ~ 1, hf* ~ 1.25). For beta = 0, helix contribution is zero.",
             )}
           </p>
@@ -108,7 +108,7 @@ function ContactRatioCalculator() {
         <Field label={t(locale, "Çark diş sayısı z2", "Gear tooth count z2")} value={inp.z2} onChange={(v) => setInp({ ...inp, z2: v })} />
         <Field label={t(locale, "Normal basınç açısı α_n [deg]", "Normal pressure angle α_n [deg]")} value={inp.alpha} onChange={(v) => setInp({ ...inp, alpha: v })} />
         <Field label={t(locale, "Helis açısı β [deg]", "Helix angle β [deg]")} value={inp.beta} onChange={(v) => setInp({ ...inp, beta: v })} />
-        <Field label={t(locale, "Yüz genişliği b [mm]", "Face width b [mm]")} value={inp.faceWidth} onChange={(v) => setInp({ ...inp, faceWidth: v })} />
+        <Field label={t(locale, "Diş genişliği b [mm]", "Face width b [mm]")} value={inp.faceWidth} onChange={(v) => setInp({ ...inp, faceWidth: v })} />
         <Field label={t(locale, "Addendum katsayısı ha*", "Addendum coefficient ha*")} value={inp.addendum} onChange={(v) => setInp({ ...inp, addendum: v })} />
         <div className="flex items-end">
           <button
@@ -132,7 +132,7 @@ function ContactRatioCalculator() {
           />
           <Result label={t(locale, "Transvers modül m_t [mm]", "Transverse module m_t [mm]")} value={res.mTrans.toFixed(3)} />
           <Result label={t(locale, "Transvers basınç açısı α_t [deg]", "Transverse pressure angle α_t [deg]")} value={((res.alphaT * 180) / Math.PI).toFixed(2)} />
-          <Result label={t(locale, "Merkez mesafesi a [mm]", "Center distance a [mm]")} value={res.centerDistance.toFixed(2)} />
+          <Result label={t(locale, "Eksen mesafesi a [mm]", "Center distance a [mm]")} value={res.centerDistance.toFixed(2)} />
         </div>
       ) : (
         <p className="mt-3 text-xs text-red-600">{t(locale, "Pozitif ve geçerli standart değerler giriniz.", "Enter positive and valid standard values.")}</p>
@@ -141,7 +141,7 @@ function ContactRatioCalculator() {
       <p className="mt-3 text-[11px] text-slate-600">
         {t(
           locale,
-          "e_alpha formülünde baz hatvesi p_b = π·m_t·cos(α_t) kullanıldı. e_beta = b*sin(β)/(π·mn); beta = 0 için e_beta = 0. ha* = 1 (standart addendum). hf* ~ 1.25 için dip emniyeti kontrolü ayrıca yapılmalıdır.",
+          "e_alpha formülünde baz hatvesi p_b = π·m_t·cos(α_t) kullanıldı. e_beta = b*sin(β)/(π·mn); beta = 0 için e_beta = 0. ha* = 1 (standart addendum). hf* ~ 1,25 için dip emniyeti kontrolü ayrıca yapılmalıdır.",
           "In the e_alpha formula, base pitch p_b = π·m_t·cos(α_t) is used. e_beta = b*sin(β)/(π·mn); for beta = 0, e_beta = 0. ha* = 1 (standard addendum). Root safety should be checked separately for hf* ~ 1.25.",
         )}
       </p>
@@ -151,7 +151,7 @@ function ContactRatioCalculator() {
 
 function Header({ title, description }: { title: string; description: string }) {
   const { locale } = useLocale();
-  const calculatorsHref = withLocalePrefix("/tools/gear-design/calculators", locale);
+  const calculatorsHref = withLocalePrefix("/tools/gear-design#disli-hesaplayicilari", locale);
   return (
     <section className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(56,189,248,0.08),transparent_28%),radial-gradient(circle_at_80%_0%,rgba(59,130,246,0.08),transparent_24%)]" />
@@ -192,7 +192,6 @@ function Field({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-slate-900 focus:ring-1 focus:ring-slate-900/30"
-        aria-label="Number input"
       />
     </label>
   );

@@ -23,7 +23,7 @@ export default function ModuleCalculatorPage({ initialDocs }: ModuleCalculatorCl
   const title = t(locale, "Modül Hesaplayıcı", "Module Calculator");
   const description = t(
     locale,
-    "Hatve çapı ve diş sayısına göre ham modül hesaplar, en yakın standart modül ve önerilen çapı verir.",
+    "Bölüm dairesi çapı ve diş sayısına göre ham modül hesaplar, en yakın standart modül ve önerilen çapı verir.",
     "Calculates raw module from pitch diameter and tooth count, then suggests nearest standard module and recommended diameter.",
   );
 
@@ -64,7 +64,7 @@ function ModuleCalculator() {
           <p className="text-sm text-slate-700">
             {t(
               locale,
-              "Hatve çapını (d) ve diş sayısını (z) gir, ham modülü hesapla; en yakın standart modülü ve önerilen çapı gör.",
+              "Bölüm dairesi çapını (d) ve diş sayısını (z) girin, ham modülü hesaplayın; en yakın standart modülü ve önerilen çapı görün.",
               "Enter pitch diameter (d) and tooth count (z), calculate raw module, and see nearest standard module with recommended diameter.",
             )}
           </p>
@@ -73,7 +73,7 @@ function ModuleCalculator() {
       </header>
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        <Field label={t(locale, "Hatve çapı d [mm]", "Pitch diameter d [mm]")} value={inputs.diameter} onChange={(v) => setInputs({ ...inputs, diameter: v })} />
+        <Field label={t(locale, "Bölüm dairesi çapı d [mm]", "Pitch diameter d [mm]")} value={inputs.diameter} onChange={(v) => setInputs({ ...inputs, diameter: v })} />
         <Field label={t(locale, "Diş sayısı z", "Tooth count z")} value={inputs.teeth} onChange={(v) => setInputs({ ...inputs, teeth: v })} />
         <div className="flex items-end">
           <button
@@ -107,7 +107,7 @@ function ModuleCalculator() {
         <div className="space-y-3">
           <div className="space-y-1">
             <h3 className="text-sm font-semibold text-slate-900">{t(locale, "Teknik Diyagram", "Engineering Diagram")}</h3>
-            <p className="text-xs text-slate-500">{t(locale, "Hatve çapı ve diş sayısına göre şematik görünüm.", "Schematic view based on pitch diameter and tooth count.")}</p>
+            <p className="text-xs text-slate-500">{t(locale, "Bölüm dairesi çapı ve diş sayısına göre şematik görünüm.", "Schematic view based on pitch diameter and tooth count.")}</p>
           </div>
 
           <ExportPanel
@@ -156,7 +156,7 @@ function ModuleCalculator() {
 
 function Header({ title, description }: { title: string; description: string }) {
   const { locale } = useLocale();
-  const calculatorsHref = withLocalePrefix("/tools/gear-design/calculators", locale);
+  const calculatorsHref = withLocalePrefix("/tools/gear-design#disli-hesaplayicilari", locale);
   return (
     <section className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(56,189,248,0.08),transparent_28%),radial-gradient(circle_at_80%_0%,rgba(59,130,246,0.08),transparent_24%)]" />

@@ -10,7 +10,7 @@ readingTime: 8
 canonical: "https://torqyx.com/blog/rulman-omru-l10-iso-281"
 ---
 
-<Image src="/images/blog/l10-rulman-omru-nedir-nasil-hesaplanir.webp" alt="ISO 281 L10 rulman yorulma ömrü hesap modeli diyagramı" width={1200} height={900} caption="Dinamik yük kapasitesi C, eşdeğer dinamik yük P ve L10 nominal ömür ilişkisi." />
+<Image src="/images/blog/l10-rulman-omru-nedir-nasil-hesaplanir.webp" alt="ISO 281 L10 rulman yorulma ömrü hesap modeli diyagramı" width={1200} height={900} caption="Dinamik yük kapasitesi C, eşdeğer dinamik yük P ve L10 nominal ömür ilişkisi." priority />
 
 <Callout type="info" title="Mühendislik Kullanım Notu">
 Bu yazı; redüktör, elektrik motoru, pompa ve sanayi fanlarında kullanılan bilyalı ve makaralı rulmanların temel (`L_10`) ve modifiye (`L_nm`) ömür hesaplarını ISO 281 çerçevesinde açıklar.
@@ -28,7 +28,7 @@ ISO 281 temel eşitliği dinamik yük sayısı (`C`) ile dinamik eşdeğer yük 
 
 - **C:** Katalog temel dinamik yük sayısı (`N`)
 - **P:** Dinamik eşdeğer radyal veya eksenel yük (`N`)
-- **p (ömür üssü):** Bilyalı rulmanlarda `p = 3`, makaralı rulmanlarda `p = 10 / 3` (`≈ 3.333`)
+- **p (ömür üssü):** Bilyalı rulmanlarda `p = 3`, makaralı rulmanlarda `p = 10 / 3` (`≈ 3,333`)
 
 Üs değerleri yük artışının ömür üzerindeki etkisini belirler: bilyalı rulmanda yük iki katına çıkarsa ömür `2³ = 8` kat düşer; makaralı rulmanda `2^(10/3) ≈ 10` kat kısalır.
 
@@ -55,22 +55,22 @@ Temel `L_10` hesabı tam elastohidrodinamik yağ filmi (`κ`) ve temiz ortam var
 
 `L_nm = a_1 * a_ISO * (C / P)^p`
 
-- `a_1`: Güvenilirlik faktörü (yüzde 90 için `1.0`, yüzde 99 için `0.25`)
+- `a_1`: Güvenilirlik faktörü (yüzde 90 için `1,0`, yüzde 99 için `0,25`)
 - `a_ISO`: Viskozite oranı (`κ = ν / ν_1`), kirlenme faktörü (`e_C`) ve yorulma yük limiti (`C_u`) bileşeni
 
-Çalışma sıcaklığı arttığında veya gereğinden ince yağ seçildiğinde `κ < 0.4` seviyesine düşerse metal-metale sınır teması başlar ve `a_ISO` değeri `0.2` civarına inebilir. Açısal hizasızlık da (rulman tipine göre yaklaşık `2 - 10` yay dakikası üzerinde) temas gerilmesini bilezik kenarlarına yığarak ömrü kısaltır.
+Çalışma sıcaklığı arttığında veya gereğinden ince yağ seçildiğinde `κ < 0,4` seviyesine düşerse metal-metale sınır teması başlar ve `a_ISO` değeri `0,2` civarına inebilir. Açısal hizasızlık da (rulman tipine göre yaklaşık `2 - 10` yay dakikası üzerinde) temas gerilmesini bilezik kenarlarına yığarak ömrü kısaltır.
 
 ## Sayısal örnek: 22220 EK oynak makaralı fan yatağı
 
-Bir egzoz fanı tahrik ucunda `22220 EK` oynak makaralı rulman (`C = 425 kN`, `p = 10/3`, sınır değer `e = 0.24`) `n = 1450 rpm` devirde çalışmaktadır. Radyal yük `F_r = 35 kN`, eksenel yük `F_a = 12 kN` ve gövde sıcaklığı `85 °C` olarak kabul edilsin.
+Bir egzoz fanı tahrik ucunda `22220 EK` oynak makaralı rulman (`C = 425 kN`, `p = 10/3`, sınır değer `e = 0,24`) `n = 1450 rpm` devirde çalışmaktadır. Radyal yük `F_r = 35 kN`, eksenel yük `F_a = 12 kN` ve gövde sıcaklığı `85 °C` olarak kabul edilsin.
 
-1. Yük oranı: `F_a / F_r = 12 / 35 = 0.343 > 0.24` olduğundan eksenel yük eşdeğer yüke dahil edilmelidir.
-2. Katalog katsayıları (`F_a / F_r > e` bölgesi): `X = 0.67`, `Y = 4.2`.
-3. Dinamik eşdeğer yük: `P = 0.67 * 35 + 4.2 * 12 = 23.45 + 50.40 = 73.85 kN`. (Eksenel yük ihmal edilip `P = 35 kN` alınsaydı hesap iki kattan fazla iyimser çıkardı.)
+1. Yük oranı: `F_a / F_r = 12 / 35 = 0,343 > 0,24` olduğundan eksenel yük eşdeğer yüke dahil edilmelidir.
+2. Katalog katsayıları (`F_a / F_r > e` bölgesi): `X = 0,67`, `Y = 4,2`.
+3. Dinamik eşdeğer yük: `P = 0,67 * 35 + 4,2 * 12 = 23,45 + 50,40 = 73,85 kN`. (Eksenel yük ihmal edilip `P = 35 kN` alınsaydı hesap iki kattan fazla iyimser çıkardı.)
 4. Temel `L_10` ve `L_10h`:
-   - `L_10 = (425 / 73.85)^(10/3) ≈ 344.8` milyon devir
-   - `L_10h = (10^6 / (60 * 1450)) * 344.8 ≈ 3963 saat`
-5. Yağlama kontrolü (`85 °C`): ISO VG 46 mineral yağın viskozitesi `85 °C`'de yaklaşık `9 mm²/s` mertebesine düşer; ortalama çap `d_m = 140 mm` ve `1450 rpm` için gereken referans viskozite `ν_1 = 20 mm²/s` ise `κ = 9 / 20 = 0.45` olur ve sınır yağlama riski doğurur.
+   - `L_10 = (425 / 73,85)^(10/3) ≈ 344,8` milyon devir
+   - `L_10h = (10^6 / (60 * 1450)) * 344,8 ≈ 3963 saat`
+5. Yağlama kontrolü (`85 °C`): ISO VG 46 mineral yağın viskozitesi `85 °C`'de yaklaşık `9 mm²/s` mertebesine düşer; ortalama çap `d_m = 140 mm` ve `1450 rpm` için gereken referans viskozite `ν_1 = 20 mm²/s` ise `κ = 9 / 20 = 0,45` olur ve sınır yağlama riski doğurur.
 
 Bu kontrol; hedef `40.000 saat` ömür istenen sürekli bir fanda mevcut rulman boyutunun, sabit-serbest yataklama düzeninin ve yağ viskozite sınıfının (örneğin yüksek sıcaklığa uygun ISO VG 220 baz yağlı gres) tasarım aşamasında gözden geçirilmesi gerektiğini gösterir.
 

@@ -6,7 +6,7 @@ import ActionCard from "@/components/ui/ActionCard";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { getMessages } from "@/utils/messages";
 import { stripLocaleFromPath, withLocalePrefix } from "@/utils/locale-path";
-import { getToolCopy, toolCatalog } from "@/tools/_shared/catalog";
+import { getToolCopy, listedTools, toolCatalog } from "@/tools/_shared/catalog";
 
 const MAX_LINKS = 4;
 
@@ -24,7 +24,7 @@ export default function ToolLinkSection() {
     if (!current || !current.category) return [];
 
     // Strictly candidates from the exact same category, excluding current tool
-    const sameCategoryCandidates = toolCatalog.filter(
+    const sameCategoryCandidates = listedTools.filter(
       (tool) => tool.id !== current.id && tool.category === current.category
     );
 
@@ -70,7 +70,7 @@ export default function ToolLinkSection() {
           </p>
         </div>
 
-        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-5 grid gap-4 sm:grid-cols-2">
           {similarLinks.map((tool) => {
             const toolCopy = getToolCopy(tool, locale);
             return (

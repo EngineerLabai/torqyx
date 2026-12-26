@@ -615,7 +615,7 @@ export default function LocatingCardClient() {
         owner: locale === "tr" ? "Proses" : "Process",
         note:
           locale === "tr"
-            ? "Pim girişlerinde 0.5x45° pah ve talaş tahliye cebi eklenecek."
+            ? "Pim girişlerinde 0,5x45° pah ve talaş tahliye cebi eklenecek."
             : "Add 0.5x45° chamfer at pin entries and chip relief pocket.",
       },
       {
@@ -1036,7 +1036,7 @@ function Field({
         disabled={disabled}
         onChange={(event) => onChange(event.target.value)}
         className="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-xs outline-none focus:border-slate-900 focus:ring-1 focus:ring-slate-900/40 disabled:bg-slate-100"
-       aria-label="Number input"/>
+      />
     </label>
   );
 }

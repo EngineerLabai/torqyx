@@ -11,7 +11,7 @@ canonical: "https://torqyx.com/blog/excel-ile-muhendislik-hesabi-yapmanin-7-risk
 seoTitle: "Excel ile Mühendislik Hesabının 7 Riski"
 ---
 
-<Image src="/images/blog/excel-ile-muhendislik-hesabi-yapmanin-7-riski.webp" alt="Mühendislik hesap tablolarında formül ve birim risklerini gösteren illüstrasyon" width={1200} height={900} caption="Hesap tablolarında formül bütünlüğü, birim takibi ve revizyon kontrolü." />
+<Image src="/images/blog/excel-ile-muhendislik-hesabi-yapmanin-7-riski.webp" alt="Mühendislik hesap tablolarında formül ve birim risklerini gösteren illüstrasyon" width={1200} height={900} caption="Hesap tablolarında formül bütünlüğü, birim takibi ve revizyon kontrolü." priority />
 
 Hesap tabloları veri düzenleme, maliyet özetleme ve hızlı karşılaştırma için pratik bir ortamdır. Ancak tekrarlı mekanik boyutlandırma işlerinde formüllerin nasıl kurulduğu, hangi birimlerin kullanıldığı, son geçerli revizyonun hangisi olduğu ve girdilerin hangi sınırlar içinde geçerli sayıldığı çoğu zaman belirsizleşir. Yıllar içinde projeden projeye kopyalanan çalışma kitaplarında tek bir hücredeki sessiz hata, tüm tasarım paketine yayılabilir. Aşağıdaki yedi risk alanı, bu tür hataların en sık görüldüğü noktaları ve uygulanabilir doğrulama önlemlerini toplar.
 
@@ -21,7 +21,7 @@ Hesap tabloları veri düzenleme, maliyet özetleme ve hızlı karşılaştırma
 
 ## 2. Gizli veya kırılmış formüller
 
-Zaman baskısı altında bir formül hücresine geçici olarak sabit sayı yazılması (`=B4*COS(C2)` yerine `12.5` girilmesi) veya satır ekleme/sıralama sırasında hücre referansının kayması yaygın bir hata kaynağıdır. Hesap tablolarında girdi hücreleri ile formül hücreleri renk veya kilitleme ile net biçimde ayrılmalı, kritik çıktılar ikinci bir yöntemle karşılaştırılmalıdır.
+Zaman baskısı altında bir formül hücresine geçici olarak sabit sayı yazılması (`=B4*COS(C2)` yerine `12,5` girilmesi) veya satır ekleme/sıralama sırasında hücre referansının kayması yaygın bir hata kaynağıdır. Hesap tablolarında girdi hücreleri ile formül hücreleri renk veya kilitleme ile net biçimde ayrılmalı, kritik çıktılar ikinci bir yöntemle karşılaştırılmalıdır.
 
 ## 3. Kopya dosya ve sürüm karmaşası
 
@@ -29,11 +29,11 @@ Aynı klasörde `"hesap_son"`, `"hesap_son2"`, `"final_guncel"` gibi kopyaların
 
 ## 4. Girdi sınır kontrolünün olmaması
 
-Bir tabloya çap yerine yarıçap, sürtünme katsayısı `0.15` yerine `15` veya negatif kesit değeri yazıldığında tablo uyarı vermeden matematiksel sonuç üretmeye devam eder. Fiziksel olarak anlamlı olan alt-üst değer aralıkları veri doğrulama kurallarıyla kısıtlanmalı ve sınır dışı girişlerde kullanıcı uyarılmalıdır.
+Bir tabloya çap yerine yarıçap, sürtünme katsayısı `0,15` yerine `15` veya negatif kesit değeri yazıldığında tablo uyarı vermeden matematiksel sonuç üretmeye devam eder. Fiziksel olarak anlamlı olan alt-üst değer aralıkları veri doğrulama kurallarıyla kısıtlanmalı ve sınır dışı girişlerde kullanıcı uyarılmalıdır.
 
 ## 5. Kaybolan varsayımlar
 
-Seçilen sürtünme katsayısı (`μ = 0.12`), dinamik darbe faktörü (`K_A`) veya çalışma sıcaklığı gibi kabuller ayrı bir not dosyasında kaldığında, aylar sonra sonucun hangi varsayım altında geçerli olduğu unutulur. Varsayımlar çıktı sayfasının üzerinde görünür biçimde yer almalıdır.
+Seçilen sürtünme katsayısı (`μ = 0,12`), dinamik darbe faktörü (`K_A`) veya çalışma sıcaklığı gibi kabuller ayrı bir not dosyasında kaldığında, aylar sonra sonucun hangi varsayım altında geçerli olduğu unutulur. Varsayımlar çıktı sayfasının üzerinde görünür biçimde yer almalıdır.
 
 ## 6. Model seçimi ve bağımsız doğrulama eksikliği
 

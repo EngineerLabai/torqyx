@@ -41,7 +41,7 @@ export const REFERENCE_TABLE_METADATA: readonly ReferenceTableMeta[] = [
   {
     path: "/reference/celik-mekanik-ozellikleri-tablosu",
     datePublished: "2026-12-01",
-    dateModified: "2026-12-13",
+    dateModified: "2026-12-26",
     title: {
       tr: "Yapı ve Makine Çelikleri Mekanik Özellikler Tablosu",
       en: "Structural & Engineering Steels Mechanical Properties Table",
@@ -54,14 +54,14 @@ export const REFERENCE_TABLE_METADATA: readonly ReferenceTableMeta[] = [
   {
     path: "/reference/metrik-dis-olculeri-tablosu",
     datePublished: "2026-12-01",
-    dateModified: "2026-12-01",
+    dateModified: "2026-12-26",
     title: {
-      tr: "ISO Metrik Vida Diş Ölçüleri Tablosu (M3–M24)",
-      en: "ISO Metric Screw Thread Dimensions Table (M3–M24)",
+      tr: "Metrik Diş Tablosu (M3–M36)",
+      en: "Metric Thread Table (M3–M36)",
     },
     description: {
-      tr: "ISO 261 ve ISO 724 metrik kaba diş serisi (M3–M24) için hatve, gerilme alanı (As), kılavuz matkap çapı ve ISO 273 boşluk deliği ölçüleri.",
-      en: "ISO 261 and ISO 724 metric coarse thread table (M3–M24): pitch, tensile stress area (As), tap drill diameter, and ISO 273 clearance holes.",
+      tr: "M3–M36 kaba ve ince metrik dişler için hatve, diş dibi çapı, gerilme alanı, kılavuz matkabı ve geçiş deliği. Kör delik derinliği hesabıyla.",
+      en: "M3–M36 coarse and fine metric threads: pitch, minor diameter, stress area, tap drill, and clearance holes, with a blind hole depth calculator.",
     },
   },
   {

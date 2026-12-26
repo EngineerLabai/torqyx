@@ -22,7 +22,7 @@ export async function generateMetadata() {
   const title = locale === "tr" ? "Kalite ve Doğrulama Süreci" : copy.badge;
   const description =
     locale === "tr"
-      ? "Hesap araçlarının standart referansları, test süreçleri ve kalite kontrolleri hakkında bilgi al."
+      ? "Hesap araçlarının standart referansları, test süreçleri ve kalite kontrolleri hakkında bilgi alın."
       : copy.description;
 
   return buildPageMetadata({

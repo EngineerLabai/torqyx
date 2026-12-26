@@ -90,7 +90,7 @@ const MATERIALS_TR: MaterialInfo[] = [
   { name: "25CrMo4 (4130)", category: "steel", description: "Cr-Mo çeliği, kaynaklanabilir.", typicalUse: "Roll cage, boru şase.", properties: ["İyi kaynak ve ıslah", "Orta-yüksek dayanım", "Düşük alaşım"] },
   { name: "ST52-3 (S355J2G3)", category: "steel", description: "Alaşımsız yapı çeliği.", typicalUse: "Şase, profil, genel konstrüksiyon.", properties: ["Re ~355 MPa", "Kaynaklanabilir", "Ekonomik"] },
   { name: "HARDOX 400", category: "steel", description: "Aşınma sacı.", typicalUse: "Kova, astar, aşınma plakası.", properties: ["Sertlik ~400 HB", "Yüksek aşınma direnci", "Kaynak/mekanik işleme dikkat"] },
-  { name: "HARDOX 500", category: "steel", description: "Yüksek sertlik aşınma sacı.", typicalUse: "Ağır aşınma plakaları.", properties: ["~500 HB", "Yüksek aşınma", "Kesme/isleme zor"] },
+  { name: "HARDOX 500", category: "steel", description: "Yüksek sertlik aşınma sacı.", typicalUse: "Ağır aşınma plakaları.", properties: ["~500 HB", "Yüksek aşınma", "Kesme/işleme zor"] },
 
   // Paslanmaz Çelikler
   { name: "AISI 304 / 1.4301", category: "stainless", description: "Östenitik paslanmaz, genel amaç.", typicalUse: "Gıda ekipmanı, dekoratif.", properties: ["İyi korozyon", "Manyetik değil", "Kaynaklanabilir"] },

@@ -92,7 +92,7 @@ export function CuttingSpeedSurfaceRaDiagram({ locale }: DiagramProps) {
           {isTr ? "• Kaba: f = 0.30 mm/dev" : "• Rough: f = 0.30 mm/rev"}
         </text>
         <text x="14" y="108" fontSize="10" fill="#334155">
-          {isTr ? "• Finiş: f = 0.08–0.12" : "• Finish: f = 0.08–0.12"}
+          {isTr ? "• Finiş: f = 0,08–0,12" : "• Finish: f = 0.08–0.12"}
         </text>
         <text x="14" y="138" fontSize="10" fontWeight="600" fill="#b45309">
           {isTr ? "Uyarı: Büyük r_ε ince" : "Note: Large r_ε raises"}
@@ -109,7 +109,7 @@ export function FilletWeldThroatStressDiagram({ locale }: DiagramProps) {
   const isTr = locale === "tr";
   return (
     <DiagramFrame
-      title={isTr ? "Köşe Kaynağı Etkin Boğaz Kalınlığı (a = 0.707 · z)" : "Fillet Weld Effective Throat Thickness (a = 0.707 · z)"}
+      title={isTr ? "Köşe Kaynağı Etkin Boğaz Kalınlığı (a = 0,707 · z)" : "Fillet Weld Effective Throat Thickness (a = 0.707 · z)"}
       ariaLabel={
         isTr
           ? "45 derece boğaz düzlemi a ve bacak ölçüsü z arasındaki geometrik ilişki ve kaynak kesme gerilmesi"
@@ -287,7 +287,7 @@ export function PittingPrenStainlessDiagram({ locale }: DiagramProps) {
       }
       caption={
         isTr
-          ? "PREN = %Cr + 3.3·%Mo + 16·%N ≥ 32 sınırı, sıcak klorürlü ortamlarda ve deniz suyunda çukurcuk korozyonuna karşı temel güvencedir."
+          ? "PREN = %Cr + 3,3·%Mo + 16·%N ≥ 32 sınırı, sıcak klorürlü ortamlarda ve deniz suyunda çukurcuk korozyonuna karşı temel güvencedir."
           : "PREN = %Cr + 3.3×%Mo + 16×%N ≥ 32 marks the engineering threshold for warm chloride and seawater pitting resistance."
       }
     >

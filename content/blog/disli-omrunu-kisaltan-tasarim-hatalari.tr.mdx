@@ -1,72 +1,97 @@
-﻿---
+---
 title: "Dişli Ömrünü Kısaltan 6 Tasarım Hatası"
-description: "Dişli ömrünü azaltan yük, yağlama, hizalama, backlash, malzeme ve yataklama hatalarını erken aşamada nasıl önleyeceğinizi öğrenin."
+description: "Çalışma faktörü tablosu, yük artışının ömre etkisi, alttan kesilme sınırı, ısınan gövdede boşluk hesabı ve hasar tipinden nedeni bulma."
 date: "2026-06-18"
-tags: ["dişli ömrünü kısaltan hatalar", "dişli", "dişli tasarımı", "mühendislik hesabı"]
+dateModified: "2026-12-25"
+tags: ["dişli ömrü", "çalışma faktörü", "pitting", "dişli boşluğu"]
 category: "Güç ve Aktarma"
 draft: false
-readingTime: 5
-canonical: "https://torqyx.com/blog/disli-omrunu-kisaltan-tasarim-hatalari"
+readingTime: 6
+canonical: "https://torqyx.com/tr/blog/disli-omrunu-kisaltan-tasarim-hatalari"
 ---
 
-<Image src="/images/blog/disli-omrunu-kisaltan-tasarim-hatalari.webp" alt="Dişli ömrünü kısaltan tasarım hatalarını gösteren teknik blog görseli" width={1200} height={900} />
+<Image src="/images/blog/disli-omrunu-kisaltan-tasarim-hatalari.webp" alt="Yüzeyinde hasar oluşmuş dişli çark" width={1200} height={900} priority />
 
-## Dişli arızası genellikle tek sebepten doğmaz
+Dişliler çoğunlukla malzeme yüzünden değil, hesaba katılmayan bir etki yüzünden erken bozulur: darbe, yanlış yağ, eğilen mil veya kirli gövde. Aşağıdaki altı hatanın hepsi çizim aşamasında, ucuza düzeltilebilir.
 
-Dişli yüzeyindeki pitting, sıyırma, aşırı aşınma, kırık diş veya beklenmeyen gürültü çoğu zaman tek bir hesap hatasının sonucu değildir. Geometri, yük, yağlama, montaj, rulman rijitliği ve üretim kalitesi aynı kuvvet yolunun parçalarıdır. Bir kriterde küçük görünen sapma, diğer bir zayıflıkla birleştiğinde ömrü ciddi biçimde azaltabilir. Bu yüzden dişli ömrü sadece "malzeme sertliği" veya "modül" ile değerlendirilmemelidir. Aşağıdaki altı hata, tasarım ve devreye alma aşamasında özellikle kontrol edilmelidir.
+## 1. Çalışma faktörünü 1 almak
 
-## 1. Yük çevrimini ve servis faktörünü küçümsemek
+Motorun anma torkuyla hesap yapmak, yükün hiç dalgalanmadığını varsayar. ISO 6336'da bu dalgalanma K_A çalışma faktörüyle hesaba girer:
 
-Nominal torka göre boyutlandırılan dişli, kalkış momenti, darbe yükü, sık yön değiştirme veya sıkışma anlarında yetersiz kalabilir. Motor gücü sabit görünse bile yük profili değişkense gerçek diş kuvveti dalgalanır. Çözüm, yalnız sürekli nominal değeri değil; maksimum, tekrarlı ve geçici yükleri de içeren servis faktörü yaklaşımı kullanmaktır. Diş kökü eğilme ve yüzey temas hesapları bu yük senaryolarına göre yapılmalıdır.
+| Tahrik | Düzgün yük (fan) | Hafif darbe (konveyör) | Orta darbe (karıştırıcı) | Ağır darbe (kırıcı) |
+|---|---|---|---|---|
+| Elektrik motoru | 1,00 | 1,25 | 1,50 | 1,75 |
+| Çok silindirli içten yanmalı motor | 1,25 | 1,50 | 1,75 | 2,00 |
+| Tek silindirli motor | 1,50 | 1,75 | 2,00 | 2,25 |
 
-## 2. Pinyon diş sayısını ve geometriyi zorlamak
+Bu faktörü atlamanın bedeli büyüktür. Diş yüzeyinin yorulma ömrü (pitting) yükün yaklaşık 6,6. kuvvetiyle azalır:
 
-Çok küçük pinyon, paket alanını küçültür ama undercut, düşük temas oranı ve yüksek diş dibi gerilmesi riski oluşturabilir. Merkez mesafesini azaltmak için diş sayısını rastgele düşürmek yerine profil kaydırma, kademe dağılımı veya standart modül alternatifi değerlendirilmelidir. Ayrıca basınç açısı, helis açısı ve diş genişliği beraber düşünülmelidir. Geometrik uyumsuzluk ilk dönmede çalışıyor gibi görünse de yüzey yükünü dengesiz dağıtabilir.
+| Yük artışı | Kalan yüzey ömrü |
+|---|---|
+| %10 | %53 |
+| %20 | %30 |
+| %25 | %23 |
+| %50 | %7 |
 
-## 3. Yağlamayı yalnız yağ tipi olarak görmek
+Hafif darbeli bir konveyörde K_A = 1,25 yerine 1,00 almak, ömrü dörtte birin altına düşürür.
 
-Yağlama seçimi sadece "ISO VG kaç?" sorusuna indirgenemez. Çevresel hız, sıcaklık, yük, yüzey pürüzlülüğü, daldırma ya da püskürtme yöntemi ve yağın temizliği film kalınlığını etkiler. Çok düşük viskozite yüzey temasını koruyamaz; gereğinden yüksek viskozite ise sürtünme, karıştırma kaybı ve sıcaklık artışı doğurabilir. Yağ seviyesi yanlışsa dişli ya aç kalır ya da gereksiz köpürme ve ısı üretir. Yağlama, dişli tasarımının sonradan eklenen bir detayı değil, kapasite hesabının parçasıdır.
+## 2. Pinyon dişini 17'nin altına indirmek
 
-## 4. Backlash ve merkez mesafesini ihmal etmek
+20° basınç açılı standart dişlide 17'den az diş, imalat sırasında alttan kesilir ve diş dibi incelir. Yer darsa üç çıkış yolu var:
 
-Backlash, iki diş arasındaki kontrollü boşluktur. Sıfır boşluk hedefi, sıcaklık değişimi ve imalat sapmalarında sıkışma riskini artırabilir. Fazla backlash ise darbeli kavrama, konum hatası ve gürültü oluşturabilir. Merkez mesafesi toleransı, yatak boşlukları ve gövde esnemesi birlikte etkiler. Doğru ayar, nominal ölçüye değil; min-max üretim ve çalışma koşullarına göre yapılmalıdır.
+- **Profil kaydırma:** 14 diş için x = +0,18, 12 diş için x = +0,30 yeterlidir. Karşı dişliyi eşit miktarda ters kaydırırsanız eksen mesafesi değişmez.
+- **25° basınç açısı:** Sınır 12 dişe iner, yatak kuvveti biraz artar.
+- **Daha küçük modül:** Diş sayısı artar, ama diş dibi gerilmesini yeniden hesaplayın.
 
-## 5. Rulman ve gövde rijitliğini ikinci plana atmak
+## 3. Yağı yalnız markayla seçmek
 
-Dişliler doğru imal edilmiş olsa bile mil eğilmesi, rulman boşluğu veya zayıf gövde nedeniyle hizasız çalışabilir. Temas izi diş genişliği boyunca bir kenara kayarsa yüzey yükü yoğunlaşır. Sonuçta pitting, aşınma veya diş kırılması hızlanır. Çözüm, dişli hesabının yanında mil sehimleri, yatak reaksiyonları, gövde deformasyonu ve montaj toleranslarını kontrol etmektir.
+Dişler arasında metal teması olup olmadığını yağ filminin kalınlığı belirler. Film kalınlığının yüzey pürüzlülüğüne oranı (λ) 1'in altındaysa temas vardır, 3'ün üstündeyse yüzeyler ayrıdır. Film; hız, viskozite ve sıcaklığa bağlıdır:
 
-## 6. Temizlik ve devreye alma planı olmadan çalıştırmak
+- Yavaş dişli kalın yağ ister (ISO VG 320–460), hızlı dişli ince yağ (VG 68–150).
+- 40 °C'de 220 cSt olan mineral yağ 80 °C'de 35 cSt'ye iner. Karter sıcaklığını varsaymayın, ölçün.
+- Darbeli yükte EP katkılı (CLP) yağ gerekir. Bronz çarklı sonsuz vida redüktöründe üreticinin izin verdiği yağı kullanın; bazı kükürtlü katkılar bronzu aşındırır.
 
-Yeni redüktörde talaş, aşındırıcı partikül, yanlış yağ veya yanlış hizalama ilk saatlerden itibaren ömrü düşürebilir. Devreye alma öncesi temizleme, ilk yağ kontrolü, temas izi kontrolü, sıcaklık takibi ve gürültü gözlemi planlanmalıdır. Arıza ortaya çıktıktan sonra sadece dişliyi değiştirmek, kök neden çözülmezse aynı sorunun tekrarına yol açar.
+## 4. Boşluğu soğukken ayarlamak
 
-## Saha senaryosu ve karar mantığı
+Alüminyum gövde çelik dişliden fazla genleşir. Eksen mesafesi 160 mm olan bir redüktör 50 °C ısınınca:
 
-Bir dişli arızasında yüzeyde pitting görülüyorsa hemen sadece malzeme sertliğine odaklanmak doğru olmayabilir. Yüksek yağ sıcaklığı, yanlış viskozite, hizasızlık veya kirlilik de temas gerilmesini ve yağ filmini olumsuz etkileyebilir. Hasar yüzeyinin nerede başladığı kök neden için değerli bir ipucudur. Bu yaklaşım, okuyucunun tek bir tablo değerini doğrudan tasarım kararı olarak kullanmasını engeller. Hesap sonucu ilk filtreleme için güçlü bir araçtır; ancak nihai seçimde uygulamanın kendi yükleri, malzemeleri, çevresi ve bakım şekli mutlaka dikkate alınmalıdır.
+- Eksen mesafesi çelik dişlilere göre 160 · 11,6·10⁻⁶ · 50 = 0,093 mm fazla açılır.
+- Diş boşluğu 2 · 0,093 · tan 20° = 0,068 mm artar.
 
-## Tasarım hatalarını önceden yakalamak
+Soğuk ortamda aynı hesap tersine işler: –20 °C'de kalkışta boşluk 0,05 mm azalır. Montajda bırakılan boşluk bundan küçükse dişler sıkışır. En küçük boşluğu en soğuk kalkışa, en büyüğü en sıcak çalışmaya göre kontrol edin.
 
-Dişli ömrünü kısaltan hataların çoğu, parça kırıldıktan sonra değil tasarım ve montaj aşamasında görülebilir. Yetersiz yağ seviyesi, yanlış viskozite, hizasız yataklar, düşük gövde rijitliği, hatalı yüzey kalitesi ve beklenmeyen darbe yükleri ilk kontrol noktalarıdır. Ayrıca üretim toleransları belirlenmeden yalnız nominal geometriyle yapılan hesap, gerçek temasın ne kadar düzgün olacağını göstermez. Kök kırılması ile yüzey pittingi farklı mekanizmalar olduğundan, diş kökü ve yüzey dayanımı ayrı ayrı kontrol edilmelidir. Bakım planında yağ analizi, titreşim ve sıcaklık eğilimleri izlenirse hasar oluşmadan önce yük dağılımı veya yağlama problemine dair işaretler alınabilir.
+## 5. Mil eğilmesini hesaba katmamak
 
-## Uygulama kontrolü
+Mil veya gövde eğilirse yük dişin bütün genişliğine değil bir ucuna biner. Belirtisi, temas izinin diş kenarında toplanmasıdır.
 
-Uygulama kontrolünde her dişli için yük spektrumu, yağlama yöntemi, hedef backlash, merkez mesafesi toleransı ve yataklama düzeni birlikte doğrulanmalıdır. Torqyx Dişli Yağ Viskozitesi Hesaplayıcı, yağlama seçiminin başlangıç değerlendirmesinde yardımcı olur; nihai seçimde üretici verileri ve gerçek çalışma sıcaklığı kullanılmalıdır.
+- Diş genişliği, iki yanından yataklı pinyonda çapın 1 katını, konsol pinyonda 0,6 katını geçmesin.
+- Pinyonu yatağa yakın koyun.
+- Montajda dişi boyayarak temas izine bakın. İz, diş genişliğinin en az %70'ine yayılmalı.
 
-## İlgili Torqyx hesaplayıcısı
+## 6. Kirli gövdeyle devreye almak
 
-Bu konudaki temel girdileri hızlıca kontrol etmek için Dişli Yağ Viskozitesi Hesaplayıcı aracını kullanın.
+Gövdede kalan döküm kumu ve talaş ilk saatlerde yağa karışır, dişi ve rulmanı çizer. Montajdan önce gövdeyi yıkayın, ilk yağı 300–500 saat sonra değiştirin, hava deliğine filtreli tapa takın. Üreticinin verdiği değişim süresi varsa o geçerlidir.
 
-<ToolLink href="/tr/tools/gear-design/calculators/viscosity-selector" title="Dişli Yağ Viskozitesi Hesaplayıcı" description="Dişli çalışma koşullarına göre yağ viskozitesi ön seçimi yapın." />
+## Hasar tipinden nedeni bulun
 
+| Görünen hasar | Büyük olasılıkla |
+|---|---|
+| Yan yüzeyde küçük çukurlar (pitting) | Yüzey gerilmesi yüksek: hata 1 veya 5 |
+| Diş dibinden kırılma | Aşırı yük veya alttan kesilme: hata 1 veya 2 |
+| Kayma yönünde çizik ve kaynama izi | Film kopmuş: hata 3 |
+| Yalnız bir kenarda aşınma | Hizasızlık: hata 5 |
+| Eşit dağılmış ince çizikler | Kirli yağ: hata 6 |
 
-## İlgili mühendislik rehberleri
+## İlgili sayfalar
 
-- [Makine Öğesi Ömrü ve Yorulma Rehberi](/tr/guides/makine-ogesi-omru-yorulma-rehberi)
-- [Döner Ekipman Dengeleme ve Titreşim Kontrolü](/tr/guides/doner-ekipman-dengeleme-titresim-kontrolu)
+<ToolLink href="/tr/tools/gear-design/calculators/viscosity-selector" title="Dişli Yağ Viskozitesi Hesaplayıcı" description="Çevresel hız ve çalışma koşulundan ISO VG sınıfı için ön seçim yapın." />
 
-## Teknik kaynaklar
+- [Dişli modülü nasıl seçilir?](/tr/blog/disli-modulu-nedir-nasil-secilir)
+- [ISO VG viskozite sınıfları tablosu](/tr/referans/iso-vg-viskozite-siniflari-tablosu)
+- [Makine öğelerinde ömür ve yorulma](/tr/guides/makine-ogesi-omru-yorulma-rehberi)
 
-- ISO 6336-1, ISO 6336-2 and ISO 6336-3 - Calculation of load capacity of spur and helical gears.
+## Kaynaklar
 
-- ISO 1328-1 - Gear accuracy system.
-
-- ISO 14635 - Scuffing load capacity of cylindrical gears.
+- ISO 6336-1, -2, -3 ve -6: Düz ve helisel dişlilerin yük taşıma kapasitesi
+- ISO 10825: Dişli hasarlarının sınıflandırılması
+- ISO 1328-1: Silindirik dişli doğruluk sınıfları

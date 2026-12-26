@@ -297,7 +297,7 @@ const COPY = {
     badge: "Isıl İşlem",
     subBadge: "Malzeme Odaklı",
     title: "Hangi Malzemeye Hangi Isıl İşlem?",
-    desc: "Malzeme grubunu ve öncelikli ihtiyacı seç; uygun ısıl işlem önerilerini ve kısa notları gör. Değerler/öneriler hızlı hatırlatma içindir; kritik parçalar için standarda ve tedarikçi reçetesine bakın.",
+    desc: "Malzeme grubunu ve öncelikli ihtiyacı seçin; uygun ısıl işlem önerilerini ve kısa notları görün. Değerler/öneriler hızlı hatırlatma içindir; kritik parçalar için standarda ve tedarikçi reçetesine bakın.",
     selectionsTitle: "Seçimler",
     matGroupLabel: "Malzeme grubu",
     goalLabel: "Hedef / Öncelik",

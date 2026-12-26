@@ -1,0 +1,25 @@
+Three separate calculations: heat exchanger area from the mean temperature difference, heat loss through a wall, and output of a solar panel.
+
+## Heat exchanger
+
+<Formula label="Counterflow">
+ΔT₁ = T_h,in – T_c,out   |   ΔT₂ = T_h,out – T_c,in   |   LMTD = (ΔT₁ – ΔT₂) / ln(ΔT₁ / ΔT₂)   |   A = Q / (U · LMTD)
+</Formula>
+
+If the two differences are equal, LMTD is that same value. Multi-pass exchangers need a correction factor below 1, which makes the area larger.
+
+## Wall
+
+<Formula label="Thermal resistance">
+R = 1/(h_i · A) + s/(k · A) + 1/(h_o · A)   |   q = (T_i – T_o) / R
+</Formula>
+
+Usual surface coefficients are 8 W/m²K indoors and 25 W/m²K outdoors. For several layers add their s/(k · A) values.
+
+## Solar panel
+
+<Formula label="Panel output">
+P = A · G · η · [1 + γ · ΔT]
+</Formula>
+
+γ is negative, about –0.35 to –0.45% per °C, and ΔT is how far the cell is above 25 °C. A panel at 60 °C gives about 14% less than its label. Inverter, cable and dirt losses come on top.

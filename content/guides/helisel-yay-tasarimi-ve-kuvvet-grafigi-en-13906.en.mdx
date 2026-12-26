@@ -2,6 +2,7 @@
 title: "Helical Compression Spring Design and Force-Deflection Guide: EN 13906-1"
 description: "Comprehensive engineering guide on helical compression spring rate k, deflection, Wahl stress correction, solid length, and fatigue limits under EN 13906-1."
 date: "2026-05-20"
+dateModified: "2026-12-26"
 tags: ["spring design", "EN 13906-1", "spring rate", "Wahl factor", "mechanical design"]
 category: "Machine Elements"
 draft: false
@@ -49,11 +50,11 @@ Machine designers frequently select the stiffest spring capable of fitting into 
 3. **Verify Solid Length (L_c) and Clash Clearance:**
    For squared and ground ends, total coils `n_t = n + 2` and solid length `L_c <= n_t * d`. Compressing solid under working stroke is strictly prohibited.
 
-4. **Real-World Case Study: Stamping Die Stripper Spring:**
-   - A 250-ton mechanical press uses 4 springs (`d = 6 mm`, `D = 30 mm`, `n = 6`, working stroke `s_2 = 40 mm`).
-   - `k = 81.5 N/mm`, `F_2 = 3260 N`, `C = 5` yields `k_w = 1.31`.
-   - Developed stress `tau_2 = 1510 MPa` exceeded the permissible fatigue limit (`963 MPa`), causing fracture after 18,000 strokes.
-   - Redesign: `D = 36 mm`, `d = 7 mm`, `n = 8.5` dropped stress to 875 MPa, operating beyond 1.5 million strokes without failure.
+4. **Example scenario (made up): die stripper spring:**
+   - 4 springs, `d = 6 mm`, `D = 30 mm`, `n = 6`, stroke `s = 40 mm`.
+   - `k = 81.5 N/mm`, `F = 3260 N`, `C = 5`, `k_w = 1.31`, and `tau = 1511 MPa`.
+   - This exceeds the permissible `0.56 · R_m = 963 MPa` (R_m = 1720 MPa); the spring would take a permanent set or break within the first strokes.
+   - With `d = 7 mm`, `D = 36 mm`, `n = 8.5` the values become `k = 61.7 N/mm`, `F = 2467 N`, and `tau = 858 MPa`. The same total force then needs 6 springs instead of 4. Check fatigue separately for press duty.
 
 <GuideDiagram variant="spring-force-deflection" />
 
@@ -126,5 +127,3 @@ Where Lc = solid length = (n_total) × d. Always verify that `L0 / D < 4` to avo
 
 **When does a helical spring buckle during compression?**
 Buckling occurs when the deflection ratio `s/L0 > 0.6` combined with a slenderness ratio `L0/D > 5.2` (for springs with both ends free to pivot). To prevent buckling: use a guide pin, reduce free length, or increase wire diameter. Buckling is most common in long automotive suspension springs operating in compression-only mode.
-
-*This guide was prepared by the TORQYX Engineering Team in compliance with EN 13906-1 standards.*

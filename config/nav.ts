@@ -52,12 +52,32 @@ export const navConfig = {
     },
   ],
 
-  // Reference Dropdown Items (only indexed, high-value content)
+  // Tables dropdown: the five lookup tables come first, then the hub and the glossary
   referenceLinks: [
     {
-      id: "glossary",
-      labelKey: "linkGlossary",
-      route: "glossary" as RouteKey,
+      id: "bolt-torque-table",
+      labelKey: "linkBoltTorqueTable",
+      route: "boltTorqueTable" as RouteKey,
+    },
+    {
+      id: "thread-table",
+      labelKey: "linkThreadTable",
+      route: "threadTable" as RouteKey,
+    },
+    {
+      id: "key-table",
+      labelKey: "linkKeyTable",
+      route: "keyTable" as RouteKey,
+    },
+    {
+      id: "steel-table",
+      labelKey: "linkSteelTable",
+      route: "steelTable" as RouteKey,
+    },
+    {
+      id: "viscosity-table",
+      labelKey: "linkViscosityTable",
+      route: "viscosityTable" as RouteKey,
     },
     {
       id: "reference",
@@ -65,9 +85,9 @@ export const navConfig = {
       route: "reference" as RouteKey,
     },
     {
-      id: "faq",
-      labelKey: "linkFaq",
-      route: "faq" as RouteKey,
+      id: "glossary",
+      labelKey: "linkGlossary",
+      route: "glossary" as RouteKey,
     },
   ],
 
@@ -83,10 +103,34 @@ export const navConfig = {
       labelKey: "linkBlog",
       route: "blog" as RouteKey,
     },
+  ],
+
+  // About dropdown: who runs the site, how results are checked, how to reach us
+  aboutLinks: [
     {
       id: "about",
-      labelKey: "linkAbout",
+      labelKey: "linkAboutSite",
       route: "about" as RouteKey,
+    },
+    {
+      id: "methodology",
+      labelKey: "linkMethodology",
+      route: "methodology" as RouteKey,
+    },
+    {
+      id: "editorial-policy",
+      labelKey: "linkEditorialPolicy",
+      route: "editorialPolicy" as RouteKey,
+    },
+    {
+      id: "faq",
+      labelKey: "linkFaq",
+      route: "faq" as RouteKey,
+    },
+    {
+      id: "contact",
+      labelKey: "linkContact",
+      route: "contact" as RouteKey,
     },
   ],
 
@@ -187,14 +231,39 @@ export const navConfig = {
       labelKey: "sectionReference",
       links: [
         {
-          id: "glossary",
-          labelKey: "linkGlossary",
-          route: "glossary" as RouteKey,
+          id: "bolt-torque-table",
+          labelKey: "linkBoltTorqueTable",
+          route: "boltTorqueTable" as RouteKey,
+        },
+        {
+          id: "thread-table",
+          labelKey: "linkThreadTable",
+          route: "threadTable" as RouteKey,
+        },
+        {
+          id: "key-table",
+          labelKey: "linkKeyTable",
+          route: "keyTable" as RouteKey,
+        },
+        {
+          id: "steel-table",
+          labelKey: "linkSteelTable",
+          route: "steelTable" as RouteKey,
+        },
+        {
+          id: "viscosity-table",
+          labelKey: "linkViscosityTable",
+          route: "viscosityTable" as RouteKey,
         },
         {
           id: "reference",
           labelKey: "linkReference",
           route: "reference" as RouteKey,
+        },
+        {
+          id: "glossary",
+          labelKey: "linkGlossary",
+          route: "glossary" as RouteKey,
         },
       ],
     },

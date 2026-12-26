@@ -268,4 +268,12 @@ describe("SEO title & description generation (no truncation, no repeats, unique 
     expect(vdiTr?.title).toBe("Cıvata Ön Yükü ve Sıkma Torku: VDI 2230 Özeti");
     expect(vdiEn?.title).toBe("Bolt Preload and Tightening Torque: VDI 2230 Summary");
   });
+
+  it("never shows a Turkish search title on an English calculator page", () => {
+    for (const tool of toolCatalog.filter((item) => item.seoTitle)) {
+      expect(getToolCopy(tool, "tr").seoTitle, tool.id).toBe(tool.seoTitle);
+      expect(getToolCopy(tool, "en").seoTitle, tool.id).not.toBe(tool.seoTitle);
+      expect(getToolCopy(tool, "en").seoDescription, tool.id).not.toBe(tool.seoDescription);
+    }
+  });
 });

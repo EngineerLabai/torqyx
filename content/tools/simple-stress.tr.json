@@ -1,13 +1,14 @@
 {
   "version": "1.1.0",
-  "lastUpdated": "2026-10-25",
+  "lastUpdated": "2026-12-26",
   "howTo": [
     "Uygulanan eksenel çekme veya basma kuvvetini F newton (N) cinsinden girin.",
     "Yüke direnen kesit alanını A milimetrekare (mm²) cinsinden girin.",
-    "Referans akma mukavemetini Re (MPa) belirlemek için malzeme kalitesini seçin.",
-    "Oluşan nominal gerilmeyi σ = F / A ve statik güvenlik faktörünü n = Re / σ inceleyin."
+    "Parçanın boyunu L (mm) girin. Uzama bu boy için hesaplanır.",
+    "Malzemeyi seçin. Akma dayanımı Re kendiliğinden gelir; malzeme belgenizdeki değer farklıysa elle değiştirin.",
+    "Gerilmeyi, uzamayı ve emniyet katsayısını okuyun."
   ],
-  "formula": "σ = F / A | n = Re / σ",
+  "formula": "σ = F / A | n = Re / σ | ΔL = F · L / (E · A)",
   "examples": [
     {
       "title": "S355 yapı çeliğinden çekme gergi çubuğu",

@@ -1,5 +1,6 @@
 "use client";
 
+import { localizeDecimals } from "@/utils/number-format";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -111,7 +112,7 @@ const formatValue = (value: unknown, locale: "tr" | "en") => {
     });
   }
   if (isLocalized(value)) return value[locale];
-  return String(value);
+  return localizeDecimals(String(value), locale);
 };
 
 const escapeCsvValue = (value: string) => {
@@ -404,7 +405,7 @@ export default function ReferenceCenter() {
             ) : (
               <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
                 <table className="min-w-full border-collapse text-left text-xs">
-                  <thead className="bg-slate-50 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+                  <thead className="bg-slate-50 text-[11px] font-semibold text-slate-600">
                     <tr>
                       {section.columns.map((column) => (
                         <th key={`${section.id}-${column.key}`} className="border-b border-slate-200 px-4 py-3">

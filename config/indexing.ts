@@ -3,16 +3,6 @@ import { PAID_PLANS_ENABLED } from "@/config/features";
 /** /tr/materials and /en/materials list page indexing gate. */
 export const MATERIALS_LIST_INDEXABLE = false;
 
-/** Per-page indexing decisions under /standards/* (single source of truth). */
-export const STANDARDS_INDEXING_BY_SLUG = {
-  fits: false,
-  fluids: false,
-  materials: false,
-  threads: true,
-} as const;
-
-export type StandardsSlug = keyof typeof STANDARDS_INDEXING_BY_SLUG;
-
 /**
  * Central indexing configuration.
  *
@@ -30,8 +20,6 @@ export const INDEXING_CONFIG = {
   indexMaterialsList: MATERIALS_LIST_INDEXABLE,
   /** /materials/[id] detail pages quality gate */
   indexMaterialDetails: true,
-  /** /standards root landing page (subpages use STANDARDS_INDEXING_BY_SLUG) */
-  indexStandards: false,
   /** /community page */
   indexCommunity: false,
   /**
@@ -47,11 +35,6 @@ export const INDEXING_CONFIG = {
 } as const;
 
 export type IndexingConfigKey = keyof typeof INDEXING_CONFIG;
-
-export const isStandardsPageIndexable = (slug: string): boolean =>
-  slug in STANDARDS_INDEXING_BY_SLUG
-    ? STANDARDS_INDEXING_BY_SLUG[slug as StandardsSlug]
-    : INDEXING_CONFIG.indexStandards;
 
 /** Boilerplate pattern used in auto-generated EN glossary files. */
 export const GENERIC_GLOSSARY_PATTERN = "is a core engineering term";

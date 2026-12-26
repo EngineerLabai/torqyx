@@ -1,69 +1,97 @@
-﻿---
-title: "Mühendislik Hesaplarında Güvenlik Katsayısı Nasıl Belirlenir?"
-description: "Mühendislikte güvenlik katsayısını rastgele seçmeden; belirsizlik, yük tipi, malzeme, üretim kalitesi, hata modu ve standartlara göre belirleyin."
+---
+title: "Güvenlik Katsayısı Nasıl Belirlenir? Tablo ve Örnek"
+description: "Güvenlik katsayısı S = R/σ. Yük belirsizliğinden katsayı hesabı, duruma göre seçim tablosu, standartlardaki değerler ve çözümlü örnek."
 date: "2026-06-01"
-tags: ["mühendislik güvenlik katsayısı", "mühendislik yöntemleri", "mühendislik hesabı"]
+dateModified: "2026-12-25"
+tags: ["güvenlik katsayısı", "emniyet katsayısı", "izin verilen gerilme", "yorulma"]
 category: "Genel / Standartlar"
 draft: false
-readingTime: 5
-canonical: "https://torqyx.com/blog/muhendislik-hesaplarinda-guvenlik-katsayisi"
-seoTitle: "Güvenlik Katsayısı Nasıl Belirlenir?"
+readingTime: 6
+canonical: "https://torqyx.com/tr/blog/muhendislik-hesaplarinda-guvenlik-katsayisi"
 ---
 
-<Image src="/images/blog/muhendislik-hesaplarinda-guvenlik-katsayisi.webp" alt="Mühendislik hesaplarında güvenlik katsayısını gösteren teknik blog görseli" width={1200} height={900} />
+<Image src="/images/blog/muhendislik-hesaplarinda-guvenlik-katsayisi.webp" alt="Bir parçanın dayanımı ile üzerindeki gerilmenin karşılaştırılması" width={1200} height={900} priority />
 
-## Güvenlik katsayısı bir sihirli sayı değildir
+Güvenlik (emniyet) katsayısı, parçanın dayanabileceği gerilmenin üzerindeki gerilmeye oranıdır: S = R / σ. S = 1 tam sınırda demektir. Katsayı, bilmediğimiz şeylerin payıdır: yük ne kadar kesin, malzeme ne kadar düzgün, kırılırsa ne olur?
 
-Güvenlik katsayısı veya emniyet katsayısı, bir parçanın dayanımını beklenen çalışma gerilimine ya da yüküne karşı ne kadar marjla tasarlandığını anlatır. En basit haliyle dayanımın çalışma talebine oranı olarak yazılabilir. Ancak bu tanım, her uygulamada aynı sayıyı kullanabileceğimiz anlamına gelmez. Bir kaldırma ekipmanı, elektronik muhafaza, seri üretim otomotiv parçası ve laboratuvar fikstürü aynı belirsizliklere, hata sonuçlarına ve kontrol seviyesine sahip değildir. Bu yüzden güvenlik katsayısı; malzeme davranışı, yük belirsizliği, üretim toleransı, yorulma, çevresel etkiler ve arıza sonucunun şiddeti dikkate alınarak belirlenmelidir.
+## Önce standarda bakın
 
-## Önce hata modunu belirleyin
+Konunun bir standardı varsa katsayıyı siz seçmezsiniz, standart verir:
 
-Bir parça çekmede mi akacak, burkulacak mı, yorulmadan mı kırılacak, aşınacak mı, gevşeyecek mi veya sızdırmazlığını mı kaybedecek? Güvenlik katsayısı seçimi bu soruyla başlar. Sünek bir çelik parçada statik akma için yaklaşım farklıdır; çentikli bir milde değişken yük altında yorulma için farklıdır. Basınç altındaki ince elemanlarda burkulma, rulmanda ise ömür ve statik iz riski aynı katsayıyla yorumlanamaz. Önce sınır durum tanımlanmalı, sonra o sınır duruma uygun hesap yöntemi seçilmelidir.
+| Konu | Katsayı | Standart |
+|---|---|---|
+| Zincir sapan (sınıf 8) | 4 | EN 818-4 |
+| Çelik halat sapan | 5 | EN 13414-1 |
+| Tekstil sapan | 7 | EN 1492-1 |
+| Çelik yapıda cıvata | γ_M2 = 1,25 | EN 1993-1-8 |
+| Basınçlı kap, çelik | Akmaya göre 1,5, çekmeye göre 2,4 | EN 13445-3 |
 
-## Belirsizlikler ne kadar büyük?
+Kaldırma ekipmanında bu değerler asgaridir; altına inilmez.
 
-Yük gerçek hayatta hesaplanan değerden farklı olabilir. Darbe, operatör kullanımı, sürtünme değişimi, sıcaklık, malzeme sertifikası, kaynak kalitesi, kaplama, yaşlanma ve montaj sapması belirsizlik yaratır. Ölçüm ve üretim kontrolü güçlü, yükü iyi bilinen ve prototip testleri yapılmış bir sistem daha düşük tasarım marjı ile güvenli olabilir. Buna karşılık yük profili belirsiz, servis ortamı ağır veya arıza sonucu yüksek riskli bir sistem daha büyük marj veya ilave doğrulama gerektirir. Güvenlik katsayısını büyütmek yerine belirsizliği test, ölçüm veya daha iyi proses kontrolüyle azaltmak çoğu zaman daha verimli bir çözümdür.
+## Standart yoksa: duruma göre başlangıç değeri
 
-## Statik ve yorulma güvenliği ayrıdır
+Sünek malzeme ve akma dayanımına göre:
 
-Bir parça statik yükte yeterli görünürken milyonlarca çevrimde çatlayabilir. Yorulma tasarımında ortalama gerilme, gerilme genliği, yüzey kalitesi, çentik etkisi ve çevresel korozyon önemlidir. Bu nedenle statik güvenlik katsayısını yüksek tutmak, yorulma emniyetini otomatik sağlamaz. Benzer biçimde cıvata bağlantısında yüksek dayanım sınıfı seçmek, doğru ön yük ve gevşeme kontrolü yapılmadan güvenli çözüm anlamına gelmez. Hesabın hangi yük türünü kapsadığı açıkça yazılmalıdır.
+| Durum | S |
+|---|---|
+| Yük ölçülmüş, malzeme belgeli, hafiflik önemli | 1,3–1,5 |
+| Yük hesaplanmış, normal makine parçası | 1,5–2 |
+| Yük tahmini veya çevre belirsiz | 2–3 |
+| Kırılması insan yaralar | 3 ve üstü, ayrıca risk değerlendirmesi |
 
-## Pratik karar süreci
+Dökme demir gibi gevrek malzemede akma yoktur; kopma dayanımına göre S = 3–4 alınır.
 
-İlk adımda yük durumları normal, maksimum, arıza ve servis senaryolarına ayrılır. İkinci adımda malzeme özellikleri, üretim toleransları ve çevresel koşullar belirlenir. Üçüncü adımda ilgili standart veya müşteri şartnamesi incelenir. Dördüncü adımda hesap sonucu test, prototip veya saha verisiyle doğrulanır. Son olarak kabul edilebilir risk seviyesi ve bakım stratejisi göz önüne alınarak tasarım marjı kararlaştırılır. Bu akış, "her yere 2 koy" veya "her yere 3 koy" gibi alışkanlıklardan daha güvenilir ve izlenebilir bir karar verir.
+## Katsayıyı belirsizlikten hesaplayın
 
-## Saha senaryosu ve karar mantığı
+Tablodan seçmek yerine sapmaları da kullanabilirsiniz:
 
-Bir şaftın statik gerilmesi kabul edilebilir görünürken, yüzeydeki kama kanalı ve milyonlarca çevrim nedeniyle yorulma riski oluşabilir. Bu durumda güvenlik katsayısı yalnız akma dayanımı üzerinden seçilirse gerçek risk görünmez. Hata modunu ayırmak, doğru tasarım marjının ilk adımıdır. Bu yaklaşım, okuyucunun tek bir tablo değerini doğrudan tasarım kararı olarak kullanmasını engeller. Hesap sonucu ilk filtreleme için güçlü bir araçtır; ancak nihai seçimde uygulamanın kendi yükleri, malzemeleri, çevresi ve bakım şekli mutlaka dikkate alınmalıdır.
+$$S_{min} = \frac{1 + \Delta_{yük}}{1 - \Delta_{dayanım}}$$
 
-## Güvenlik katsayısını rastgele büyütmeyin
+| Yük sapması | Dayanım sapması | Gereken S |
+|---|---|---|
+| %10 | %5 | 1,16 |
+| %20 | %10 | 1,33 |
+| %50 | %20 | 1,88 |
 
-Güvenlik katsayısı, belirsizlikleri ve öngörülemeyen etkileri yönetmek için kullanılır; fakat her tasarıma aynı büyük sayıyı eklemek doğru yöntem değildir. Malzeme saçılması, yük belirsizliği, yorulma, sıcaklık, üretim kalitesi, insan güvenliği ve arıza sonucu gibi unsurlar değerlendirilmelidir. Kritik bir kaldırma ekipmanı ile kolay değiştirilebilen düşük riskli bir kapak aynı yaklaşımı gerektirmez. Çok yüksek katsayı parça maliyetini ve ağırlığı artırabilir; buna karşılık bazı yorulma problemlerini yalnız büyütülmüş kesitle çözmek mümkün olmayabilir. En iyi yöntem, kabul kriterini ilgili standart ve uygulama riskiyle ilişkilendirip hangi belirsizliğin hangi payla karşılandığını açıkça yazmaktır.
+Bu değer yalnız sınıra değmemeyi sağlar. Üstüne sonucun ağırlığına göre pay eklenir.
 
-## Dokümantasyon
+## Çözümlü örnek: aynı parça, üç farklı katsayı
 
-Seçilen güvenlik katsayısının hangi yük birleşimi ve hangi hasar modu için kullanıldığı hesap notunda görünür olmalıdır. Bu açıklama, ileride yapılan tasarım değişikliklerinin doğru değerlendirilmesini sağlar.
+20 mm çapında, 600 mm boyunda iki ucu mafsallı S355 çubuk. Akma dayanımı 345 MPa, eksenel yük 20 kN.
 
-## Uygulama kontrolü
+1. **Akma:** Kesit 314 mm², gerilme 64 MPa. S = 345 / 64 = **5,4**
+2. **Burkulma (yük basıysa):** Euler yükü π² · E · I / L² = 45,2 kN. S = 45,2 / 20 = **2,3**
+3. **Yorulma (yük 0 ile 20 kN arasında tekrarlıyorsa):** Gerilme genliği 32 MPa, ortalama 32 MPa. Yüzey, boyut ve çentik etkisinden sonra 90 MPa yorulma sınırı kalmışsa Goodman bağıntısıyla S = 1 / (32/90 + 32/470) = **2,4**
 
-Uygulama kontrolünde güvenlik katsayısının hangi hata modu ve hangi yük senaryosu için kullanıldığı açıkça belirtilmelidir. TORQYX hesaplayıcı kütüphanesi, formül, birim ve varsayımları görünür hale getiren araçlarla ön değerlendirme yapmanıza yardımcı olur; emniyet kritik tasarımlarda standart, test ve uzman onayı gereklidir.
+Yalnız akmaya bakan biri "5 kat emniyetli" der. Gerçek pay 2,3'tür. Katsayıyı daima en zayıf hasar biçimine göre söyleyin.
 
-## İlgili Torqyx hesaplayıcısı
+## Büyük katsayı her zaman daha güvenli değildir
 
-Bu konudaki temel girdileri hızlıca kontrol etmek için Mühendislik Hesaplayıcı Kütüphanesi aracını kullanın.
+- **Ağırlık yük getirir.** Kalın kol, motoru ve rulmanı da büyütür.
+- **Yorulmada kalınlık çare olmayabilir.** Köşe yarıçapını 1 mm'den 3 mm'ye çıkarmak, kesiti iki katına çıkarmaktan daha etkili olabilir.
+- **Bilgi eksikliğini örter.** Yükü bilmiyorsanız S = 4 almak yerine yükü ölçün.
 
-<ToolLink href="/tr/tools" title="Mühendislik Hesaplayıcı Kütüphanesi" description="Aktif mühendislik hesaplayıcılarını tek kütüphanede açın." badge="Hesaplayıcı" />
+## Hesaba yazılacak dört bilgi
 
+1. Hangi hasar biçimi (akma, burkulma, yorulma, sehim)
+2. Hangi dayanım değeri ve kaynağı (belge, standart, katalog)
+3. Hangi yük: anma, en büyük, darbe dahil
+4. Kullanılan katsayı ve gerekçesi
 
-## İlgili mühendislik rehberleri
+"S = 2 alındı" yazmak yetmez. Altı ay sonra bu dört satır olmadan hesabı kimse denetleyemez.
 
-- [Makine Öğesi Ömrü ve Yorulma Rehberi](/tr/guides/makine-ogesi-omru-yorulma-rehberi)
-- [Kaynaklı Tasarım ve Güvenlik Rehberi](/tr/guides/kaynakli-tasarim-guvenlik-maliyet)
+## İlgili sayfalar
 
-## Teknik kaynaklar
+<ToolLink href="/tr/tools/simple-stress" title="Basit Gerilme Hesaplayıcı" description="Kuvvet ve kesitten gerilmeyi ve emniyet katsayısını hesaplayın." />
 
-- ISO 12100 - Safety of machinery - General principles for design - Risk assessment and risk reduction.
+- [Konsol kirişte bükme gerilmesi](/tr/blog/bukme-gerilmesi-konsol-kiris-hesabi)
+- [Makine öğelerinde ömür ve yorulma](/tr/guides/makine-ogesi-omru-yorulma-rehberi)
+- [Kaynaklı tasarım ve güvenlik](/tr/guides/kaynakli-tasarim-guvenlik-maliyet)
+- [Çelik mekanik özellikleri tablosu](/tr/referans/celik-mekanik-ozellikleri-tablosu)
 
-- Shigley's Mechanical Engineering Design - Design factor and fatigue design principles.
+## Kaynaklar
 
-- VDI 2230 Part 1 - Bolted joint calculation guidance.
+- EN 818-4, EN 13414-1, EN 1492-1: Sapanlar
+- EN 1993-1-8: Çelik yapılarda birleşimler
+- EN 13445-3: Basınçlı kaplar, tasarım
+- ISO 12100: Makine güvenliği, risk değerlendirmesi

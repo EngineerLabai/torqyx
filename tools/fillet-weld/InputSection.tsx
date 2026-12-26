@@ -7,7 +7,7 @@ import type { FilletWeldInput } from "./types";
 const COPY = {
   tr: {
     title: "Köşe kaynak boyutlandırma",
-    description: "Toplam yük, kaynak boyu ve izin verilen gerilme ile gereken a boyutunu bul.",
+    description: "Toplam yük, kaynak boyu ve izin verilen gerilme ile gereken a boyutunu bulun.",
     loadLabel: "Yük (N)",
     lengthLabel: "Kaynak boyu (mm)",
     allowableLabel: "İzin verilen gerilme (MPa)",

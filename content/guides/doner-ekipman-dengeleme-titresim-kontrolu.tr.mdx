@@ -4,6 +4,7 @@ description: >-
   Rotor statik ve dinamik balans ayarı, ISO 21940 balans kalitesi, ISO 20816
   titreşim şiddeti ve rezonans kontrol mühendislik rehberi.
 date: '2026-05-09'
+dateModified: "2026-12-26"
 tags:
   - titreşim
   - rezonans
@@ -29,7 +30,7 @@ Döner makinelerde kütle merkezinin geometrik dönme ekseninden kaçık olması
 
 ## Varsayımlar
 
-- Rotor rijit (rigid rotor) kabul edilir; çalışma hızı ilk kritik eğilme hızının (critical flexural speed) en az %30 altındadır ($n_{calisma} < 0.70 \cdot n_{kritik}$).
+- Rotor rijit (rigid rotor) kabul edilir; çalışma hızı ilk kritik eğilme hızının (critical flexural speed) en az %30 altındadır ($n_{\text{çalışma}} < 0{,}70 \cdot n_{\text{kritik}}$).
 - Yatak yuvaları ve şase rijitliği yön bağımsız ve doğrusal davranış gösterir.
 - Titreşim ölçümleri ISO 20816-1 kılavuzuna göre rulman yatak gövdelerinden radyal ve eksenel doğrultularda RMS hız ($v_{rms}$) olarak alınır.
 
@@ -38,8 +39,8 @@ Döner makinelerde kütle merkezinin geometrik dönme ekseninden kaçık olması
 <GuideDiagram variant="rotor-unbalance-planes" />
 
 1. **Rotorun Geometrisine Göre Balans Türünü Seçin:**
-   - **Tek Düzlem (Statik Balans):** Disk tipi, ince yapılı rotorlar için ($L/D < 0.20$ ve $n < 1000\text{ rpm}$); volanlar, dar kayış kasnakları.
-   - **Çift Düzlem (Dinamik Balans):** Uzun silindirik rotorlar için ($L/D \ge 0.20$ veya yüksek devir); elektrik motoru rotorları, çok kademeli pompalar, endüstriyel fanlar.
+   - **Tek Düzlem (Statik Balans):** Disk tipi, ince yapılı rotorlar için ($L/D < 0{,}20$ ve $n < 1000\text{ rpm}$); volanlar, dar kayış kasnakları.
+   - **Çift Düzlem (Dinamik Balans):** Uzun silindirik rotorlar için ($L/D \ge 0{,}20$ veya yüksek devir); elektrik motoru rotorları, çok kademeli pompalar, endüstriyel fanlar.
 
 2. **ISO 21940-11 Kalite Sınıfını ($G$) Belirleyin:**
    - **G6.3:** Genel endüstriyel fanlar, dişli kutusu milleri, tarım makineleri.
@@ -61,25 +62,25 @@ Döner makinelerde kütle merkezinin geometrik dönme ekseninden kaçık olması
 
 5. **ISO 20816 Titreşim Şiddeti Seviyelerini Kontrol Edin:**
    10 Hz - 1000 Hz frekans bandında ölçülen RMS hız ($v_{rms}$ [$\text{mm/s}$]):
-   - **Bölge A (Yeni/Mükemmel):** `v_rms < 1.4 mm/s` (Orta boy motorlar için)
-   - **Bölge B (Kabul Edilebilir Sürekli Çalışma):** `1.4 ≤ v_rms ≤ 2.8 mm/s`
-   - **Bölge C (Sınırlı İzin - Bakım Planlanmalı):** `2.8 < v_rms ≤ 4.5 mm/s`
-   - **Bölge D (Tehlikeli - Acil Durdurma):** $v_{rms} > 4.5\text{ mm/s}$
+   - **Bölge A (Yeni/Mükemmel):** `v_rms < 1,4 mm/s` (Orta boy motorlar için)
+   - **Bölge B (Kabul Edilebilir Sürekli Çalışma):** `1,4 ≤ v_rms ≤ 2,8 mm/s`
+   - **Bölge C (Sınırlı İzin - Bakım Planlanmalı):** `2,8 < v_rms ≤ 4,5 mm/s`
+   - **Bölge D (Tehlikeli - Acil Durdurma):** $v_{rms} > 4{,}5\text{ mm/s}$
 
 6. **Çözümlü Endüstriyel Hesap Örneği:**
    Kütlesi $m = 60\text{ kg}$ olan bir sanayi elektrik motoru rotoru $n = 3000\text{ rpm}$ devirde dönecektir. Kalite sınıfı G2.5 seçilmiştir:
-   - Açısal hız: `ω = (2π × 3000) / 60 = 314.16 rad/s`
+   - Açısal hız: `ω = (2π × 3000) / 60 = 314,16 rad/s`
    - İzin verilen toplam artık dengesizlik:
      
-`U_per = 1000 × (2.5 × 60 / 314.16) = 477.5 g·mm`
+`U_per = 1000 × (2,5 × 60 / 314,16) = 477,5 g·mm`
 
    - İki simetrik balans düzlemi için düzlem başına:
      
-`U_1 = U_2 = 477.5 / 2 = 238.8 g·mm`
+`U_1 = U_2 = 477,5 / 2 = 238,8 g·mm`
 
    - Balans cıvatalarının takıldığı yarıçap $r = 120\text{ mm}$ ise eklenecek/çıkarılacak azami tolerans kütlesi:
      
-`m_ek = 238.8 / 120 = 1.99 gram`
+`m_ek = 238,8 / 120 = 1,99 gram`
 
 
 ## Sık hatalar
@@ -94,7 +95,6 @@ Döner makinelerde kütle merkezinin geometrik dönme ekseninden kaçık olması
 - [Rulman Ömrü Hesaplayıcı (ISO 281)](/tr/tools/bearing-life)
 - [Güç - Tork - Devir Hesaplayıcı](/tr/tools/torque-power)
 - [Şaft Boyutlandırma ve Burulma](/tr/tools/shaft-torsion)
-- [Kalite ve Hata Analizi Araçları](/tr/quality-tools)
 
 ## Titreşim Frekans Analizi ve Hata Teşhisi
 
@@ -105,7 +105,7 @@ Titreşim verisi yalnızca amplitüd (RMS hız veya ivme) olarak değil, frekans
 | 1X (devir frekansı) | Rotor dengesizliği (unbalance), eksen kaçıklığı, eğri mil |
 | 2X | Paralel eksen kaçıklığı, gevşeklik, yatak bozukluğu |
 | 3X, 4X | Mekanik gevşeklik, çatlak rotor |
-| 0.5X veya 0.43–0.48X | Hidrodinamik instabilite (yağ filmi kama hareketleri) |
+| 0,5X veya 0,43–0,48X | Hidrodinamik instabilite (yağ filmi kama hareketleri) |
 | Dişli frekansı (Z × n/60) | Dişli profil hatası, yorulma |
 | Rulman frekanslari (BPFI, BPFO, BSF) | Rulman iç/dış bilezik veya bilyeli hasar |
 | Yüksek frekans (> 1 kHz) | Erken rulman hasarı, kavitasyon |
@@ -128,10 +128,10 @@ Hizalama yöntemleri:
 
 | Yöntem | Hassasiyet | Süre |
 |---|---|---|
-| Düz kenar + mastar | ±0.5 mm | Kısa |
-| Saat kadranı (dial gauge) | ±0.05 mm | Orta |
-| Lazer hizalama | ±0.01 mm | Orta |
-| Çift lazer (optoelektronik) | ±0.005 mm | Uzun |
+| Düz kenar + mastar | ±0,5 mm | Kısa |
+| Saat kadranı (dial gauge) | ±0,05 mm | Orta |
+| Lazer hizalama | ±0,01 mm | Orta |
+| Çift lazer (optoelektronik) | ±0,005 mm | Uzun |
 
 Modern endüstriyel uygulamalarda API 686 standart toleransları karşılamak için lazer hizalama tercih edilir. Elastik kaplin ve rigid kaplin için tolerans değerleri farklıdır; kaplin üreticisi kataloğu referans alınmalıdır.
 
@@ -143,10 +143,10 @@ Her dönen mil, belirli devir sayılarında rezonans (kritik hız) yaşar. Bu de
 
 `n_krit = 30/pi * sqrt(g / f_statik)`
 
-f_statik = statik sehim (m), g = 9.81 m/s².
+f_statik = statik sehim (m), g = 9,81 m/s².
 
-Örnek: Mil kendi ağırlığı altında f_statik = 0.2 mm = 0.0002 m sehim yapıyorsa:
-`n_krit = 30/pi * sqrt(9.81/0.0002) ≈ 30/pi * 221.4 ≈ 2.115 rpm`
+Örnek: Mil kendi ağırlığı altında f_statik = 0,2 mm = 0,0002 m sehim yapıyorsa:
+`n_krit = 30/pi * sqrt(9,81/0,0002) ≈ 30/pi * 221,4 ≈ 2.115 rpm`
 
 İşletme devri kritik hızın %70–80'ini aşmamalı veya %120'sinin üstünde olmalıdır. Kritik hız bölgesinde geçiş süresi minimuma indirilmelidir.
 

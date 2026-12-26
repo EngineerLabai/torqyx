@@ -1,65 +1,93 @@
-﻿---
-title: "Dinamik ve Statik Yük Kapasitesi: C ve C0 Değerleri Ne Anlama Gelir?"
-description: "Rulman kataloglarındaki C ve C0 değerlerinin farkını, L10 ömrü ve statik emniyet kontrolüyle birlikte doğru yorumlayın."
+---
+title: "Rulmanda C ve C₀ Nedir? Dinamik ve Statik Yük Sayısı"
+description: "C yorulma ömrünü, C₀ kalıcı ezilmeyi anlatır. Katalog değerleri, statik emniyet tablosu ve ikisinin farklı sonuç verdiği çözümlü örnek."
 date: "2026-06-07"
-tags: ["dinamik ve statik yük kapasitesi C C0", "rulman ve mil", "mühendislik hesabı"]
+dateModified: "2026-12-25"
+tags: ["dinamik yük sayısı", "statik yük sayısı", "C ve C0", "L10 ömrü"]
 category: "Güç ve Aktarma"
 draft: false
 readingTime: 5
-canonical: "https://torqyx.com/blog/dinamik-ve-statik-yuk-kapasitesi-c-ve-c0"
-seoTitle: "Rulmanlarda C ve C0 Yük Kapasitesi Farkı Nedir?"
+canonical: "https://torqyx.com/tr/blog/dinamik-ve-statik-yuk-kapasitesi-c-ve-c0"
 ---
 
-<Image src="/images/blog/dinamik-ve-statik-yuk-kapasitesi-c-ve-c0.webp" alt="Rulman dinamik ve statik yük kapasitesini gösteren teknik blog görseli" width={1200} height={900} />
+<Image src="/images/blog/dinamik-ve-statik-yuk-kapasitesi-c-ve-c0.webp" alt="Rulman kataloğundaki dinamik ve statik yük sayıları" width={1200} height={900} priority />
 
-## C ve C0 iki farklı riski temsil eder
+C, rulmanın dönerken ne kadar dayanacağını, C₀ ise dururken veya çok yavaş dönerken ezilip ezilmeyeceğini gösterir. C ile ömür hesaplanır, C₀ ile emniyet kontrol edilir. Biri yeterliyken öbürü yetersiz kalabilir, bu yüzden ikisine de bakılır.
 
-Rulman kataloglarında görülen C ve C0 değerleri benzer görünse de farklı tasarım sorularına cevap verir. C, dinamik yük kapasitesidir ve esas olarak rulmanın yorulma ömrü hesaplarında kullanılır. L10 formülündeki C/P oranının C kısmı bu değerdir. C0 ise statik yük kapasitesidir; rulman dururken veya çok düşük hızda iken aşırı yük altında kalıcı deformasyon riskiyle ilişkilidir. Bir rulmanın C değeri yüksek olabilir ama darbe veya duruş yükü nedeniyle C0 kontrolü yetersiz kalabilir. Bu yüzden rulman seçimi yalnız ömür hesabına indirgenmemelidir.
+## Tanımları
 
-## Dinamik kapasite ve ömür ilişkisi
+- **Dinamik yük sayısı C:** Rulmanların %90'ının 1 milyon devir dayanacağı sabit yüktür (ISO 281).
+- **Statik yük sayısı C₀:** En çok yüklenen temas noktasında, bilye çapının yaklaşık on binde biri kadar kalıcı ezilme oluşturan yüktür (ISO 76). Bilyalı rulmanda bu, 4200 MPa temas gerilmesine karşılık gelir.
 
-Rulman belirli hızda ve tekrarlı yük altında çalışıyorsa, yuvarlanma temaslarında zamanla yorulma hasarı oluşabilir. Dinamik kapasite C, bu davranışı karşılaştırmak için kullanılan temel katalog değeridir. Eşdeğer dinamik yük P ile birlikte L10 ömrünü hesaplamaya yarar. P arttıkça ömür hızla düşer. Bilyalı ve makaralı rulmanlarda üs değeri farklı olduğu için aynı C/P oranı farklı ömür davranışı verebilir. Ancak C değeri; yağlama eksikliği, kirlenme, hizasızlık veya yanlış montajdan doğan erken hasarları tek başına öngörmez.
+C₀ bir kırılma sınırı değildir. Aşıldığında rulman parçalanmaz, ama yolda iz kalır; iz de gürültü ve titreşim yapar.
 
-## Statik kapasite ne zaman kritik olur?
+## Katalog örnekleri
 
-Rulman dönmüyorken ağır yük taşıyorsa, darbe alıyorsa veya çok yavaş salınım hareketi yapıyorsa yuvarlanma elemanları ile bilezik yollarında kalıcı iz oluşabilir. Bu izler daha sonra gürültü, titreşim ve düzensiz hareket olarak ortaya çıkar. C0, bu tür kalıcı deformasyon riskini değerlendirmek için kullanılır. Statik emniyet faktörü çoğunlukla s0 = C0 / P0 mantığıyla kontrol edilir; P0 eşdeğer statik yüktür. Gerekli emniyet faktörü uygulamanın darbeli olup olmamasına, hassasiyet ihtiyacına ve üretici tavsiyesine göre değişir. Hassas konumlama uygulamalarında küçük izler bile kabul edilemez olabilir.
+| Rulman | Mil çapı (mm) | C (kN) | C₀ (kN) | C₀/C |
+|---|---|---|---|---|
+| 6208 | 40 | 32,5 | 19,0 | 0,58 |
+| 6210 | 50 | 37,1 | 23,2 | 0,63 |
+| 6308 | 40 | 42,3 | 24,0 | 0,57 |
+| NU 210 | 50 | 73,5 | 69,5 | 0,95 |
 
-## C ve C0 nasıl birlikte kullanılır?
+Değerler SKF kataloğundandır. Bilyalı rulmanda C₀, C'nin yaklaşık yarısıdır; makaralı rulmanda ikisi birbirine yakındır.
 
-Normal dönme hızında çalışan bir rulmanda önce dinamik eşdeğer yük ve hedef L10h hesaplanır. Ardından maksimum duruş yükü, montaj yükü, darbe veya yanlış kullanım senaryosu için P0 belirlenir ve C0 kontrolü yapılır. Helisel dişliden gelen aksiyel kuvvet, kayış gerginliği veya konik dişli reaksiyonları hem dinamik hem statik değerlendirmede yer alabilir. Rulman, mil ve gövde düzeni bunları doğru taşımalıdır. Katalogdaki büyük C değeri, C0 ve montaj sınırları incelenmeden seçim gerekçesi olmamalıdır.
+## İki değerin farklı sonuç verdiği örnek
+
+Aynı 6208 rulmanı iki makinede kullanalım.
+
+**Makine A, fan:** 1500 d/dak, sürekli 5 kN radyal yük, darbe yok.
+
+- L₁₀ = (32,5 / 5)³ = 275 milyon devir
+- L₁₀h = 275 · 10⁶ / (60 · 1500) ≈ 3.050 saat
+- s₀ = 19 / 5 = 3,8
+
+Statik emniyet bol, ama ömür aralıksız çalışmada yalnız dört ay. Belirleyici olan C'dir.
+
+**Makine B, döner tabla:** 10 d/dak, sürekli 5 kN, parça bırakılırken 22 kN darbe.
+
+- L₁₀h = 275 · 10⁶ / (60 · 10) ≈ 458.000 saat
+- s₀ = 19 / 22 = 0,86
+
+Ömür hesabı 50 yıldan fazlasını gösteriyor, ama her darbede yolda iz kalıyor. Belirleyici olan C₀'dır. Darbe için s₀ ≥ 1,5 istenirse C₀ en az 33 kN olmalıdır.
+
+## Statik emniyet katsayısı kaç olmalı?
+
+s₀ = C₀ / P₀ ile bulunur. ISO 76'nın yol gösterici değerleri:
+
+| Çalışma | Bilyalı | Makaralı |
+|---|---|---|
+| Sessiz ve titreşimsiz çalışma | 2 | 3 |
+| Normal çalışma | 1 | 1,5 |
+| Darbeli yük | 1,5 | 3 |
+
+Sabit bilyalı rulmanda eşdeğer statik yük P₀ = 0,6·F_r + 0,5·F_a'dır. Sonuç F_r'den küçük çıkarsa P₀ = F_r alınır.
+
+## Hangi durumda hangisi?
+
+- **Sürekli dönen mil:** Önce C ile ömür, sonra en büyük darbe için C₀.
+- **Duran, salınan veya 10 d/dak altında dönen yatak:** Önce C₀.
+- **Kalkışta ağır yük:** Kalkış anındaki yük için C₀.
+- **Nakliye:** Makine sevk edilirken rulman durur ve sarsılır. İzler çoğu zaman ilk çalıştırmadan önce oluşur; mili nakliyede sabitleyin.
+- **Montaj:** Presi yanlış bileziğe uygulamak bilyeleri yola basar. Kuvveti daima sıkı geçen bilezikten verin.
 
 ## Sık yapılan hatalar
 
-C ve C0 birimlerini veya değerlerini birbirinin yerine kullanmak temel hatadır. Bir başka hata, yalnız ortalama yükü kullanıp kalkış ve darbe yüklerini atlamaktır. Üçüncü hata, rulmanı presle takarken oluşan montaj kuvvetini yanlış halkadan geçirmek ve sonradan oluşan izleri yalnız çalışma yüküne bağlamaktır. Sağlıklı karar, L10 ömrü ile statik emniyet kontrolünü aynı seçim dosyasında bir araya getirir.
+- Ortalama yükle C₀ kontrolü yapmak. C₀ en büyük anlık yükle kontrol edilir.
+- P ile P₀'ı karıştırmak. Formülleri ve katsayıları farklıdır.
+- Paslanmaz rulmanda çelik değerlerini kullanmak. Paslanmaz tiplerde her iki değer de daha düşüktür.
 
-## Saha senaryosu ve karar mantığı
+## İlgili sayfalar
 
-Rulman dururken ağır yük taşıyan bir ekipmanda L10 hesabı iyi görünse bile statik iz riski kalabilir. Darbeli taşımada veya hassas konumlandırmada C0 ve statik emniyet faktörü ayrıca kontrol edilmelidir. Bu fark, dinamik ve statik katalog değerlerinin neden ayrı verildiğini açıklar. Bu yaklaşım, okuyucunun tek bir tablo değerini doğrudan tasarım kararı olarak kullanmasını engeller. Hesap sonucu ilk filtreleme için güçlü bir araçtır; ancak nihai seçimde uygulamanın kendi yükleri, malzemeleri, çevresi ve bakım şekli mutlaka dikkate alınmalıdır.
+<ToolLink href="/tr/tools/bearing-life" title="Rulman Ömrü (L10) Hesaplayıcı" description="C, P ve devirden L10 ömrünü saat cinsinden hesaplayın." />
 
-## C ve C0 verilerini doğru kullanmak
+- [Bilyalı rulman mı, makaralı rulman mı?](/tr/blog/bilyali-rulman-mi-makarali-rulman-mi)
+- [ISO 281'e göre L10 ömrü](/tr/blog/rulman-omru-l10-iso-281)
+- [6205 rulman için L10 örneği](/tr/blog/6205-rulman-l10-omru-hesaplama-ornegi)
+- [Rulman seçimi için hızlı rehber](/tr/guides/rulman-secimi-icin-hizli-rehber)
 
-Dinamik kapasite C, rulmanın dönme altında ömür hesabında kullanılan temel kapasitedir; statik kapasite C0 ise çok düşük hızda, duruşta veya darbe altında oluşabilecek kalıcı deformasyon riskini değerlendirmeye yardımcı olur. Bu iki değer birbirinin alternatifi değildir. Örneğin ağır fakat yavaş hareket eden bir mekanizmada C0 kontrolü kritik hale gelebilir; yüksek devirli sürekli çalışmada ise C ve eşdeğer dinamik yük öne çıkar. Darbe, titreşim ve montaj sırasında uygulanan kuvvetler de statik kontrolün içine girmelidir. Katalog değeri seçilirken yalnız kapasitenin yüksek olması değil, iç boşluk, yağlama ve yatak düzeninin yük paylaşımı da dikkate alınmalıdır.
+## Kaynaklar
 
-## Uygulama kontrolü
-
-Uygulama kontrolünde C, C0, eşdeğer dinamik yük P, eşdeğer statik yük P0, devir ve darbe senaryosu ayrı ayrı kaydedilmelidir. Torqyx Rulman Ömrü (L10) Hesaplayıcı, C-P ilişkisini ve temel ömür hesabını görünür hale getirir; C0 için ayrıca statik yük kontrolü yapılmalıdır.
-
-## İlgili Torqyx hesaplayıcısı
-
-Bu konudaki temel girdileri hızlıca kontrol etmek için Rulman Ömrü (L10) Hesaplayıcı aracını kullanın.
-
-<ToolLink href="/tr/tools/bearing-life" title="Rulman Ömrü (L10) Hesaplayıcı" description="Dinamik yük kapasitesi, eşdeğer yük ve devirle L10 ömrünü hesaplayın." />
-
-
-## İlgili mühendislik rehberleri
-
-- [Rulman Seçimi İçin Hızlı Rehber](/tr/guides/rulman-secimi-icin-hizli-rehber)
-- [Makine Öğesi Ömrü ve Yorulma Rehberi](/tr/guides/makine-ogesi-omru-yorulma-rehberi)
-
-## Teknik kaynaklar
-
-- ISO 281 - Dynamic load ratings and rating life.
-
-- ISO 76 - Static load ratings.
-
-- ISO 15243 - Rolling bearing damage and failures.
+- ISO 281: Rulmanlar, dinamik yük sayıları ve anma ömrü
+- ISO 76: Rulmanlar, statik yük sayıları
+- SKF Rulmanlar kataloğu

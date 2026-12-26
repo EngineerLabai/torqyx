@@ -30,7 +30,7 @@ Hafifletme ve yüksek korozyon direncinin kritik olduğu projelerde titanyum caz
 
 ## Varsayımlar
 
-- Alaşım Grade 5 (Ti-6Al-4V / W.Nr. 3.7165) tavlanmış (annealed) durumda kabul edilir.
+- Alaşım Grade 5 (Ti-6Al-4V / W.Nr. 3,7165) tavlanmış (annealed) durumda kabul edilir.
 - Çalışma sıcaklığı $350 - 400\text{ °C}$ sınırını aşmaz (titanyum yüksek sıcaklıkta oksijen ve hidrojen kırılganlığına maruz kalır).
 - Karbon fiber takviyeli polimerler (CFRP) ile temas durumunda galvanik uyumluluk avantajı değerlendirilir.
 
@@ -43,38 +43,38 @@ Hafifletme ve yüksek korozyon direncinin kritik olduğu projelerde titanyum caz
 
 2. **Özgül Mukavemet Karşılaştırmasını Yapın:**
    Malzemelerin çekme mukavemeti ($R_m$) ile yoğunlukları ($\rho$) oranlandığında:
-   - AISI 4340 Çelik: `σ / ρ = 1000 MPa / 7.85 g/cm³ ≈ 127 kN·m/kg`
-   - Al 7075-T6: `σ / ρ = 540 MPa / 2.81 g/cm³ ≈ 192 kN·m/kg`
-   - Ti-6Al-4V Grade 5: `σ / ρ = 950 MPa / 4.43 g/cm³ ≈ 214 kN·m/kg`
+   - AISI 4340 Çelik: `σ / ρ = 1000 MPa / 7,85 g/cm³ ≈ 127 kN·m/kg`
+   - Al 7075-T6: `σ / ρ = 540 MPa / 2,81 g/cm³ ≈ 192 kN·m/kg`
+   - Ti-6Al-4V Grade 5: `σ / ρ = 950 MPa / 4,43 g/cm³ ≈ 214 kN·m/kg`
    Titanyum çeliğe göre **%40'a varan ağırlık tasarrufu** sağlar.
 
 3. **Düşük Elastisite Modülü Sehimini Kontrol Edin:**
    Çelik mil yerine titanyum kullanıldığında aynı geometri altında sehim iki katına çıkar:
    
-`f_Ti = (E_çelik / E_Ti) × f_çelik ≈ (210 GPa / 110 GPa) × f_çelik ≈ 1.91 × f_çelik`
+`f_Ti = (E_çelik / E_Ti) × f_çelik ≈ (210 GPa / 110 GPa) × f_çelik ≈ 1,91 × f_çelik`
 
    Rijitlik gerektiren şaftlarda titanyum kullanılıyorsa atalet momenti ($I$) kesit büyütülerek dengelenmelidir.
 
 4. **CNC Talaşlı İmalat Parametrelerini Optimize Edin:**
    - Düşük kesme hızı: `v_c = 40–70 m/dak` (karbür takımlar ile).
-   - Yüksek ve sabit ilerleme: `f_z = 0.08–0.15 mm/diş` (iş sertleşmesi tabakasının altına girmek için).
+   - Yüksek ve sabit ilerleme: `f_z = 0,08–0,15 mm/diş` (iş sertleşmesi tabakasının altına girmek için).
    - Yüksek basınçlı soğutma: Minimum 20–70 bar kesme sıvısı doğrudan kesme kenarına yönlendirilmelidir.
 
 5. **Çözümlü Endüstriyel Tasarım Karşılaştırması:**
-   Bir havacılık bağlantı braketi 45 kN çekme kuvveti taşımaktadır ($S_g = 1.5$):
+   Bir havacılık bağlantı braketi 45 kN çekme kuvveti taşımaktadır ($S_g = 1{,}5$):
    - Gereken emniyetli kesit alanı:
      
-`A_req = (45,000 × 1.5) / 830 MPa = 81.3 mm²`
+`A_req = (45.000 × 1,5) / 830 MPa = 81,3 mm²`
 
    - 200 mm uzunluğundaki çubuk gövdesinin kütlesi:
      
-`m_Ti = (81.3 × 10⁻⁶ m²) × 0.20 m × 4430 kg/m³ = 0.072 kg (72 g)`
+`m_Ti = (81,3 × 10⁻⁶ m²) × 0,20 m × 4430 kg/m³ = 0,072 kg (72 g)`
 
    - Aynı parça ıslah çeliğinden imal edilirse (`R_e = 600 MPa`, `ρ = 7850 kg/m³`):
      
-`A_req,çelik = 67,500 / 600 = 112.5 mm² ⇒ m_çelik = 112.5 × 10⁻⁶ × 0.20 × 7850 = 0.177 kg (177 g)`
+`A_req,çelik = 67.500 / 600 = 112,5 mm² ⇒ m_çelik = 112,5 × 10⁻⁶ × 0,20 × 7850 = 0,177 kg (177 g)`
 
-   - *Tasarruf:* Parça başına 105 gram (%59.3) net hafifleme elde edilir.
+   - *Tasarruf:* Parça başına 105 gram (%59,3) net hafifleme elde edilir.
 
 ## Sık hatalar
 
@@ -98,12 +98,12 @@ Titanyum alaşımları yapısal sınıflandırmayla üç ana aileye ayrılır:
 
 | Alaşım | Sınıf | Rm (MPa) | Akma (MPa) | Özgül Ağırlık | Ana Uygulama |
 |---|---|---|---|---|---|
-| Grade 1 (saf Ti) | Alpha | 240 | 170 | 4.51 | Kimyasal, deniz |
-| Grade 2 (saf Ti) | Alpha | 345 | 275 | 4.51 | Isı eşanjörü, boru |
-| Grade 5 (Ti-6Al-4V) | Alpha+Beta | 950 | 880 | 4.43 | Havacılık, medikal |
-| Grade 9 (Ti-3Al-2.5V) | Alpha+Beta | 620 | 483 | 4.48 | Bisiklet, boru |
-| Grade 23 (Ti-6Al-4V ELI) | Alpha+Beta | 860 | 795 | 4.43 | Cerrahi implant |
-| Beta-C (Ti-3Al-8V-6Cr-4Zr-4Mo) | Beta | 1310 | 1172 | 4.82 | Yay, bağlantı elemanı |
+| Grade 1 (saf Ti) | Alpha | 240 | 170 | 4,51 | Kimyasal, deniz |
+| Grade 2 (saf Ti) | Alpha | 345 | 275 | 4,51 | Isı eşanjörü, boru |
+| Grade 5 (Ti-6Al-4V) | Alpha+Beta | 950 | 880 | 4,43 | Havacılık, medikal |
+| Grade 9 (Ti-3Al-2.5V) | Alpha+Beta | 620 | 483 | 4,48 | Bisiklet, boru |
+| Grade 23 (Ti-6Al-4V ELI) | Alpha+Beta | 860 | 795 | 4,43 | Cerrahi implant |
+| Beta-C (Ti-3Al-8V-6Cr-4Zr-4Mo) | Beta | 1310 | 1172 | 4,82 | Yay, bağlantı elemanı |
 
 Ti-6Al-4V (Grade 5) toplam titanyum kullanımının yaklaşık %50'sini oluşturur; yüksek dayanım / ağırlık oranı ve iyi işlenebilirliği nedeniyle mühendislik uygulamalarının standartı haline gelmiştir.
 
@@ -114,7 +114,7 @@ Ti-6Al-4V (Grade 5) toplam titanyum kullanımının yaklaşık %50'sini oluştur
 Titanyum 400°C üzerinde reaktif hale gelir; oksijen, azot ve hidrojenle hızla tepkimeye girer. Bu nedenle kaynak hem koruyucu atmosfer hem de çevre koruması gerektirir:
 
 **TIG (GTAW) kaynak için gereksinimler:**
-- Arka taraf koruma (backing gas): yüksek saflıkta argon (%99.998) veya helyum
+- Arka taraf koruma (backing gas): yüksek saflıkta argon (%99,998) veya helyum
 - Kaynak hunisi ve eğer arka plaka kullanılıyorsa argon pürjleme süresi yeterli olmalı
 - Kaynak sonrası metalin 430°C altına soğuması tamamlanmadan tutulmamalı
 
@@ -140,7 +140,7 @@ Ti-6Al-4V'nin yorulma limiti yaklaşık Rm'nin %45–55'idir (çeliğe benzer). 
 
 ### Soru: Titanyum paslanmaz çelikten neden daha hafiftir?
 
-Titanyumun yoğunluğu 4.51 g/cm³, paslanmaz çeliğin 7.9 g/cm³'tür. Aynı dayanım için titanyum yaklaşık %40–60 daha az hacme ve dolayısıyla çok daha az kütleye ihtiyaç duyar. Dayanım/yoğunluk oranında titanyum çeliklerin büyük çoğunluğunu geride bırakır.
+Titanyumun yoğunluğu 4,51 g/cm³, paslanmaz çeliğin 7,9 g/cm³'tür. Aynı dayanım için titanyum yaklaşık %40–60 daha az hacme ve dolayısıyla çok daha az kütleye ihtiyaç duyar. Dayanım/yoğunluk oranında titanyum çeliklerin büyük çoğunluğunu geride bırakır.
 
 ### Soru: Titanyum biyouyumlu mudur?
 

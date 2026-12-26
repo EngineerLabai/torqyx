@@ -142,7 +142,7 @@ export function getFaqPageData(locale: Locale): FaqPageData {
               id: "why-ads-appear",
               question: "Why is TORQYX free and why does the site display advertising?",
               answerTemplate:
-                "TORQYX keeps its mechanical engineering calculators and reference guides free without paywalls, and advertising helps support ongoing operation. Google AdSense loads only in production on eligible content pages after the required cookie consent conditions are satisfied. You can read more about our publishing standards in the {link}.",
+                "TORQYX keeps its mechanical engineering calculators and reference guides free without paywalls, and advertising helps support ongoing operation. Google ads load only on content pages, and only after you allow them in your cookie choices. They never change a calculation result. You can read more about our publishing standards in the {link}.",
               link: { label: "Editorial Policy", href: withLocalePrefix("/editoryal-politika", "en") },
             },
             {
@@ -287,7 +287,7 @@ export function getFaqPageData(locale: Locale): FaqPageData {
             id: "neden-reklam-var",
             question: "TORQYX neden ücretsiz ve sitede neden reklamlar gösteriliyor?",
             answerTemplate:
-              "TORQYX reklamlarla desteklenen ücretsiz bir mühendislik platformudur; hesaplayıcılar ve referans rehberleri herkese açık şekilde ücretsiz sunulur. Google AdSense yalnızca üretim ortamında içerik ve çerez rızası koşullarının eksiksiz sağlandığı sayfalarda yüklenir. Yayın ilkelerimiz ve içerik standartlarımız hakkında {link} sayfasından bilgi alabilirsiniz.",
+              "TORQYX reklamlarla desteklenen ücretsiz bir mühendislik platformudur; hesaplayıcılar ve referans rehberleri herkese açık şekilde ücretsiz sunulur. Google reklamları yalnızca içerik sayfalarında ve çerez tercihlerinizde izin verdiğinizde yüklenir; hesap sonuçlarını hiçbir zaman değiştirmez. Yayın ilkelerimiz ve içerik standartlarımız hakkında {link} sayfasından bilgi alabilirsiniz.",
             link: { label: "Editoryal Politika", href: withLocalePrefix("/editoryal-politika", "tr") },
           },
           {

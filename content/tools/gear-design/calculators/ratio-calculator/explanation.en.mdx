@@ -1,0 +1,26 @@
+The ratio says how many times faster the input shaft turns than the output shaft. It divides the speed and multiplies the torque.
+
+## Formulas
+
+<Formula label="One stage">
+i = z₂ / z₁ = n₁ / n₂   |   T₂ = T₁ · i · η
+</Formula>
+
+<Formula label="Several stages">
+i_total = i₁ · i₂ · … · i_k   |   η_total = η₁ · η₂ · … · η_k
+</Formula>
+
+For a gearbox with several stages, calculate each stage and enter its result as the input of the next one.
+
+## Typical values per stage
+
+| Gear type | Largest ratio | Efficiency |
+|---|---|---|
+| Spur and helical | 6–8 | 97–98.5% |
+| Bevel | 5–6 | 96–98% |
+| Worm | 60–80 | 50–90%, lower as the ratio grows |
+
+## Good practice
+
+- Efficiency changes the torque only, never the speed.
+- Choose tooth counts without a common divisor, such as 20 and 61 instead of 20 and 60. The same teeth then do not meet on every turn and wear spreads evenly.

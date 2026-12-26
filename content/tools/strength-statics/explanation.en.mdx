@@ -1,0 +1,29 @@
+Three checks for simple parts: tension with shear, buckling of a slender bar, and a shaft in bending and torsion.
+
+## Formulas
+
+<Formula label="Tension and shear">
+σ = N / A   |   τ = V / A   |   σ_vm = √(σ² + 3 · τ²)
+</Formula>
+
+<Formula label="Buckling (Euler)">
+P_cr = π² · E · I / (K · L)²   |   λ = K · L / √(I / A)
+</Formula>
+
+<Formula label="Solid round shaft">
+σ_b = 32 · M / (π · d³)   |   τ_t = 16 · T / (π · d³)   |   n = S_y / σ_vm
+</Formula>
+
+## Which K to use
+
+| Ends | Theory | Use in design |
+|---|---|---|
+| Both pinned | 1.0 | 1.0 |
+| Both fixed | 0.5 | 0.65 |
+| One fixed, one pinned | 0.7 | 0.8 |
+| One fixed, one free | 2.0 | 2.1 |
+
+## Limits
+
+- Euler is valid only for slender bars. For S235 that means λ above about 100. Shorter bars yield first and need the EN 1993-1-1 curves.
+- The shaft check has no notch factor. A keyway or a sharp shoulder raises the local stress 2 to 3 times, which decides the fatigue life.

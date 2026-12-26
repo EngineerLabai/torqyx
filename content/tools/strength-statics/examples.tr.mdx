@@ -1,36 +1,26 @@
-## Örnek 1: Eksenel gerilme
+## Örnek 1: Çekme ve kesme birlikte
 
-Eksenel gerilme ve emniyet.
+Kesit 200 mm², eksenel kuvvet 20 kN, kesme kuvveti 8 kN, malzeme S235.
 
-**Girdiler**
-- Kuvvet 20 kN
-- Alan 200 mm2
-- Akma 250 MPa
+- Normal gerilme: 100 MPa
+- Kayma gerilmesi: 40 MPa
+- Von Mises: √(100² + 3 · 40²) = 121,7 MPa
+- Emniyet: 235 / 121,7 = **1,93**
 
-**Çıktılar**
-- Gerilme 100 MPa
-- Emniyet katsayısı ~2.5
+Yalnız çekmeye bakan biri 2,35 bulur. Kesme, emniyet katsayısını neredeyse beşte bir düşürür.
 
-**Notlar**
-- Yorulma etkisini ayrica kontrol et.
+## Örnek 2: Mesnedi değiştirmek burkulmayı 4 kat iyileştirir
 
-## Örnek 2: Euler burkulma
+Çelik çubuk, boy 1.200 mm, I = 20.000 mm⁴:
 
-Euler burkulma kontrolü.
+| Mesnet | k | Kritik yük |
+|---|---|---|
+| İki ucu mafsallı | 1,0 | 28,8 kN |
+| İki ucu ankastre | 0,5 | 115 kN |
 
-**Girdiler**
-- Uzunluk 1.2 m
-- E=210 GPa
-- I=2e-8 m4
-- Sınır koşulu: pim-pim
+Gerçek bağlantı hiçbir zaman tam ankastre değildir, bu yüzden kaynaklı uçlarda k = 0,65–0,8 alınır. Kritik yükü en az 3'e bölün; hafif eğri bir çubuk Euler yükünün çok altında burkulur.
 
-**Çıktılar**
-- Euler kritik yük ~29 kN
+## İlgili sayfalar
 
-**Notlar**
-- Gerçek kolon kusurları sonucu düşürür.
-
-
-## İlgili içerikler
-- <a href="/tr/guides/rulman-secimi-icin-hizli-rehber">Rulman seçimi için hızlı rehber</a>
-- <a href="/tr/glossary/backlash">Backlash terimi</a>
+- [Güvenlik katsayısı nasıl belirlenir?](/tr/blog/muhendislik-hesaplarinda-guvenlik-katsayisi)
+- [Kiriş eğilme ve sehim rehberi](/tr/guides/kiris-egilme-ve-sehim-hesabi-euler-bernoulli)

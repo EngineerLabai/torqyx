@@ -66,7 +66,7 @@ const COPY = {
     subBadge: "Çoklu Hesap",
     title: "Isı Transferi & Enerji Hızlı Paket",
     desc: "Öğrencilerin ve mühendislerin sık aradığı üç temel kontrol: (1) LMTD ile ısı değiştirici alan tahmini, (2) 1D iletim + iç/dış konveksiyon ile ısı kaybı, (3) PV panel güç tahmini (irradians, verim, sıcaklık katsayısı). Hızlı ön boyutlandırma içindir.",
-    positivePrompt: "Pozitif değerler gir.",
+    positivePrompt: "Pozitif değerler girin.",
     hxTitle: "1) LMTD ile Isı Değiştirici Alan Tahmini",
     qLabel: "Isı yükü Q [kW]",
     thInLabel: "T sıcak giriş [°C]",
@@ -76,7 +76,7 @@ const COPY = {
     uLabel: "U [W/m²K]",
     uHelper: "Plakalı ~500-1200, borulu daha düşük",
     hxArea: "Alan A",
-    hxInvalid: "Mantıklı sıcaklıklar ve pozitif değerler gir.",
+    hxInvalid: "Mantıklı sıcaklıklar ve pozitif değerler girin.",
     hxNote:
       "Not: Karşı akış varsayıldı. Geçiş düzeltme faktörü (F) ve faz değişimi/gaz tarafındaki değişken U dikkate alınmamıştır; ön boyutlandırma içindir.",
     condTitle: "2) 1D İletim + Konveksiyon ile Isı Kaybı",
@@ -384,7 +384,6 @@ function Field({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         className="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-xs outline-none focus:border-slate-900 focus:ring-1 focus:ring-slate-900/40"
-        aria-label="Number input"
       />
       {helper && <span className="text-[10px] text-slate-500">{helper}</span>}
     </label>

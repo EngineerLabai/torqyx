@@ -23,7 +23,7 @@ export const calculateFilletWeld = (input: FilletWeldInput): FilletWeldResult =>
       throat: null,
       stress: null,
       isSafe: null,
-      error: "Pozitif yük, uzunluk ve izin verilen gerilme gir.",
+      error: input.locale === "en" ? "Enter positive values for load, length, and allowable stress." : "Yük, uzunluk ve izin verilen gerilme için pozitif değer girin.",
     };
   }
 

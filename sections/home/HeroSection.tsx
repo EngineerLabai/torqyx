@@ -21,11 +21,9 @@ export default function HeroSection({ locale }: HeroSectionProps) {
   return (
     <section id="home" className="w-full pb-10 pt-14 md:pt-20">
       <div className="site-container">
-        <h1 className="sr-only">{copy.seoH1}</h1>
         <PageHero
           title={copy.headline}
           description={copy.subheadline}
-          subtitle={copy.subtitle}
           eyebrow={copy.eyebrow ?? brandContent.siteName}
           imageSrc={heroImage}
           imageAlt={
@@ -33,7 +31,6 @@ export default function HeroSection({ locale }: HeroSectionProps) {
               ? "TORQYX mühendislik hesaplayıcıları ana görseli"
               : "TORQYX engineering calculators hero image"
           }
-          headingLevel="h2"
           priority
         >
           <div className="space-y-4">
@@ -44,12 +41,12 @@ export default function HeroSection({ locale }: HeroSectionProps) {
               >
                 {copy.ctaPrimary}
               </Link>
-              <a
-                href="#calculator-showcase"
+              <Link
+                href={withLocalePrefix("/reference", locale)}
                 className="inline-flex items-center justify-center rounded-md border border-brand bg-transparent px-6 py-3 text-sm font-semibold text-brand transition hover:bg-brand hover:text-white"
               >
                 {copy.ctaSecondary}
-              </a>
+              </Link>
             </div>
 
             <div className="mt-4 flex flex-wrap items-center gap-4 md:gap-6">

@@ -41,7 +41,7 @@
       "inputs": {
         "Kütle, m": "400 kg",
         "Hız, v": "2,5 m/s",
-        "Hedef formül": "E_k = 0.5 · m · v²",
+        "Hedef formül": "E_k = 0,5 · m · v²",
         "Beklenen birim": "J (Joule)"
       },
       "outputs": {

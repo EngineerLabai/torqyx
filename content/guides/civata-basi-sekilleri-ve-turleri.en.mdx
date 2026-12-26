@@ -2,6 +2,7 @@
 title: "Bolt head types guide"
 description: "Engineering comparison of hex, socket head, button head, and countersunk bolts for design, assembly, torque capacity, and service requirements. ISO 4762, ISO 4014, and DIN 931 referenced."
 date: "2026-05-09"
+dateModified: "2026-12-26"
 tags: ["bolt", "fastener", "torque", "ISO", "assembly"]
 category: "Fasteners"
 draft: false
@@ -10,7 +11,7 @@ seoDescription: "Hex, socket head, button, and countersunk bolts compared for as
 ---
 
 <Callout type="info" title="Usage note">
-This guide is prepared for quick engineering review. Critical design decisions still require the relevant standard (ISO 4014, ISO 4762, DIN 931), supplier data, and engineering approval.
+Critical design decisions still require the relevant standard (ISO 4014, ISO 4762, DIN 931), supplier data, and engineering approval.
 </Callout>
 
 ## Problem / Objective
@@ -109,11 +110,18 @@ ISO 7380 button head bolts have limited torque capacity. Head-side failure occur
 
 Black phosphate provides minimal corrosion protection. In outdoor or chemical exposure environments, A2-70 stainless or Geomet-coated hex head bolts are the appropriate choice.
 
-## Case summary — TORQYX Engineering Team
+## Example scenario: stripped sockets on a cover that is opened often
 
-Machine housing covers were joined with socket head M6 × 12, ISO 4762 bolts. The covers were 5 mm thick aluminium alloy. After 8–10 field service cycles (approximately every 3 months), the socket sockets became unusable — the L-key slipped and preload could no longer be achieved.
+*This scenario was made up to show how the method works. It does not describe a specific site.*
 
-Analysis showed: blind hole edge clearance was insufficient, the key could not fully engage, and each tighten-loosen cycle buckled the socket incrementally. Solution: transition to Torx-drive M6 ISO 14583 bolts with optimized insertion depth. Result: intact socket integrity after 18 cycles.
+A 5 mm service cover on an aluminium housing is held by M6 × 12 socket head screws (ISO 4762) and removed every three months. After a while the hex sockets round off and the key slips. Check in this order:
+
+1. **Thread engagement.** Taking the 5 mm cover from a 12 mm screw leaves 7 mm in the housing, or 1.2·d. The usual starting point for aluminium is 1.5·d = 9 mm. An M6 × 16 screw gives 11 mm.
+2. **Key engagement.** An M6 socket takes a 5 mm key and is at least 3 mm deep. Paint and chips in the socket reduce contact and load the corners.
+3. **Drive type.** A hexalobular (Torx) socket spreads the force over a larger area. ISO 14579 screws fit the same counterbore.
+4. **Housing thread.** Frequent removal also wears aluminium threads; a steel thread insert protects the housing.
+
+Changing the drive alone is not enough: go to M6 × 16 first, then add the Torx socket and, if needed, inserts.
 
 ## Related calculators
 
@@ -123,9 +131,9 @@ Analysis showed: blind hole edge clearance was insufficient, the key could not f
 
 ## Related glossary terms
 
-- [Torque](/en/glossary/torque)
-- [Stress](/en/glossary/stress)
-- [Tolerance](/en/glossary/tolerance)
+- [Torque](/en/glossary#torque)
+- [Stress](/en/glossary#stress)
+- [Tolerance](/en/glossary#tolerance)
 
 ## Frequently asked questions
 
@@ -147,4 +155,4 @@ Per ISO 4762, the M8 socket head cap bolt uses a 6 mm hex socket (SW6). Minimum 
 
 ---
 
-*This guide was prepared by the TORQYX Engineering Team. References: ISO 4014, ISO 4762, ISO 7380, ISO 10642, VDI 2230.*
+*References: ISO 4014, ISO 4762, ISO 7380, ISO 10642, VDI 2230.*

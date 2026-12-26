@@ -43,7 +43,7 @@ export default function VisualizationSection({
       ? "Boru hattı, debi ve boyutları şematik olarak gösterir."
       : "Shows pipe layout, flow, and key dimensions.";
   const regimeTitle = isTr ? "Akış rejimi" : "Flow regime";
-  const regimeDesc = isTr ? "Re sayısı ile akışın türünü görürsün." : "Flow type based on Reynolds number.";
+  const regimeDesc = isTr ? "Re sayısı ile akışın türünü görürsünüz." : "Flow type based on Reynolds number.";
   const regimeLabel = isTr ? "Rejim" : "Regime";
 
   return (

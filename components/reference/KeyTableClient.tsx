@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { formatNumberFixed, localizeDecimals } from "@/utils/number-format";
+import type { Locale } from "@/utils/locale";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import {
   PARALLEL_KEY_DEFINITIONS,
@@ -42,7 +44,7 @@ const COPY = {
       action: "Hesap",
     },
     tableFootnote:
-      "* Tüm tork değerleri DIN 6885-1 ve Niemann ilkelerine göre göbek yüzey ezilme emniyeti (çelik 100 MPa, döküm 60 MPa) esas alınarak TORQYX hesaplama motoru ile deterministik olarak hesaplanmıştır.",
+      "* Tüm tork değerleri DIN 6885-1 ve Niemann ilkelerine göre göbek yüzey ezilme emniyeti (çelik 100 MPa, döküm 60 MPa) ile hesaplanmıştır.",
     calculateBtn: "Mil Burulması Hesapla",
     calculateBtnCompact: "Burulma",
     clearSearchAria: "Aramayı temizle",
@@ -52,10 +54,10 @@ const COPY = {
     castIronPemLabel: "Döküm pem",
     emptyTitle: "Eşleşen kama ölçüsü bulunamadı",
     emptyDesc: "Arama teriminizi veya aktif filtreleri değiştirerek tekrar deneyin.",
-    calcBannerTitle: "Mil Burulması ve Çentik Yorulmasını Kontrol Edin",
+    calcBannerTitle: "Kama sağlam, peki mil?",
     calcBannerDesc:
-      "Kama kanalı açılan millerde burulma ve eğilme gerilmesi yığılması (Kt ≈ 2.5–3.0) meydana gelir. Mil çapının burulma açısı ve yorulma dayanımını Shaft Torsion aracıyla anında doğrulayın.",
-    calcBannerCta: "Mil Burulma Analizini Aç",
+      "Kama kanalı milde gerilmeyi yerel olarak artırır (Kt ≈ 2,5–3,0). Milin burulma gerilmesini ve burulma açısını mil hesaplayıcısıyla kontrol edin.",
+    calcBannerCta: "Mil burulma hesabını aç",
     unitMm: "mm",
     unitNm: "N·m",
   },
@@ -88,7 +90,7 @@ const COPY = {
       action: "Tool",
     },
     tableFootnote:
-      "* All torque capacities are deterministically calculated according to DIN 6885-1 and Niemann machine element standards based on permissible surface pressure (steel 100 MPa, cast iron 60 MPa).",
+      "* All torque capacities are calculated to DIN 6885-1 and Niemann from the permissible surface pressure of the hub (steel 100 MPa, cast iron 60 MPa).",
     calculateBtn: "Check Shaft Torsion",
     calculateBtnCompact: "Torsion",
     clearSearchAria: "Clear search",
@@ -98,23 +100,23 @@ const COPY = {
     castIronPemLabel: "Cast iron pem",
     emptyTitle: "No matching key sizes found",
     emptyDesc: "Try adjusting your search query or diameter range filters.",
-    calcBannerTitle: "Verify Shaft Torsion and Keyway Fatigue Notch Factor",
+    calcBannerTitle: "The key holds. Does the shaft?",
     calcBannerDesc:
-      "Milling a keyway creates stress concentration (Kt ≈ 2.5–3.0) under combined torsion and bending. Verify shaft angular twist and dynamic fatigue strength with our interactive Shaft Torsion tool.",
-    calcBannerCta: "Launch Shaft Torsion Tool",
+      "A keyway raises the local stress in the shaft (Kt ≈ 2.5–3.0). Check the torsional stress and the twist angle with the shaft calculator.",
+    calcBannerCta: "Open the shaft torsion calculator",
     unitMm: "mm",
     unitNm: "N·m",
   },
 } as const;
 
-function formatTorque(val: number): string {
+function formatTorque(val: number, locale: Locale): string {
   if (val >= 1000) {
-    return val.toLocaleString("en-US", { maximumFractionDigits: 0 });
+    return formatNumberFixed(val, locale, 0);
   }
   if (val >= 10) {
-    return val.toFixed(1);
+    return formatNumberFixed(val, locale, 1);
   }
-  return val.toFixed(2);
+  return formatNumberFixed(val, locale, 2);
 }
 
 export default function KeyTableClient() {
@@ -295,7 +297,7 @@ export default function KeyTableClient() {
         <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
           <div className="overflow-x-auto">
             <table className="min-w-full border-collapse text-left text-xs">
-              <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-600">
+              <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold text-slate-600">
                 <tr>
                   <th scope="col" className="px-2.5 py-3 sm:px-3 whitespace-nowrap">
                     {copy.tableHeaders.shaftRange}
@@ -362,26 +364,26 @@ export default function KeyTableClient() {
                           {def.b}×{def.h}
                         </span>
                         <span className="block text-[10px] font-normal text-slate-400">
-                          {copy.chamferLabel}: {def.chamfer}
+                          {copy.chamferLabel}: {localizeDecimals(def.chamfer, locale)}
                         </span>
                       </td>
 
                       {/* Shaft Depth (t1) */}
                       <td className="px-2 py-2.5 text-center font-mono whitespace-nowrap">
-                        <span className="font-semibold text-slate-800">{def.t1.toFixed(1)}</span>
-                        <span className="text-[10px] text-slate-400 block">{def.tolDepth}</span>
+                        <span className="font-semibold text-slate-800">{formatNumberFixed(def.t1, locale, 1)}</span>
+                        <span className="text-[10px] text-slate-400 block">{localizeDecimals(def.tolDepth, locale)}</span>
                       </td>
 
                       {/* Hub Depth (t2) */}
                       <td className="px-2 py-2.5 text-center font-mono whitespace-nowrap">
-                        <span className="font-semibold text-slate-800">{def.t2.toFixed(1)}</span>
-                        <span className="text-[10px] text-slate-400 block">{def.tolDepth}</span>
+                        <span className="font-semibold text-slate-800">{formatNumberFixed(def.t2, locale, 1)}</span>
+                        <span className="text-[10px] text-slate-400 block">{localizeDecimals(def.tolDepth, locale)}</span>
                       </td>
 
                       {/* Tolerances */}
                       <td className="px-2.5 py-2.5 text-center text-[11px] hidden lg:table-cell whitespace-nowrap">
-                        <span className="font-mono text-slate-700 block">P9: {def.tolShaftKeywayP9}</span>
-                        <span className="font-mono text-slate-500 block">JS9: {def.tolHubKeywayJS9}</span>
+                        <span className="font-mono text-slate-700 block">P9: {localizeDecimals(def.tolShaftKeywayP9, locale)}</span>
+                        <span className="font-mono text-slate-500 block">JS9: {localizeDecimals(def.tolHubKeywayJS9, locale)}</span>
                       </td>
 
                       {/* Default Length */}
@@ -402,7 +404,7 @@ export default function KeyTableClient() {
 
                       {/* Torque Capacity */}
                       <td className="px-2.5 py-2.5 sm:px-3 text-right font-mono font-bold text-emerald-700 whitespace-nowrap">
-                        <span>{formatTorque(activeTorque)}</span> {copy.unitNm}
+                        <span>{formatTorque(activeTorque, locale)}</span> {copy.unitNm}
                         <span className="block text-[10px] font-normal text-slate-400">
                           {material === "steel" ? copy.steelPemLabel : copy.castIronPemLabel}
                         </span>

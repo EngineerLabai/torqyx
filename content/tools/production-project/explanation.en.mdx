@@ -1,0 +1,19 @@
+Four quick estimates for planning a line: takt time, OEE, punching force and motor power.
+
+## Formulas
+
+<Formula label="Line">
+Takt = available time / demand   |   OEE = availability · performance · quality
+</Formula>
+
+<Formula label="Press and motor">
+F = P · t · τ · safety factor   |   P_motor = T · n / 9550
+</Formula>
+
+In the press formula P is the length of the cut edge in mm, t the sheet thickness in mm and τ the shear strength in MPa. Shear strength is about 0.8 times the tensile strength for mild steel.
+
+## Reading the results
+
+- **Takt and cycle time are different things.** Takt comes from the customer, cycle time from the machine. The cycle has to be shorter than takt multiplied by OEE.
+- **OEE hides its cause.** 75% can mean breakdowns, slow running or scrap. Look at the three factors one by one.
+- **Press:** add the stripping force, about 5–20% of the cutting force, and keep below 80% of the rated tonnage.

@@ -6,7 +6,7 @@
     "Yeni bir birleşim boyutlandırıyorsanız, minimum gerekli bacak boyunu ve boğaz kalınlığını hesaplamak için köşe kaynak bacak boyunu (a) boş veya 0 bırakın.",
     "Mevcut bir kaynak dikişini tahkik ediyorsanız, boğaz düzlemindeki hesaplanan gerilmeyi izin verilen gerilmeyle karşılaştırmak için mevcut bacak boyunu (a) girin."
   ],
-  "formula": "a_req = F / (0.707 · L · σ_allow) | throat = 0.707 · a | τ_throat = F / (0.707 · a · L)",
+  "formula": "a_req = F / (0,707 · L · σ_allow) | throat = 0,707 · a | τ_throat = F / (0,707 · a · L)",
   "examples": [
     {
       "title": "Gerekli kaynak bacak boyu hesabı (boyutlandırma)",
@@ -69,7 +69,7 @@
   "references": [
     {
       "title": "AWS D1.1 / D1.1M (Structural Welding Code — Steel)",
-      "note": "Basitleştirilmiş statik kesme analizinde eşit kenarlı 45° köşe kaynaklarında etkin boğaz hesabı (t_e = 0.707 · w) ile ilgili Bölüm 2.4/2.5 hükümleri."
+      "note": "Basitleştirilmiş statik kesme analizinde eşit kenarlı 45° köşe kaynaklarında etkin boğaz hesabı (t_e = 0,707 · w) ile ilgili Bölüm 2.4/2,5 hükümleri."
     },
     {
       "title": "EN 1993-1-8 (Eurocode 3: Çelik Yapıların Tasarımı — Birleşimler)",
@@ -82,11 +82,11 @@
   ],
   "commonMistakes": [
     "Fiziksel paso boyundan başlangıç ve krater bitiş uzunluklarını düşmeden toplam boyu doğrudan etkin boy almak (etkin boy L_eff = L_fiziksel − 2·a).",
-    "Köşe kaynak bacak boyu (a veya w) ile boğaz kalınlığını (throat = 0.707·a) karıştırmak. Eurocode 3 standardında boğaz kalınlığı 'a' simgesiyle gösterilirken, Amerikan literatüründe bacak boyu 'a' veya 'w' ile ifade edilir.",
+    "Köşe kaynak bacak boyu (a veya w) ile boğaz kalınlığını (throat = 0,707·a) karıştırmak. Eurocode 3 standardında boğaz kalınlığı 'a' simgesiyle gösterilirken, Amerikan literatüründe bacak boyu 'a' veya 'w' ile ifade edilir.",
     "Malzemenin akma veya çekme dayanımını emniyet ve birleşim faktörleri uygulamaksızın doğrudan izin verilen gerilme olarak girmek."
   ],
   "assumptions": [
-    "Eşit kenarlı 45° köşe kaynak geometrisi: teorik boğaz kalınlığı t = a · cos(45°) ≈ 0.707 · a kabul edilir.",
+    "Eşit kenarlı 45° köşe kaynak geometrisi: teorik boğaz kalınlığı t = a · cos(45°) ≈ 0,707 · a kabul edilir.",
     "Basitleştirilmiş boğaz kayma yaklaşımı: uygulanan bileşke kuvvet, yük doğrultusundan bağımsız olarak en küçük boğaz düzlemi üzerinde düzgün yayılı saf kesme gerilmesi oluşturur varsayılır.",
     "Yalnızca statik yükleme: dinamik yorulma döngüleri, artık ısıl gerilmeler ve kaynak metali darbe tokluğu faktörleri dikkate alınmamıştır.",
     "Sıfır yük eksantrikliği: düzlem dışı eğilme, soyulma momentleri ve ikincil gerilmeler ihmal edilmiştir.",

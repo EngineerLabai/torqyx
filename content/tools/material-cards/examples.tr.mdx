@@ -1,32 +1,27 @@
-## Örnek 1: Yapısal çelik karşılaştırma
+## Örnek 1: Çekme çubuğunda S235 mi, S355 mi?
 
-Yapısal çelik karşılaştırma.
+Çubuk 150 kN taşıyacak, akmaya karşı emniyet 1,5.
 
-**Girdiler**
-- S235 vs S355
+| | S235 | S355 |
+|---|---|---|
+| İzin verilen gerilme | 157 MPa | 237 MPa |
+| Gereken kesit | 957 mm² | 634 mm² |
+| Metre ağırlığı | 7,5 kg | 5,0 kg |
 
-**Çıktılar**
-- Akma: 235 vs 355 MPa
-- Çekme: 360 vs 510 MPa
+S355 ağırlığı üçte bir azaltır. Uzama sınırı varsa bu kazanç kaybolur, çünkü iki çeliğin elastisite modülü aynıdır.
 
-**Notlar**
-- Kalite sertifikasini doğrula.
+## Örnek 2: Hafif parça için 6061-T6 mı, 7075-T6 mı?
 
-## Örnek 2: Alüminyum karşılaştırma
+| | 6061-T6 | 7075-T6 |
+|---|---|---|
+| Akma dayanımı | 275 MPa | 505 MPa |
+| Yoğunluk | 2,70 g/cm³ | 2,81 g/cm³ |
+| Kaynak | Uygun | Uygun değil |
+| Korozyon | İyi | Zayıf, kaplama ister |
 
-Alüminyum alaşım karşılaştırma.
+Cıvatalı ve ağır yüklü parçada 7075, kaynaklı gövdede 6061 seçilir. Yalnız dayanıma bakıp kaynaklı parçada 7075 kullanmak dikişte çatlağa yol açar.
 
-**Girdiler**
-- 6061-T6 vs 7075-T6
+## İlgili sayfalar
 
-**Çıktılar**
-- Çekme: 310 vs 570 MPa
-- Yogunluk ~2.8 g/cm3
-
-**Notlar**
-- Islenebilirlik farklarini kontrol et.
-
-
-## İlgili içerikler
-- <a href="/tr/guides/rulman-secimi-icin-hizli-rehber">Rulman seçimi için hızlı rehber</a>
-- <a href="/tr/glossary/backlash">Backlash terimi</a>
+- [Malzeme seçimi rehberi](/tr/guides/malzeme-secimi-rehberi)
+- [Çelik mekanik özellikleri tablosu](/tr/referans/celik-mekanik-ozellikleri-tablosu)

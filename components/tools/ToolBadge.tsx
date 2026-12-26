@@ -16,25 +16,21 @@ type ToolBadgeProps = {
 };
 
 const buildTooltip = (status: BadgeStatus, locale: Locale, standard?: string) => {
-  const referenceHint = standard
-    ? locale === "tr"
-      ? `${standard} referansları`
-      : `${standard} references`
-    : locale === "tr"
-      ? "bu araç için listelenen referanslar"
-      : "the references listed for this tool";
-
   if (locale === "tr") {
     if (status === "experimental") {
       return "Bu araç ön değerlendirme amaçlıdır. Üretim kararlarından önce ek doğrulama yapın.";
     }
-    return `Bu araçta ${referenceHint} belirtilir. Sonuçları proje koşullarına göre bağımsız olarak kontrol edin.`;
+    return standard
+      ? `İlgili standart: ${standard}. Sonucu kendi projenizin koşullarına göre ayrıca kontrol edin.`
+      : "Kullanılan kaynaklar sayfanın altında yazılıdır. Sonucu kendi projenizin koşullarına göre ayrıca kontrol edin.";
   }
 
   if (status === "experimental") {
     return "This tool is intended for preliminary evaluation. Run an extra verification before production decisions.";
   }
-  return `This tool lists ${referenceHint}. Independently verify outputs for the project conditions.`;
+  return standard
+    ? `Related standard: ${standard}. Check the result against the conditions of your own project.`
+    : "The sources are listed at the bottom of the page. Check the result against the conditions of your own project.";
 };
 
 export default function ToolBadge({

@@ -9,7 +9,7 @@ Bu veritabanı; mekanik montajlarda kullanılan metrik standart cıvataların (I
 Cıvatanın eksenel çekme ve ön yük kuvvetini taşıyan efektif mukavemet alanı, ISO 898-1 standardına göre anma çapı ($d$ [mm]) ve hatve/adım ($P$ [mm]) üzerinden hesaplanır:
 
 <Formula label="Gerilme Kesit Alanı (ISO 898-1)">
-A_s = (π / 4) · [ d - 0.9382 · P ]²
+A_s = (π / 4) · [ d - 0,9382 · P ]²
 </Formula>
 
 ### 2. ISO 898-1 Mukavemet Sınıfı Gösterim Kuralı ve Tasarım Sınırları
@@ -23,10 +23,10 @@ Metrik cıvatalarda kalite sınıfı (örn: 8.8, 10.9, 12.9) iki rakamdan oluşu
 </Formula>
 
 ### 3. Ön Yük Kapasitesi ve VDI 2230 Notu
-Ön boyutlandırmada montaj ön yükü ISO 898-1 proof gerilmesi ($S_p$) üzerinden $F_i = c \cdot A_s \cdot S_p$ ($c = 0.75$ sökülür, $c = 0.90$ kalıcı) olarak belirlenir; VDI 2230 kılavuzundaki %90 oranı ise çekme ve burulmayı birleştiren eşdeğer akma gerilmesi sınırı olup kritik bağlantılarda tam VDI 2230 hesabı veya üretici verisi gerektirir:
+Ön boyutlandırmada montaj ön yükü ISO 898-1 proof gerilmesi ($S_p$) üzerinden $F_i = c \cdot A_s \cdot S_p$ ($c = 0{,}75$ sökülür, $c = 0{,}90$ kalıcı) olarak belirlenir; VDI 2230 kılavuzundaki %90 oranı ise çekme ve burulmayı birleştiren eşdeğer akma gerilmesi sınırı olup kritik bağlantılarda tam VDI 2230 hesabı veya üretici verisi gerektirir:
 
 <Formula label="Maksimum Eksenel Ön Yük">
-F_0.2 = A_s · R_p0.2 [N] | F_v,max ≈ 0.90 · F_0.2 / √(1 + 3·(katsayı)²)
+F_0.2 = A_s · R_p0.2 [N] | F_v,max ≈ 0,90 · F_0.2 / √(1 + 3·(katsayı)²)
 </Formula>
 
 ## Standart Metrik Cıvata Boyut Tablosu (Kaba Adım)
@@ -45,59 +45,59 @@ F_0.2 = A_s · R_p0.2 [N] | F_v,max ≈ 0.90 · F_0.2 / √(1 + 3·(katsayı)²)
   <tbody>
     <tr>
       <td>M6</td>
-      <td>1.00 mm</td>
-      <td>20.1 mm²</td>
+      <td>1,00 mm</td>
+      <td>20,1 mm²</td>
       <td>10 mm</td>
-      <td>12.9 kN</td>
-      <td>18.9 kN</td>
+      <td>12,9 kN</td>
+      <td>18,9 kN</td>
     </tr>
     <tr>
       <td>M8</td>
-      <td>1.25 mm</td>
-      <td>36.6 mm²</td>
+      <td>1,25 mm</td>
+      <td>36,6 mm²</td>
       <td>13 mm</td>
-      <td>23.4 kN</td>
-      <td>34.4 kN</td>
+      <td>23,4 kN</td>
+      <td>34,4 kN</td>
     </tr>
     <tr>
       <td>M10</td>
-      <td>1.50 mm</td>
-      <td>58.0 mm²</td>
+      <td>1,50 mm</td>
+      <td>58,0 mm²</td>
       <td>16 / 17 mm</td>
-      <td>37.1 kN</td>
-      <td>54.5 kN</td>
+      <td>37,1 kN</td>
+      <td>54,5 kN</td>
     </tr>
     <tr>
       <td>M12</td>
-      <td>1.75 mm</td>
-      <td>84.3 mm²</td>
+      <td>1,75 mm</td>
+      <td>84,3 mm²</td>
       <td>18 / 19 mm</td>
-      <td>54.0 kN</td>
-      <td>79.2 kN</td>
+      <td>54,0 kN</td>
+      <td>79,2 kN</td>
     </tr>
     <tr>
       <td>M16</td>
-      <td>2.00 mm</td>
-      <td>157.0 mm²</td>
+      <td>2,00 mm</td>
+      <td>157,0 mm²</td>
       <td>24 mm</td>
-      <td>100.5 kN</td>
-      <td>147.6 kN</td>
+      <td>100,5 kN</td>
+      <td>147,6 kN</td>
     </tr>
     <tr>
       <td>M20</td>
-      <td>2.50 mm</td>
-      <td>245.0 mm²</td>
+      <td>2,50 mm</td>
+      <td>245,0 mm²</td>
       <td>30 mm</td>
-      <td>161.7 kN</td>
-      <td>230.3 kN</td>
+      <td>161,7 kN</td>
+      <td>230,3 kN</td>
     </tr>
     <tr>
       <td>M24</td>
-      <td>3.00 mm</td>
-      <td>353.0 mm²</td>
+      <td>3,00 mm</td>
+      <td>353,0 mm²</td>
       <td>36 mm</td>
-      <td>233.0 kN</td>
-      <td>331.8 kN</td>
+      <td>233,0 kN</td>
+      <td>331,8 kN</td>
     </tr>
   </tbody>
 </Table>

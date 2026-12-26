@@ -170,7 +170,7 @@ export default function ProjectToolsPage() {
         </h1>
         <p className="mt-2 text-xs text-slate-600">
           Müşteri projeleri, proses iyileştirmeleri ve Kaizen çalışmalarını tek yerden takip etmek için hafif bir proje
-          listesi. Kayıtlar şu an sadece bu tarayıcıda (localStorage) tutuluyor; listeyi CSV olarak indirebilirsin.
+          listesi. Kayıtlar şu an sadece bu tarayıcıda (localStorage) tutuluyor; listeyi CSV olarak indirebilirsiniz.
         </p>
       </section>
 
@@ -389,8 +389,8 @@ export default function ProjectToolsPage() {
             </p>
             <p>
               Bu alanı, hem üretim hattı küçük iyileştirmeleri (Kaizen) hem de müşteri projelerinin kritik maddelerini
-              takip etmek için kullanabilirsin. Kayıtları filtreleyebilir, durumlarını değiştirebilir ve CSV olarak dışa
-              aktarabilirsin.
+              takip etmek için kullanabilirsiniz. Kayıtları filtreleyebilir, durumlarını değiştirebilir ve CSV olarak dışa
+              aktarabilirsiniz.
             </p>
           </div>
         </aside>
@@ -420,7 +420,7 @@ export default function ProjectToolsPage() {
         {filteredProjects.length === 0 ? (
           <p className="text-[11px] text-slate-500">
             Henüz filtreye uyan bir kayıt yok. Üstteki formdan yeni bir proje
-            ekleyebilirsin.
+            ekleyebilirsiniz.
           </p>
         ) : (
           <div className="overflow-x-auto rounded-xl border border-slate-200">

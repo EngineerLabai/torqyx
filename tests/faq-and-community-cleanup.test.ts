@@ -132,7 +132,7 @@ describe("FAQ canonicalization, community cleanup, and comment gating", () => {
       expect(components.qaBoard).toBeUndefined();
     }
 
-    expect(navConfig.referenceLinks.some((item) => item.id === "faq")).toBe(true);
+    expect(navConfig.aboutLinks.some((item) => item.id === "faq")).toBe(true);
     expect(navConfig.footerLinks.some((item) => item.id === "faq")).toBe(true);
   });
 

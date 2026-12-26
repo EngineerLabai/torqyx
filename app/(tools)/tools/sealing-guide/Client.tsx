@@ -144,7 +144,7 @@ const SEALS: SealOption[] = [
     descTr: "V-profilli paslanmaz çelik şerit ve esnek grafit dolgu; termal şok ve yüksek basınçlı flanşlarda standarttır.",
     descEn:
       "Engineered V-shaped metallic winding with flexible exfoliated graphite filler for cyclic pressure/thermal flange joints.",
-    notesTr: "Flanş yüzey pürüzlülüğü (Ra 3.2–6.3 µm) ve kontrollü torklama şarttır.",
+    notesTr: "Flanş yüzey pürüzlülüğü (Ra 3,2–6,3 µm) ve kontrollü torklama şarttır.",
     notesEn: "Strict bolt torque pattern and ASME B16.5 flange surface finish (3.2–6.3 µm Ra) required.",
   },
   {
@@ -210,7 +210,7 @@ const SEALS: SealOption[] = [
     descTr: "Kriyojenik ve 500°C+ aşırı sıcaklıklarda çalışan Inconel/paslanmaz metalik sızdırmazlık elemanı.",
     descEn:
       "Pressure-energized metallic seal designed for extreme cryogenics, nuclear service, and ultra-high pressures exceeding 1000 bar.",
-    notesTr: "Çok hassas taşlanmış kanal yüzey kalitesi (Ra < 0.4 µm) ve yüksek cıvata ön yükü gerektirir.",
+    notesTr: "Çok hassas taşlanmış kanal yüzey kalitesi (Ra < 0,4 µm) ve yüksek cıvata ön yükü gerektirir.",
     notesEn: "Demands fine diamond-turned or ground flange groove finishes (Ra < 0.4–0.8 µm).",
   },
   {
@@ -279,7 +279,7 @@ const COPY = {
     badge: "Sızdırmazlık",
     subBadge: "Rehber",
     title: "Sızdırmazlık ve Contalar Rehberi",
-    desc: "Ortam (yağ, su/buhar, kimyasal), sıcaklık ve basınca göre uygun malzeme/conta tiplerini hızlıca filtrele. Sonuçlar hızlı öneridir; tedarikçi datasheet ve yüzey/tolerans şartları mutlaka kontrol edilmelidir.",
+    desc: "Ortam (yağ, su/buhar, kimyasal), sıcaklık ve basınca göre uygun malzeme/conta tiplerini hızlıca filtreleyin. Sonuçlar hızlı öneridir; tedarikçi datasheet ve yüzey/tolerans şartları mutlaka kontrol edilmelidir.",
     selectionsTitle: "Seçimler",
     mediaLabel: "Ortam",
     tempLabel: "Sıcaklık",
@@ -289,7 +289,7 @@ const COPY = {
     recTitle: "Önerilen Malzeme / Conta Tipleri",
     typePrefix: "Tip:",
     noMatch:
-      "Bu kombinasyonda öneri bulunamadı. Parametreleri değiştir veya özel malzeme (FFKM/metalik) talep et.",
+      "Bu kombinasyonda öneri bulunamadı. Parametreleri değiştirin veya özel malzeme (FFKM/metalik) talep et.",
     notesTitle: "Hızlı Tasarım Notları",
     notes: [
       "Yüzey pürüzlülüğü, sıkma oranı (%15–30 squeeze) ve kanal toleransı sızdırmazlık ömrü için kritiktir.",

@@ -1,0 +1,25 @@
+## Example 1: Gear pair from ratio and centre distance
+
+Ratio 3, centre distance 120 mm, module 3 mm.
+
+1. Sum of the teeth: z₁ + z₂ = 2 × 120 / 3 = 80
+2. Split by the ratio: z₁ = 20, z₂ = 60
+3. Pitch diameters: 60 mm and 180 mm
+4. Tip diameters: 66 mm and 186 mm (d + 2m)
+
+The pinion has 20 teeth, above the undercut limit of 17.
+
+## Example 2: Can this pair carry 80 N·m?
+
+Pinion torque 80 N·m, face width 30 mm, load factor 1.5, Lewis factor Y = 0.32.
+
+- Tangential force: F_t = 2000 × 80 / 60 = 2,667 N
+- Root stress: 2,667 × 1.5 / (30 × 3 × 0.32) = **139 MPa**
+
+Quenched and tempered C45 allows about 180 MPa, so there is a margin. Check the surface stress to ISO 6336 before the final decision.
+
+## Related pages
+
+- [How to choose a gear module](/en/blog/what-is-gear-module-how-to-select)
+- [Gear ratio calculation](/en/blog/gear-ratio-calculation)
+- [Spur or helical gears?](/en/blog/spur-gear-vs-helical-gear)

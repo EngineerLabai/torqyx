@@ -16,7 +16,7 @@ import { buildSearchText } from "@/utils/search-index";
 import { warnIfEnglishLabelsInTurkish } from "@/utils/ui-labels";
 import {
   getToolCopy,
-  toolCatalog,
+  listedTools,
   toolCategories,
   toolStatuses,
   toolTags,
@@ -39,7 +39,7 @@ const DEFAULT_TYPE: ToolType = "calculator";
 const NOW = Date.now();
 const INITIAL_VISIBLE_TOOLS = 24;
 const VISIBLE_TOOLS_STEP = 24;
-const TOOL_COUNT_LABEL_TR = `${toolCatalog.length} hesaplayıcı — ihtiyacın olanı filtrele`;
+const TOOL_COUNT_LABEL_TR = `${listedTools.length} hesaplayıcı — ihtiyacınız olanı filtreleyin`;
 
 type TypeFilter = typeof TYPE_ALL | ToolType;
 type CategoryFilter = typeof CATEGORY_ALL | (typeof toolCategories)[number];
@@ -221,11 +221,11 @@ export default function ToolLibrary({ locale, searchParams }: ToolLibraryProps) 
   const applyFilter = (next: Partial<FilterState>) =>
     router.push(buildHref(basePath, { ...filterState, ...next }), { scroll: false });
 
-  const toolById = useMemo(() => new Map(toolCatalog.map((tool) => [tool.id, tool])), []);
+  const toolById = useMemo(() => new Map(listedTools.map((tool) => [tool.id, tool])), []);
 
   const baseTools = useMemo(
     () =>
-      toolCatalog.filter((tool) => {
+      listedTools.filter((tool) => {
         const typeMatch = typeFilter === TYPE_ALL || tool.type === typeFilter;
         const categoryMatch = category === CATEGORY_ALL || tool.category === category;
         const tagMatch = tag === TAG_ALL || (tool.tags ?? []).includes(tag);
@@ -240,7 +240,7 @@ export default function ToolLibrary({ locale, searchParams }: ToolLibraryProps) 
 
   const localSearchItems = useMemo<SearchIndexItem[]>(
     () =>
-      toolCatalog.map((tool) => {
+      listedTools.map((tool) => {
         const copy = getToolCopy(tool, locale);
         const tags = tool.tags ?? [];
         const aliases = toolSearchAliases[tool.id] ?? [];

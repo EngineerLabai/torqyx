@@ -1,68 +1,114 @@
-﻿---
+---
 title: "Reynolds Sayısı Nedir? Laminar ve Türbülanslı Akış Farkı"
-description: "Reynolds sayısının ne olduğunu, Re = ρ·v·D / μ formülünü ve boru akışında laminar, geçiş ve türbülanslı rejim farklarını öğrenin."
+description: "Reynolds sayısı formülü, laminer ve türbülanslı akış sınırları, su ve hidrolik yağ için iki çözümlü basınç kaybı örneği."
 date: "2026-06-04"
-tags: ["Reynolds sayısı nedir", "akışkanlar", "mühendislik hesabı"]
+dateModified: "2026-12-25"
+tags: ["Reynolds sayısı", "laminer akış", "türbülanslı akış", "basınç kaybı"]
 category: "Akışkanlar ve Isı"
 draft: false
-readingTime: 5
-canonical: "https://torqyx.com/blog/reynolds-sayisi-laminar-turbulansli-akis"
+readingTime: 7
+canonical: "https://torqyx.com/tr/blog/reynolds-sayisi-laminar-turbulansli-akis"
 ---
 
-<Image src="/images/blog/reynolds-sayisi-laminar-turbulansli-akis.webp" alt="Laminar ve türbülanslı akış ayrımını gösteren teknik blog görseli" width={1200} height={900} />
+<Image src="/images/blog/reynolds-sayisi-laminar-turbulansli-akis.webp" alt="Boruda laminer ve türbülanslı akışın hız profilleri" width={1200} height={900} priority />
 
-## Reynolds sayısı neyi karşılaştırır?
+Reynolds sayısı, akışkanın atalet kuvvetlerinin viskoz kuvvetlere oranıdır. Birimi yoktur ve akışın düzenli mi, girdaplı mı olacağını söyler. Boru akışında 2300'ün altı laminer, 4000'in üstü türbülanslı kabul edilir. Aradaki bölge geçiş bölgesidir ve akış kararsızdır.
 
-Reynolds sayısı, akışkan içindeki atalet etkilerinin viskoz etkilerle göreli büyüklüğünü gösteren boyutsuz bir sayıdır. Boru akışı için yaygın ifade Re = ρ·v·D / μ biçimindedir. Yoğunluk ρ, ortalama hız v, karakteristik çap D ve dinamik viskozite μ kullanılır. Aynı ilişki kinematik viskozite ν ile Re = v·D / ν şeklinde de yazılabilir. Reynolds sayısı, akışın düzenli katmanlar halinde mi yoksa girdaplı ve karışımlı mı davranacağını anlamak için ilk göstergedir. Borunun çapı, hız ve akışkanın sıcaklığa bağlı viskozitesi değiştiğinde Reynolds sayısı da değişir.
+## Reynolds sayısı formülü
 
-## Laminar akışın karakteri
+$$Re = \frac{\rho \, v \, D}{\mu} = \frac{v \, D}{\nu}$$
 
-Laminar akışta akışkan parçacıkları daha düzenli tabakalar halinde ilerler. Dairesel borularda yaklaşık Re &lt; 2.300 aralığı genellikle laminar kabul edilir; fakat giriş koşulları ve sistem titreşimi geçişi etkileyebilir. Laminar akışta viskoz etkiler baskındır ve sürtünme faktörü için f = 64/Re gibi daha doğrudan ilişkiler kullanılır. Akış düzenli olduğu için karışma sınırlıdır. Isı transferi veya karışım istenen bazı proseslerde bu avantaj değil, sınırlama olabilir. Çok viskoz yağlarda veya düşük debilerde laminar davranış sık görülür.
+| Sembol | Anlamı | Birim |
+|---|---|---|
+| ρ | Yoğunluk | kg/m³ |
+| v | Ortalama akış hızı | m/s |
+| D | Boru iç çapı | m |
+| μ | Dinamik viskozite | Pa·s |
+| ν | Kinematik viskozite, μ/ρ | m²/s (1 cSt = 10⁻⁶ m²/s) |
 
-## Türbülanslı akışın karakteri
+Debi biliniyorsa hızı ayrıca bulmaya gerek yoktur:
 
-Türbülanslı akışta hız dalgalanmaları ve girdaplar daha belirgindir. Dairesel borularda Re &gt; 4.000 çoğu pratik hesapta türbülanslı rejim kabul edilir; aradaki bölge geçiş alanıdır. Türbülans karışmayı ve ısı transferini artırabilir, fakat basınç kaybını da yükseltir. Türbülanslı akışta pürüzlülük, boru çapı ve Reynolds sayısı sürtünme faktörünü birlikte etkiler. Bu nedenle basit bir sabit katsayıyla hesap yapmak yerine uygun diyagram veya denklemler kullanılır. Yüksek hızlı su hatları, hava kanalları ve proses borularında türbülanslı rejim yaygındır.
+$$Re = 21\,220 \cdot \frac{Q\,[\text{L/dk}]}{D\,[\text{mm}] \cdot \nu\,[\text{cSt}]}$$
 
-## Eşik değerleri mutlak kural değildir
+Örnek: 25 mm iç çaplı boruda 30 L/dk su (1 cSt) için Re ≈ 25.460.
 
-2.300 ve 4.000 sınırları, düzgün dairesel borular için kullanılan pratik referanslardır. Açık kanallar, dar aralıklar, kanallar, kısmi dolu borular veya karmaşık geometride karakteristik uzunluk ve geçiş davranışı farklı olabilir. Ayrıca boru girişindeki bozulma, titreşim, dirsekler ve pompa dalgalanmaları geçişi değiştirebilir. Bu yüzden Reynolds sayısı ilk karar aracıdır; tek başına tüm akış problemini çözmez. Basınç kaybı, ısı transferi, gürültü ve erozyon gibi sonuçlar ayrıca hesaplanmalıdır.
+## Laminer ve türbülanslı akış arasındaki fark
 
-## Tasarımda nasıl kullanılır?
+| | Laminer (Re &lt; 2300) | Türbülanslı (Re &gt; 4000) |
+|---|---|---|
+| Hareket | Karışmayan katmanlar | Sürekli karışan girdaplar |
+| Hız profili | Parabol; merkezde ortalamanın 2 katı | Düzleşmiş; merkezde yaklaşık 1,2 katı |
+| Sürtünme katsayısı | f = 64/Re | Colebrook veya Haaland bağıntısı |
+| Boru pürüzlülüğü | Etkisiz | Belirleyici |
+| Basınç kaybı | Hızla doğru orantılı | Yaklaşık hızın karesiyle |
+| Isı geçişi | Zayıf | Güçlü |
 
-Bir boru çapı seçerken önce hedef debi ve kabul edilebilir hız tanımlanır. Sonra Reynolds sayısı hesaplanarak sürtünme faktörü yaklaşımı seçilir. Akışkan sıcaklığı değişiyorsa viskozite değerleri gerçek çalışma sıcaklığına göre güncellenir. Özellikle yağ devrelerinde soğukta çok yüksek viskozite, sıcaklık yükseldiğinde ise farklı bir rejim oluşabilir. Bu nedenle tek sıcaklıkta yapılan hesap, geniş çalışma aralığı varsa yetersiz kalabilir.
+Pratik sonuç: laminer yağ hattında boruyu pürüzsüz seçmek hiçbir şey kazandırmaz, çapı büyütmek ve yağı ısıtmak kazandırır. Türbülanslı su hattında ise pürüzlülük ve hız birlikte önemlidir.
 
-## Saha senaryosu ve karar mantığı
+## Hangi akışkan hangi rejimde akar?
 
-Yüksek viskoziteli yağ, düşük hız ve küçük çap kombinasyonunda Reynolds sayısı laminar bölgede kalabilir. Aynı sistem ısındığında viskozite düşer, Reynolds sayısı yükselir ve basınç kaybı karakteri değişir. Bu nedenle tek sıcaklıkta hesap yapmak geniş sıcaklık aralığında yetersiz kalabilir. Bu yaklaşım, okuyucunun tek bir tablo değerini doğrudan tasarım kararı olarak kullanmasını engeller. Hesap sonucu ilk filtreleme için güçlü bir araçtır; ancak nihai seçimde uygulamanın kendi yükleri, malzemeleri, çevresi ve bakım şekli mutlaka dikkate alınmalıdır.
+50 mm iç çaplı boruda ve 1,5 m/s hızda:
 
-## Reynolds sayısını tasarım kararına bağlamak
+| Akışkan | ν (cSt) | Re | Rejim |
+|---|---|---|---|
+| Su, 20 °C | 1,00 | 74.700 | Türbülanslı |
+| Su, 60 °C | 0,475 | 157.900 | Türbülanslı |
+| ISO VG 46 yağ, 40 °C | 46 | 1.630 | Laminer |
+| Hava, 20 °C | 15,1 | 4.970 | Türbülanslı |
 
-Reynolds sayısı, akışın laminar mı yoksa türbülanslı mı olma eğiliminde olduğunu anlamaya yardım eden boyutsuz bir büyüklüktür. Ancak pratikte yalnız tek bir eşik değere bakmak yeterli değildir; boru pürüzlülüğü, giriş koşulu ve akışkan özellikleri geçiş bölgesini etkileyebilir. Laminar akışta hız profili daha düzenli, basınç kaybı ilişkileri daha öngörülebilir olabilir. Türbülanslı akışta karışım artar, fakat sürtünme ve gürültü de belirginleşebilir. Isı transferi istenen bazı sistemlerde türbülans fayda sağlayabilirken, hassas veya düşük kayıplı hatlarda daha kontrollü hızlar tercih edilebilir. Bu yüzden Reynolds sayısı, tek başına sonuç değil, diğer tasarım hedefleriyle birlikte yorumlanacak bir göstergedir.
+Aynı boru ve aynı hızda su ile yağ arasında 45 kat fark vardır. Rejimi hız değil, çoğu zaman viskozite belirler.
 
-## Akışkan özelliği
+## Çözümlü örnek 1: hidrolik yağ hattı
 
-Viskozitenin sıcaklıkla değişmesi, özellikle yağ devrelerinde Reynolds sayısını ve basınç kaybını değiştirebilir. Hesap girişleri mümkün olduğunda çalışma sıcaklığındaki akışkan verileriyle yapılmalıdır.
+20 mm iç çaplı, 15 m boruda 18,85 L/dk ISO VG 46 yağ, 40 °C (ν = 46 cSt, ρ = 875 kg/m³).
 
-## Uygulama kontrolü
+1. Hız: v = Q/A = 1,0 m/s
+2. Reynolds: Re = 1,0 · 0,020 / (46 · 10⁻⁶) = 435, akış laminer
+3. Sürtünme katsayısı: f = 64/435 = 0,147
+4. Basınç kaybı (Hagen-Poiseuille):
 
-Uygulama kontrolünde akışkan türü, sıcaklık, yoğunluk, viskozite, debi ve gerçek iç çap birlikte kaydedilmelidir. Torqyx Boru Basınç Kaybı Hesaplayıcı, Reynolds sayısını ve bu değerle ilişkili sürtünme-basınç kaybı etkisini hızlıca kontrol etmek için kullanılabilir.
+$$\Delta P = \frac{32 \, \mu \, L \, v}{D^2} = \frac{32 \cdot 0{,}04025 \cdot 15 \cdot 1{,}0}{0{,}020^2} = 48\,300\ \text{Pa} \approx 0{,}48\ \text{bar}$$
 
-## İlgili Torqyx hesaplayıcısı
+Aynı yağ 10 °C'de yaklaşık 260 cSt'dir. Reynolds sayısı 76'ya düşer, basınç kaybı 2,7 bar'a çıkar. Kışın ilk çalıştırmada filtre baypasının açılmasının nedeni budur.
 
-Bu konudaki temel girdileri hızlıca kontrol etmek için Boru Basınç Kaybı Hesaplayıcı aracını kullanın.
+## Çözümlü örnek 2: su hattı
 
-<ToolLink href="/tr/tools/pipe-pressure-loss" title="Boru Basınç Kaybı Hesaplayıcı" description="Debi, çap ve pürüzlülükle Darcy-Weisbach basınç kaybını hesaplayın." />
+80 mm iç çaplı, 50 m ticari çelik boruda (ε = 0,045 mm) 2,5 m/s hızla su, 20 °C.
 
+1. Reynolds: Re = 2,5 · 0,080 / 10⁻⁶ = 200.000, akış türbülanslı
+2. Haaland bağıntısı:
 
-## İlgili mühendislik rehberleri
+$$\frac{1}{\sqrt{f}} = -1{,}8 \log_{10}\!\left[\left(\frac{\varepsilon/D}{3{,}7}\right)^{1{,}11} + \frac{6{,}9}{Re}\right] \Rightarrow f = 0{,}0190$$
 
-- [Akışkan Dinamiği Temelleri Rehberi](/tr/guides/akiskan-dinamigi-temelleri-boru-kanal-akisi)
-- [Viskozite Sınıflandırması Rehberi](/tr/guides/viskozite-siniflandirmasi-rehberi)
+3. Darcy-Weisbach:
 
-## Teknik kaynaklar
+$$\Delta P = f \, \frac{L}{D} \, \frac{\rho v^2}{2} = 0{,}0190 \cdot \frac{50}{0{,}080} \cdot \frac{1000 \cdot 2{,}5^2}{2} \approx 37\,000\ \text{Pa} = 0{,}37\ \text{bar}$$
 
-- Osborne Reynolds - An experimental investigation of the circumstances which determine whether the motion of water shall be direct or sinuous, 1883.
+## Eşikler ne zaman değişir?
 
-- Crane TP-410 - Flow of Fluids Through Valves, Fittings and Pipe.
+2300 ve 4000, düz dairesel borular içindir. Titreşimsiz ve düzgün girişli bir boruda laminer akış daha yüksek değerlere kadar sürebilir; dirsek ve vana ise geçişi erkene alır.
 
-- EN ISO 5167 - Fluid flow measurement references.
+- **Dikdörtgen kanalda** çap yerine [hidrolik çap](/tr/glossary/hydraulic-diameter) kullanılır: D_h = 2ab/(a + b).
+- **Düz plaka üzerindeki dış akışta** geçiş yaklaşık Re = 5 · 10⁵ dolayındadır ve karakteristik uzunluk plaka boyudur.
+- **Karıştırma kaplarında** Reynolds sayısı çark çapıyla tanımlanır, sınırlar bambaşkadır.
+
+## Sık yapılan hatalar
+
+- Viskoziteyi katalogdaki 40 °C değeriyle alıp soğuk çalıştırmayı hesaba katmamak.
+- cSt değerini 10⁻⁶ ile çarpmadan formüle yazmak. Sonuç milyon kat küçük çıkar.
+- Boru iç çapı yerine DN anma ölçüsünü kullanmak. DN50 çelik borunun iç çapı et kalınlığına göre 50–55 mm arasında değişir.
+- Isı değiştiricide basınç kaybını azaltmak için hızı düşürüp akışı laminere çevirmek. Isı geçişi birkaç kat azalır.
+
+## Kendi değerlerinizle hesaplayın
+
+<ToolLink href="/tr/tools/pipe-pressure-loss" title="Boru Basınç Kaybı Hesabı" description="Debi, çap ve pürüzlülükten Reynolds sayısını, sürtünme katsayısını ve basınç kaybını hesaplayın." />
+
+- [Darcy-Weisbach formülü](/tr/blog/darcy-weisbach-boru-basinc-kaybi)
+- [ISO VG viskozite sınıfları tablosu](/tr/referans/iso-vg-viskozite-siniflari-tablosu)
+- [Yük kaybı](/tr/glossary/head-loss)
+
+## Kaynaklar
+
+- O. Reynolds, 1883: boru akışında düzenli ve düzensiz hareketin deneysel incelemesi
+- F. M. White, Fluid Mechanics: boru akışı bölümleri
+- Crane TP-410: borularda ve bağlantı elemanlarında akış

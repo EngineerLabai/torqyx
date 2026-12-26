@@ -1,62 +1,87 @@
-﻿---
-title: "Dişli Oranı Hesabı: Adım Adım Rehber"
-description: "Dişli oranını diş sayısı, devir ve tork üzerinden adım adım hesaplayın; yön değişimi, verim ve çok kademeli sistemleri doğru yorumlayın."
+---
+title: "Dişli Oranı Hesabı: Formül, Devir, Tork ve Çok Kademe"
+description: "Dişli oranı i = z₂/z₁ formülü, devir ve tork tablosu, iki kademeli ve planet dişlide oran, ara dişlinin etkisi ve çözümlü örnek."
 date: "2026-06-20"
-tags: ["dişli oranı hesabı", "dişli", "dişli tasarımı", "mühendislik hesabı"]
+dateModified: "2026-12-25"
+tags: ["dişli oranı hesabı", "çevrim oranı", "planet dişli", "çok kademeli dişli"]
 category: "Güç ve Aktarma"
 draft: false
 readingTime: 5
-canonical: "https://torqyx.com/blog/disli-orani-hesabi"
+canonical: "https://torqyx.com/tr/blog/disli-orani-hesabi"
 ---
 
-<Image src="/images/blog/disli-orani-hesabi.webp" alt="Dişli oranı hesabını gösteren teknik blog görseli" width={1200} height={900} />
+<Image src="/images/blog/disli-orani-hesabi.webp" alt="Diş sayıları farklı iki dişlinin eşlenmesi" width={1200} height={900} priority />
 
-## Dişli oranı neyi ifade eder?
+Dişli oranı, döndürülen dişlinin diş sayısının döndüren dişlininkine bölümüdür: i = z₂ / z₁. Oran 3 ise çıkış devri üçte bire iner, çıkış torku kayıplar dışında üç katına çıkar.
 
-Dişli oranı, giriş ve çıkış arasındaki devir değişimini ifade eder. İki dış dişli için temel ilişki, tahrik eden dişlinin diş sayısının tahrik edilen dişlinin diş sayısına oranı üzerinden kurulur. Yaygın redüktör tanımıyla i = z2 / z1 yazılabilir; z1 giriş pinyonunun, z2 çıkış dişlisinin diş sayısıdır. Çıkış dişlisi daha fazla dişe sahipse oran 1'den büyük olur, devir düşer ve ideal durumda tork yükselir. Örneğin 20 dişli pinyonun 60 dişli çarkı çevirdiği sistemde oran 3:1'dir. Giriş 1.500 rpm ise çıkış yaklaşık 500 rpm olur. Dış dişli çiftinde dönüş yönü tersine döner; yön bilgisi bazı mekanizmalarda oran kadar önemlidir.
+$$i = \frac{z_2}{z_1} = \frac{n_1}{n_2} \qquad T_2 = T_1 \cdot i \cdot \eta$$
 
-## Devir, tork ve verim ilişkisi
+- z₁, n₁, T₁: döndüren dişlinin diş sayısı, devri ve torku
+- z₂, n₂, T₂: döndürülen dişlininkiler
+- η: verim, kapalı ve yağlı bir çiftte yaklaşık 0,98
 
-İdeal sistemde güç korunur; devir üçte bire düşerken tork yaklaşık üç katına çıkar. Gerçekte ise yatak, yağ karıştırma, diş sürtünmesi ve diğer kayıplar nedeniyle verim yüzde 100 değildir. Bu yüzden çıkış torku T2 yaklaşık T1 x i x eta şeklinde düşünülmelidir. eta, toplam verimi temsil eder. Tek kademeli iyi tasarlanmış dişli çiftinde verim yüksek olabilir; ancak çok kademeli redüktörde her kademe toplam verimi düşürür. Bu nedenle yalnız hedef oran değil, giriş gücü, izin verilen tork, çalışma sıcaklığı ve yağlama koşulları da hesaplanmalıdır.
+## Oran, devir ve tork tablosu
 
-## Adım adım hesap yöntemi
+Giriş 1450 d/dak ve 50 N·m, kademe verimi 0,98:
 
-Önce giriş ve çıkış elemanlarının diş sayısını tanımlayın. İkinci adımda oranı hesaplayın. Üçüncü adımda giriş devrini orana bölerek çıkış devrini bulun. Dördüncü adımda giriş torkunu, oran ve verimle çarparak yaklaşık çıkış torkunu hesaplayın. Beşinci adımda dişli çaplarının modülle uyumlu olup olmadığını, merkez mesafesini ve çevresel kuvvetleri kontrol edin. Son olarak, yön değişimini not edin. Araya bir avara dişli eklemek oranı değiştirmez; ancak çıkış yönünü değiştirebilir ve paket yerleşimini etkiler. Bu detaylar çizim aşamasında atlanırsa mekanizma beklenen yönde çalışmayabilir.
+| z₁ | z₂ | Oran i | Çıkış devri (d/dak) | Çıkış torku (N·m) |
+|---|---|---|---|---|
+| 20 | 40 | 2,00 | 725 | 98 |
+| 20 | 60 | 3,00 | 483 | 147 |
+| 20 | 61 | 3,05 | 475 | 149 |
+| 18 | 72 | 4,00 | 363 | 196 |
 
-## Çok kademeli sistemlerde oran
+## Çözümlü örnek: 1450'den 120 d/dak'ya
 
-Tek kademede çok yüksek oran hedeflemek pinyon diş sayısını aşırı küçültebilir veya dişli çapını büyütebilir. Bu nedenle yüksek oranlar çoğu zaman iki veya daha fazla kademeye bölünür. Toplam oran, kademelerin çarpımıdır. Birinci kademe 3:1, ikinci kademe 4:1 ise toplam oran 12:1 olur. Ancak toplam verim de kademelerin verimlerinin çarpımı olarak değerlendirilmelidir. Her kademede oluşan kuvvetler, ara miller ve rulmanlar ayrıca boyutlandırılmalıdır. Oran dağılımı yapılırken diş sayıları, undercut riski, standart modül, merkez mesafesi ve paket ölçüsü birlikte düşünülmelidir.
+1. **Gereken oran:** 1450 / 120 = 12,1. Tek düz dişli kademesinde oran genellikle 6'yı geçmez, bu yüzden iki kademe gerekir.
+2. **Orana bölün:** İlk kademeye 4, ikinciye 3 verelim.
+3. **Diş sayıları:** 18/72 ve 20/60.
+4. **Sonuç:** i = 4 · 3 = 12, çıkış devri 1450 / 12 = 120,8 d/dak.
+5. **Tork:** 50 · 12 · 0,98² = 576 N·m.
+
+Hedef 120, sonuç 120,8 d/dak; sapma %0,7'dir. Tam oran gerekiyorsa (saat, senkron eksen) diş sayılarını hedefe tam bölünecek şekilde seçin.
+
+## Çok kademede oranlar çarpılır
+
+Oranlar toplanmaz, çarpılır; verimler de öyle. Dört kademenin her birinde verim 0,98 ise toplam verim 0,98⁴ = 0,92'dir.
+
+İlk kademeye küçük, son kademeye büyük oran vermek yaygın bir hatadır. Tork son kademede en yüksektir ve en büyük, en pahalı dişliler oradadır. Son kademenin oranını küçük tutmak redüktörü küçültür.
+
+## Ara dişli oranı değiştirmez
+
+İki dişlinin arasına konan üçüncü dişli yalnız dönüş yönünü değiştirir ve mesafeyi doldurur. Diş sayısı ne olursa olsun toplam oran ilk ve son dişliyle belirlenir. Her ek temas yaklaşık %2 kayıp getirir.
+
+- Dış dişli çifti: çıkış ters yönde döner.
+- Bir ara dişliyle: çıkış girişle aynı yönde döner.
+- İç dişli çifti: çıkış girişle aynı yönde döner.
+
+## Planet dişlide oran
+
+Halka sabit, giriş güneşten, çıkış taşıyıcıdan ise:
+
+$$i = 1 + \frac{z_{halka}}{z_{güneş}}$$
+
+Güneş 20, halka 70 dişliyse i = 1 + 70/20 = 4,5 olur. Başka bir eleman sabitlenirse formül değişir, bu yüzden önce hangisinin sabit olduğunu yazın.
+
+## Neden 20/60 yerine 20/61?
+
+20/60 çiftinde aynı iki diş her üç turda bir yeniden karşılaşır ve bir dişteki hata hep aynı karşı dişi yorar. 20/61'de ortak bölen yoktur, aynı dişler 61 turda bir buluşur ve aşınma eşit dağılır. Oranın tam 3 olması şart değilse 20/61 daha uzun ömürlüdür.
 
 ## Sık yapılan hatalar
 
-En sık hata, diş sayısı oranının ters yazılmasıdır. Bu hata çıkış devri ve tork yorumunu tamamen değiştirir. İkinci hata, çap oranını kullanırken iki dişlinin modülünün aynı olması gerektiğini unutmak veya çapı dış çap sanmaktır. Üçüncü hata, ideal tork artışını gerçek tork gibi kabul edip verimi ihmal etmektir. Dördüncü hata da çok kademeli sistemde ara milin devir ve yüklerini göz ardı etmektir. Sağlıklı hesap, oranı sadece bir sayı olarak değil; devir, tork, yön, verim ve kuvvet zinciri olarak ele alır.
+- **Oranı ters almak.** Çıkış hızlanacaksa oran 1'den küçüktür (z₂ < z₁) ve tork azalır.
+- **Verimi unutmak.** Sonsuz vidada verim oran büyüdükçe 0,5–0,9 aralığında kalır; 0,98 kullanmayın.
+- **Torku artınca güç arttı sanmak.** Güç sabittir, hatta kayıp kadar azalır.
 
-## Saha senaryosu ve karar mantığı
+## İlgili sayfalar
 
-Üç kat redüksiyon istenen bir çift için 18 dişli pinyon ve 54 dişli çark seçmek yalnız başlangıçtır. Çıkış devrini hesaplarken yön değişimi, verim ve pinyonun mekanik sınırları ayrıca düşünülmelidir. Birden fazla kademede oranı dengeli dağıtmak, tek kademeyi zorlamaktan daha iyi sonuç verebilir. Bu yaklaşım, okuyucunun tek bir tablo değerini doğrudan tasarım kararı olarak kullanmasını engeller. Hesap sonucu ilk filtreleme için güçlü bir araçtır; ancak nihai seçimde uygulamanın kendi yükleri, malzemeleri, çevresi ve bakım şekli mutlaka dikkate alınmalıdır.
+<ToolLink href="/tr/tools/gear-design/calculators/ratio-calculator" title="Dişli Oranı Hesaplayıcı" description="Diş sayılarından oranı, çıkış devrini ve torku hesaplayın." />
 
-## Oran hesabında yön ve verimi unutmayın
+- [Tork ve güç arasındaki fark](/tr/blog/tork-ve-guc-arasindaki-fark)
+- [Dişli modülü nasıl seçilir?](/tr/blog/disli-modulu-nedir-nasil-secilir)
+- [Redüktör seçiminde 5 kriter](/tr/blog/reduktor-seciminde-5-kriter)
 
-Basit iki dişlili bir sistemde oran, sürücü ve sürülen diş sayılarıyla kolayca bulunur; ancak gerçek sistemlerde yön değişimi ve kayıplar da önemlidir. Dıştan kavraşan iki dişli farklı yönde dönerken, araya eklenen avare dişli toplam oranı değiştirmez fakat dönüş yönünü değiştirir. Çok kademeli redüktörlerde her kademenin oranı çarpılır; ayrıca her kademenin verimi toplam çıkış gücünü azaltır. Bu nedenle yalnız çıkış devrini hesaplamak yeterli değildir. Motor gücü, toplam verim, yük torku ve kalkış koşulu da kontrol edilmelidir. Hesap sonucunda çıkan oran, diş sayılarının üretilebilirliği ve merkez mesafesiyle çelişiyorsa çözümün geometrisi yeniden gözden geçirilmelidir.
+## Kaynaklar
 
-## Uygulama kontrolü
-
-Uygulama kontrolünde giriş devri, çıkış devri, diş sayıları, kademe verimleri ve hedef çıkış torku aynı hesap kaydında gösterilmelidir. Torqyx Dişli Oranı Hesaplayıcı, bu temel ilişkiyi hızlıca kontrol etmenize yardımcı olur; final tasarımda diş dayanımı ve rulman yükleri ayrıca doğrulanmalıdır.
-
-## İlgili Torqyx hesaplayıcısı
-
-Bu konudaki temel girdileri hızlıca kontrol etmek için Dişli Oranı Hesaplayıcı aracını kullanın.
-
-<ToolLink href="/tr/tools/gear-design/calculators/ratio-calculator" title="Dişli Oranı Hesaplayıcı" description="Diş sayısı, oran ve çıkış devri ilişkisini kontrol edin." />
-
-
-## İlgili mühendislik rehberleri
-
-- [Standart Birim Sistemi Rehberi](/tr/guides/standart-birim-sistemi-rehberi)
-- [Döner Ekipman Dengeleme ve Titreşim Kontrolü](/tr/guides/doner-ekipman-dengeleme-titresim-kontrolu)
-
-## Teknik kaynaklar
-
-- ISO 21771 - Cylindrical involute gears and gear pairs - Concepts and geometry.
-
-- ISO 6336-1 - Gear load capacity calculation principles.
+- ISO 21771: Silindirik evolvent dişliler, kavramlar ve geometri
+- ISO 1122-1: Dişli terimleri, geometri tanımları

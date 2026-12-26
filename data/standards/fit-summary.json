@@ -16,7 +16,7 @@
   "rows": [
     { "fit": "H7/g6", "type": { "tr": "Boşluklu", "en": "Clearance" }, "use": { "tr": "Hassas kaymalı", "en": "Precision sliding" } },
     { "fit": "H7/f7", "type": { "tr": "Boşluklu", "en": "Clearance" }, "use": { "tr": "Hafif geçme", "en": "Light running" } },
-    { "fit": "H7/h6", "type": { "tr": "Geçiş", "en": "Transition" }, "use": { "tr": "Konumlama", "en": "Location" } },
+    { "fit": "H7/h6", "type": { "tr": "Boşluklu (en az sıfır)", "en": "Clearance (zero minimum)" }, "use": { "tr": "Konumlama", "en": "Location" } },
     { "fit": "H7/p6", "type": { "tr": "Sıkı", "en": "Interference" }, "use": { "tr": "Sabit bağlantı", "en": "Press fit" } },
     { "fit": "H7/s6", "type": { "tr": "Ağır sıkı", "en": "Heavy interference" }, "use": { "tr": "Isıl geçme", "en": "Shrink fit" } }
   ],

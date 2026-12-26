@@ -2,6 +2,7 @@
 title: "Rulman seçimi için mühendislik rehberi"
 description: "Yük türü, hız, sıcaklık ve servis şartlarını ISO 281 L10 ömür hesabıyla birleştiren kapsamlı rulman seçim kılavuzu. SKF, FAG ve ISO 15312 referanslı."
 date: "2026-01-12"
+dateModified: "2026-12-26"
 tags: ["rulman", "ISO 281", "L10 ömür", "yağlama", "seçim"]
 category: "Makine Elemanları"
 draft: false
@@ -100,12 +101,12 @@ Gres kullanımında: çalışma sıcaklığı, taban yağ viskozitesi ve kıvaml
 
 ### Adım 5 — Tolerans ve boşluk uyumunu doğrula
 
-Mil ve yatak deligi toleransları rulman iç boşluğunu değiştirir. Aşırı sıkı geçme iç boşluğu sıfırlayabilir ve sıcaklık artışı ile erken yorulmaya yol açar; çok gevşek geçme titreşim ve oynak çalışmaya neden olur.
+Mil ve yatak deliği toleransları rulman iç boşluğunu değiştirir. Aşırı sıkı geçme iç boşluğu sıfırlayabilir ve sıcaklık artışı ile erken yorulmaya yol açar; çok gevşek geçme titreşim ve oynak çalışmaya neden olur.
 
 Tipik öneri (ISO 286-1):
 - Dönen iç bilezik (mile dönen yük): k5, m5, n6
-- Sabit iç bilezik (noktasal yük): h5, js5, k5
-- Dönen dış bilezik: K7, M7
+- Sabit iç bilezik (noktasal yük): g6, h6
+- Dönen dış bilezik: M7, N7; ağır yükte P7
 - Sabit dış bilezik (noktasal yük): H7, G7
 
 <GuideDiagram variant="bearing-life-curve" />
@@ -132,11 +133,20 @@ Sıkı geçme sonrası iç bilezik açılır ve rulman iç boşluğu azalır. CN
 
 Uzun şaftlarda ısıl uzama, sabit rulmandan uzaklaştıkça mil eksenel yük üretir. Serbest (dalgıçlı) taraf rulmana eksenel hareket payı bırakılmalıdır (mil + yatak deliği tolerans kombinasyonu bunu sağlar).
 
-## Vaka özeti — TORQYX Mühendislik Ekibi
+## Örnek senaryo: eşdeğer yükte unutulan eksenel pay
 
-Bir proses pompasının rotor milinde çift sıra eğik bilyeli rulman kullanılmaktaydı (C = 42 kN). Pompa 2.900 d/dak'da çalışıyordu ve eksenel yük kapasitesi için bu rulman seçilmişti. Arıza kayıtları 8 aylık bir dönemde iki rulman değişimi gösterdi.
+*Bu senaryo, yöntemin nasıl uygulandığını göstermek için kurgulanmıştır; belirli bir tesisi anlatmaz.*
 
-İnceleme: P hesabında Fa/Fr oranı doğru girilmemişti; kombine yük faktörü Y gözden kaçmış ve eşdeğer yük P fiilen %40 daha yüksek çıktı. Düzeltilmiş L10h = 2.800 saat (önceki hatalı hesap: 6.500 saat). Ayrıca gres yenileme aralığı 6.000 saatti; gerçek gereksinime göre 2.000 saat olması gerekiyordu. Çözüm: rulman C = 62 kN'a yükseltildi, gres yenileme aralığı revize edildi. Sonraki 24 ayda arıza sıfır.
+Bir proses pompasında çift sıra eğik bilyalı rulman var: C = 42 kN, temas açısı 30°, devir 2900 d/dak. Radyal yük 4,0 kN, eksenel yük 1,7 kN. Fa/Fr = 0,43 değeri e = 0,8 sınırının altında olduğundan P = Fr + 0,78·Fa kullanılır.
+
+| Hesap | P (kN) | L10h (saat) |
+|---|---|---|
+| Eksenel yük unutulmuş | 4,00 | 6.650 |
+| Doğru eşdeğer yük | 5,33 | 2.820 |
+
+Yük %33 artınca ömür yarıdan fazla kısalır, çünkü ömür yükün küpüyle değişir. Yılda 8.000 saat çalışan pompada 2.820 saat yaklaşık dört aydır.
+
+25.000 saatlik hedef için gereken dinamik yük sayısı C = 5,33 · ∛(25.000 · 60 · 2900 / 10⁶) ≈ 87 kN'dır. Aynı mile bu büyüklükte rulman sığmıyorsa çözüm daha büyük rulman değil, eksenel yükü azaltmaktır: çarkta dengeleme deliği veya eksenel yükü ayrı bir rulmana vermek.
 
 ## İlgili hesaplayıcılar
 
@@ -146,9 +156,9 @@ Bir proses pompasının rotor milinde çift sıra eğik bilyeli rulman kullanıl
 
 ## İlgili sözlük terimleri
 
-- [Yorulma](/tr/glossary/fatigue)
-- [Gerilme](/tr/glossary/stress)
-- [Güvenlik faktörü](/tr/glossary/factor-of-safety)
+- [Yorulma](/tr/glossary#fatigue)
+- [Gerilme](/tr/glossary#stress)
+- [Güvenlik faktörü](/tr/glossary#factor-of-safety)
 
 ## Sık sorulan sorular
 
@@ -170,4 +180,4 @@ Baskı kuvvetini ölçün ve montaj ısı yöntemi (yağ banyosu 80–100°C) il
 
 ---
 
-*Bu rehber, TORQYX Mühendislik Ekibi tarafından hazırlanmıştır. Referanslar: ISO 281, ISO 76, ISO 15312, ISO 286-1, SKF Genel Katalog.*
+*Referanslar: ISO 281, ISO 76, ISO 15312, ISO 286-1, SKF Genel Katalog.*

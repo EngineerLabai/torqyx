@@ -1,64 +1,87 @@
-﻿---
-title: "Tork ve Güç Arasındaki Fark: Mühendislik Perspektifinden"
-description: "Tork ve gücün farkını, P = T x omega ilişkisini ve motor-redüktör seçiminde bu iki değerin birlikte nasıl yorumlanacağını öğrenin."
+---
+title: "Tork ve Güç Arasındaki Fark: Formül, Tablo ve Motor Seçimi"
+description: "Tork nasıl hesaplanır? T = 9550·P/n formülü, 0,75–30 kW motorlar için tork tablosu, konveyör ve araç örneği."
 date: "2026-06-16"
-tags: ["tork ve güç arasındaki fark", "tork ve aktarma", "mühendislik hesabı"]
+dateModified: "2026-12-25"
+tags: ["tork hesaplama", "motor gücü hesabı", "tork ve güç farkı"]
 category: "Güç ve Aktarma"
 draft: false
-readingTime: 5
-canonical: "https://torqyx.com/blog/tork-ve-guc-arasindaki-fark"
+readingTime: 6
+canonical: "https://torqyx.com/tr/blog/tork-ve-guc-arasindaki-fark"
 ---
 
-<Image src="/images/blog/tork-ve-guc-arasindaki-fark.webp" alt="Tork ve güç arasındaki farkı gösteren teknik blog görseli" width={1200} height={900} />
+<Image src="/images/blog/tork-ve-guc-arasindaki-fark.webp" alt="Tork, devir ve güç ilişkisi" width={1200} height={900} priority />
 
-## Tork ve güç aynı şey değildir
+Tork bir mili ne kadar kuvvetle döndürdüğünü, güç bu işi ne kadar hızlı yaptığını söyler. Yük kalkmıyorsa tork eksiktir. Yük kalkıyor ama yavaş gidiyorsa güç eksiktir. İkisini devir birbirine bağlar.
 
-Tork, bir milin dönme eğilimini ifade eden momenttir ve genellikle Nm ile ölçülür. Güç ise iş yapma hızıdır; mekanik sistemin belirli bir zamanda ne kadar enerji aktardığını anlatır ve W veya kW ile ifade edilir. Bir motorun yüksek tork üretmesi, her devirde yüksek güç ürettiği anlamına gelmez. Güç, tork ile açısal hızın birlikte sonucudur. Bu nedenle aynı tork farklı devirlerde farklı güç değerlerine karşılık gelir. Mühendislikte sık kullanılan ilişki P(kW) = T(Nm) x n(rpm) / 9550 biçimindedir. Bu formül, tork ve devir biliniyorsa gücü; güç ve devir biliniyorsa torku hesaplamaya yarar.
+## Tork nasıl hesaplanır?
 
-## Devir neden sonucu değiştirir?
+$$T\,[\text{N·m}] = 9550 \cdot \frac{P\,[\text{kW}]}{n\,[\text{d/dak}]} \qquad P = \frac{T \cdot n}{9550}$$
 
-Aynı 100 Nm torku 500 rpm'de veren bir mil ile 3.000 rpm'de veren bir milin güçleri aynı değildir. İkinci mil aynı momenti daha sık döndürdüğü için birim zamanda daha fazla iş yapar. Buna karşılık sabit güçte devir düştükçe elde edilebilen tork artar. Redüktörlerin temel işlevi de burada anlaşılır: giriş devrini düşürerek, kayıplar hesaba katıldıktan sonra çıkış torkunu yükseltirler. Bu yüzden düşük hızda ağır yük kaldıran bir vinç tamburu yüksek torka ihtiyaç duyarken, fan veya pompa gibi yüksek hızlı ekipmanlarda güç ve çalışma eğrisi daha belirleyici olabilir.
+Güç beygir (BG) verilmişse 9550 yerine 7024 kullanılır. 9550 sayısı, $P = T \cdot \omega$ bağıntısında açısal hızın d/dak'ya, gücün kW'a çevrilmesinden gelir.
 
-## Motor seçerken iki değeri birlikte okuyun
+Kuvvetten gidiyorsanız tork, kuvvet ile kolun çarpımıdır: $T = F \cdot r$. 200 N ile 0,3 m'lik anahtarı çekmek 60 N·m verir.
 
-Bir tahrik sisteminde sadece motorun kW değeriyle karar vermek risklidir. Kalkış torku, sürekli tork, kısa süreli aşırı yük kapasitesi, hız kontrol aralığı ve yük ataleti de değerlendirilmelidir. Örneğin 7,5 kW ve 1.500 rpm nominal bir motorun teorik şaft torku yaklaşık 47,8 Nm'dir. Motor bir redüktörle 30:1 oranında düşürülürse, uygun verim varsayımı altında çıkışta daha yüksek tork elde edilir; ancak çıkış devri de yaklaşık 50 rpm seviyesine iner. Bu ilişki, motorun güç etiketinin tek başına uygulamanın yükünü taşıyacağı anlamına gelmediğini gösterir.
+## Motor torku tablosu
 
-## Verim ve çalışma tipi unutulmamalı
+Asenkron motorların tam yük devirleri için nominal tork (N·m):
 
-Güç aktarımında redüktör, kayış, zincir, rulman ve kaplin kayıpları vardır. Bu kayıplar toplam verim içinde dikkate alınmalıdır. Ayrıca katalogdaki nominal tork sürekli çalışma koşuluna ait olabilir; sık start-stop, yön değiştirme veya darbeli yüklerde gerekli tork daha yüksek çıkar. Motorun kısa süreli pik torka izin vermesi, termal olarak sürekli aynı yükü taşıyabileceği anlamına da gelmez. Bu yüzden çalışma çevrimi ve istenen hız profili, kW-tork hesabının devamı olarak değerlendirilmelidir.
+| Güç (kW) | 2 kutup, 2900 d/dak | 4 kutup, 1450 d/dak | 6 kutup, 960 d/dak | 8 kutup, 730 d/dak |
+|---|---|---|---|---|
+| 0,75 | 2,5 | 4,9 | 7,5 | 9,8 |
+| 1,5 | 4,9 | 9,9 | 14,9 | 19,6 |
+| 3 | 9,9 | 19,8 | 29,8 | 39,2 |
+| 5,5 | 18,1 | 36,2 | 54,7 | 72,0 |
+| 7,5 | 24,7 | 49,4 | 74,6 | 98,1 |
+| 11 | 36,2 | 72,4 | 109,4 | 143,9 |
+| 15 | 49,4 | 98,8 | 149,2 | 196,2 |
+| 22 | 72,4 | 144,9 | 218,9 | 287,8 |
+| 30 | 98,8 | 197,6 | 298,4 | 392,5 |
 
-## Sık karıştırılan noktalar
+Aynı güçte devir yarıya inerse tork iki katına çıkar. Yavaş motorun aynı güçte daha büyük ve pahalı olmasının nedeni budur: gövdeyi güç değil tork büyütür.
 
-"Yüksek beygir her zaman daha güçlü çeker" veya "yüksek tork her zaman daha hızlıdır" gibi yorumlar eksiktir. Çekme kuvveti tekerlek çapı, redüksiyon ve verimle; hız ise devir ve oranla birlikte oluşur. Bir başka hata, elektrik motorunun etiket gücünü doğrudan çıkış milindeki güç kabul etmektir. Sistem verimi ve servis koşulları nedeniyle kullanılabilir şaft gücü farklı olabilir. Sağlıklı yaklaşım, yükte gereken torku ve hızı önce belirlemek; ardından bu ikisinden gerekli gücü hesaplamaktır.
+## Örnek 1: konveyör için motor ve redüktör
 
-## Saha senaryosu ve karar mantığı
+**Yük:** 300 mm çaplı tamburda 2000 N çekme kuvveti, bant hızı 0,5 m/s, toplam verim 0,85.
 
-Bir konveyörün sabit hızda taşıdığı yükte gerekli tork ile, aynı konveyörü belirli sürede hızlandırmak için gereken tork aynı değildir. Hızlanma sırasında atalet momenti ek yük getirir. Motor seçimi yalnız sürekli çalışma değerine göre yapılırsa, sistemin kalkışta zorlanması şaşırtıcı olmaz. Bu yaklaşım, okuyucunun tek bir tablo değerini doğrudan tasarım kararı olarak kullanmasını engeller. Hesap sonucu ilk filtreleme için güçlü bir araçtır; ancak nihai seçimde uygulamanın kendi yükleri, malzemeleri, çevresi ve bakım şekli mutlaka dikkate alınmalıdır.
+| Adım | Hesap | Sonuç |
+|---|---|---|
+| Tambur torku | 2000 · 0,150 | 300 N·m |
+| Gereken güç | 2000 · 0,5 / 0,85 | 1,18 kW |
+| Seçilen motor | 1,18'in üstü | 1,5 kW, 1450 d/dak |
+| Tambur devri | 60 · 0,5 / (π · 0,3) | 31,8 d/dak |
+| Çevrim oranı | 1450 / 31,8 | 45,6 |
+| Tambura ulaşan tork | 9,9 · 45,6 · 0,85 | 383 N·m |
 
-## Aynı anda hem tork hem güç neden izlenir?
+383 N·m, gereken 300 N·m'nin %27 üstündedir. Motor tek başına 9,9 N·m üretir; işi redüktör mümkün kılar. Redüktör torku artırır, gücü artırmaz: devir aynı oranda düşer, sürtünme yüzünden güç biraz azalır.
 
-Tork, dönmeye karşı gösterilen dirençle mücadele kapasitesini; güç ise bu işin hangi hızda yapıldığını anlatır. Bu yüzden düşük devirde yüksek tork üreten bir sistem, hareketi başlatmak için güçlü olabilir fakat hız arttıkça aynı güç sınırında tork düşer. Motor, redüktör ve yük değerlendirmesinde yalnız birini izlemek yanlış yönlendirebilir. Örneğin konveyörün kalkışında tork sınırı belirleyici iken, sürekli hızda çalışan fanın enerji ve kapasite değerlendirmesinde güç daha görünür hale gelir. Birim dönüşümlerinde de dikkat gerekir: Nm, kW, rpm ve rad/s aynı denklem içinde tutarlı kullanılmalıdır. En doğru yorum, motor eğrisi ile yük eğrisini aynı hız ekseninde birlikte okumaktır.
+## Örnek 2: araç motoru
 
-## Uygulama kontrolü
+250 N·m torku 4000 d/dak'da veren motorun o andaki gücü 250 · 4000 / 9550 = 105 kW, yani 142 BG'dir. Aynı 250 N·m 2000 d/dak'da yalnız 52 kW eder. Hızlanma hissini tekerlekteki tork, son hızı ise güç belirler. Vites küçültünce tekerlekteki tork artar, motorun gücü değişmez.
 
-Uygulama kontrolünde sürekli tork, pik tork, giriş devri, istenen çıkış devri, redüksiyon oranı ve toplam verim birlikte kayıt altına alınmalıdır. Torqyx Güç - Tork - Devir Hesaplayıcı, bu temel ilişkiyi hızlıca görünür hale getirir ve motor-redüktör ön seçimine yardımcı olur.
+## Motor seçerken neye bakılır?
 
-## İlgili Torqyx hesaplayıcısı
+- **Kalkış torku.** Dolu konveyör, kırıcı ve pistonlu kompresör nominalden fazla tork ister. Motorun kalkış ve devrilme torku katalogdan kontrol edilir.
+- **Çalışma devri.** Frekans sürücüsüyle devir düşürülünce nominal tork korunabilir, ama fan yavaşladığı için motor ısınır. Sürekli düşük devirde dış fan gerekir.
+- **Anma devrinin üstü.** 50 Hz'in üstünde güç sabit kalır, tork devirle ters orantılı düşer.
+- **Servis katsayısı.** Redüktör, motor gücüne değil çıkış torku ile servis katsayısının çarpımına göre seçilir.
 
-Bu konudaki temel girdileri hızlıca kontrol etmek için Güç - Tork - Devir Hesaplayıcı aracını kullanın.
+## Sık yapılan hatalar
 
-<ToolLink href="/tr/tools/torque-power" title="Güç - Tork - Devir Hesaplayıcı" description="Güç, devir ve tork arasındaki ilişkiyi hızlıca hesaplayın." />
+- Motor etiketindeki gücü şebekeden çekilen güç sanmak. Etiket mildeki güçtür; şebekeden çekilen, verime bölünmüş halidir.
+- Redüktörün "güç kazandırdığını" düşünmek.
+- N·m ile kg·m'yi karıştırmak. 1 kg·m = 9,81 N·m'dir.
+- Enerji birimi olan joule ile torku karıştırmak. İkisinin de birimi N·m'dir, ama tork iş değildir; mil dönmüyorsa iş yapılmaz.
 
+## Kendi değerlerinizle hesaplayın
 
-## İlgili mühendislik rehberleri
+<ToolLink href="/tr/tools/torque-power" title="Güç, Tork ve Devir Hesabı (kW, N·m, d/dak)" description="Güç ve devirden torku, redüktör çıkışındaki torku ve verim etkisini hesaplayın." />
 
-- [Döner Ekipman Dengeleme ve Titreşim Kontrolü](/tr/guides/doner-ekipman-dengeleme-titresim-kontrolu)
-- [Standart Birim Sistemi Rehberi](/tr/guides/standart-birim-sistemi-rehberi)
+- [Motorun tork eğrisi nasıl okunur?](/tr/blog/motor-seciminde-tork-egrisi-nasil-okunur)
+- [Redüktör seçiminde 5 kriter](/tr/blog/reduktor-seciminde-5-kriter)
+- [Şaft boyutlandırma](/tr/blog/saft-boyutlandirma-tork-burulma-gerilmesi)
 
-## Teknik kaynaklar
+## Kaynaklar
 
-- ISO 80000-4 - Quantities and units in mechanics.
-
-- ISO 3046 - Reciprocating internal combustion engines - Performance.
-
-- DIN 70020 - Road vehicles - Motor performance.
+- IEC 60034-1: Döner elektrik makineleri, anma değerleri ve performans
+- ISO 80000-4: Mekanikte büyüklükler ve birimler

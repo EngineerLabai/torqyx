@@ -16,7 +16,7 @@ const LABELS = {
     start: "Açıklamayı Başlat",
     asking: "Yanıt hazırlanıyor...",
     askMore: "Daha fazla sor",
-    placeholder: "Bu sonucun ne anlama geldiğini sor...",
+    placeholder: "Bu sonucun ne anlama geldiğini sorun...",
     noExplanation: "Henüz açıklama yok.",
     reset: "Sohbeti Sıfırla",
     feedback: "Açıklama faydalı mıydı?",

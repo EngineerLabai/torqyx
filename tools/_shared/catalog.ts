@@ -84,7 +84,6 @@ const TOOLS_WITHOUT_FORMULAS = new Set<string>([
   "heat-treatment",
   "material-cards",
   "reference",
-  "gear-calculators",
 ]);
 
 const toolAccessById: Partial<Record<string, ToolAccess>> = {};
@@ -99,7 +98,6 @@ const toolStatusById: Partial<Record<string, ToolStatus>> = {
 
 const toolValidationStandardById: Partial<Record<string, string>> = {
   "gear-simulations": "DIN / AGMA",
-  "gear-weight": "DIN 3990",
   "production-project": "VDI 3423",
   "coating-guide": "ISO 12944",
 };
@@ -169,7 +167,9 @@ const toolCatalogBase: ToolCatalogBaseItem[] = [
     title: "Yay Sabiti ve Kuvvet-Deplasman Grafiği",
     description: "Hooke yasasına göre helisel yay sabiti, sıkışma miktarı ve yay kuvveti ilişkisini interaktif F-x eğrisi üzerinde görselleştirin.",
     titleEn: "Spring Rate & Force-Deflection Calculator",
-    descriptionEn: "Plot interactive force-deflection curves and calculate spring rate, displacement, and stored elastic energy using Hooke law.",
+    descriptionEn: "Enter spring rate and displacement to get the spring force and the force-deflection curve from Hooke's law.",
+    seoTitle: "Yay Kuvveti Hesaplama: F = k · x ve Kuvvet Grafiği",
+    seoDescription: "Yay sabitini ve yer değiştirmeyi girin, yay kuvvetini ve kuvvet-yol grafiğini görün. Formül, çözümlü örnekler ve sık yapılan hatalar.",
     href: "/tools/param-chart",
     category: "Mechanical",
   },
@@ -177,7 +177,7 @@ const toolCatalogBase: ToolCatalogBaseItem[] = [
     id: "simple-stress",
     type: "calculator",
     title: "Çekme ve Basma Gerilmesi Hesabı",
-    description: "Eksenel çekme veya basma yükü altındaki prizmatik çubuklarda normal gerilme, elastik uzama ve emniyet katsayısı hesabı yapın.",
+    description: "Eksenel yük altındaki çubukta gerilme, uzama ve akmaya karşı emniyet katsayısı hesabı. S235, S355, C45, 42CrMo4, 304 ve 6082-T6 değerleriyle.",
     titleEn: "Tensile & Compressive Stress Calculator",
     descriptionEn: "Calculate axial normal stress, elastic deformation, and factor of safety for bars under tensile or compressive mechanical loads.",
     href: "/tools/simple-stress",
@@ -235,6 +235,8 @@ const toolCatalogBase: ToolCatalogBaseItem[] = [
     description: "Döner millerde mil gücü (kW/HP), tork (Nm) ve dönme devri (RPM) arasındaki mekanik ilişkiyi hesaplayıp birimler arası çevrim yapın.",
     titleEn: "Power, Torque & RPM Calculator",
     descriptionEn: "Calculate rotational power (kW/HP), torque (Nm), and angular speed (RPM) for rotating shafts with instant mechanical unit conversions.",
+    seoTitle: "Tork Hesaplama: Güç ve Devirden Nm (T = 9550·P/n)",
+    seoDescription: "kW ve d/dak girin, torku N·m olarak bulun. Tork ve devirden motor gücü, HP çevrimi, verim payı ve çözümlü örnekler.",
     href: "/tools/torque-power",
     category: "Mechanical",
     tags: ["torque"],
@@ -368,16 +370,6 @@ const toolCatalogBase: ToolCatalogBaseItem[] = [
     href: "/tools/gear-design",
     category: "Mechanical",
     tags: ["torque"],
-  },
-  {
-    id: "gear-calculators",
-    type: "bundle",
-    title: "Dişli Hesaplama Araçları Paketi",
-    description: "Dişli modülü, dişli oranı, temas oranı, diş boşluğu (backlash) ve helis dişli eksenel kuvvetleri için komple dişli hesaplayıcıları.",
-    titleEn: "Gear Calculation Suite",
-    descriptionEn: "Specialized calculators for gear module geometry, gear ratios, contact ratio, backlash allowances, and transmitted tooth forces.",
-    href: "/tools/gear-design/calculators",
-    category: "Mechanical",
   },
   {
     id: "gear-backlash",
@@ -538,18 +530,23 @@ export const toolCatalog: ToolCatalogItem[] = toolCatalogBase.map((tool) => {
   };
 });
 
+/** Reachable by address only: unfinished, so it is not listed, recommended or searchable. */
+const UNLISTED_TOOL_IDS = new Set<string>(["gear-simulations"]);
+
+export const listedTools = toolCatalog.filter((tool) => !UNLISTED_TOOL_IDS.has(tool.id));
+
 export const isToolAutomatedTested = (toolId?: string | null): boolean =>
   Boolean(toolId && TOOLS_WITH_AUTOMATED_TESTS.has(toolId));
 
-export const FORMULA_DISPLAY_TOOL_COUNT = toolCatalog.filter((tool) => tool.showsFormula).length;
+export const FORMULA_DISPLAY_TOOL_COUNT = listedTools.filter((tool) => tool.showsFormula).length;
 
 export const getToolCopy = (tool: ToolCatalogItem, locale: Locale) => {
   if (locale === "en") {
     return {
       title: tool.titleEn ?? tool.title,
-      seoTitle: tool.seoTitleEn ?? tool.seoTitle,
+      seoTitle: tool.seoTitleEn,
       description: tool.descriptionEn ?? tool.description,
-      seoDescription: tool.seoDescriptionEn ?? tool.seoDescription,
+      seoDescription: tool.seoDescriptionEn,
     };
   }
   return { title: tool.title, seoTitle: tool.seoTitle, description: tool.description, seoDescription: tool.seoDescription };

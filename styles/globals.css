@@ -59,13 +59,12 @@ pre {
     monospace;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-a:hover {
-  text-decoration: none;
+/* In the base layer, so that link utilities such as text-brand and hover:underline still apply. */
+@layer base {
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
 }
 
 /* Accessibility: Keyboard focus indicators */

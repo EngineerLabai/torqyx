@@ -1,6 +1,6 @@
 import "server-only";
 import { getIndexableContentList, type ContentListItem } from "@/utils/content";
-import { getToolCopy, toolCatalog, type ToolCatalogItem } from "@/tools/_shared/catalog";
+import { getToolCopy, listedTools, type ToolCatalogItem } from "@/tools/_shared/catalog";
 import { TOOL_RELATED_CONTENT } from "@/data/tool-related-content";
 import type { Locale } from "@/utils/locale";
 
@@ -121,7 +121,7 @@ export const getRelatedForBlogPost = (
 
   const relatedTools = rankRelatedItems(
     base,
-    toolCatalog.map((tool) => {
+    listedTools.map((tool) => {
       const copy = getToolCopy(tool, locale);
       return {
         title: copy.title,
@@ -242,7 +242,7 @@ export const getRelatedForGuide = async (
     .filter(([, mapping]) => mapping.guideSlugs?.includes(guide.slug))
     .map(([toolId]) => toolId);
 
-  const matchedTools = toolCatalog
+  const matchedTools = listedTools
     .filter((tool) => mappedToolIds.includes(tool.id))
     .map((tool) => {
       const copy = getToolCopy(tool, locale);
@@ -291,7 +291,7 @@ export const getRelatedForGlossaryTerm = async (
   const relatedGuides = rankRelatedItems(base, guides, locale);
   const relatedTools = rankRelatedItems(
     base,
-    toolCatalog.map((tool) => {
+    listedTools.map((tool) => {
       const copy = getToolCopy(tool, locale);
       return {
         title: copy.title,

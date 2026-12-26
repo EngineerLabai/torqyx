@@ -1,35 +1,30 @@
-## Örnek 1: M10 kaba dış
+## Örnek 1: M10 cıvata için delik ve anahtar
 
-Metrik M10 kaba dış verileri.
+M10 altı köşe cıvatayla iki levha birleştirilecek, alttaki levhaya diş açılacak.
 
-**Girdiler**
-- Boyut: M10
-- Standart: ISO
-- Dış: kaba
+| Aranan | Değer |
+|---|---|
+| Hatve (kaba) | 1,5 mm |
+| Kılavuz matkabı (alt levha) | 8,5 mm |
+| Geçiş deliği (üst levha, normal) | 11 mm |
+| Anahtar ağzı | ISO 4014/4017'de 16 mm, eski DIN 931/933'te 17 mm |
+| Gerilme alanı | 58,0 mm² |
 
-**Çıktılar**
-- Pitch 1.5 mm
-- Anahtar ağzı 17 mm
+8.8 sınıfı için en küçük kopma yükü 58,0 · 800 = 46,4 kN'dur.
 
-**Notlar**
-- Kafa tipine göre değişir.
+## Örnek 2: 1/4-20 UNC yerine M6 takılır mı?
 
-## Örnek 2: 1/4-20 UNC
+| | 1/4-20 UNC | M6 |
+|---|---|---|
+| Dış çap | 6,35 mm | 6 mm |
+| Hatve | 25,4 / 20 = 1,27 mm | 1 mm |
+| Gerilme alanı | 20,5 mm² | 20,1 mm² |
+| Anahtar ağzı | 7/16 inç (11,1 mm) | 10 mm |
 
-Imperial 1/4-20 UNC tablosu.
+Taşıma alanları neredeyse aynıdır, ama hatveler uymaz. M6 cıvata 1/4-20 dişe birkaç tur girer, sonra dişi bozar.
 
-**Girdiler**
-- Boyut: 1/4-20
-- Standart: UNC
+## İlgili sayfalar
 
-**Çıktılar**
-- 20 TPI
-- Anahtar ağzı 7/16 in
-
-**Notlar**
-- Imperial tablolarda tolerans kontrol et.
-
-
-## İlgili içerikler
-- <a href="/tr/guides/rulman-secimi-icin-hizli-rehber">Rulman seçimi için hızlı rehber</a>
-- <a href="/tr/glossary/backlash">Backlash terimi</a>
+- [Metrik diş ve matkap çapları tablosu](/tr/referans/metrik-dis-olculeri-tablosu)
+- [Metrik ve inç diş farkı](/tr/blog/metrik-ve-inc-vida-adimi-farklari)
+- [DIN 931 ve DIN 933 farkı](/tr/blog/din-931-ve-din-933-farki)

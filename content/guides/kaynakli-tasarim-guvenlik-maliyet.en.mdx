@@ -2,6 +2,7 @@
 title: "Welded design safety and cost balance"
 description: "Engineering evaluation of load path, inspection methods, distortion, and cost when choosing fillet or full-penetration welds. AWS D1.1 and EN 1993 referenced."
 date: "2026-05-09"
+dateModified: "2026-12-26"
 tags: ["welding", "fillet weld", "cost", "quality", "fatigue", "EN 1993"]
 category: "Manufacturing"
 draft: false
@@ -9,7 +10,7 @@ readingTime: 10
 ---
 
 <Callout type="info" title="Usage note">
-This guide is prepared for quick engineering review. Critical design decisions still require the relevant standard (AWS D1.1, EN 1993-1-8, ISO 5817), supplier data, and engineering approval.
+Critical design decisions still require the relevant standard (AWS D1.1, EN 1993-1-8, ISO 5817), supplier data, and engineering approval.
 </Callout>
 
 ## Problem / Objective
@@ -121,11 +122,20 @@ Under simple static loading, full-penetration weld's extra cost and NDT requirem
 
 In high-strength steels (S355 and above), hardness increase in the HAZ raises crack susceptibility. The preheat table (EN ISO 13916 or AWS D1.1 Annex) must be applied based on carbon equivalent.
 
-## Case summary — TORQYX Engineering Team
+## Example scenario: fillet weld throat under repeated load
 
-An industrial platform structure in S275 steel had its connection nodes designed as fillet welds. The platform performed load-cycling transport work at 3–4 full load cycles per day. Annual inspection revealed micro-cracks at the fillet weld root.
+*This scenario was made up to show how the method works. It does not describe a specific site.*
 
-Review: selected throat thickness was `a = 5 mm`. Fatigue life calculated at FAT class 63 (fillet weld with stress concentration included) yielded 120,000 cycles; actual service had reached this threshold within 3 years. Solution: throat increased to `a = 7 mm` and weld geometry optimized. Revised calculation predicted 420,000+ cycle life.
+An S275 transfer platform sees about 110 full load cycles per day. The joints are a = 5 mm fillet welds with a stress range of 92 MPa in the throat. For root cracking of fillet welds, EN 1993-1-9 gives detail category 36:
+
+$$N = 2 \cdot 10^6 \cdot \left(\frac{36}{\Delta\sigma}\right)^3$$
+
+| Throat | Stress range | Life (cycles) | At 110 cycles/day |
+|---|---|---|---|
+| a = 5 mm | 92 MPa | 120,000 | 3 years |
+| a = 7 mm | 66 MPa | 329,000 | 8 years |
+
+Going from 5 to 7 mm cuts the stress to 5/7, and life rises with the cube of that ratio: 2.7 times. For a 20-year target, switch to a full-penetration weld instead of a larger fillet. Root cracking then disappears and category 71–80 applies at the weld toe. No partial safety factor is included here; add it in a real design.
 
 ## Related calculators
 
@@ -135,9 +145,9 @@ Review: selected throat thickness was `a = 5 mm`. Fatigue life calculated at FAT
 
 ## Related glossary terms
 
-- [Stress](/en/glossary/stress)
-- [Fatigue](/en/glossary/fatigue)
-- [Factor of safety](/en/glossary/factor-of-safety)
+- [Stress](/en/glossary#stress)
+- [Fatigue](/en/glossary#fatigue)
+- [Factor of safety](/en/glossary#factor-of-safety)
 
 ## Frequently asked questions
 
@@ -155,4 +165,4 @@ Not calculating effective weld length and load direction against the real assemb
 
 ---
 
-*This guide was prepared by the TORQYX Engineering Team. References: AWS D1.1, EN 1993-1-8, EN 1993-1-9, EN ISO 5817, EN ISO 13916.*
+*References: AWS D1.1, EN 1993-1-8, EN 1993-1-9, EN ISO 5817, EN ISO 13916.*

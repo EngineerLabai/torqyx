@@ -19,7 +19,7 @@ export default function WeightOptimizationPage({ initialDocs }: WeightOptimizati
   const title = t(locale, "Dişli Ağırlığı / Gövde Optimizasyonu", "Gear Weight / Body Optimization");
   const description = t(
     locale,
-    "Dış çap, yüz genişliği, iç çap ve malzeme yoğunluğuna göre ağırlık ve hafifletme tasarrufunu hesaplar.",
+    "Dış çap, diş genişliği, iç çap ve malzeme yoğunluğuna göre ağırlık ve hafifletme tasarrufunu hesaplar.",
     "Calculates weight and lightening savings based on outer diameter, face width, bore diameter, and material density.",
   );
 
@@ -90,7 +90,7 @@ function WeightCalculator() {
           <p className="text-sm text-slate-700">
             {t(
               locale,
-              "Dişli geometri ve malzeme yoğunluğuna göre ağırlık tahmini yapar; hafifletme faktörü ile kaburga/boşaltım etkisi hesaba katılır (tipik 0-0.35, maksimum 0.6).",
+              "Dişli geometri ve malzeme yoğunluğuna göre ağırlık tahmini yapar; hafifletme faktörü ile kaburga/boşaltım etkisi hesaba katılır (tipik 0-0.35, maksimum 0,6).",
               "Estimates gear weight from geometry and material density; includes rib/pocketing effect using a lightening factor (typical 0-0.35, maximum 0.6).",
             )}
           </p>
@@ -99,9 +99,9 @@ function WeightCalculator() {
       </header>
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <Field label={t(locale, "Dış diş çapı D [mm]", "Outside diameter D [mm]")} value={inp.outerDia} onChange={(v) => setInp({ ...inp, outerDia: v })} />
-        <Field label={t(locale, "Yüz genişliği b [mm]", "Face width b [mm]")} value={inp.faceWidth} onChange={(v) => setInp({ ...inp, faceWidth: v })} />
-        <Field label={t(locale, "Giriş çapı d [mm]", "Bore diameter d [mm]")} value={inp.boreDia} onChange={(v) => setInp({ ...inp, boreDia: v })} />
+        <Field label={t(locale, "Dış çap D [mm]", "Outside diameter D [mm]")} value={inp.outerDia} onChange={(v) => setInp({ ...inp, outerDia: v })} />
+        <Field label={t(locale, "Diş genişliği b [mm]", "Face width b [mm]")} value={inp.faceWidth} onChange={(v) => setInp({ ...inp, faceWidth: v })} />
+        <Field label={t(locale, "Mil deliği çapı d [mm]", "Bore diameter d [mm]")} value={inp.boreDia} onChange={(v) => setInp({ ...inp, boreDia: v })} />
         <SelectField
           label={t(locale, "Malzeme", "Material")}
           value={inp.material}
@@ -144,7 +144,7 @@ function WeightCalculator() {
       <p className="mt-3 text-[11px] text-slate-600">
         {t(
           locale,
-          "Hafifletme faktörü kaburga/boşaltım ile alınan malzeme oranıdır (0: katı, 0.3: %30 boşaltma). 0.6 üzeri koşullar için yapısal analiz yapın. Tasarımda emniyet için balans, kaynak veya cıvata delikleri ayrıca kontrol edilmelidir.",
+          "Hafifletme faktörü kaburga/boşaltım ile alınan malzeme oranıdır (0: katı, 0,3: %30 boşaltma). 0,6 üzeri koşullar için yapısal analiz yapın. Tasarımda emniyet için balans, kaynak veya cıvata delikleri ayrıca kontrol edilmelidir.",
           "Lightening factor represents removed material ratio via ribs/pockets (0: solid, 0.3: 30% removal). For values above 0.6, run structural analysis. Also verify balancing, welds, or bolt holes for design safety.",
         )}
       </p>
@@ -154,7 +154,7 @@ function WeightCalculator() {
 
 function Header({ title, description }: { title: string; description: string }) {
   const { locale } = useLocale();
-  const calculatorsHref = withLocalePrefix("/tools/gear-design/calculators", locale);
+  const calculatorsHref = withLocalePrefix("/tools/gear-design#disli-hesaplayicilari", locale);
   return (
     <section className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(56,189,248,0.08),transparent_28%),radial-gradient(circle_at_80%_0%,rgba(59,130,246,0.08),transparent_24%)]" />
@@ -195,7 +195,6 @@ function Field({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-slate-900 focus:ring-1 focus:ring-slate-900/30"
-        aria-label="Number input"
       />
     </label>
   );

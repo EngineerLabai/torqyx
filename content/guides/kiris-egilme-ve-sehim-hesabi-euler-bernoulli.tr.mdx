@@ -2,6 +2,7 @@
 title: "Kiriş Eğilme ve Sehim Hesabı Rehberi: Euler-Bernoulli Teorisi ve Standartlar"
 description: "Statik ve dinamik yükler altında kiriş eğilme gerilmesi, atalet momenti, sehim formülleri ve L/300, L/500 sehim sınırları. Eurocode 3 ve DIN 1052 standart kılavuzu."
 date: "2026-05-21"
+dateModified: "2026-12-26"
 tags: ["kiriş sehimi", "eğilme gerilmesi", "Euler-Bernoulli", "atalet momenti", "Eurocode 3", "statik analiz"]
 category: "Mukavemet"
 draft: false
@@ -51,10 +52,11 @@ Mekanik tasarımda ve çelik yapılarda kiriş elemanları; tavan vinçleri, pla
    - Gezer köprülü vinç köprüleri (EN 13001): `f_zul = L / 500` ila `L / 1000`
    - Hassas makine tezgah milleri: `f_zul = L / 1000` ila `L / 3000`
 
-4. **Gerçek Dünya Vaka Analizi: 10 Tonluk Vinç Köprüsü:**
-   - Açıklık `L = 12000 mm`, düşey tekerlek yükü `F = 50 kN`.
-   - İlk seçim IPE 360 profilinde gerilme `177.1 MPa < 235 MPa` (emniyetli görünüyordu), ancak sehim `57.09 mm` çıktı (`f_zul = L / 600 = 20 mm` limitinin 3 katı!).
-   - Çözüm: Kiriş HEB 450 profiline büyütülerek sehim `12.88 mm <= 20 mm` seviyesine indirilmiş ve vinç araba tırmanma arızası çözülmüştür.
+4. **Örnek senaryo (kurgusal): gerilmesi uygun, sehimi fazla vinç kirişi:**
+   - Açıklık `L = 12000 mm`, ortada `F = 50 kN`, malzeme S235. Kirişin kendi ağırlığı da hesaba katılmıştır.
+   - IPE 360: gerilme `177 MPa < 235 MPa`, yani dayanım yeterli. Sehim ise `57 mm`; `L / 600 = 20 mm` sınırının neredeyse 3 katı.
+   - HEB 400: gerilme `62 MPa`, sehim `18,2 mm`. Sınır sağlanır, ama metre ağırlığı 57 kg'dan 155 kg'a çıkar.
+   - Uzun açıklıkta profili dayanım değil sehim belirler; daha dayanımlı çelik (S355) seçmek sehimi hiç değiştirmez.
 
 ## Sık hatalar
 
@@ -77,11 +79,11 @@ Kiriş tasarımında doğru kesit geometrisi malzeme kullanımı açısından kr
 
 | Profil | Ağırlık (kg/m) | Ix (cm⁴) | Wx (cm³) | Ix/W (cm) |
 |---|---|---|---|---|
-| IPE 300 | 42.2 | 8.356 | 557 | 15.0 |
-| HEB 240 | 83.2 | 11.260 | 938 | 12.0 |
-| IPE 360 | 57.1 | 16.270 | 904 | 18.0 |
-| HEB 300 | 117 | 25.170 | 1.678 | 15.0 |
-| Kutu 200×200×10 | 59.0 | 5.820 | 582 | 10.0 |
+| IPE 300 | 42,2 | 8.356 | 557 | 15,0 |
+| HEB 240 | 83,2 | 11.260 | 938 | 12,0 |
+| IPE 360 | 57,1 | 16.270 | 904 | 18,0 |
+| HEB 300 | 117 | 25.170 | 1.678 | 15,0 |
+| Kutu 200×200×10 | 59,0 | 5.820 | 582 | 10,0 |
 
 IPE profili malzeme etkinliği açısından mükemmeldir (yüksek Ix/ağırlık oranı); HEB ise kayma yükü ve basma baskın olduğunda tercih edilir. Kutu profil çift eksenli yükte avantajlıdır.
 
@@ -97,7 +99,7 @@ chi_LT LTB indirgeme katsayısıdır (0 ile 1 arasında); `lambda_LT` boyutsuz n
 
 M_cr elastik kritik devrilme momentini temsil eder; mesnet koşulları ve yük uygulama noktasına bağlıdır.
 
-**Pratik önlem:** Üst flanş 600–900 mm aralıkta yanal mesnetlemelerle (yatay kasnak, döşeme plakası, kayma sömeli) desteklendiğinde LTB riski büyük ölçüde azalır ve chi_LT = 1.0 alınabilir.
+**Pratik önlem:** Üst flanş 600–900 mm aralıkta yanal mesnetlemelerle (yatay kasnak, döşeme plakası, kayma sömeli) desteklendiğinde LTB riski büyük ölçüde azalır ve chi_LT = 1,0 alınabilir.
 
 ## Dinamik Yük ve Çarışma Katsayısı
 
@@ -105,10 +107,10 @@ Sabit yüklü statik hesap hareketli makineler için yeterli değildir. Hareketl
 
 | Uygulama | phi_2 Katsayısı |
 |---|---|
-| Sabit yük | 1.0 |
-| Kaldırılan yük (kademeli) | 1.05 – 1.25 |
-| Kaldırılan yük (ani) | 1.25 – 1.60 |
-| Kamyon trafiği (köprü) | 1.3 – 2.0 |
+| Sabit yük | 1,0 |
+| Kaldırılan yük (kademeli) | 1,05 – 1,25 |
+| Kaldırılan yük (ani) | 1,25 – 1,60 |
+| Kamyon trafiği (köprü) | 1,3 – 2,0 |
 
 Hesap: Tasarım yükü `F_d = phi * F_statik`. Bu katsayı atlandığında gerilme ve sehim hesapları 25–60% hafif sonuç üretir.
 
@@ -132,6 +134,3 @@ Profil değişikliği (yüksek Ix değerli) genellikle malzeme kalitesi değişi
 - **DIN 1052:** Taşıyıcı sistemlerde sehim ve deformasyon sınırları.
 - **EN 13001 / DIN 15018:** Vinçler - Çelik konstrüksiyon sehim sınır kriterleri.
 
----
-
-*Bu rehber, TORQYX Mühendislik Ekibi tarafından Eurocode 3 normları doğrultusunda hazırlanmıştır.*

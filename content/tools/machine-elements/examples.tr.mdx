@@ -1,34 +1,26 @@
-## Örnek 1: Rulman ömrü
+## Örnek 1: Yük %40 artarsa rulman ömrü ne olur?
 
-Rulman ömrü (L10) tahmini.
+C = 25 kN, devir 1.450 d/dak, bilyalı rulman.
 
-**Girdiler**
-- C=25 kN
-- P=10 kN
-- p=3 (bilyali)
+| | P = 2,5 kN | P = 3,5 kN |
+|---|---|---|
+| L₁₀ | 1.000 milyon devir | 364 milyon devir |
+| L₁₀h | 11.500 saat | 4.190 saat |
 
-**Çıktılar**
-- L10 ~15.6 milyon devir
+%40 fazla yük, ömrün yaklaşık üçte ikisini götürür.
 
-**Notlar**
-- Yük katsayısı ile düzelt.
+## Örnek 2: 40 mm milde kama kontrolü
 
-## Örnek 2: Kamalı mil
+Tork 250 N·m, kama 12 × 8 mm, taşıyan boy 50 mm.
 
-Kamalı milde kesme gerilmesi.
+- Kamaya gelen kuvvet: 2 · 250.000 / 40 = 12.500 N
+- Kesme gerilmesi: 12.500 / (12 · 50) = 20,8 MPa
+- Ezilme gerilmesi: 12.500 / (4 · 50) = **62,5 MPa**
 
-**Girdiler**
-- Tork 250 Nm
-- Kama 8x7 mm
-- Uzunluk 40 mm
+Ezilme, kesmenin 3 katıdır ve boyu o belirler. Çelik göbekte 100 MPa'ya kadar kabul edilir; dökme demir göbekte sınır yaklaşık 50 MPa olduğundan kama uzatılır.
 
-**Çıktılar**
-- Kesme gerilmesi ~85 MPa
+## İlgili sayfalar
 
-**Notlar**
-- Gerilme yığılması kontrol et.
-
-
-## İlgili içerikler
-- <a href="/tr/guides/rulman-secimi-icin-hizli-rehber">Rulman seçimi için hızlı rehber</a>
-- <a href="/tr/glossary/backlash">Backlash terimi</a>
+- [Kama tasarımı 101](/tr/guides/kama-tasarimi-101)
+- [Kama ölçüleri tablosu](/tr/referans/kama-olculeri-ve-tolerans-tablosu)
+- [Rulman ömrü hesabı](/tr/tools/bearing-life)

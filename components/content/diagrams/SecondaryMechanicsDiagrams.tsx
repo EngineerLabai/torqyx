@@ -66,7 +66,7 @@ export function KeywayShearBearingDiagram({ locale }: DiagramProps) {
           p = (F_t · K_A) / ((h − t₁) · L_eff) ≤ p_allow
         </text>
         <text x="16" y="180" fontSize="11" fill="#334155">
-          {isTr ? "K_A: Darbe/yük paylaşım katsayısı (≥1.25)" : "K_A: Application & multi-key shock factor"}
+          {isTr ? "K_A: Darbe/yük paylaşım katsayısı (≥1,25)" : "K_A: Application & multi-key shock factor"}
         </text>
       </g>
     </DiagramFrame>
@@ -85,7 +85,7 @@ export function KeywayNotchConcentrationDiagram({ locale }: DiagramProps) {
       }
       caption={
         isTr
-          ? "Küçük köşe radyüsü (r) ve keskin kanal bitişi Kt değerini 3.0 üzerine çıkarır; sled-runner freze ve boncuk radyüs yorulma ömrünü belirgin artırır."
+          ? "Küçük köşe radyüsü (r) ve keskin kanal bitişi Kt değerini 3,0 üzerine çıkarır; sled-runner freze ve boncuk radyüs yorulma ömrünü belirgin artırır."
           : "Tight fillet radii (r/h < 0.02) push torsional Kt above 3.0; generous bottom radii and sled-runner runouts cut fatigue failures."
       }
     >
@@ -414,7 +414,7 @@ export function ToleranceWorstCaseVsRssDiagram({ locale }: DiagramProps) {
       }
       caption={
         isTr
-          ? "Parça sayısı (n) arttıkça hepsinin aynı anda sınırda olma olasılığı düşer; RSS modeli imalat maliyetini azaltırken Cp ≥ 1.33 gerektirir."
+          ? "Parça sayısı (n) arttıkça hepsinin aynı anda sınırda olma olasılığı düşer; RSS modeli imalat maliyetini azaltırken Cp ≥ 1,33 gerektirir."
           : "As part count n grows, simultaneous extreme limits become rare; RSS loosens tolerances safely when process capability Cp ≥ 1.33."
       }
     >
@@ -443,7 +443,7 @@ export function ToleranceWorstCaseVsRssDiagram({ locale }: DiagramProps) {
         {isTr ? "RSS (3σ): ±T_rss = √(Σ t_i²)  (%99.73 uyum)" : "RSS (3σ): ±T_rss = √(Σ t_i²)  (99.73% assembly yield)"}
       </text>
       <text x="320" y="236" textAnchor="middle" fontSize="11" fill="#334155">
-        {isTr ? "Örnek (4 × ±0.10 mm): Worst-Case = ±0.40 mm  |  RSS = ±0.20 mm" : "Example (4 × ±0.10 mm): Worst-Case = ±0.40 mm  |  RSS = ±0.20 mm"}
+        {isTr ? "Örnek (4 × ±0,10 mm): Worst-Case = ±0,40 mm  |  RSS = ±0,20 mm" : "Example (4 × ±0.10 mm): Worst-Case = ±0.40 mm  |  RSS = ±0.20 mm"}
       </text>
     </DiagramFrame>
   );
@@ -456,7 +456,7 @@ export function ProcessCapabilityCpCpkDiagram({ locale }: DiagramProps) {
       title={isTr ? "Süreç Yeterliliği: Cp (Yayılım) vs Cpk (Merkezleme)" : "Process Capability: Cp (Spread) vs. Cpk (Centering)"}
       ariaLabel={
         isTr
-          ? "Merkezlenmiş Cp=Cpk=1.67 süreci ile ortalaması üst spesifikasyon sınırına kaymış düşük Cpk sürecinin karşılaştırması"
+          ? "Merkezlenmiş Cp=Cpk=1,67 süreci ile ortalaması üst spesifikasyon sınırına kaymış düşük Cpk sürecinin karşılaştırması"
           : "Centered high-Cpk bell curve contrasted against a narrow off-center distribution risking USL scrap"
       }
       caption={
@@ -467,8 +467,8 @@ export function ProcessCapabilityCpCpkDiagram({ locale }: DiagramProps) {
     >
       <rect x="0" y="0" width="640" height="270" fill="#ffffff" />
       {[
-        { x: 24, ok: true, title: isTr ? "Merkezlenmiş Süreç (Cp = Cpk = 1.67)" : "Centered Process (Cp = Cpk = 1.67)", cx: 140, color: "#059669", bg: "#ecfdf5", br: "#6ee7b7" },
-        { x: 332, ok: false, title: isTr ? "Kaymış Süreç (Cp = 1.67, Cpk = 0.65)" : "Shifted Mean (Cp = 1.67, Cpk = 0.65)", cx: 215, color: "#dc2626", bg: "#fff1f2", br: "#fda4af" },
+        { x: 24, ok: true, title: isTr ? "Merkezlenmiş Süreç (Cp = Cpk = 1,67)" : "Centered Process (Cp = Cpk = 1.67)", cx: 140, color: "#059669", bg: "#ecfdf5", br: "#6ee7b7" },
+        { x: 332, ok: false, title: isTr ? "Kaymış Süreç (Cp = 1,67, Cpk = 0,65)" : "Shifted Mean (Cp = 1.67, Cpk = 0.65)", cx: 215, color: "#dc2626", bg: "#fff1f2", br: "#fda4af" },
       ].map((c) => (
         <g key={c.title} transform={`translate(${c.x}, 24)`}>
           <rect x="0" y="0" width="284" height="218" rx="12" fill={c.bg} stroke={c.br} strokeWidth="1.5" />

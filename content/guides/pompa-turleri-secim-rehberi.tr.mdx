@@ -63,36 +63,36 @@ Endüstriyel akışkan transferinde yanlış pompa türü seçmek sistem verimin
    
 `NPSH_A = (P_ortam − P_buhar) / (ρ × g) ± h_statik − h_f,emiş`
 
-   Kavitasyonsuz güvenli çalışma için pompanın üretici tarafından istenen `NPSH_R` değerinden en az `0.5–1.0 m` yüksek olmalıdır:
+   Kavitasyonsuz güvenli çalışma için pompanın üretici tarafından istenen `NPSH_R` değerinden en az `0,5–1,0 m` yüksek olmalıdır:
    
-`NPSH_A ≥ NPSH_R + 0.5 m`
+`NPSH_A ≥ NPSH_R + 0,5 m`
 
 
 5. **Çözümlü Endüstriyel Seçim Senaryosu:**
-   `Q = 36 m³/h` (`0.01 m³/s`) temiz su (`ρ = 1000 kg/m³`), toplam `H = 45 mSS` yüksekliğe basılacaktır. Seçilen radyal çarklı santrifüj pompanın BEP verimi `η_p = 0.72`, `NPSH_R = 2.4 m`'dir:
+   `Q = 36 m³/h` (`0,01 m³/s`) temiz su (`ρ = 1000 kg/m³`), toplam `H = 45 mSS` yüksekliğe basılacaktır. Seçilen radyal çarklı santrifüj pompanın BEP verimi `η_p = 0,72`, `NPSH_R = 2,4 m`'dir:
    - Hidrolik güç:
      
-`P_h = (1000 × 9.81 × 0.01 × 45) / 1000 = 4.41 kW`
+`P_h = (1000 × 9,81 × 0,01 × 45) / 1000 = 4,41 kW`
 
    - Pompa mil gücü:
      
-`P_mil = 4.41 / 0.72 = 6.13 kW`
+`P_mil = 4,41 / 0,72 = 6,13 kW`
 
    - %20 emniyet payı ile standart motor seçimi:
      
-`P_m = 6.13 × 1.20 = 7.36 kW ⇒ 7.5 kW standart elektrik motoru`
+`P_m = 6,13 × 1,20 = 7,36 kW ⇒ 7,5 kW standart elektrik motoru`
 
-   - Atmosferik açık emiş deposunda (`1.013 bar`), 20 °C su buhar basıncı `0.0234 bar`, emiş kotu `h_s = +2.0 m`, emiş boru sürtünme kaybı `h_f,emiş = 0.6 m`:
+   - Atmosferik açık emiş deposunda (`1,013 bar`), 20 °C su buhar basıncı `0,0234 bar`, emiş kotu `h_s = +2,0 m`, emiş boru sürtünme kaybı `h_f,emiş = 0,6 m`:
      
-`NPSH_A = (101,300 − 2,340) / (1000 × 9.81) + 2.0 − 0.6 = 10.09 + 1.4 = 11.49 m`
+`NPSH_A = (101.300 − 2.340) / (1000 × 9,81) + 2,0 − 0,6 = 10,09 + 1,4 = 11,49 m`
 
-   - `NPSH_A (11.49 m) ≫ NPSH_R (2.4 m) + 0.5 m`, kavitasyon riski düşüktür.
+   - `NPSH_A (11,49 m) ≫ NPSH_R (2,4 m) + 0,5 m`, kavitasyon riski düşüktür.
 
 ## Sık hatalar
 
 - **Pozitif Deplasmanlı Pompa Basma Hattına Emniyet Ventili (PRV) Koymamak:** Santrifüj pompalar kapalı vanaya basabilirken pozitif deplasmanlı pompalar mekanik kırılma veya motor yanmasına yol açar; hatta mutlaka entegre tahliye ventili bulunmalıdır.
 - **Pompayı Yalnızca Tasarım Tepe Debisine Göre Seçmek:** Pompa sürekli olarak BEP noktasının çok solunda çalıştırılırsa çark içinde devridaim (internal recirculation) ve yüksek radyal rulman yükleri oluşur.
-- **Sıcak Su Uygulamalarında Buhar Basıncını Unutmak:** 85 °C sıcak suda buhar basıncı $0.58\text{ bar}$ seviyesine çıkar; emişte pozitif basınç sağlanmazsa kavitasyon kaçınılmazdır.
+- **Sıcak Su Uygulamalarında Buhar Basıncını Unutmak:** 85 °C sıcak suda buhar basıncı $0{,}58\text{ bar}$ seviyesine çıkar; emişte pozitif basınç sağlanmazsa kavitasyon kaçınılmazdır.
 - **Emiş Hattı Çapını Pompa Giriş Çapıyla Aynı Tutmak:** Emiş borusu sürtünmeyi ve hız basıncını düşürmek için daima pompa emme flanşından bir boy büyük (redüksiyonlu eksantrik) seçilmelidir.
 
 ## İlgili hesaplayıcılar
@@ -160,7 +160,7 @@ BEP ± %20 aralığında çalıştırmak verimi korur. Bu bölgenin dışında �
 
 ### Soru: Pompa seçiminde hangi güvenlik marjı uygulanır?
 
-Motor gücü seçiminde BEP gücünün %15–25 üzerinde motor seçmek yaygın pratiktir. Emiş tasarımında NPSH_A ≥ NPSH_R + 0.5 m minimum emniyet marjı korunmalıdır.
+Motor gücü seçiminde BEP gücünün %15–25 üzerinde motor seçmek yaygın pratiktir. Emiş tasarımında NPSH_A ≥ NPSH_R + 0,5 m minimum emniyet marjı korunmalıdır.
 
 ## İlgili standartlar
 

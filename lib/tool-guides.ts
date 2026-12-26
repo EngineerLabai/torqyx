@@ -225,7 +225,7 @@ Hesaplayıcı varsayılan girdileriyle başla, her seferinde tek bir girdiyi de�
 
 ## İlgili Referanslar
 
-${standard ? `Temel referans: ${standard}` : "Bu rehber için tek bir standart atanmadı. Kullanımdan önce ilgili standardı, tedarikçi verisini ve proje şartnamesini doğrula."}
+${standard ? `Temel referans: ${standard}` : "Bu rehber için tek bir standart atanmadı. Kullanımdan önce ilgili standardı, tedarikçi verisini ve proje şartnamesini doğrulayın."}
 
 ## İlgili Araçlar
 

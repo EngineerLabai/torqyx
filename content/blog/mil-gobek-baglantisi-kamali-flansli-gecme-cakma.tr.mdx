@@ -1,76 +1,94 @@
-﻿---
-title: "Mil-Göbek Bağlantısı: Kamalı, Flanşlı ve Geçme-Çakma Karşılaştırması"
-description: "Kamalı, flanşlı ve sıkı geçmeli mil-göbek bağlantılarını tork kapasitesi, sökülebilirlik, hizalama, yorulma ve üretim açısından karşılaştırın."
+---
+title: "Mil-Göbek Bağlantısı: Kamalı, Flanşlı ve Sıkı Geçme"
+description: "40 mm milde kamalı, flanşlı ve sıkı geçme mil-göbek bağlantısının tork kapasitesi, karşılaştırma tablosu, formüller ve seçim adımları."
 date: "2026-06-08"
-tags: ["mil göbek bağlantısı", "rulman ve mil", "mühendislik hesabı"]
+dateModified: "2026-12-25"
+tags: ["mil göbek bağlantısı", "kamalı bağlantı", "flanşlı bağlantı", "sıkı geçme"]
 category: "Güç ve Aktarma"
 draft: false
-readingTime: 5
-canonical: "https://torqyx.com/blog/mil-gobek-baglantisi-kamali-flansli-gecme-cakma"
-seoTitle: "Mil-Göbek Bağlantısı: Kamalı, Flanşlı ve Sıkı Geçme"
+readingTime: 7
+canonical: "https://torqyx.com/tr/blog/mil-gobek-baglantisi-kamali-flansli-gecme-cakma"
 ---
 
-<Image src="/images/blog/mil-gobek-baglantisi-kamali-flansli-gecme-cakma.webp" alt="Mil göbek bağlantısı seçeneklerini gösteren teknik blog görseli" width={1200} height={900} />
+<Image src="/images/blog/mil-gobek-baglantisi-kamali-flansli-gecme-cakma.webp" alt="Kamalı, flanşlı ve sıkı geçme mil-göbek bağlantıları" width={1200} height={900} priority />
 
-## Bağlantı seçimi torktan fazlasını belirler
+Mil-göbek bağlantısı, torku milden dişliye, kasnağa veya kapline aktaran bağlantıdır. Torku ya şekille (kama, kamalı mil) ya da sürtünmeyle (sıkı geçme, flanş, sıkma bileziği) taşır. Sık sökülen ve orta torklu yerde kama, yüksek torklu kaplinde flanş, sökülmeyecek ve iyi merkezlenmesi gereken yerde sıkı geçme seçilir.
 
-Mil ile göbek arasındaki bağlantı, torkun motordan dişliye, kasnağa, kapline veya tambura nasıl aktarıldığını belirler. Kamalı, flanşlı ve sıkı geçmeli çözümler aynı görevi yapıyor gibi görünse de yük yolunu, montaj süresini, sökme kolaylığını ve yorulma davranışını farklı etkiler. Doğru seçim için sadece iletilecek tork değil; ters yön çalışma, darbe, konum hassasiyeti, sökme ihtiyacı, üretim toleransı ve servis ortamı da değerlendirilmelidir. Bağlantı elemanı zayıfsa, büyük çaplı ve yüksek dayanımlı bir şaft seçilmiş olması tek başına sistemi güvenli yapmaz.
+## Hızlı karşılaştırma
 
-## Kamalı bağlantı: yaygın ve sökülebilir
+| | Kamalı | Flanşlı | Sıkı geçme |
+|---|---|---|---|
+| Torku ileten | Kamanın yan yüzeyi | Cıvata ön yükü ve sürtünme | Geçme basıncı ve sürtünme |
+| Sökme | Kolay | Kolay | Zor, ısıtma veya hidrolik gerekir |
+| Merkezleme | Orta | İyi, faturalıysa | Çok iyi |
+| Değişken yönlü tork | Zayıf, kama yuvada oynar | İyi | İyi |
+| Eksenel yük | Ek segman veya cıvata ister | Taşır | Taşır |
+| İmalat hassasiyeti | Orta | Orta | Yüksek |
+| Tipik yer | Kasnak, dişli, kaplin | Kardan, büyük kaplin | Rulman, dişli çark, rotor |
 
-Paralel kama, mil ve göbekte açılan kanallar sayesinde tork iletir. Üretimi ve servisi nispeten kolay olduğu için yaygındır. Kama bağlantısında tork, kama yan yüzeylerindeki yüzey basıncı ve kesme gerilmesi üzerinden taşınır. Ancak kama kanalı mil kesitini azaltır ve çentik etkisi oluşturur. Özellikle değişken tork ve yorulma yükünde bu etki göz ardı edilmemelidir. Ayrıca göbeğin kama üzerinde boşluk yapması fretting, vuruntu ve konum kaybına yol açabilir. Kama, eksenel konumlandırma elemanı değildir; göbeğin eksenel kaçmasını önlemek için omuz, segman, somun veya ayrı bir düzen gerekebilir.
+## 40 mm milde kaç N·m taşır?
 
-## Flanşlı bağlantı: yüksek tork ve kontrollü sökülebilirlik
+Üç bağlantıyı aynı milde, 50 mm göbek boyunda hesaplayalım.
 
-Flanşlı bağlantıda tork, genellikle cıvata ön yüküyle oluşturulan sürtünme, cıvataların kesme kapasitesi veya merkezleme geometrisi üzerinden aktarılır. Büyük çaplı, yüksek torklu veya servis sırasında sökülmesi gereken bağlantılarda avantajlı olabilir. Flanş yüzeyinin düzgünlüğü, cıvata sıkma sırası, merkezleme çapı ve cıvata ön yükü performansı doğrudan etkiler. Sürtünme ile tork aktaran flanşlarda cıvataların yalnız kesmeye çalışması istenmez; yeterli ön yükle yüzeyler arası kayma engellenmelidir. Flanşlı çözüm daha fazla parça ve yer ister, fakat bakım erişimi ve ayar açısından güçlü olabilir.
+### Kamalı
 
-## Sıkı geçme ve çakma: kompakt ama hassas çözüm
+DIN 6885'e göre 40 mm mile 12 × 8 kama girer. Mil kanalı derinliği t₁ = 5 mm, göbekte kalan yükseklik 8 – 5 = 3 mm'dir. A tipi 50 mm kamanın taşıyan boyu 50 – 12 = 38 mm'dir. İzin verilen yüzey basıncı 100 MPa alınırsa:
 
-Sıkı geçmede mil ve göbek arasındaki girişim, temas basıncı oluşturur; tork bu sürtünme ile aktarılır. Kama yuvası gerektirmediği için mil üzerinde çentik azaltılabilir ve eşmerkezlilik iyi sağlanabilir. Buna karşılık girişim miktarı, yüzey pürüzlülüğü, malzeme, göbek et kalınlığı ve montaj sıcaklığı dikkatle seçilmelidir. Aşırı girişim göbeği çatlatabilir veya rulman iç boşluğunu etkileyebilir; yetersiz girişim ise kaymaya yol açar. Çakma yöntemiyle kontrolsüz montaj, yüzey hasarı ve eksen kaçıklığı riskini artırır. Isıtma-soğutma ile geçme veya hidrolik montaj, uygun uygulamada daha kontrollü olabilir.
+$$T = \frac{d}{2} \cdot (h - t_1) \cdot l_{tr} \cdot p = 20 \cdot 3 \cdot 38 \cdot 100 = 228\ \text{N·m}$$
 
-## Hangi çözüm ne zaman öne çıkar?
+### Sıkı geçme (H7/s6)
 
-Sık sökme-takma, orta tork ve standart imalat için kamalı bağlantı pratiktir. Yüksek tork, servis erişimi ve kontrollü cıvatalı montaj gerekiyorsa flanş öne çıkar. Kompaktlık, iyi merkezleme ve çentiksiz mil hedefinde sıkı geçme güçlü bir çözümdür; fakat üretim ve montaj disiplinine daha bağımlıdır. Tasarımda birden fazla yöntemi birlikte kullanmak da mümkündür, ancak bu durumda yük paylaşımı ve montaj sırası açıkça tanımlanmalıdır.
+40 mm'de s6 mil +43/+59 µm, H7 delik 0/+25 µm'dir. Sıkılık 18 ile 59 µm arasında çıkar. Takma sırasında yüzey pürüzleri ezilir ve yaklaşık 10 µm kaybolur. Göbek dış çapı 80 mm, çelik-çelik, μ = 0,12 için:
 
-## Bağlantı kapasitesini doğrulama
+| | Sıkılık (µm) | Pürüz kaybından sonra | Basınç (MPa) | Tork (N·m) |
+|---|---|---|---|---|
+| En kötü parça çifti | 18 | 8 | 16 | 238 |
+| En iyi parça çifti | 59 | 49 | 96 | 1455 |
 
-### Tork yolunu ve zayıf kesiti birlikte inceleyin
+Aynı çizimden çıkan iki parça arasında altı kat tork farkı var. Bu yüzden sıkı geçme daima **en küçük** sıkılığa göre hesaplanır.
 
-Kamalı bağlantıda kama kesmesi ve yüzey basıncı; flanşlı bağlantıda cıvata ön yükü, temas sürtünmesi ve kayma emniyeti; sıkı geçmede ise temas basıncı ve sürtünmeyle taşınabilen tork ayrı ayrı kontrol edilmelidir. Kontroller yalnız nominal torka göre değil, kalkış ve ters yön darbelerini içeren tasarım torkuna göre yapılmalıdır. Mil omzu, kama kanalı kökü, göbek et kalınlığı ve cıvata dairesi yük yolundaki olası zayıf kesitler olarak aynı çizim üzerinde gözden geçirilmelidir.
+### Flanşlı
 
-## Saha senaryosu ve karar mantığı
+6 adet M10 8.8 cıvata, cıvata dairesi çapı 80 mm, cıvata başına 26 kN ön yük, μ = 0,15:
 
-Kamalı göbekte boşluk oluştuğunda tork darbeli şekilde kama yüzeylerine binebilir. Sıkı geçmede ise düşük girişim nedeniyle kayma başladığında yüzeylerde fretting görülür. Her iki durumda da hasar yalnız tek parçada değil, mil ve göbek yüzeyinde birlikte gelişir. Bu yaklaşım, okuyucunun tek bir tablo değerini doğrudan tasarım kararı olarak kullanmasını engeller. Hesap sonucu ilk filtreleme için güçlü bir araçtır; ancak nihai seçimde uygulamanın kendi yükleri, malzemeleri, çevresi ve bakım şekli mutlaka dikkate alınmalıdır.
+$$T = n \cdot F_V \cdot \mu \cdot \frac{D_t}{2} = 6 \cdot 26\,000 \cdot 0{,}15 \cdot 0{,}04 = 936\ \text{N·m}$$
 
-## Seçim için hangi veriler toplanmalı?
+Cıvatalar burada kesmeye değil, sürtünme oluşturmaya çalışır. Ön yük kaybolursa yük cıvata gövdesine biner.
 
-Sürekli ve tepe tork, dönme yönü değişimi, çevrim sayısı, mil ile göbek malzemeleri, çaplar, geçme toleransları, yüzey durumu ve servis sırasında sökme sıklığı birlikte kaydedilmelidir. Kamalı çözüm için kama boyutu ve kanal geometrisi; flanş için cıvata dairesi, ön yük ve temas yüzeyi; sıkı geçme için gerçek girişim, montaj sıcaklığı ve göbek et kalınlığı gerekir. Bu veriler olmadan yalnız mil çapına bakarak bağlantı tipini veya tork kapasitesini güvenilir biçimde seçmek mümkün değildir.
+Bu sayılarda emniyet katsayısı yoktur; tasarımda en az 1,5 ile bölün.
 
-## Bağlantı tipini servis gereksinimine göre seçmek
+## Hesapta önce mili kontrol edin
 
-Kamalı bağlantılar tork iletimi için yaygın ve erişilebilir bir çözümdür; ancak kama kanalı milde gerilme yığılması oluşturur. Flanşlı bağlantılar yüksek tork ve sökülebilirlik istediğinde avantaj sağlayabilir, fakat merkezleme ve cıvata ön yükü dikkat ister. Geçme veya çakma bağlantılar kompakt ve boşluksuz bir yapı kurabilir; buna karşılık montaj-sökme süreci ve ısıl etkiler daha kritik hale gelir. Karar verirken iletilecek tork, ters yön, darbeli çalışma, bakım sıklığı, eksenel konumlama ve üretim maliyeti birlikte değerlendirilmelidir. Aynı tork için üç yöntem de mümkün olabilir, ancak en düşük bakım riski ve en iyi hizalama her yöntemde aynı değildir.
+40 mm C45 mil (R_e = 430 MPa, 40 mm'ye kadar) kanalsızken 82 MPa izin verilen burulma gerilmesinde 1030 N·m taşır. 228 N·m'lik kama bunun dörtte birinden azını taşır, yani bağlantıyı kama sınırlar. İki kama kapasiteyi iki katına değil, yaklaşık 1,5 katına çıkarır; yük eşit bölünmez. Daha fazlası için kamalı mil (spline) kullanılır.
 
-## Uygulama kontrolü
+Kama kanalı milin yorulma dayanımını da düşürür: kanal dibindeki çentik, eğilmede gerilmeyi 1,6–2 kat artırır. Sıkı geçme de masum değildir; göbeğin kenarında benzer bir çentik etkisi ve sürtünme korozyonu oluşur. Kenarda mili 1–2 mm büyütmek ikisini de azaltır.
 
-Uygulama kontrolünde aktarılacak tork, darbe ve yorulma yükü, sökme ihtiyacı, eksenel konumlama ve toleranslar birlikte değerlendirilmelidir. Torqyx Mil Burulma Hesaplayıcı, mil çapı ile tork ilişkisini ön boyutlandırmada kontrol etmenize yardımcı olur; bağlantı detayının kendi gerilme hesabı ayrıca yapılmalıdır.
+## Hangi durumda hangisi?
 
-## İlgili Torqyx hesaplayıcısı
+1. **Bakımda sökülecekse:** Kama veya konik sıkma burcu.
+2. **Tork sürekli yön değiştiriyorsa:** Sıkı geçme veya flanş. Kama yuvası zamanla genişler.
+3. **Devir 3000 d/dak üstündeyse:** Balans için kanalsız çözüm, yani sıkı geçme ya da sıkma bileziği.
+4. **Alüminyum veya döküm göbekte:** Kama için izin verilen basıncı düşürün (döküm yaklaşık 50, alüminyum yaklaşık 40 MPa) veya göbeği uzatın.
+5. **Isınan göbekte:** Göbek milden fazla genleşirse sıkılık azalır. Alüminyum göbekli sıkı geçmeyi çalışma sıcaklığında yeniden hesaplayın.
 
-Bu konudaki temel girdileri hızlıca kontrol etmek için Mil Burulma Hesaplayıcı aracını kullanın.
+## Sık yapılan hatalar
 
-<ToolLink href="/tr/tools/shaft-torsion" title="Mil Burulma Hesaplayıcı" description="Tork, çap ve uzunluğa göre burulma gerilmesi ve dönme açısını hesaplayın." />
+- Göbek boyunu kısa tutmak. Kural: 1–1,5 × mil çapı.
+- Kamayı milden sert malzemeden yapmak. Değiştirmesi kolay parça kamadır; ilk o ezilmeli.
+- Sıkı geçmede ortalama sıkılıkla hesap yapmak.
+- Çakma sırasında göbeği eğri başlatmak. 30° pah ve kılavuz mil bunu önler.
 
+## İlgili sayfalar
 
-## İlgili mühendislik rehberleri
+<ToolLink href="/tr/tools/shaft-torsion" title="Mil Burulma Hesaplayıcı" description="Tork, çap ve uzunluktan burulma gerilmesi ve dönme açısını hesaplayın." />
 
-- [Kama Tasarımı 101 Rehberi](/tr/guides/kama-tasarimi-101)
-- [DIN 6885-1 Paralel Kama Ölçüleri ve Tolerans Tablosu](/tr/referans/kama-olculeri-ve-tolerans-tablosu)
-- [Press-Fit Bağlantıları ve Tolerans Seçimi](/tr/guides/press-fit-baglantilari-tolerans-secimi)
+- [DIN 6885 kama ölçüleri ve tolerans tablosu](/tr/referans/kama-olculeri-ve-tolerans-tablosu)
+- [Kama tasarımı 101](/tr/guides/kama-tasarimi-101)
+- [H7/p6 sıkı geçme ve çıkarma kuvveti](/tr/blog/h7-p6-siki-gecme-cikartma-kuvveti)
+- [Press-fit bağlantıları](/tr/guides/press-fit-baglantilari-tolerans-secimi)
 
-## Teknik kaynaklar
+## Kaynaklar
 
-- DIN 6885-1 - Parallel keys - Dimensions and applications.
-
-- ISO 286-1 and ISO 286-2 - Limits and fits.
-
-- VDI 2230 Part 1 - Bolted joint calculation.
+- DIN 6885-1: Paralel kamalar, ölçüler
+- DIN 7190-1: Sıkı geçmelerin hesabı
+- ISO 286-2: Tolerans sınıfları ve sınır sapmalar

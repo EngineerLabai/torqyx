@@ -2,6 +2,7 @@
 title: "Kaynaklı tasarımda güvenlik ve maliyet dengesi"
 description: "Köşe kaynak ve tam nüfuziyet kaynak seçiminde yük yolu, kalite kontrol, deformasyon ve maliyet etkilerini mühendislik hesaplarıyla birlikte değerlendirin. AWS D1.1 ve EN 1993 referanslı."
 date: "2026-05-09"
+dateModified: "2026-12-26"
 tags: ["kaynak", "fillet weld", "maliyet", "kalite", "yorulma", "EN 1993"]
 category: "İmalat"
 draft: false
@@ -10,7 +11,7 @@ seoDescription: "Köşe ve tam nüfuziyet kaynak seçiminde yük yolu, deformasy
 ---
 
 <Callout type="info" title="Kullanım notu">
-Bu rehber hızlı mühendislik kontrolü için hazırlanmıştır. Kritik tasarım kararlarında ilgili standart (AWS D1.1, EN 1993-1-8, ISO 5817), tedarikçi verisi ve sorumlu mühendis onayı gerekir.
+Kritik tasarım kararlarında ilgili standart (AWS D1.1, EN 1993-1-8, ISO 5817), tedarikçi verisi ve sorumlu mühendis onayı gerekir.
 </Callout>
 
 ## Problem / Amaç
@@ -44,7 +45,7 @@ Yük yönü kritiktir:
 **Köşe kaynak (Fillet Weld):**
 
 - Hazırlık gerektirmez (T-bağlantı, örtme bağlantı, köşe bağlantı)
-- Boğaz kalınlığı `a = 0.707 * s` (s = kanat uzunluğu)
+- Boğaz kalınlığı `a = 0,707 * s` (s = kanat uzunluğu)
 - Görsel ve boyutsal kontrol (VT) çoğu durumda yeterlidir
 - Kaynak sonrası ilave işlem minimal
 - İstisnalar: kaynak erişimi sınırlı çift taraflı T-bağlantılarda tek taraf köşe yetersiz kalabilir
@@ -122,11 +123,20 @@ Basit statik yüklerde tam nüfuziyet kaynağın ekstra maliyeti ve NDT gereksin
 
 Yüksek mukavemetli çeliklerde (S355 ve üzeri) HAZ'daki sertlik artışı çatlak duyarlılığını yükseltir. Ön ısıtma tablosu (EN ISO 13916 veya AWS D1.1 Ek) karbon eşdeğerine göre kullanılmalıdır.
 
-## Vaka özeti — TORQYX Mühendislik Ekibi
+## Örnek senaryo: tekrarlı yükte köşe kaynak boğazı
 
-Bir endüstriyel platform konstrüksiyonunda, S275 çelik profillerin birleşim noktaları köşe kaynak olarak tasarlanmıştı. Platform yorulma yüklü taşıma işini yapıyor, günde 3–4 tam yük döngüsü atıyordu. Yıllık incelemede köşe kaynak kökünde mikro çatlaklar tespit edildi.
+*Bu senaryo, yöntemin nasıl uygulandığını göstermek için kurgulanmıştır; belirli bir tesisi anlatmaz.*
 
-İnceleme: kaynak boğaz kalınlığı `a = 5 mm` seçilmişti; yorulma FAT sınıfı 63 (köşe kaynak, stres yoğunlaşması dahil) üzerinden hesaplandığında ömür 120.000 döngü olarak çıktı; gerçek kullanım 3 yılda bu seviyeye ulaşmıştı. Çözüm: boğaz kalınlığı `a = 7 mm`'ye çıkarıldı ve kaynak geometrisi optimize edildi. Gözden geçirilmiş hesap 420.000+ döngü ömür öngördü.
+S275 çelikten bir taşıma platformu günde yaklaşık 110 tam yük döngüsü görüyor. Birleşimler a = 5 mm köşe kaynak; boğazdaki gerilme aralığı 92 MPa. Köşe kaynakta kök çatlağı için EN 1993-1-9 detay kategorisi 36'dır:
+
+$$N = 2 \cdot 10^6 \cdot \left(\frac{36}{\Delta\sigma}\right)^3$$
+
+| Boğaz kalınlığı | Gerilme aralığı | Ömür (döngü) | 110 döngü/gün ile |
+|---|---|---|---|
+| a = 5 mm | 92 MPa | 120.000 | 3 yıl |
+| a = 7 mm | 66 MPa | 329.000 | 8 yıl |
+
+Boğazı 5'ten 7 mm'ye çıkarmak gerilmeyi 5/7'ye indirir; ömür bu oranın küpüyle, yani 2,7 kat artar. Hedef 20 yılsa köşe kaynağı büyütmek yerine tam nüfuziyetli kaynağa geçilir: kök çatlağı ortadan kalkar ve dikiş kenarı için kategori 71–80 geçerli olur. Hesapta kısmi güvenlik katsayısı kullanılmamıştır; gerçek tasarımda eklenmelidir.
 
 ## İlgili hesaplayıcılar
 
@@ -136,9 +146,9 @@ Bir endüstriyel platform konstrüksiyonunda, S275 çelik profillerin birleşim 
 
 ## İlgili sözlük terimleri
 
-- [Gerilme](/tr/glossary/stress)
-- [Yorulma](/tr/glossary/fatigue)
-- [Güvenlik faktörü](/tr/glossary/factor-of-safety)
+- [Gerilme](/tr/glossary#stress)
+- [Yorulma](/tr/glossary#fatigue)
+- [Güvenlik faktörü](/tr/glossary#factor-of-safety)
 
 ## Sık sorulan sorular
 
@@ -156,4 +166,4 @@ Etkin kaynak boyunu ve yük yönünü gerçek montaj koşuluna göre hesaplamama
 
 ---
 
-*Bu rehber, TORQYX Mühendislik Ekibi tarafından hazırlanmıştır. Referanslar: AWS D1.1, EN 1993-1-8, EN 1993-1-9, EN ISO 5817, EN ISO 13916.*
+*Referanslar: AWS D1.1, EN 1993-1-8, EN 1993-1-9, EN ISO 5817, EN ISO 13916.*

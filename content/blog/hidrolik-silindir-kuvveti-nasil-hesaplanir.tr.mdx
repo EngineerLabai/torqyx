@@ -1,68 +1,98 @@
-﻿---
+---
 title: "Hidrolik Silindir Kuvveti Nasıl Hesaplanır?"
-description: "Hidrolik silindir ileri ve geri kuvvetini basınç, piston çapı ve mil çapı üzerinden hesaplayın; hız ve gerçek sistem kayıplarını doğru yorumlayın."
+description: "Hidrolik silindirin itme ve çekme kuvvetini, hızını ve mil burkulmasını çözümlü örnek ve 160 bar kuvvet tablosuyla hesaplayın."
 date: "2026-06-05"
-tags: ["hidrolik silindir kuvveti hesaplama", "akışkanlar", "mühendislik hesabı"]
+dateModified: "2026-12-25"
+tags: ["hidrolik silindir kuvveti hesaplama", "piston", "basınç", "ISO 3320"]
 category: "Akışkanlar ve Isı"
 draft: false
-readingTime: 5
-canonical: "https://torqyx.com/blog/hidrolik-silindir-kuvveti-nasil-hesaplanir"
+readingTime: 6
+canonical: "https://torqyx.com/tr/blog/hidrolik-silindir-kuvveti-nasil-hesaplanir"
 ---
 
-<Image src="/images/blog/hidrolik-silindir-kuvveti-nasil-hesaplanir.webp" alt="Hidrolik silindir kuvveti hesabını gösteren teknik blog görseli" width={1200} height={900} />
+<Image src="/images/blog/hidrolik-silindir-kuvveti-nasil-hesaplanir.webp" alt="Hidrolik silindir kesitinde piston alanı ve halka alan" width={1200} height={900} priority />
 
-## Temel ilişki: kuvvet basınç çarpı alan
+Hidrolik silindirin kuvveti, basınç ile basıncın etkidiği alanın çarpımıdır. İtmede tüm piston alanı çalışır. Çekmede mil kesiti alandan düşer. Bu yüzden aynı basınçta silindir daha zayıf çeker, ama aynı debide daha hızlı geri gelir.
 
-Hidrolik silindir kuvvetinin temel hesabı F = p x A ilişkisidir. Basınç p, pistonun etkili alanı A ile çarpıldığında teorik kuvvet elde edilir. İleri hareket için alan, silindir iç çapının oluşturduğu tam piston alanıdır: A_bore = pi D^2 / 4. Geri hareket için milin kapladığı alan çıkarılır: A_annulus = pi (D^2 - d^2) / 4. Bu nedenle aynı sistem basıncında silindirin geri çekme kuvveti, ileri itme kuvvetinden daha düşüktür. Mil çapı büyüdükçe geri hareket alanı küçülür; buna karşılık mil burkulma ve taşıma açısından daha dayanıklı olabilir.
+## Formüller
 
-## Birim dönüşümü dikkat ister
+$$F_{\text{itme}} = p \cdot \frac{\pi D^2}{4} \qquad F_{\text{çekme}} = p \cdot \frac{\pi (D^2 - d^2)}{4}$$
 
-Hidrolikte basınç çoğu zaman bar, çap milimetre ve kuvvet kN olarak konuşulur. Hesapta bu birimler tutarlı hale getirilmelidir. 1 bar = 10^5 Pa olduğundan basıncı Pa, alanı m2 kullanmak kuvveti N olarak verir. Pratikte daha hızlı hesap için uygun dönüşüm katsayıları kullanılabilir; ancak bar ile MPa, mm2 ile m2 veya litre/dakika ile m3/s karıştırılırsa sonuç ciddi biçimde hatalı çıkar. Bir tasarım dosyasında her değer için birim yazmak zorunlu bir mühendislik alışkanlığıdır.
+Burada $D$ piston çapı, $d$ mil çapı, $p$ çalışma basıncıdır. Atölyede en pratik yazım şudur: basınç bar, alan mm² alınırsa
 
-## Kuvvet tek başına silindir seçimini bitirmez
+$$F\,[\text{kN}] = \frac{p\,[\text{bar}] \cdot A\,[\text{mm}^2]}{10\,000}$$
 
-Teorik kuvvet, silindir seçiminin başlangıcıdır. Conta sürtünmesi, kılavuz elemanları, hortum kayıpları, valf kayıpları ve pompa basınç düşümü gerçek kuvveti azaltabilir. Ayrıca yük mekanizmasının kol oranı, silindirin montaj açısı ve sürtünmesi silindir ucunda gereken kuvveti değiştirir. Eğik çalışan bir silindirde kuvvetin yalnız ilgili bileşeni işe yarar. Basit hesapta 100 kN teorik kuvvet çıkması, mekanizmanın her noktada 100 kN yük kaldıracağı anlamına gelmez. Kuvvet kolu ve hareket geometrisi strok boyunca değişebilir.
+olur, çünkü 1 bar = 0,1 N/mm².
 
-## Hız ve hidrolik güç ilişkisi
+## Çözümlü örnek: 160 bar ile 25 kN itmek
 
-Debi silindir hızını belirler. Hız v = Q / A ilişkisiyle bulunur. Aynı debide geri hareket alanı daha küçük olduğu için geri hız, ileri hıza göre daha yüksek olur. Bu durum çevrim süresi hesaplarında önemlidir. Hidrolik güç yaklaşık P_h = p x Q ile hesaplanabilir; ancak motor ve pompa seçimi yapılırken toplam verim, ısınma ve basınç pikleri de dikkate alınmalıdır. Hızlanma, yük değişimi ve emniyet valfi davranışı gerçek sistemin dinamiklerini etkiler.
+**1. Gerekli alan.** Keçe sürtünmesi ve dönüş hattındaki karşı basınç için verim 0,90 alınır:
 
-## Burkulma ve montaj güvenliği
+$$A = \frac{25\,000}{16 \cdot 0{,}90} = 1736\ \text{mm}^2 \quad\Rightarrow\quad D = \sqrt{\frac{4 \cdot 1736}{\pi}} = 47{,}0\ \text{mm}$$
 
-Uzun stroklu, bası altında çalışan silindirlerde mil burkulması kritik olabilir. Yük ekseni, mafsal düzeni, yan yükler ve serbest boy değerlendirilmeden sadece piston çapına göre silindir seçmek risklidir. Silindir gövdesi ve bağlantı kulakları da kuvveti güvenle taşımalıdır. Emniyet açısından hortum patlaması, kontrolsüz düşme, kilitleme ve bakım sırasında kalan basınç gibi riskler ISO 4413 çerçevesinde ayrıca ele alınmalıdır.
+**2. Standart çap.** ISO 3320 serisinde 47 mm'nin üstündeki ilk değer 50 mm'dir. Yanına 36 mm mil seçilir.
 
-## Saha senaryosu ve karar mantığı
+**3. Sonuç.** 50/36 silindirin 160 bar'daki kuvvetleri:
 
-Bir silindirin itme kuvveti yeterli görünse bile, yük mekanizmasının en olumsuz açısında gereken kuvvet daha yüksek olabilir. Mafsallı bağlantıların hareket boyunca kuvvet kolu değişir. Silindir seçimi tek bir strok noktasındaki hesabı değil, tüm hareketin kuvvet grafiğini kapsamalıdır. Bu yaklaşım, okuyucunun tek bir tablo değerini doğrudan tasarım kararı olarak kullanmasını engeller. Hesap sonucu ilk filtreleme için güçlü bir araçtır; ancak nihai seçimde uygulamanın kendi yükleri, malzemeleri, çevresi ve bakım şekli mutlaka dikkate alınmalıdır.
+| | Alan (mm²) | Teorik kuvvet | 0,90 verimle |
+|---|---|---|---|
+| İtme | 1963,5 | 31,4 kN | 28,3 kN |
+| Çekme | 945,6 | 15,1 kN | 13,6 kN |
 
-## Silindir kuvvetinden sistem seçimine
+25 kN yük için itmede yaklaşık %13 pay kalır. Aynı yük çekilecekse bu silindir yetmez; 63/45 bile teorik 24,4 kN'da kalır, 80/56 gerekir.
 
-Hidrolik silindir kuvveti temelde basınç ile efektif piston alanının çarpımından bulunur; ancak uygulamada kuvvetin tamamı yüke ulaşmaz. Keçe sürtünmesi, mekanik bağlantı geometrisi, karşı basınç, hat kaybı ve yön değişimindeki dinamik etkiler kullanılabilir kuvveti azaltabilir. İtme ve çekme taraflarında alan farklı olduğu için aynı basınçta kuvvet ve hız eşit değildir. Silindir çapı büyüdükçe kuvvet artar, fakat aynı debide hız düşer ve yağ hacmi büyür. Bu nedenle seçimde kuvvet, strok, hız, çevrim süresi ve pompa debisi aynı hesap setinde görülmelidir. Uzun stroklarda burkulma riski de ayrıca kontrol edilmelidir.
+## 160 bar kuvvet ve hız tablosu
 
-## Yerleşim ayrıntısı
+Kuvvetler teoriktir. Hızlar 20 L/dk debi içindir ve debiyle doğru orantılı değişir.
 
-Silindirin mafsal veya flanş bağlantı biçimi yan yük üretmeyecek şekilde seçilmelidir. Yan yükler keçeleri, yatakları ve kol yüzeyini zorlayarak hesaplanan servis ömrünü düşürebilir.
+| Piston D (mm) | Mil d (mm) | İtme (kN) | Çekme (kN) | İtme hızı (mm/s) | Çekme hızı (mm/s) |
+|---|---|---|---|---|---|
+| 40 | 28 | 20,1 | 10,3 | 265 | 520 |
+| 50 | 36 | 31,4 | 15,1 | 170 | 353 |
+| 63 | 45 | 49,9 | 24,4 | 107 | 218 |
+| 80 | 56 | 80,4 | 41,0 | 66 | 130 |
+| 100 | 70 | 125,7 | 64,1 | 42 | 83 |
+| 125 | 90 | 196,3 | 94,6 | 27 | 56 |
 
-## Uygulama kontrolü
+Başka basınçta kuvveti oranla: 100 bar için tablo değerini 100/160 ile çarpın.
 
-Uygulama kontrolünde çalışma basıncı, piston çapı, mil çapı, debi, montaj açısı, strok ve maksimum yük aynı hesapta bulunmalıdır. Torqyx Hidrolik Silindir Kuvvet & Hız Hesaplayıcı, ileri-geri kuvvet ve hızları hızlıca karşılaştırmanıza yardımcı olur; gerçek sistemde verim ve burkulma kontrolleri ayrıca yapılmalıdır.
+## Hız ve dönüş debisi
 
-## İlgili Torqyx hesaplayıcısı
+Hız, debinin çalışan alana bölümüdür: $v = Q/A$. Çekmede alan küçük olduğundan silindir hızlanır.
 
-Bu konudaki temel girdileri hızlıca kontrol etmek için Hidrolik Silindir Kuvvet & Hız Hesaplayıcı aracını kullanın.
+Gözden kaçan nokta dönüş hattıdır. 50/36 silindirde alan oranı 2,08'dir. Pompa 20 L/dk basarken silindir geri çekilirse piston tarafından yaklaşık 41,5 L/dk yağ çıkar. Dönüş filtresi ve valf bu debiye göre seçilmezse karşı basınç yükselir ve silindir beklenenden yavaş çalışır.
 
-<ToolLink href="/tr/tools/hydraulic-cylinder" title="Hidrolik Silindir Kuvvet ve Hız Hesaplayıcı" description="Basınç, çap ve debiye göre silindir kuvvetini ve hızını hesaplayın." />
+## Mil burkulması
 
+İtme sırasında uzun mil bir kolon gibi davranır ve malzeme akmadan yana kaçabilir. Euler kritik yükü:
 
-## İlgili mühendislik rehberleri
+$$F_{cr} = \frac{\pi^2 E I}{L_k^2} \qquad I = \frac{\pi d^4}{64}$$
 
-- [Akışkan Dinamiği Temelleri Rehberi](/tr/guides/akiskan-dinamigi-temelleri-boru-kanal-akisi)
-- [Pompa Türleri ve Seçim Rehberi](/tr/guides/pompa-turleri-secim-rehberi)
+$L_k$ burkulma boyudur; iki ucu mafsallı silindirde, mil tam açıkken pimler arası uzunluğa eşittir. 36 mm çelik mil ve 3,5 emniyet katsayısı için izin verilen itme kuvveti:
 
-## Teknik kaynaklar
+| Burkulma boyu (mm) | 800 | 1000 | 1250 | 1500 |
+|---|---|---|---|---|
+| İzin verilen kuvvet (kN) | 76,3 | 48,8 | 31,2 | 21,7 |
 
-- ISO 4413 - Hydraulic fluid power - General rules and safety requirements for systems and components.
+Örnekteki 31,4 kN'luk silindir bu mille yaklaşık 1245 mm burkulma boyuna kadar güvenlidir. Daha uzun strokta kalın mil veya daha düşük basınç gerekir.
 
-- ISO 6020-1 - Mounting dimensions for single rod cylinders.
+## Sık yapılan hatalar
 
-- ISO 6022 - Mounting dimensions for 160 bar and 250 bar cylinders.
+- **Çekme kuvvetini itme kuvvetine eşit saymak.** 2:1 alan oranında kuvvet yarıya iner.
+- **Kuvveti tek strok noktasında kontrol etmek.** Mafsallı mekanizmada kuvvet kolu strok boyunca değişir. En kötü konum hesaplanmalıdır. Eğik çalışan silindirde yalnız $F \cdot \cos\theta$ işe yarar.
+- **Pompa basıncını silindir basıncı sanmak.** Valf ve hortum kaybı düşülmelidir.
+- **Yan yük bırakmak.** Mil, yatak ve keçe yalnız eksenel yük için tasarlanır. Hizasız flanş bağlantısı keçeyi kısa sürede bitirir.
+
+## Kendi değerlerinizle hesaplayın
+
+<ToolLink href="/tr/tools/hydraulic-cylinder" title="Hidrolik Silindir Kuvvet, Hız ve Debi Hesabı" description="Basınç, çap ve debiye göre itme-çekme kuvvetini, hızları ve burkulma güvenliğini hesaplayın." />
+
+- [Pompa seçimi rehberi](/tr/guides/pompa-turleri-secim-rehberi)
+- [Boru basınç kaybı hesabı](/tr/tools/pipe-pressure-loss)
+
+## Kaynaklar
+
+- ISO 3320: Silindir iç çapları, mil çapları ve alan oranları
+- ISO 6020-1: Tek milli silindirlerin bağlantı ölçüleri, 16 MPa (160 bar) orta seri
+- ISO 6022: Tek milli silindirlerin bağlantı ölçüleri, 25 MPa (250 bar) seri
+- ISO 4413: Hidrolik sistemler için genel kurallar ve güvenlik gerekleri

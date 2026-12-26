@@ -56,7 +56,7 @@ const COPY = {
     subBadge: "Çoklu Hesap",
     title: "Mukavemet & Statik Hızlı Paket",
     desc: "Öğrenciler ve mühendislerin sık baktığı üç hesap: (1) eksenel+kesme birleşik gerilme ve emniyet, (2) Euler burkulma ve narinlik, (3) dairesel milde eğilme+tork birleşik gerilme. Hızlı kontrol amaçlıdır; detaylı tasarımda ilgili standartları ve güvenlik katsayılarını kontrol edin.",
-    positivePrompt: "Pozitif ve mantıklı değerler gir.",
+    positivePrompt: "Pozitif ve mantıklı değerler girin.",
     combinedTitle: "1) Eksenel + Kesme Birleşik Gerilme (von Mises)",
     axialLabel: "Eksenel yük N [N]",
     shearLabel: "Kesme yükü V [N]",
@@ -347,7 +347,6 @@ function Field({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         className="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-xs outline-none focus:border-slate-900 focus:ring-1 focus:ring-slate-900/40"
-        aria-label="Number input"
       />
       {helper && <span className="text-[10px] text-slate-500">{helper}</span>}
     </label>

@@ -49,7 +49,7 @@ export async function generateMetadata({ params }: TagPageProps) {
   const titleBase = locale === "tr" ? `${label} etiketi` : `${label} tag`;
   const description =
     locale === "tr"
-      ? `${label} etiketi ile ilgili blog, rehber, sözlük terimi ve hesaplayıcıları keşfet.`
+      ? `${label} etiketi ile ilgili blog, rehber, sözlük terimi ve hesaplayıcıları keşfedin.`
       : `Discover blog posts, guides, glossary terms, and calculators tagged with ${label}.`;
   const hasTr = trTags.some((entry) => entry.slug === tagSlug);
   const hasEn = enTags.some((entry) => entry.slug === tagSlug);

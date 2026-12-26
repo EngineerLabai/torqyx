@@ -1,59 +1,38 @@
 {/* Tool: gear-design/calculators/backlash-calculator */}
-<Callout type="info" title="Mühendislik Kapsamı">
-Bu araç; silindirik dişli çiftlerinde imalat ve montaj toleransları ile termal genleşmenin gerektirdiği minimum ve maksimum diş boşluğunu (Backlash - DIN 3967 / AGMA 2002) hesaplar.
-</Callout>
+Diş boşluğu (backlash), iki dişli çalışırken dişlerin arka yüzleri arasında kalan açıklıktır. Boşluk çok azsa dişliler ısınınca sıkışır; çok fazlaysa yön değişiminde darbe ve ses olur.
 
-## Formüller ve Hesaplama Metodolojisi
+## Hesaplayıcının kullandığı bağıntılar
 
-Normal diş boşluğu ($j_n$) ve çevresel diş boşluğu ($j_t$):
-
-<Formula label="Normal ve Çevresel Diş Boşluğu">
-j_t = j_n / (cos(α_t) · cos(β))
+<Formula label="Soğukta boşluk">
+j_nom = 0,04 · m + 0,001 · b   |   j_min = 0,8 · j_nom   |   j_max = 1,2 · j_nom
 </Formula>
 
-Eksen mesafesi sapmasına ($\Delta a$) bağlı diş boşluğu değişimi:
+Redüktör ısındığında gövde ile dişliler farklı oranda genleşir ve eksenler birbirinden uzaklaşır:
 
-<Formula label="Eksen Mesafesi Etkisi">
-Δj_n = 2 · Δa · sin(α_n)
+<Formula label="Isınmanın etkisi">
+Δa = a · Δα · ΔT   |   Δj = 2 · Δa · tan 20°
 </Formula>
 
-Sıcaklık farkı altında dişli ve gövdenin termal genleşme farkından kaynaklanan boşluk daralması:
+Δα, gövdenin genleşme katsayısından dişlininki çıkarılarak bulunur. Sonuç artıysa boşluk büyür, eksiyse küçülür.
 
-<Formula label="Termal Boşluk Daralması">
-Δj_th = 2 · a · [ α_disli · ΔT_disli - α_govde · ΔT_govde ] · sin(α_n)
-</Formula>
+| Gövde (dişliler çelik) | Δα [µm/m·°C] | Isınınca boşluk |
+|---|---|---|
+| Alüminyum | yaklaşık +11,6 | Büyür |
+| Çelik | 0 | Değişmez |
+| Dökme demir | yaklaşık –1 | Çok az küçülür |
 
-## Değişken Açıklamaları
+Bu tablo gövde ile dişlilerin aynı sıcaklığa ulaştığını varsayar. İlk çalıştırmada dişliler gövdeden önce ısınır ve boşluk geçici olarak daralır. Soğuk havada yükte kalkan redüktörlerde sıkışma bu yüzden ilk dakikalarda görülür.
 
-<Table>
-  <thead>
-    <tr>
-      <th>Değişken</th>
-      <th>Birim</th>
-      <th>Açıklama</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Normal Boşluk (jn)</td>
-      <td>mm, µm</td>
-      <td>Diş profiline dik net çalışma boşluğu (DIN 3967)</td>
-    </tr>
-    <tr>
-      <td>Kavrama Açısı (αn)</td>
-      <td>derece</td>
-      <td>Normal kavrama açısı (Standart 20°)</td>
-    </tr>
-    <tr>
-      <td>Eksen Mesafesi (a)</td>
-      <td>mm</td>
-      <td>İki mil arasındaki merkez mesafesi</td>
-    </tr>
-  </tbody>
-</Table>
+## Sembol ve birimler
 
-## Doğrulama ve Güvenlik Uyarıları
+| Sembol | Birim | Anlamı |
+|---|---|---|
+| m | mm | Modül |
+| b | mm | Diş genişliği |
+| a | mm | Eksen mesafesi |
+| ΔT | °C | Montaj sıcaklığına göre ısınma |
+| j | mm | Bölüm dairesinde ölçülen çevresel boşluk |
 
-<Callout type="warning" title="Önemli Uyarılar">
-Yetersiz diş boşluğu ısınma esnasında dişlerin birbirine sıkışmasına (jamming), aşırı gürültüye ve diş kırılmasına yol açar.
-</Callout>
+## Sınırları
+
+İlk iki formül pratikte kullanılan bir başlangıç değeridir, standart tablosu değildir. Çizime yazılacak boşluk DIN 3967'deki diş kalınlığı toleransından ve gövdenin eksen toleransından hesaplanır.

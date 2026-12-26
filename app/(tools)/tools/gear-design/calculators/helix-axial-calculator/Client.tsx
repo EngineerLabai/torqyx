@@ -7,6 +7,7 @@ import ToolDocTabs from "@/components/tools/ToolDocTabs";
 import type { ToolDocsResponse } from "@/lib/toolDocs/types";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { withLocalePrefix } from "@/utils/locale-path";
+import { calculateGearForces } from "@/lib/gears/forces";
 
 type HelixAxialCalculatorClientProps = {
   initialDocs?: ToolDocsResponse | null;
@@ -55,9 +56,12 @@ function HelixAxialCalculator() {
     const hasPowerTorque = (P > 0 && n > 0) || Tinput > 0;
     if (!okGeom || !hasPowerTorque) return null;
     const T = Tinput > 0 ? Tinput : (9550 * P) / n;
-    const Ft = (2000 * T) / d;
-    const Fa = Ft * Math.tan((beta * Math.PI) / 180);
-    const Fr = Ft * Math.tan((alpha * Math.PI) / 180);
+    const { tangential: Ft, radial: Fr, axial: Fa } = calculateGearForces({
+      torque: T,
+      pitchDiameter: d,
+      pressureAngle: alpha,
+      helixAngle: beta,
+    });
     return { T, Ft, Fr, Fa };
   }, [inp]);
 
@@ -71,7 +75,7 @@ function HelixAxialCalculator() {
           <p className="text-sm text-slate-700">
             {t(
               locale,
-              "Helis açısı ve basınç açısıyla aksiyel kuvveti hesapla; Ft ve Fr bilgisi de verilir.",
+              "Helis açısı ve basınç açısıyla aksiyel kuvveti hesaplayın; Ft ve Fr bilgisi de verilir.",
               "Calculate axial force from helix and pressure angles; Ft and Fr are also provided.",
             )}
           </p>
@@ -90,7 +94,7 @@ function HelixAxialCalculator() {
           onChange={(v) => setInp({ ...inp, torque: v })}
         />
         <Field label={t(locale, "Pinyon çapı d [mm]", "Pinion diameter d [mm]")} value={inp.diameter} onChange={(v) => setInp({ ...inp, diameter: v })} />
-        <Field label={t(locale, "Basınç açısı α [deg]", "Pressure angle α [deg]")} value={inp.alpha} onChange={(v) => setInp({ ...inp, alpha: v })} />
+        <Field label={t(locale, "Normal basınç açısı αn [°]", "Normal pressure angle αn [°]")} value={inp.alpha} onChange={(v) => setInp({ ...inp, alpha: v })} />
         <Field label={t(locale, "Helis açısı β [deg]", "Helix angle β [deg]")} value={inp.beta} onChange={(v) => setInp({ ...inp, beta: v })} />
       </div>
 
@@ -102,7 +106,7 @@ function HelixAxialCalculator() {
         >
           {t(locale, "Örnek değerlerle doldur", "Fill with sample values")}
         </button>
-        <span>Fa = Ft·tan(β); Fr = Ft·tan(α); Ft = 2·π·T/d.</span>
+        <span>Ft = 2000·T/d; Fa = Ft·tan(β); Fr = Ft·tan(αn)/cos(β)</span>
       </div>
 
       {res ? (
@@ -123,7 +127,7 @@ function HelixAxialCalculator() {
 
 function Header({ title, description }: { title: string; description: string }) {
   const { locale } = useLocale();
-  const calculatorsHref = withLocalePrefix("/tools/gear-design/calculators", locale);
+  const calculatorsHref = withLocalePrefix("/tools/gear-design#disli-hesaplayicilari", locale);
   return (
     <section className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(56,189,248,0.08),transparent_28%),radial-gradient(circle_at_80%_0%,rgba(59,130,246,0.08),transparent_24%)]" />
@@ -164,7 +168,6 @@ function Field({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-slate-900 focus:ring-1 focus:ring-slate-900/30"
-        aria-label="Number input"
       />
     </label>
   );

@@ -7,27 +7,27 @@ import { INDEXING_CONFIG } from "@/config/indexing";
 const STEPS = [
   {
     title: "1) Ön hazırlık",
-    detail: "P&ID, layout, malzeme sertifikaları, montaj kılavuzları ve emniyet izinlerini topla; risk/punch list oluştur.",
+    detail: "P&ID, layout, malzeme sertifikaları, montaj kılavuzları ve emniyet izinlerini toplayın; risk/punch list oluşturun.",
   },
   {
     title: "2) Temizlik ve kontrol",
-    detail: "Flanş yüzeyleri ve kanallar temiz, silikon/yağ kalıntısı yok; filtre/süzgeç temizliğini doğrula.",
+    detail: "Flanş yüzeyleri ve kanallar temiz, silikon/yağ kalıntısı yok; filtre/süzgeç temizliğini doğrulayın.",
   },
   {
     title: "3) Kuru montaj + tork",
-    detail: "Conta seçimi ve kanal boşlukları datasheet ile uyumlu; kritik bağlantıları tork anahtarıyla işaretle ve logla.",
+    detail: "Conta seçimi ve kanal boşlukları datasheet ile uyumlu; kritik bağlantıları tork anahtarıyla işaretleyin ve logla.",
   },
   {
     title: "4) Ön sızdırmazlık testi",
-    detail: "Uygun test sıvısı/gazı ile düşük basınçta kaçak kontrolü yap; sızıntı noktalarını işaretle ve yeniden sık.",
+    detail: "Uygun test sıvısı/gazı ile düşük basınçta kaçak kontrolü yapın; sızıntı noktalarını işaretleyin ve yeniden sık.",
   },
   {
     title: "5) Sıcak-soğuk çevrim",
-    detail: "Kademeli ısıt/soğut; genleşme ve creep etkilerini gözle, gerekirse retork yap.",
+    detail: "Kademeli ısıt/soğut; genleşme ve creep etkilerini gözle, gerekirse retork yapın.",
   },
   {
     title: "6) Devretme ve loglama",
-    detail: "Test sonuçları, tork logları, kullanılan contalar ve bakım periyotlarını kaydet; bakım personeline devret.",
+    detail: "Test sonuçları, tork logları, kullanılan contalar ve bakım periyotlarını kaydedin; bakım personeline devret.",
   },
 ];
 

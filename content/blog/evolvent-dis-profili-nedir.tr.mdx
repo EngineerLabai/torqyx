@@ -1,64 +1,95 @@
-﻿---
+---
 title: "Evolvent Diş Profili Nedir? Neden Standart Haline Geldi?"
-description: "Evolvent diş profilinin tanımını, sabit hız oranı sağlamadaki rolünü ve silindirik dişlilerde neden yaygın standart olduğunu öğrenin."
+description: "Evolvent profilin tanımı ve formülü, m = 2 ve z = 20 için ölçü örneği, 14,5°, 20° ve 25° basınç açılarının karşılaştırması."
 date: "2026-06-17"
-tags: ["evolvent diş profili", "dişli", "mühendislik hesabı"]
+dateModified: "2026-12-25"
+tags: ["evolvent", "evolvent dişli", "basınç açısı", "kavrama oranı"]
 category: "Güç ve Aktarma"
 draft: false
-readingTime: 5
-canonical: "https://torqyx.com/blog/evolvent-dis-profili-nedir"
+readingTime: 6
+canonical: "https://torqyx.com/tr/blog/evolvent-dis-profili-nedir"
 ---
 
-<Image src="/images/blog/evolvent-dis-profili-nedir.webp" alt="Evolvent diş profilini gösteren teknik blog görseli" width={1200} height={900} />
+<Image src="/images/blog/evolvent-dis-profili-nedir.webp" alt="Temel daireden açılan ipin çizdiği evolvent eğrisi" width={1200} height={900} priority />
 
-## Evolvent profil nasıl oluşur?
+Evolvent, bir daireye sarılı gergin ipin açılırken ucunun çizdiği eğridir. Dişlide bu daireye temel daire denir. Diş yanağı bu eğriyle biçimlendirilince iki dişli, dişten dişe geçerken hız oranını hiç bozmadan çalışır. Metrik silindirik dişlilerin neredeyse tamamı bu yüzden evolvent profillidir.
 
-Evolvent veya involute profil, bir ipin temel çember etrafından gergin halde çözülürken ipin ucunun çizdiği eğriyle tanımlanır. Bu geometrik tanım ilk bakışta soyut görünse de modern silindirik dişlilerin büyük bölümünde kullanılan diş yüzeyini açıklar. Dişlinin hatve çemberi, temel çemberi, tepe ve dip çapı gibi elemanları bu profilin çalışma şeklini belirler. Evolvent dişlerde temas noktası diş yüzeyi boyunca ilerlerken ortak normal çizgisi belirli bir davranış gösterir; bu sayede dişli çifti uygun koşullarda sabit açısal hız oranı ile çalışır. Bu özellik, güç aktarımında titreşimi ve hız dalgalanmasını sınırlamak için çok değerlidir.
+## Evolvent nasıl oluşur? Formülü nedir?
 
-## Neden standart hale geldi?
+Temel daire yarıçapı, bölüm dairesi yarıçapından ve basınç açısından bulunur:
 
-Evolvent profilin en büyük avantajlarından biri, merkez mesafesindeki küçük değişimlere karşı çalışma oranını koruyabilmesidir. Gerçek hayatta gövde esner, rulman boşluğu oluşur, sıcaklık değişir ve imalat toleransları vardır. Uygun aralıktaki merkez mesafesi sapmalarında evolvent çiftin hız oranı teorik olarak sabit kalır; basınç açısı değişse bile dişli çifti dönmeye devam edebilir. Bu, sikloid gibi alternatif profillere kıyasla üretim ve montaj açısından büyük bir pratiklik sağlar. Aynı zamanda standart kesiciler, hobbing ve taşlama prosesleri ile tekrarlanabilir şekilde imal edilebilir. Endüstriyel ölçeklenebilirlik, profilin yaygınlaşmasında geometri kadar etkili olmuştur.
+$$r_b = r \cdot \cos\alpha \qquad \text{inv}\,\alpha = \tan\alpha - \alpha$$
 
-## Basınç açısı ve temas oranı neden önemlidir?
+İpin açılma açısı $\varphi$ (radyan) ile eğrinin noktaları:
 
-Evolvent profil tek başına yeterli değildir. Basınç açısı, diş üzerindeki kuvvet bileşenlerini ve diş dibi şeklini etkiler. Yaygın 20 derece basınç açısı; dayanım, undercut riski ve üretim kolaylığı arasında yerleşik bir dengedir. Temas oranı ise aynı anda kaç diş çiftinin yük taşıdığını ifade eder. Daha yüksek temas oranı, daha düzgün yük aktarımı ve düşük dinamik etki sağlayabilir; ancak geometri, helis açısı ve imalat hassasiyetiyle birlikte değerlendirilir. Diş sayısı çok düşükse evolvent profil dahi undercut riski taşıyabilir. Bu nedenle pinyon diş sayısı, profil kaydırma ve modül seçimi aynı tasarım kararı içinde yer alır.
+$$x = r_b(\cos\varphi + \varphi\sin\varphi) \qquad y = r_b(\sin\varphi - \varphi\cos\varphi)$$
 
-## Üretim ve bakım açısından avantajı
+Bu iki denklem, CAD programında evolvent dişli çizmek için yeterlidir. $\varphi$ sıfırdan başlatılır, nokta diş üstü dairesine ulaşınca durulur. inv α fonksiyonu diş kalınlığı hesabında kullanılır; 20° için değeri 0,014904'tür.
 
-Evolvent dişli sistemlerinde standart modül, basınç açısı ve kesici sistemleri kullanılabildiği için tedarik ve kontrol kolaylaşır. Ancak "standart profil" ifadesi montaj hatalarına duyarsız olduğu anlamına gelmez. Yanlış merkez mesafesi, yetersiz backlash, hizasız miller veya kötü yağlama yüzey hasarı oluşturabilir. Evolvent profilin tolerans kabiliyeti, tasarımcıya belirli bir çalışma penceresi sağlar; bu pencerenin dışına çıkıldığında diş teması bozulur. Bakımda temas izi, gürültü, sıcaklık ve yağ içindeki partikül takibi bu nedenle önemlidir.
+## Ölçü örneği: m = 2, z = 20, α = 20°
 
-## Kısa örnekle yorum
+| Ölçü | Hesap | Değer |
+|---|---|---|
+| Bölüm dairesi çapı | m·z | 40,00 mm |
+| Temel daire çapı | d·cos 20° | 37,59 mm |
+| Diş üstü çapı | m·(z + 2) | 44,00 mm |
+| Diş dibi çapı | m·(z − 2,5) | 35,00 mm |
+| Bölüm dairesinde diş kalınlığı | π·m/2 | 3,14 mm |
+| Diş tepesinde kalınlık | evolvent fonksiyonuyla | 1,39 mm |
 
-İki evolvent düz dişli aynı modül ve basınç açısına sahip olsa bile, merkez mesafesi küçük bir miktar değiştiğinde çalışmaya devam edebilir. Fakat dişli gövdesi ciddi esniyorsa veya backlash sıfıra yakınsa, bu avantaj yeterli olmaz. Tasarımın amacı yalnız dişlilerin dönmesini sağlamak değil; hedef ömür boyunca düzgün temas, kabul edilebilir gürültü ve yeterli güvenlik sağlamaktır. Evolvent profil bu hedef için güçlü bir temel sunar, ancak bütün çözüm değildir.
+Diş dibi dairesi temel dairenin altında kalıyor. Evolvent yalnız temel dairenin dışında tanımlıdır; bu bölgedeki dip eğrisini takım oluşturur ve orada temas olmaz.
 
-## Saha senaryosu ve karar mantığı
+## Neden standart haline geldi?
 
-Evolvent profil merkez mesafesi değişimine belirli ölçüde tolerans sağlasa da, backlash sıfıra yakınsa termal genleşme nedeniyle dişler sıkışabilir. Bu yüzden profil avantajı, boşluk ve tolerans yönetiminden bağımsız düşünülmemelidir. Aynı profil farklı gövde rijitliğinde bambaşka gürültü davranışı gösterebilir. Bu yaklaşım, okuyucunun tek bir tablo değerini doğrudan tasarım kararı olarak kullanmasını engeller. Hesap sonucu ilk filtreleme için güçlü bir araçtır; ancak nihai seçimde uygulamanın kendi yükleri, malzemeleri, çevresi ve bakım şekli mutlaka dikkate alınmalıdır.
+**1. Hız oranı sabittir.** Temas noktası hep aynı doğru, yani kavrama doğrusu üzerinde ilerler. Döndüren dişli sabit hızdaysa döndürülen de dalgalanmadan döner.
 
-## Neden evolvent profil tercih edilir?
+**2. Eksen mesafesi hatasını affeder.** Yatak boşluğu veya işleme hatası eksenleri biraz açsa bile hız oranı değişmez; yalnız çalışma basınç açısı ve boşluk büyür. 20/40 dişli, m = 2 çiftinde:
 
-Evolvent profilin en büyük avantajı, merkez mesafesindeki küçük değişimlere rağmen kavrama oranının ve hız oranının kabul edilebilir şekilde korunabilmesidir. Bu özellik, gerçek üretim ve montaj toleranslarının bulunduğu makine sistemlerinde büyük fayda sağlar. Ayrıca standart kesici takımlar, hesap yöntemleri ve kalite kontrol altyapısı evolvent geometri etrafında gelişmiştir. Bununla birlikte evolvent dişlinin iyi sonuç vermesi için doğru basınç açısı, uygun diş sayısı ve backlash ayarı gerekir. Çok küçük pinyonlarda alttan kesme riski, yanlış merkez mesafesinde ise çalışma boşluğu veya temas izinde bozulma oluşabilir. Yani evolvent profil standartlaşmış olsa da her uygulamada aynı modül ve diş sayısının kullanılacağı anlamına gelmez.
+| Eksen mesafesi | Hız oranı | Çalışma basınç açısı |
+|---|---|---|
+| 60,0 mm | 2,000 | 20,00° |
+| 60,1 mm | 2,000 | 20,26° |
+| 60,3 mm | 2,000 | 20,77° |
+| 60,5 mm | 2,000 | 21,26° |
 
-## Uygulama kontrolü
+Sikloid profilde aynı hata hız oranını bozar.
 
-Uygulama kontrolünde modül, basınç açısı, diş sayısı, profil kaydırma, merkez mesafesi ve backlash birlikte tanımlanmalıdır. Torqyx Dişli Tasarım Rehberi, bu parametreleri aynı sistem bağlamında değerlendirmenize yardımcı olur.
+**3. Kolay üretilir.** Evolvent dişlinin eşi olan kremayerin dişi düz kenarlıdır. Bu sayede tek bir azdırma çakısı, aynı modül ve basınç açısındaki her diş sayısını açar.
 
-## İlgili Torqyx hesaplayıcısı
+## Basınç açısı neyi değiştirir?
 
-Bu konudaki temel girdileri hızlıca kontrol etmek için Dişli Tasarım Rehberi aracını kullanın.
+| | 14,5° | 20° | 25° |
+|---|---|---|---|
+| Alttan kesilmeden en az diş (kuramsal) | 32 | 18 | 12 |
+| Diş dibi | İnce | Dengeli | Kalın |
+| Yatağa gelen radyal kuvvet | Düşük | Orta | Yüksek |
+| Ses | En düşük | Düşük | Daha yüksek |
+| Kullanım | Eski makinelerin yedek parçası | Bugünün standardı (ISO 53) | Ağır yük, havacılık |
 
-<ToolLink href="/tr/tools/gear-design" title="Dişli Tasarım Rehberi" description="Dişli tasarım parametrelerini ve ilgili hesaplayıcıları birlikte inceleyin." badge="Hesaplayıcı" />
+Basınç açısı farklı iki dişli, modülleri aynı olsa da birlikte çalışmaz. Eski bir makineye yedek dişli yaptırırken modülden sonra kontrol edilecek ilk değer budur.
 
+## Kavrama oranı
 
-## İlgili mühendislik rehberleri
+Aynı anda ortalama kaç diş çiftinin temas ettiğini gösterir. Yukarıdaki 20/40 çiftinde 1,64'tür: temasın bir bölümünde iki, kalanında tek diş yükü taşır. Düz dişlide 1,2'nin altına inilmesi istenmez, çünkü bir diş ayrılmadan ötekinin yüke girmesi garanti olmaz. Helisel dişli bu değere helis payını ekler ve daha sessiz çalışır.
 
-- [CNC Makineleme ve Malzeme Seçimi](/tr/guides/cnc-makineleme-malzeme-secimi)
-- [Yüzey İşleme Yöntemleri Rehberi](/tr/guides/yuzey-isleme-yontemleri-rehberi)
+## Evolventin sınırları
 
-## Teknik kaynaklar
+- Diş sayısı azaldıkça takım dişin dibini oyar (alttan kesilme). Çözüm profil kaydırmadır.
+- İki dışbükey yüzey temas ettiği için yüzey basıncı yüksektir; ağır yükte sertleştirme gerekir.
+- Kavrama doğrusunun ucuna doğru kayma hızı artar. Yağ filmi zayıfsa sıyırma önce diş tepesinde ve dibinde başlar.
 
-- ISO 21771 - Gears - Cylindrical involute gears and gear pairs - Concepts and geometry.
+Sikloid profil bugün mekanik saatlerde ve bazı pompalarda, dairesel yay (Novikov) profil ise özel ağır redüktörlerde görülür.
 
-- ISO 54 - Modules for cylindrical gears.
+## Kendi değerlerinizle hesaplayın
 
-- ISO 1328-1 - Accuracy system for cylindrical gears.
+<ToolLink href="/tr/tools/gear-design/calculators/contact-ratio-calculator" title="Dişli Temas (Kavrama) Oranı Hesabı" description="Diş sayıları, modül ve helis açısından profil ve toplam kavrama oranını hesaplayın." />
+
+- [Dişli modülü nedir, nasıl seçilir?](/tr/blog/disli-modulu-nedir-nasil-secilir)
+- [Düz dişli mi, helisel dişli mi?](/tr/blog/duz-disli-mi-helisel-disli-mi)
+- [Dişli boşluğu hesabı](/tr/tools/gear-design/calculators/backlash-calculator)
+
+## Kaynaklar
+
+- ISO 53: Silindirik dişliler için standart referans profili
+- ISO 21771: Evolvent dişlilerin geometrisi
+- ISO 1328-1: Dişli yanak toleransları

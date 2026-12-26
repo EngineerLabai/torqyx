@@ -66,7 +66,7 @@ export function BearingLifeCurveDiagram({ locale }: DiagramProps) {
       title={isTr ? "ISO 281 L10 Ömür Eğrisi: Yük Oranı (C/P) Etkisi" : "ISO 281 L10 Life Curve: Effect of C/P Load Ratio"}
       ariaLabel={
         isTr
-          ? "Yük yarıya indirildiğinde bilyalı rulmanda L10 ömrünün 8 kat, makaralı rulmanda 10.1 kat artmasını gösteren eğri"
+          ? "Yük yarıya indirildiğinde bilyalı rulmanda L10 ömrünün 8 kat, makaralı rulmanda 10,1 kat artmasını gösteren eğri"
           : "Log-scale curve showing L10 bearing life multiplying by 8x for ball bearings and 10.1x for roller bearings when load halves"
       }
       caption={
@@ -149,7 +149,7 @@ export function RotorUnbalancePlanesDiagram({ locale }: DiagramProps) {
         Fc
       </text>
       <text x="165" y="220" textAnchor="middle" fontSize="11" fill="#475569">
-        {isTr ? "İnce diskler (L/D < 0.5)" : "Narrow discs (L/D < 0.5)"}
+        {isTr ? "İnce diskler (L/D < 0,5)" : "Narrow discs (L/D < 0.5)"}
       </text>
 
       {/* Right: Couple / Dynamic */}
@@ -187,7 +187,7 @@ export function VibrationResonanceZonesDiagram({ locale }: DiagramProps) {
       title={isTr ? "Rezonans Eğrisi ve Emniyetli Çalışma Bölgeleri (f / fn)" : "Resonance Amplification & Safe Operating Zones (f / fn)"}
       ariaLabel={
         isTr
-          ? "Tahrik frekansının doğal frekansa yaklaştığı r = 1.0 noktasında genlik sıçraması ve emniyetli alt/üst bölgeler"
+          ? "Tahrik frekansının doğal frekansa yaklaştığı r = 1,0 noktasında genlik sıçraması ve emniyetli alt/üst bölgeler"
           : "Amplitude amplification peak at frequency ratio f/fn = 1 showing safe subcritical and supercritical bands"
       }
       caption={
@@ -214,10 +214,10 @@ export function VibrationResonanceZonesDiagram({ locale }: DiagramProps) {
         r = 1.0 (fn)
       </text>
       <text x="155" y="242" textAnchor="middle" fontSize="10" fontWeight="600" fill="#15803d">
-        {isTr ? "Rijit Bölge (<0.7)" : "Subcritical (<0.7)"}
+        {isTr ? "Rijit Bölge (<0,7)" : "Subcritical (<0.7)"}
       </text>
       <text x="470" y="242" textAnchor="middle" fontSize="10" fontWeight="600" fill="#0369a1">
-        {isTr ? "İzolasyon (>1.41)" : "Isolation (>1.41)"}
+        {isTr ? "İzolasyon (>1,41)" : "Isolation (>1.41)"}
       </text>
     </DiagramFrame>
   );

@@ -1,24 +1,31 @@
 {/* Tool: gear-design/calculators/viscosity-selector */}
-<Callout type="info" title="Mühendislik Kapsamı">
-Bu araç; endüstriyel kapalı dişli kutularında çevre hızına, çalışma sıcaklığına ve diş temas basıncına göre DIN 51517-3 ve ISO 12925-1 uyarınca doğru yağlama viskozite sınıfını (ISO VG 68 ila VG 680) belirler.
-</Callout>
+Kapalı dişli kutusunda yağın kalınlığını iki şey belirler: dişlerin hızı ve taşıdığı yük. Yavaş ve ağır yüklü dişli kalın yağ ister, çünkü yağ filmini hızıyla oluşturamaz. Hızlı dişlide kalın yağ çalkalanır ve ısı üretir.
 
-## Formüller ve Hesaplama Metodolojisi
+## Hesaplayıcı nasıl seçer?
 
-Pinyon taksimat dairesi çevre hızı ($v$ [m/s]):
-
-<Formula label="Taksimat Çevre Hızı">
-v = (π · d₁ · n₁) / 60000 [m/s]
+<Formula label="Çevresel hız ve yük">
+v = π · d · n / 60000   |   k_s = F_t / b
 </Formula>
 
-Çevre hızına ve diş yüküne göre DIN 51517 standardı kılavuz viskozite değerleri (40°C kinematiği):
+Seçim k_s / v oranına göre yapılır. d mm, n d/dak, F_t N, b mm cinsindendir.
 
-- **Yüksek Hız ($v > 10\text{ m/s}$), Düşük Yük:** ISO VG 68 – VG 150 (Püskürtmeli yağlama)
-- **Orta Hız ($2 < v \le 10\text{ m/s}$), Orta Yük:** ISO VG 220 – VG 320 (Çarpma yağlama)
-- **Düşük Hız ($v \le 2\text{ m/s}$), Ağır Yük:** ISO VG 460 – VG 680 (Sentetik PAO / mineral)
+| k_s / v | Başlangıç sınıfı |
+|---|---|
+| 0,8'den küçük | ISO VG 46 |
+| 0,8–2 | ISO VG 68 |
+| 2–4 | ISO VG 100 |
+| 4–7 | ISO VG 150 |
+| 7–12 | ISO VG 220 |
+| 12–25 | ISO VG 320 |
+| 25–45 | ISO VG 460 |
+| 45'ten büyük | ISO VG 680 |
 
-## Doğrulama ve Güvenlik Uyarıları
+Sonra şu düzeltmeler uygulanır:
 
-<Callout type="warning" title="Önemli Uyarılar">
-Aşırı viskoz yağlar yüksek hızda hidrodinamik sürtünme ısısını artırırken, yetersiz viskozite diş yüzeyinde mikropitting ve aşınmaya yol açar.
-</Callout>
+- Püskürtmeli yağlamada hız 15 m/s'nin üstündeyse bir sınıf ince
+- Daldırma ve banyoda k_s 40 N/mm'nin üstünde, hız 6 m/s'nin altındaysa bir sınıf kalın
+- Yağ 85 °C'nin üstündeyse bir sınıf kalın
+
+## Sınırları
+
+Bu bir ön seçimdir. Redüktör üreticisinin etiketinde bir sınıf yazıyorsa o geçerlidir. Sonsuz vidalı redüktörler ayrı kurallara göre yağlanır ve çoğunlukla VG 460–680 ister. Yağın katkısı da önemlidir: ağır yüklü çelik dişlide aşınma önleyici katkılı (CLP, DIN 51517-3) yağ kullanılır.

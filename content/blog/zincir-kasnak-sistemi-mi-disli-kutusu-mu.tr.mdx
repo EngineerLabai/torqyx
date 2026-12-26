@@ -1,64 +1,86 @@
-﻿---
-title: "Zincir-Kasnak Sistemi mi, Dişli Kutusu mu? Karşılaştırma"
-description: "Zincir-dişli, kayış-kasnak ve dişli kutusu çözümlerini oran, mesafe, bakım, verim, gürültü ve maliyet açısından karşılaştırın."
+---
+title: "Zincir mi, Kayış mı, Dişli Kutusu mu? Karşılaştırma"
+description: "Zincir, V kayış, triger kayış ve dişli kutusunu verim, oran, bakım ve mil yüküyle karşılaştırın. 5,5 kW için çözümlü örnek."
 date: "2026-06-19"
-tags: ["zincir kasnak sistemi mi dişli kutusu mu", "dişli", "dişli tasarımı", "mühendislik hesabı"]
+dateModified: "2026-12-25"
+tags: ["zincir dişli", "kayış kasnak", "triger kayış", "dişli kutusu", "güç aktarma"]
 category: "Güç ve Aktarma"
 draft: false
-readingTime: 5
-canonical: "https://torqyx.com/blog/zincir-kasnak-sistemi-mi-disli-kutusu-mu"
+readingTime: 6
+canonical: "https://torqyx.com/tr/blog/zincir-kasnak-sistemi-mi-disli-kutusu-mu"
 ---
 
-<Image src="/images/blog/zincir-kasnak-sistemi-mi-disli-kutusu-mu.webp" alt="Zincir kasnak sistemi ile dişli kutusunu karşılaştıran teknik blog görseli" width={1200} height={900} />
+<Image src="/images/blog/zincir-kasnak-sistemi-mi-disli-kutusu-mu.webp" alt="Zincir, kayış kasnak ve dişli kutusu yan yana" width={1200} height={900} priority />
 
-## Önce kavramları ayırmak gerekir
+Miller birbirinden uzaksa ve ortam kirliyse zincir, sessizlik ve darbe sönümü isteniyorsa kayış, yüksek tork ve uzun ömür gerekiyorsa dişli kutusu seçilir. Üçü de aynı işi yapar: devri düşürür, torku artırır. Farkları aradaki mesafe, bakım ve millere bindirdikleri yüktür.
 
-Günlük kullanımda "zincir-kasnak" ifadesi sık geçse de teknik olarak zincir sistemleri zincir dişlisi veya sprocket ile çalışır; kayış-kasnak sistemi ise kayış ve kasnak kullanır. Dişli kutusu ise dişlileri aynı gövde içinde, belirli bir merkez mesafesi ve yağlama düzeniyle bir araya getirir. Bu üç çözüm, gücü bir noktadan diğerine iletmek için kullanılsa da tasarım hedefleri farklıdır. Uzun merkez mesafesi, esnek yerleşim ve kolay oran değişimi gerekiyorsa zincir veya kayış avantajlı olabilir. Yüksek tork, kompakt yapı, hassas oran ve kapalı sistem güvenilirliği gerekiyorsa dişli kutusu daha uygun olabilir. Doğru seçim, yalnız ilk maliyete bakılarak yapılmamalıdır.
+## Karşılaştırma tablosu
 
-## Zincir-dişli sisteminin karakteri
+| | Makaralı zincir | V kayış | Triger kayış | Dişli kutusu |
+|---|---|---|---|---|
+| Verim | 0,96–0,98 | 0,92–0,96 | 0,97–0,98 | Kademe başına 0,97–0,98 |
+| Tek kademede oran | 7'ye kadar | 7'ye kadar | 7'ye kadar | 6'ya kadar |
+| Eksen mesafesi | Uzun | Uzun | Orta | Kısa, sabit |
+| Kayma | Yok | %1–2 | Yok | Yok |
+| Çevresel hız | 15 m/s'ye kadar | 5–30 m/s | 40 m/s'ye kadar | 20 m/s ve üstü |
+| Ses | Yüksek | Düşük | Orta | Düşük (helisel) |
+| Aşırı yükte | Zincir uzar veya kopar | Kayar, sistemi korur | Diş atlar | Diş kırılır |
+| Bakım | Yağlama ve germe | Germe | Az | Yağ değişimi |
+| Toz ve ısı | Dayanıklı | Yağdan etkilenir | Yağdan etkilenir | Kapalı, iyi |
 
-Zincir-dişli sistemleri, kaymaya izin vermeyen pozitif bir aktarım sağlar. Bu nedenle zamanlama veya senkron hareket önemli olduğunda, ayrıca iki mil arasındaki mesafe dişli kutusuna göre daha uzun olduğunda etkili olabilir. Motosiklet tahriki, konveyörler ve bazı tarım makineleri buna örnektir. Ancak zincir uzaması, yağlama, gergi ayarı, hizalama ve koruyucu kapak ihtiyacı tasarımın parçasıdır. Yüksek hızda gürültü ve titreşim artabilir. Zincirin aşınması oranı zamanla değiştirir; bu durum hassas konumlandırma gerektiren mekanizmalarda sınırlayıcıdır. Çevre koşulları tozlu veya kirliyse bakım ihtiyacı ayrıca değerlendirilmelidir.
+Değerler doğru takılmış ve bakımı yapılmış sistem içindir. Gevşek V kayışın verimi %90'ın altına iner.
 
-## Kayış-kasnak sisteminin karakteri
+## Çözümlü örnek: 5,5 kW, 1450'den 480 d/dak'ya
 
-Kayış-kasnak, uzak miller arasında daha sessiz ve sönümleyici bir çözüm sunabilir. Kayışın elastik yapısı darbeleri emebilir; aşırı yükte belirli tiplerde kayma güvenlik işlevi görebilir. Buna karşılık kayma, hassas hız oranı gereken uygulamalarda istenmeyen bir durumdur. Dişli kayışlarda kayma azalır, fakat kasnak ve kayış profili uyumu kritik hale gelir. Kayış boyu, küçük kasnaktaki sarma açısı, gerdirme payı, güç kapasitesi ve rulman yükleri birlikte hesaplanmalıdır. Çok küçük kasnak veya yetersiz sarma açısı, ömrü ve güç aktarımını olumsuz etkiler.
+Oran yaklaşık 3, eksen mesafesi 700 mm. Aynı iş için iki çözüm:
 
-## Dişli kutusunun karakteri
+| | Zincir (12B-1) | V kayış (SPZ) |
+|---|---|---|
+| Elemanlar | 19 ve 57 diş | 125 ve 375 mm kasnak |
+| Çaplar | 116 ve 346 mm | 125 ve 375 mm |
+| Çevresel hız | 8,7 m/s | 9,5 m/s |
+| Çekme kuvveti | 629 N | 580 N |
+| Mile gelen yük | Yaklaşık 690 N | Yaklaşık 1160 N |
+| Boy | 114 bakla | 2240 mm |
 
-Dişli kutusu, kompakt hacimde yüksek tork oranı ve tekrarlanabilir aktarım oranı sağlayabilir. Helisel, konik, planet veya sonsuz vida düzenleriyle farklı giriş-çıkış ekseni ve oran gereksinimleri karşılanır. Kapalı gövde sayesinde yağlama ve güvenlik daha kontrollü olabilir; buna karşılık ilk maliyet, imalat hassasiyeti ve bakımda iç erişim daha karmaşıktır. Dişli kutusu seçilirken sadece oran değil; servis faktörü, termal kapasite, boşluk, verim, montaj pozisyonu ve geri tahrik davranışı değerlendirilmelidir.
+Güç aynı, ama kayış mili iki kata yakın kuvvetle çeker, çünkü kaymamak için gergin durması gerekir. Motorun ve rulmanın izin verilen radyal yükünü buna göre kontrol edin.
 
-## Hızlı karar çerçevesi
+700 mm eksen mesafesinde tek kademeli dişli kutusu uygun değildir; dişliler çok büyür. Motor doğrudan makineye bağlanabiliyorsa mesafe sorunu ortadan kalkar ve dişli kutusu en derli toplu çözüm olur.
 
-Millar arası mesafe uzunsa ve oran sık değişecekse zincir veya kayış öne çıkar. Darbe sönümleme, düşük gürültü ve maliyet öncelikliyse kayış-kasnak iyi bir adaydır. Kaymasız aktarım, daha yüksek yük ve açık sistemde servis kolaylığı gerekiyorsa zincir-dişli düşünülebilir. Kompakt yapı, kontrollü oran, yüksek tork ve daha kapalı bir düzen isteniyorsa dişli kutusu daha uygundur. Nihai karar öncesinde yük çevrimi, çevresel kirlilik, bakım kapasitesi ve güvenlik muhafazaları ayrıca değerlendirilmelidir.
+## Zincirde dikkat edilecekler
 
-## Saha senaryosu ve karar mantığı
+- Küçük dişlide en az 17, tercihen 19 diş kullanın. Az dişte zincir titreşimli çalışır.
+- Eksen mesafesi zincir hatvesinin 30–50 katı olsun. 12B için bu 570–950 mm'dir.
+- Zincir %2–3 uzayınca değiştirin. Aşınmış zincir yeni dişliyi de bozar; dişliyle birlikte yenileyin.
+- Bakla sayısını çift tutun. Tek sayıda kullanılan yarım bakla zincirin zayıf noktasıdır.
 
-Uzun merkez mesafesinde kayış-kasnak seçeneği değerlendirilirken, küçük kasnaktaki sarma açısı düşük kalırsa aktarılabilir güç beklenenden az olabilir. Zincir-dişli çözümünde ise yağlama ve gergi yetersizse uzama ile zamanla oran ve gürültü değişir. Bu nedenle paket avantajı kadar bakım planı da seçime dahildir. Bu yaklaşım, okuyucunun tek bir tablo değerini doğrudan tasarım kararı olarak kullanmasını engeller. Hesap sonucu ilk filtreleme için güçlü bir araçtır; ancak nihai seçimde uygulamanın kendi yükleri, malzemeleri, çevresi ve bakım şekli mutlaka dikkate alınmalıdır.
+## Kayışta dikkat edilecekler
 
-## Bakım ve çalışma koşulu karşılaştırması
+- Küçük kasnakta sarım açısı 120°'nin altına inmesin. Bu örnekte 159°'dir.
+- Birden çok kayış varsa hepsini aynı anda ve aynı takımdan değiştirin.
+- V kayışı yağlamayın. Yağ kaymayı artırır ve kauçuğu bozar.
+- Konumun şaşmaması gerekiyorsa (CNC ekseni, senkron hareket) V kayış değil triger seçin.
 
-Zincir-kasnak ve dişli kutusu karşılaştırmasında ilk yatırım bedeli kadar bakım alışkanlığı da belirleyicidir. Zincir sistemleri merkez mesafesi esnekliği ve nispeten kolay oran değişimiyle avantaj sağlayabilir; fakat yağlama, germe ve hizalama ihtiyacı vardır. Kasnak-kayış sistemleri darbe sönümleme ve emniyetli kayma davranışı sunabilir, ancak kesin oran istenen yerlerde esneme ve slip sınırlayıcı olabilir. Dişli kutusu daha kompakt ve kararlı oran sağlayabilir; buna karşılık gövde, yağlama, yataklama ve servis kalitesi daha belirleyici hale gelir. Uygulama kararında yükün darbeli olup olmadığı, ortam kirliliği, bakım personeli erişimi, gürültü hedefi ve beklenen kullanım süresi aynı tabloda karşılaştırılmalıdır.
+## Beş soruda karar
 
-## Uygulama kontrolü
+1. **Miller arası 400 mm'den uzun mu?** Evetse zincir veya kayış.
+2. **Ortamda toz, su, sıcaklık var mı?** Zincir ya da kapalı dişli kutusu.
+3. **Konum önemli mi?** Triger, zincir veya dişli. V kayış olmaz.
+4. **Sıkışmada sistemin korunması mı gerekiyor?** V kayış veya tork sınırlayıcı.
+5. **Yılda 6.000 saatten fazla mı çalışacak?** Dişli kutusunun yüksek fiyatı, az bakım ve az duruşla geri döner.
 
-Uygulama kontrolünde miller arası mesafe, hedef oran, güç, çalışma devri, bakım sıklığı ve izin verilen gürültü seviyesi ilk tasarım girdisi olmalıdır. Torqyx Kasnak Kayışı Uzunluğu ve Sarma Açısı Hesaplayıcı, kayış-kasnak çözümünün geometrik uygunluğunu hızlıca kontrol etmek için kullanılabilir.
+Büyük oranlarda ikisi birleştirilir: motordan redüktöre V kayış, redüktörden makineye zincir. Kayış darbeyi hızlı tarafta sönümler, zincir yüksek torku yavaş tarafta taşır.
 
-## İlgili Torqyx hesaplayıcısı
+## İlgili sayfalar
 
-Bu konudaki temel girdileri hızlıca kontrol etmek için Kasnak Kayışı Uzunluğu ve Sarma Açısı Hesaplayıcı aracını kullanın.
+<ToolLink href="/tr/tools/belt-length" title="Kasnak Kayışı Uzunluğu ve Sarma Açısı Hesaplayıcı" description="Kasnak çapları ve eksen mesafesinden kayış boyunu ve sarma açısını hesaplayın." />
 
-<ToolLink href="/tr/tools/belt-length" title="Kasnak Kayışı Uzunluğu ve Sarma Açısı Hesaplayıcı" description="Kasnak çapı ve merkez mesafesine göre kayış uzunluğunu hesaplayın." />
+- [Redüktör seçiminde 5 kriter](/tr/blog/reduktor-seciminde-5-kriter)
+- [Dişli oranı hesabı](/tr/blog/disli-orani-hesabi)
+- [Mil-göbek bağlantısı](/tr/blog/mil-gobek-baglantisi-kamali-flansli-gecme-cakma)
 
+## Kaynaklar
 
-## İlgili mühendislik rehberleri
-
-- [Makine Öğesi Ömrü ve Yorulma Rehberi](/tr/guides/makine-ogesi-omru-yorulma-rehberi)
-- [Döner Ekipman Dengeleme ve Titreşim Kontrolü](/tr/guides/doner-ekipman-dengeleme-titresim-kontrolu)
-
-## Teknik kaynaklar
-
-- ISO 606 - Short-pitch transmission precision roller and bush chains.
-
-- ISO 1081 - Belt drives - V-belts and V-ribbed belts - terminology.
-
-- ISO 6336-1 - Spur and helical gear load capacity principles.
+- ISO 606: Makaralı zincirler ve zincir dişlileri
+- ISO 10823: Zincir tahriklerinin seçimi
+- ISO 4184 ve ISO 5292: V kayışlar, ölçüler ve güç hesabı

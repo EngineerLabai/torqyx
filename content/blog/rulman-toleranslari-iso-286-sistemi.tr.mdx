@@ -1,64 +1,92 @@
-﻿---
-title: "Rulman Toleransları: ISO 286 Sistemi Rehberi"
-description: "ISO 286 geçme sistemini rulmanlı yataklama bağlamında anlayın; rulman ürün toleransları ile mil-gövde geçmelerini birbirine karıştırmayın."
+---
+title: "Rulman Geçme Toleransları: Mil ve Yuva İçin ISO 286"
+description: "Rulmanda mil ve yuva toleransı nasıl seçilir? Yük tipine göre k5, m6, H7, N7 tablosu ve 6208 rulman için mikron cinsinden örnek."
 date: "2026-06-09"
-tags: ["rulman toleransları ISO 286", "rulman ve mil", "standartlar", "rulman seçimi", "mühendislik hesabı"]
+dateModified: "2026-12-25"
+tags: ["rulman toleransı", "rulman geçmeleri", "ISO 286", "H7 k5"]
 category: "Güç ve Aktarma"
 draft: false
-readingTime: 5
-canonical: "https://torqyx.com/blog/rulman-toleranslari-iso-286-sistemi"
+readingTime: 6
+canonical: "https://torqyx.com/tr/blog/rulman-toleranslari-iso-286-sistemi"
 ---
 
-<Image src="/images/blog/rulman-toleranslari-iso-286-sistemi.webp" alt="Rulman toleransları ve geçme sistemini gösteren teknik blog görseli" width={1200} height={900} />
+<Image src="/images/blog/rulman-toleranslari-iso-286-sistemi.webp" alt="Mil ve gövde yuvasına takılmış rulmanın geçmeleri" width={1200} height={900} priority />
 
-## İki farklı tolerans kavramı vardır
+Rulmanda temel kural kısadır: yüke göre dönen bilezik sıkı, duran bilezik kaygan geçer. Çoğu makinede mil döner ve yük aynı yönde kalır. Bu durumda iç bilezik mile sıkı (k5, m6), dış bilezik yuvaya kaygan (H7) takılır.
 
-"Rulman toleransı" denince sıklıkla iki konu birbirine karışır. Birincisi, rulmanın kendisinin iç çap, dış çap, genişlik, radyal salınım ve benzeri ürün toleranslarıdır; bunlar rulman standartları ve üretici sınıflarıyla tanımlanır. İkincisi ise rulmanın takılacağı mil ve gövde yuvası için kullanılan ISO 286 limit ve geçme sistemidir. H7, h6, k6 veya N7 gibi ifadeler genellikle mil ve yatak yuvası çaplarının tolerans alanını anlatır. Bir rulman 6205 kodlu diye mil için otomatik olarak belirli bir tolerans seçilmez; yük, dönme durumu, halka yük yönü ve montaj yöntemi belirleyicidir.
+## İki ayrı tolerans vardır
 
-## ISO 286 sistemi nasıl okunur?
+- **Rulmanın kendi toleransı:** ISO 492 belirler, üretici sağlar. Değiştiremezsiniz.
+- **Mil ve yuva toleransı:** ISO 286'dan siz seçersiniz. Geçmenin sıkı mı boşluklu mu olacağını bu belirler.
 
-ISO 286'da harf, tolerans alanının nominal ölçüye göre konumunu; sayı ise tolerans derecesinin genişliğini ifade eder. Büyük harfler delikler, küçük harfler miller için kullanılır. H deliğinde alt sapma nominal değere yakın referans konumundadır; h milinde ise üst sapma nominale yakındır. Sayı küçüldükçe tolerans alanı daralır. Örneğin H7/h6 gibi bir ifade, belirli bir çap aralığı için boşluklu veya geçişe yakın bir montaj ilişkisi oluşturabilir. Fakat gerçek geçme, nominal çap aralığına bağlı limit değerleri görülmeden sadece sembolden kesin okunmamalıdır.
+Rulman deliğinin toleransı alışılmışın tersine sıfırın altındadır. 40 mm delikte normal sınıf 0/–12 µm'dir. Bu yüzden ISO 286'da geçiş geçmesi sayılan k5, rulmanla her zaman sıkı geçme verir.
 
-## Rulman halkasına gelen yük neden önemlidir?
+## Mil toleransı seçimi (dönen iç bilezik)
 
-İç halka mile göre dönüyorsa ve yük yönü gövdeye göre sabitse, iç halkanın çevresel yük görmesi mümkündür. Bu durumda halkanın mil üzerinde sürünmesini önleyecek uygun sıkılıkta geçme gerekebilir. Dış halka gövde içinde çevresel yük görüyorsa gövde yuvası için de benzer değerlendirme yapılır. Buna karşılık sabit yük yönü, termal uzama veya kolay sökme ihtiyacı daha gevşek geçmeyi gerektirebilir. Her halkayı zorla sıkı geçirmek, özellikle ince kesitli veya alüminyum gövdelerde deformasyon ve iç boşluk değişimi doğurabilir. Seçim, katalogdaki yatak tolerans tablosu ve gerçek yük koşullarıyla yapılmalıdır.
+Çelik dolu mil için yaygın seçimler:
 
-## İç boşluk, montaj ve sıcaklık etkisi
+| Yük | Bilyalı rulman | Silindirik makaralı |
+|---|---|---|
+| Hafif (P ≤ 0,05 C) | j6 | j6 |
+| Normal (0,05–0,1 C) | k5 (100 mm'ye kadar) | k5, k6 |
+| Ağır (P > 0,1 C) | m5, m6 | m6, n6 |
+| İç bilezik duruyor, dış dönüyor | g6, h6 | g6, h6 |
 
-Sıkı geçme rulmanın iç boşluğunu azaltabilir. Yüksek sıcaklıkta milin gövdeye göre daha çok genleşmesi de bu etkiyi artırabilir. Bu nedenle sadece ISO 286 geçmesi değil, rulman iç boşluk sınıfı, çalışma sıcaklığı ve montaj yöntemi de hesapta yer almalıdır. İnce cidarlı gövde, yanlış pres yüzeyi veya yanlış kuvvet yönü rulmana montaj sırasında hasar verebilir. Pres kuvveti hangi halkaya sıkı geçme uygulanıyorsa o halkadan verilmelidir; kuvveti yuvarlanma elemanları üzerinden geçirmek iz bırakma riskini artırır.
+## Yuva toleransı seçimi
 
-## Pratik seçim yaklaşımı
+| Durum | Yuva |
+|---|---|
+| Dış bilezik duruyor, serbest yatak | H7 |
+| Dış bilezik duruyor, sessiz çalışma | J7, H6 |
+| Dış bilezik dönüyor (makara, teker), normal yük | N7 |
+| Dış bilezik dönüyor, ağır yük veya ince cidar | P7 |
 
-Önce hangi halka üzerinde dönen yük olduğunu belirleyin. Sonra yük büyüklüğü, darbe, gövde malzemesi, sıcaklık ve sökme ihtiyacını listeleyin. Ardından rulman üreticisinin önerdiği mil ve yuva tolerans aralıklarını ISO 286 tablosuyla eşleştirin. Bu süreçte H7/k6 gibi yaygın kombinasyonlar başlangıç olabilir, ancak evrensel reçete değildir. Yüksek hassasiyetli mil düzenlerinde eksenel konumlama, omuz radyüsü, yüzey pürüzlülüğü ve eşmerkezlilik de aynı derecede önemlidir.
+## Çözümlü örnek: 6208 rulman, elektrik motoru
 
-## Saha senaryosu ve karar mantığı
+6208'in ölçüleri 40 × 80 × 18 mm'dir. Mil dönüyor, yük normal. Seçim: mil k5, yuva H7.
 
-Alüminyum gövdedeki rulman yuvası ile çelik mil, sıcaklık yükseldiğinde farklı büyür. Oda sıcaklığında uygun görünen geçme, çalışma sıcaklığında fazla gevşek veya fazla sıkı hale gelebilir. Bu nedenle ISO 286 toleransı seçilirken malzeme ve sıcaklık farkı ihmal edilmemelidir. Bu yaklaşım, okuyucunun tek bir tablo değerini doğrudan tasarım kararı olarak kullanmasını engeller. Hesap sonucu ilk filtreleme için güçlü bir araçtır; ancak nihai seçimde uygulamanın kendi yükleri, malzemeleri, çevresi ve bakım şekli mutlaka dikkate alınmalıdır.
+| | Rulman (µm) | Mil / yuva (µm) | Sonuç |
+|---|---|---|---|
+| İç bilezik – mil k5 | 0 / –12 | +13 / +2 | 2–25 µm sıkı |
+| Dış bilezik – yuva H7 | 0 / –13 | +30 / 0 | 0–43 µm boşluk |
 
-## ISO 286 ve rulman toleransını birlikte okumak
+Mil her durumda sıkı, yuva her durumda kaygan. İstenen budur: mil ısınıp uzayınca dış bilezik yuvada kayabilir.
 
-ISO 286, mil ve delik geçmelerini tanımlayan temel sistemdir; rulmanın kendi boyutsal toleransları ise ayrıca ilgili rulman standartlarında tanımlanır. Bu nedenle örneğin H7/g6 gibi bir ifade doğrudan rulman sınıfı değildir; yuva ve mil arasındaki geçme amacını anlatır. Rulman bileziğinin dönen yük altında kaymasını önlemek için uygun sıkılık gerekir, fakat aşırı sıkılık iç boşluğu azaltabilir ve sıcaklığı artırabilir. Montaj sırasında hangi bileziğin döndüğü, yük yönü, gövde malzemesi ve sıcaklık farkı birlikte değerlendirilmelidir. Çizimde nominal ölçünün yanına geçme hedefi yazılmalı; üretim ve ölçüm yöntemi de bu toleransa uygun seçilmelidir.
+Aynı milde farklı sınıflar nasıl sonuç verir?
 
-## Uygulama kontrolü
+| Mil sınıfı (40 mm) | Sapma (µm) | Rulmanla geçme |
+|---|---|---|
+| g6 | –9 / –25 | 25 µm boşluk ile 3 µm sıkı arası |
+| h6 | 0 / –16 | 16 µm boşluk ile 12 µm sıkı arası |
+| j6 | +11 / –5 | 5 µm boşluk ile 23 µm sıkı arası |
+| k6 | +18 / +2 | 2–30 µm sıkı |
+| m6 | +25 / +9 | 9–37 µm sıkı |
 
-Uygulama kontrolünde rulman ürün toleransı ile mil-gövde geçmesi ayrı başlıklarda yazılmalıdır. TORQYX referans tablo merkezi, diş, geçme ve birim tablolarına hızlı erişim sağlar; nihai yatak geçmesi rulman üreticisinin tavsiyeleri ve uygulama yükleriyle doğrulanmalıdır.
+Dönen milde h6 seçilirse parçaların bir bölümü boşluklu çıkar. İç bilezik mil üstünde yavaşça kayar, mil parlar ve incelir. Buna kayma aşınması (creep) denir.
 
-## İlgili Torqyx hesaplayıcısı
+## Sıkı geçme iç boşluğu yer
 
-Bu konudaki temel girdileri hızlıca kontrol etmek için Mühendislik Tablo Merkezi aracını kullanın.
+Sıkı takılan iç bilezik genişler ve sıkılığın yaklaşık %80'i kadar iç boşluk kaybolur. 40 mm rulmanda normal (CN) boşluk 6–20 µm'dir. m6 mille sıkılık 37 µm'ye çıkarsa boşluktan 30 µm gider ve rulman ön yüklü döner, ısınır. Bu durumda C3 boşluk (15–33 µm) seçilir. Milin gövdeden sıcak çalıştığı motorlarda da C3 bu yüzden standarttır.
 
-<ToolLink href="/tr/reference" title="Mühendislik Tablo Merkezi" description="Tolerans, diş ve standart tablolarını hızlı referans olarak inceleyin." badge="Hesaplayıcı" />
+## Alüminyum gövde
 
+Alüminyum yuva ısınınca çelik dış bilezikten fazla açılır. 80 mm yuvada 50 °C ısınma, çeliğe göre 46 µm ek boşluk yapar. H7 burada bol gelir ve dış bilezik döner. K7 veya M7 kullanın, gerekirse dış bileziği O-ringli seçin.
 
-## İlgili mühendislik rehberleri
+## Yalnız çap yetmez
 
-- [Press-Fit Bağlantıları ve Tolerans Seçimi](/tr/guides/press-fit-baglantilari-tolerans-secimi)
-- [Tolerans Zinciri ve GD&T Rehberi](/tr/guides/tolerans-zinciri-ve-gdt-rehberi)
+Yuvarlaklık ve omuz dikliği de önemlidir. Mil ve yuvanın yuvarlaklığı, çap toleransından iki derece ince olmalıdır (IT7 çap için IT5). Omuz eğriyse rulman eğik oturur ve ömrü hızla düşer.
 
-## Teknik kaynaklar
+## İlgili sayfalar
 
-- ISO 286-1 - ISO code system for tolerances on linear sizes - Basis of tolerances, deviations and fits.
+<ToolLink href="/tr/tools/tolerance-lab" title="Tolerans ve Geçme Hesaplayıcı" description="Mil ve delik sınıfından en büyük ve en küçük boşluğu hesaplayın." />
 
-- ISO 286-2 - Tables of standard tolerance classes and limit deviations.
+- [H7/g6 boşluklu geçme örneği](/tr/blog/h7-g6-gecme-toleransi-bosluk-hesabi)
+- [H7/p6 sıkı geçme](/tr/blog/h7-p6-siki-gecme-cikartma-kuvveti)
+- [Bilyalı rulman mı, makaralı rulman mı?](/tr/blog/bilyali-rulman-mi-makarali-rulman-mi)
+- [Press-fit bağlantıları](/tr/guides/press-fit-baglantilari-tolerans-secimi)
 
-- ISO 492 - Rolling bearings - Radial bearings - Geometrical product specifications and tolerance values.
+## Kaynaklar
+
+- ISO 286-1 ve ISO 286-2: Doğrusal ölçülerde tolerans sistemi
+- ISO 492: Radyal rulmanların toleransları
+- ISO 5753-1: Rulmanlarda radyal iç boşluk

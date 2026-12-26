@@ -149,7 +149,7 @@ export default function PartTrackingPage() {
         </h1>
         <p className="mt-2 text-xs text-slate-600">
           Kick-off&apos;tan SOP&apos;a kadar proje parçalarının durumunu takip etmek için hafif bir dashboard. Aşamalar:
-          Kick-off, Tasarım, Numune, PPAP, SOP. Girdiğin satırlar bu sayfada tutulur; listeyi CSV olarak indirebilirsin.
+          Kick-off, Tasarım, Numune, PPAP, SOP. Girdiğiniz satırlar bu sayfada tutulur; listeyi CSV olarak indirebilirsiniz.
         </p>
       </section>
 

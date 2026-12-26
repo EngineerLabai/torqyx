@@ -5,7 +5,7 @@ import { getLocaleFromCookies } from "@/utils/locale-server";
 const copy = {
   tr: {
     title: "5 Why Kök Neden Analizi",
-    description: "Kök neden analizi için 5 Why zinciri oluştur.",
+    description: "Kök neden analizi için 5 Why zinciri oluşturun.",
   },
   en: {
     title: "5 Whys Root Cause Analysis",

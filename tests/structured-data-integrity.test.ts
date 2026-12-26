@@ -222,7 +222,7 @@ describe("Structured data integrity, root @graph, logo, and schema policies", ()
         },
         {
           label: "glossary",
-          node: await GlossaryPage({ params: Promise.resolve({ slug: "torque" }) }),
+          node: await GlossaryPage({ params: Promise.resolve({ slug: "density" }) }),
           expectedTypes: ["DefinedTerm", "BreadcrumbList"],
         },
         { label: "faq", node: await FaqPage(), expectedTypes: ["FAQPage", "BreadcrumbList"] },

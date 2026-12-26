@@ -34,7 +34,7 @@ export const COMMISSIONING_COPY: Record<Locale, {
     hero: {
       title: "Devreye Alma Paneli",
       description:
-        "Adım adım komisyoning akışını yönet. Her maddeyi tamamla, notları gör ve teslim paketini hazırla.",
+        "Adım adım komisyoning akışını yönetin. Her maddeyi tamamlayın, notları görün ve teslim paketini hazırlayın.",
       eyebrow: getUiLabel("tr", "projectHub"),
       imageAlt: "Devreye alma iş akışı",
     },
@@ -85,7 +85,7 @@ export const COMMISSIONING_STEPS: Record<Locale, ChecklistStep[]> = {
         {
           id: "safety",
           title: "Emniyet izinleri ve risk listesi",
-          detail: "Saha izinleri, LOTO, risk analizi ve acil durum planlarını onayla.",
+          detail: "Saha izinleri, LOTO, risk analizi ve acil durum planlarını onaylayın.",
         },
         {
           id: "tools",
@@ -112,7 +112,7 @@ export const COMMISSIONING_STEPS: Record<Locale, ChecklistStep[]> = {
         {
           id: "marking",
           title: "İşaretleme ve witness",
-          detail: "Torklanan bağlantıları boya veya witness mark ile işaretle.",
+          detail: "Torklanan bağlantıları boya veya witness mark ile işaretleyin.",
         },
         {
           id: "alignment",
@@ -129,17 +129,17 @@ export const COMMISSIONING_STEPS: Record<Locale, ChecklistStep[]> = {
         {
           id: "leak",
           title: "Kaçak testi",
-          detail: "Düşüş basınç testini uygula ve sızıntı noktalarını kaydet.",
+          detail: "Düşüş basınç testini uygulayın ve sızıntı noktalarını kaydedin.",
         },
         {
           id: "pressure",
           title: "Basınç tutma",
-          detail: "Belirlenen süre boyunca basınç düşüşünü gözle ve kaydet.",
+          detail: "Belirlenen süre boyunca basınç düşüşünü gözle ve kaydedin.",
         },
         {
           id: "cleanliness",
           title: "Filtre / yağ temizliği",
-          detail: "Filtre elemanlarını ve yağ temizliğini standartlara göre kontrol et.",
+          detail: "Filtre elemanlarını ve yağ temizliğini standartlara göre kontrol edin.",
         },
       ],
     },
@@ -173,7 +173,7 @@ export const COMMISSIONING_STEPS: Record<Locale, ChecklistStep[]> = {
         {
           id: "dryrun",
           title: "Soğuk çalıştırma",
-          detail: "Yük olmadan hız ve titreşim kontrolü yap.",
+          detail: "Yük olmadan hız ve titreşim kontrolü yapın.",
         },
         {
           id: "hotrun",
@@ -183,7 +183,7 @@ export const COMMISSIONING_STEPS: Record<Locale, ChecklistStep[]> = {
         {
           id: "acceptance",
           title: "Kabul kriterleri",
-          detail: "Performans, enerji ve kalite hedeflerini doğrula.",
+          detail: "Performans, enerji ve kalite hedeflerini doğrulayın.",
         },
       ],
     },
@@ -200,7 +200,7 @@ export const COMMISSIONING_STEPS: Record<Locale, ChecklistStep[]> = {
         {
           id: "checklist",
           title: "Checklist paketini tamamla",
-          detail: "Onaylı checklist ve imza sayfalarını ekle.",
+          detail: "Onaylı checklist ve imza sayfalarını ekleyin.",
         },
         {
           id: "handoff",

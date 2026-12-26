@@ -1,0 +1,22 @@
+## Example 1: Speed and feed for a 12 mm end mill
+
+Carbide end mill, 4 flutes, V_c = 180 m/min, f_z = 0.08 mm, a_p = 2 mm, a_e = 8 mm.
+
+- Speed: 1000 × 180 / (π × 12) = **4,775 rpm**
+- Feed: 4,775 × 4 × 0.08 = **1,528 mm/min**
+- Metal removal: 2 × 8 × 1,528 / 1000 = 24.4 cm³/min
+
+If the spindle stops at 4,000 rpm, the cutting speed drops to 151 m/min. Lower the feed in proportion, to 1,280 mm/min, or each flute takes a thicker chip.
+
+## Example 2: H7/g6 at 20 mm
+
+- Hole H7: 0 / +21 µm
+- Shaft g6: –7 / –20 µm
+- Smallest clearance 7 µm, largest clearance **41 µm**
+
+The part slides by hand without noticeable play. If it has to be located and does not turn, use H7/k6.
+
+## Related pages
+
+- [CNC material selection](/en/guides/cnc-machining-material-selection)
+- [H7/g6 clearance](/en/blog/h7-g6-clearance-fit-tolerance-calculation)

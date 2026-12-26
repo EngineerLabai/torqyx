@@ -130,7 +130,7 @@ export default function RfqSummaryPage() {
         </h1>
         <p className="mt-2 text-xs text-slate-600">
           Müşteriden gelen RFQ ve teknik şartnameleri; müşteri, proje kodu, parça adı, hedef adet ve SOP bilgisi ile
-          özetlemek için hafif bir takip ekranı. Girdiğin satırlar bu sayfada tutulur; listeyi CSV olarak indirebilirsin.
+          özetlemek için hafif bir takip ekranı. Girdiğiniz satırlar bu sayfada tutulur; listeyi CSV olarak indirebilirsiniz.
         </p>
       </section>
 
@@ -295,7 +295,7 @@ export default function RfqSummaryPage() {
 
             {filteredItems.length === 0 ? (
               <p className="text-[11px] text-slate-500">
-                Henüz kayıt yok. Soldaki formdan bir RFQ satırı ekleyebilirsin.
+                Henüz kayıt yok. Soldaki formdan bir RFQ satırı ekleyebilirsiniz.
               </p>
             ) : (
               <div className="max-h-80 space-y-2 overflow-auto pr-1">

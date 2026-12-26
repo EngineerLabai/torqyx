@@ -7,7 +7,7 @@ import ToolLibrary from "@/components/tools/ToolLibrary";
 import { getBrandCopy } from "@/config/brand";
 import { FORMULA_DISPLAY_TOOL_COUNT, VERIFIED_TEST_COUNT } from "@/config/metrics";
 import { TOOL_CATEGORIES } from "@/data/tool-categories";
-import { toolCatalog } from "@/tools/_shared/catalog";
+import { listedTools } from "@/tools/_shared/catalog";
 import { type Locale } from "@/utils/locale";
 import { localePath } from "@/utils/locale-path";
 import { getLocaleFromCookies } from "@/utils/locale-server";
@@ -51,7 +51,7 @@ export default async function ToolsIndexPage({ searchParams }: ToolsIndexPagePro
   const copy = getMessages(locale).pages.tools;
   const heroImage = "/images/hero-background.webp";
   const resolvedSearchParams = (await searchParams) ?? undefined;
-  const totalToolCount = toolCatalog.length;
+  const totalToolCount = listedTools.length;
   const categoryListText = formatCategoryList(
     TOOL_CATEGORIES.map((category) => category.title[locale]),
     locale,

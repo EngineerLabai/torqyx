@@ -1,15 +1,15 @@
 ## Calculation Explanation
 
 <Callout type="info" title="How to use">
-<StepList title="Step-by-step backlash analysis" steps={["Enter module (m), face width (b), and nominal center distance (a)", "Set operational temperature differential (ΔT) and thermal expansion coefficient (α_th)", "Evaluate nominal, minimum, maximum, and thermal-compensated operational backlash"]} />
+<StepList title="Step-by-step backlash analysis" steps={["Enter module (m), face width (b), and nominal center distance (a)", "Set the temperature rise (ΔT) and the expansion difference between housing and gears (Δα)", "Evaluate nominal, minimum, maximum, and thermal-compensated operational backlash"]} />
 </Callout>
 
 <Formula label="Gear Backlash Estimation">
 j_nom = 0.04 · m + 0.001 · b
 j_min = 0.80 · j_nom
 j_max = 1.20 · j_nom
-Δa = a · α_th · ΔT
-j_adj = j_nom + 2 · Δa · tan(α_n)
+Δa = a · Δα · ΔT
+j_warm = j + 2 · Δa · tan(20°)
 </Formula>
 
 **Assumptions**
@@ -19,9 +19,9 @@ j_adj = j_nom + 2 · Δa · tan(α_n)
 
 **Units**
 - Module (m), face width (b), center distance (a): mm
-- Coefficient of thermal expansion (α_th): µm/(m·°C) or 1e-6/K
+- Expansion difference between housing and gears (Δα): µm/(m·°C) or 1e-6/K
 - Temperature differential (ΔT): °C
-- Backlash clearance (j_nom, j_min, j_max, j_adj): mm
+- Backlash clearance (j_nom, j_min, j_max, j_warm): mm
 
 **Engineering Standards**
 - ISO 1328-1:2013 (Cylindrical gears — ISO system of flank tolerance classification)
@@ -50,15 +50,15 @@ Determine nominal backlash and temperature adjustment for an industrial gearbox 
 - Module m = 4 mm
 - Face width b = 50 mm
 - Operating center distance a = 160 mm
-- Steel thermal expansion coefficient α_th = 11.5 µm/(m·°C)
+- Aluminium housing, steel gears: Δα = 11.6 µm/(m·°C)
 - Temperature rise ΔT = 45 °C
 
 **Outputs**
 - Nominal backlash: j_nom = 0.04 × 4 + 0.001 × 50 = 0.16 + 0.05 = 0.210 mm
 - Minimum allowable backlash: j_min = 0.8 × 0.210 = 0.168 mm
 - Maximum allowable backlash: j_max = 1.2 × 0.210 = 0.252 mm
-- Center distance expansion: Δa = 160 × 11.5e-6 × 45 = 0.0828 mm
-- Operational backlash expansion allowance prevents tooth binding at elevated equilibrium temperatures.
+- Shaft shift: Δa = 160 × 11.6e-6 × 45 = 0.084 mm
+- Backlash change: Δj = 2 × 0.084 × tan 20° = 0.061 mm, so nominal backlash when warm is 0.271 mm.
 
 ### Example 2: High-Precision Positioning Drive
 

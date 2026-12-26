@@ -135,7 +135,7 @@ const GearDiagram = (
 
   const moduleLabel = t(locale, "Modül m", "Module m");
   const teethLabel = t(locale, "Diş sayısı z", "Tooth count z");
-  const pitchLabel = t(locale, "Hatve çapı d", "Pitch diameter d");
+  const pitchLabel = t(locale, "Bölüm dairesi çapı d", "Pitch diameter d");
 
   return (
     <svg

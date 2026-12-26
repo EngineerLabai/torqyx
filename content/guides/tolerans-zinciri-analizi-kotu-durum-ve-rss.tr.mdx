@@ -2,6 +2,7 @@
 title: "Tolerans Zinciri Analizi Rehberi: Worst-Case ve RSS İstatistiksel Yöntemler"
 description: "Mekanik montajlarda tolerans yığılması analizi: Kötü Durum (Worst-Case), Kök-Kare-Toplam (RSS), 6 Sigma ve süreç yeterlilik katsayıları (Cp, Cpk) hesap kılavuzu."
 date: "2026-05-22"
+dateModified: "2026-12-26"
 tags: ["tolerans zinciri", "worst-case", "RSS", "tolerans yığılması", "ASME Y14.5", "ISO 286", "kalite kontrol"]
 category: "Tolerans"
 draft: false
@@ -26,7 +27,7 @@ Tasarımcıların sahada düştüğü en yaygın iki tuzak şunlardır:
 ## Varsayımlar
 
 - Parçalar rijit kabul edilir; montaj kuvveti altında elastik ve plastik şekil değiştirme ihmal edilir.
-- İstatistiksel toleranslandırmada (RSS) parça boyutları Gauss normal dağılımına uyar ve süreç yeterlilik katsayısı `C_p >= 1.0` (3-Sigma) seviyesindedir.
+- İstatistiksel toleranslandırmada (RSS) parça boyutları Gauss normal dağılımına uyar ve süreç yeterlilik katsayısı `C_p >= 1,0` (3-Sigma) seviyesindedir.
 - 1 Boyutlu (1D) eksenel veya radyal doğrultuda kapalı boyut döngüsü geçerlidir.
 - Sıcaklık farkından kaynaklanan genleşmeler standart referans sıcaklığında (20 °C) sabit kabul edilir.
 
@@ -49,11 +50,11 @@ Tasarımcıların sahada düştüğü en yaygın iki tuzak şunlardır:
    `T_rss = sqrt( sum(T_i^2) )`
    Bu formül, montaj boşluğu varyasyonunu Worst-Case'e göre yüzde 50-60 daha dar tahmin ederek imalat maliyetlerini düşürür.
 
-4. **Gerçek Dünya Vaka Analizi: Otomotiv Planet Redüktör Eksenel Boşluğu:**
-   - Şanzıman eksenel boşluğu `0.15 mm <= Boşluk <= 0.65 mm` aralığında olmalıdır.
-   - Nominal boşluk: `0.40 mm`.
-   - Worst-Case analizinde minimum boşluk `0.09 mm`'ye düşerek 0.15 mm alt limitini ihlal etmiştir (sıkışma riski).
-   - Yıllık 250.000 adetlik seri imalatta RSS analizi yapıldığında, varyasyon `+/- 0.082 mm` çıkmış ve boşluğun `0.318 mm - 0.482 mm` bandında güvenle kaldığı kanıtlanmıştır. Firma pahalı taşlama maliyetinden kurtulmuştur.
+4. **Örnek senaryo (kurgusal): planet redüktörde eksenel boşluk:**
+   - İstenen boşluk `0,15–0,65 mm`, nominal `0,40 mm`. Zincirde 6 parça var: beşinin toleransı `±0,05 mm`, birinin `±0,06 mm`.
+   - Worst-Case: `5 · 0,05 + 0,06 = ±0,31 mm`. En küçük boşluk `0,09 mm` olur ve 0,15 mm sınırının altına iner.
+   - RSS: `sqrt(5 · 0,05² + 0,06²) = ±0,127 mm`. Boşluk `0,27–0,53 mm` arasında kalır ve şartı sağlar.
+   - Seri üretimde ve ölçülmüş süreçte RSS sonucu kabul edilebilir. Tek parça veya az sayıda üretimde Worst-Case geçerlidir; o zaman toleranslardan biri daraltılır.
 
 ## Sık hatalar
 
@@ -92,12 +93,12 @@ X_ort süreç ortalamasıdır. Cpk, sürecin hem yayılımını hem de merkezlen
 
 | Cpk Değeri | Süreç Durumu | Beklenen Iskarta Oranı |
 |---|---|---|
-| 1.00 | Yeterli (3-sigma) | yaklaşık 2.700 ppm |
-| 1.33 | İyi (4-sigma) | yaklaşık 63 ppm |
-| 1.67 | Çok iyi (5-sigma) | yaklaşık 0.57 ppm |
-| 2.00 | Mükemmel (6-sigma) | yaklaşık 0.002 ppm |
+| 1,00 | Yeterli (3-sigma) | yaklaşık 2.700 ppm |
+| 1,33 | İyi (4-sigma) | yaklaşık 63 ppm |
+| 1,67 | Çok iyi (5-sigma) | yaklaşık 0,57 ppm |
+| 2,00 | Mükemmel (6-sigma) | yaklaşık 0,002 ppm |
 
-RSS yöntemi `Cp >= 1.0` varsayımıyla geçerlidir. Eğer süreç yeterlilik katsayısı bu seviyenin altındaysa RSS analizi iyimser sonuçlar üretir ve sahadaki gerçek ıskarta oranı hesaplananın çok üzerinde çıkar.
+RSS yöntemi `Cp >= 1,0` varsayımıyla geçerlidir. Eğer süreç yeterlilik katsayısı bu seviyenin altındaysa RSS analizi iyimser sonuçlar üretir ve sahadaki gerçek ıskarta oranı hesaplananın çok üzerinde çıkar.
 
 ## Tolerans Analizi Yöntem Seçim Kılavuzu
 
@@ -120,10 +121,10 @@ Hangi yöntemi seçeceğinizi belirleyen üç ana faktör:
 Worst-Case ve RSS yöntemleri 1B doğrusal zincirlere pratik olarak uygulanır. Ancak karmaşık 2B/3B montajlarda, asimetrik dağılımlarda veya bağımsızlık varsayımının geçersiz olduğu durumlarda Monte Carlo simülasyonu daha doğru sonuç verir.
 
 Monte Carlo yaklaşımı:
-1. Her parça boyutunu olasılık dağılımıyla tanımla (normal, düzgün, log-normal).
-2. Rastgele örnekleme ile 10.000–100.000 monte aj senaryosu üret.
-3. Kapanış boyutu histogramını ve risk oranını hesapla.
-4. Süreç iyileştirme etkisini (sigma seviyesi değişimi) anında görselleştir.
+1. Her parça boyutunu olasılık dağılımıyla tanımlayın (normal, düzgün, log-normal).
+2. Rastgele örnekleme ile 10.000–100.000 montaj senaryosu üretin.
+3. Kapanış boyutu histogramını ve risk oranını hesaplayın.
+4. Süreç iyileştirme etkisini (sigma seviyesi değişimi) görselleştirin.
 
 Yazılım araçları: Sigmetrix CETOL 6σ, Siemens Variation Analysis, VisVSA ve Excel tabanlı @RISK bu analizi destekler.
 
@@ -135,7 +136,7 @@ Analiz tablosunda her parçanın nominal değeri, üst sapması, alt sapması ve
 
 ### Soru: RSS analizi ne zaman güvensizdir?
 
-Parça sayısı az (3'ten az), üretim süreci Cp < 1.0 veya dağılım normal değilse (asimetrik, bimodal) RSS sonuçları güvenilmez hale gelir. Bu durumlarda Monte Carlo simülasyonu daha doğru bir tahmin sağlar.
+Parça sayısı az (3'ten az), üretim süreci Cp < 1,0 veya dağılım normal değilse (asimetrik, bimodal) RSS sonuçları güvenilmez hale gelir. Bu durumlarda Monte Carlo simülasyonu daha doğru bir tahmin sağlar.
 
 ### Soru: Geometrik toleranslar (GD&T) zincire nasıl dahil edilir?
 
@@ -147,6 +148,3 @@ Diklik, paralellik ve salgı toleransları efektif eksenel boşluğu değiştird
 - **ISO 286-1 / ISO 286-2:** ISO limitler ve geçmeler sistemi.
 - **ASME Y14.5-2018:** Geometrik Ölçülendirme ve Toleranslandırma (GD&T).
 
----
-
-*Bu rehber, TORQYX Mühendislik Ekibi tarafından ASME Y14.5 standartları doğrultusunda hazırlanmıştır.*

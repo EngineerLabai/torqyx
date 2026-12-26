@@ -47,7 +47,10 @@ export const calculatePipePressureLoss = (input: PipePressureLossInput): PipePre
       deltaPBar: null,
       headLoss: null,
       pumpPower: null,
-      error: "Yoğunluk, viskozite, debi, çap ve uzunluk pozitif; pürüzlülük sıfır veya pozitif olmalıdır.",
+      error:
+        input.locale === "en"
+          ? "Density, viscosity, flow, diameter, and length must be positive; roughness must be zero or positive."
+          : "Yoğunluk, viskozite, debi, çap ve uzunluk pozitif; pürüzlülük sıfır veya pozitif olmalıdır.",
     };
   }
 

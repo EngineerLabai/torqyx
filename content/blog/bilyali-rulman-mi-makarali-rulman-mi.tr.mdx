@@ -1,66 +1,88 @@
-﻿---
+---
 title: "Bilyalı Rulman mı, Makaralı Rulman mı? Seçim Kriterleri"
-description: "Bilyalı ve makaralı rulmanları hız, radyal-aksiyel yük, rijitlik, hizasızlık, alan ve bakım kriterleriyle karşılaştırın."
+description: "Aynı ölçüdeki 6210 ve NU 210 rulmanın yük, devir ve ömür farkı, altı rulman tipi için karşılaştırma tablosu ve çözümlü seçim örneği."
 date: "2026-06-10"
-tags: ["bilyalı rulman mı makaralı rulman mı", "rulman ve mil", "rulman seçimi", "mühendislik hesabı"]
+dateModified: "2026-12-25"
+tags: ["bilyalı rulman", "makaralı rulman", "rulman seçimi", "6210", "NU 210"]
 category: "Güç ve Aktarma"
 draft: false
-readingTime: 5
-canonical: "https://torqyx.com/blog/bilyali-rulman-mi-makarali-rulman-mi"
+readingTime: 6
+canonical: "https://torqyx.com/tr/blog/bilyali-rulman-mi-makarali-rulman-mi"
 ---
 
-<Image src="/images/blog/bilyali-rulman-mi-makarali-rulman-mi.webp" alt="Bilyalı ve makaralı rulman seçimini gösteren teknik blog görseli" width={1200} height={900} />
+<Image src="/images/blog/bilyali-rulman-mi-makarali-rulman-mi.webp" alt="Bilyalı ve makaralı rulmanın yan yana karşılaştırması" width={1200} height={900} priority />
 
-## İlk seçim sorusu: hangi yük ve hangi hareket?
+Bilyalı rulman hızlı dönen, hafif ve orta yüklü millere, makaralı rulman ağır radyal yüke uygundur. Fark temas biçiminden gelir: bilye yuvarlanma yoluna noktada, makara çizgi boyunca değer. Çizgi teması daha çok yük taşır, buna karşılık hizasızlığa daha duyarlıdır ve silindirik tiplerde eksenel yükü ya hiç taşımaz ya da çok az taşır.
 
-Bilyalı ve makaralı rulman seçimi, sadece katalogdaki yük kapasitesini karşılaştırmak değildir. Rulmanın taşıyacağı radyal yük, aksiyel yük, devir, rijitlik ihtiyacı, hizasızlık, montaj alanı ve maliyet birlikte değerlendirilmelidir. Bilyalı rulmanlarda yuvarlanma elemanı bilyedir; makaralı rulmanlarda silindirik, konik, iğneli veya küresel makara gibi farklı elemanlar kullanılır. Temas geometrisi farklı olduğu için taşıma karakterleri de değişir. Genel olarak bilyalı rulmanlar yüksek devirlerde ve kombine yüklerde esnek bir çözüm sunar; makaralı rulmanlar ise daha yüksek radyal yük ve rijitlik gerektiren uygulamalarda öne çıkar.
+## Aynı ölçüde iki rulman: 6210 ve NU 210
 
-## Bilyalı rulmanların güçlü yönleri
+İkisi de 50 mm mile takılır ve gövdede aynı yeri kaplar.
 
-Derin oluklu bilyalı rulmanlar yaygın, ekonomik ve yüksek devir için uygun çözümlerdir. Uygun koşullarda hem radyal hem belirli miktarda aksiyel yük taşıyabilirler. Açısal temaslı bilyalı rulmanlar, daha yüksek aksiyel yük ve hassas konumlama gereken sistemlerde çiftli düzenlerle kullanılabilir. Bilyalı rulmanların sürtünmesi çoğu tasarımda düşüktür; bu nedenle elektrik motorları, fanlar, pompalar ve genel makine uygulamalarında sık tercih edilir. Ancak yüksek darbeli radyal yük, yüksek rijitlik veya çok büyük çapta yük taşıma gereksiniminde makaralı seçenekler daha uygun olabilir.
+| | 6210 (sabit bilyalı) | NU 210 (silindirik makaralı) |
+|---|---|---|
+| Ölçü (d × D × B) | 50 × 90 × 20 mm | 50 × 90 × 20 mm |
+| Dinamik yük sayısı C | 37,1 kN | 73,5 kN |
+| Statik yük sayısı C₀ | 23,2 kN | 69,5 kN |
+| Sınır devir | 10.000 d/dak | 9.000 d/dak |
+| Eksenel yük | İki yönde, sınırlı | Taşımaz |
 
-## Makaralı rulmanların güçlü yönleri
+Değerler SKF kataloğundandır; diğer üreticilerde biraz farklı olur.
 
-Silindirik makaralı rulmanlar yüksek radyal yük ve rijitlik için uygundur. Konik makaralı rulmanlar radyal ve eksenel yükü birlikte taşır; ancak aksiyel boşluk veya ön yük ayarı doğru yapılmalıdır. Küresel makaralı rulmanlar belirli hizasızlıkları tolere edebilir ve ağır sanayi uygulamalarında avantaj sağlar. İğneli rulmanlar ise radyal alanın sınırlı olduğu yerlerde yüksek radyal kapasite sunabilir. Her makaralı rulman yüksek devir için aynı derecede uygun değildir; kafes tipi, yağlama, sıcaklık ve yük düzeni katalog limitleriyle kontrol edilmelidir.
+## Ömür farkı ne kadar?
 
-## Seçim kriterleri nasıl sıralanmalı?
+**Veriler:** radyal yük 8 kN, eksenel yük yok, devir 1450 d/dak, hedef ömür 20.000 saat.
 
-Önce yük yönleri belirlenir. Helisel dişli, konik dişli veya vida mekanizması aksiyel yük üretebilir. Sonra devir ve hedef ömür incelenir. Ardından mil-gövde toleransları, montaj yöntemi ve sıcaklık değişiminden kaynaklanan genleşme düşünülür. Sabit taraf-yüzer taraf düzeni, uzun millerde termal uzamayı yönetmek için önemlidir. Son olarak conta, yağlama, bakım erişimi ve kirlenme seviyesi değerlendirilir. Bir rulman tipi yüksek kapasite sunsa bile yanlış geçme veya kötü yağlama nedeniyle erken arızalanabilir.
+$$L_{10h} = \frac{10^6}{60 \cdot n} \left(\frac{C}{P}\right)^p$$
 
-## Sık yapılan seçim hataları
+Üs, bilyalı rulmanda p = 3, makaralı rulmanda p = 10/3'tür.
 
-"Makaralı rulman her zaman daha sağlamdır" düşüncesi eksiktir. Uygun olmayan aksiyel yön, yanlış ön yük veya düşük devir koşulu rulman seçimini başarısız kılabilir. Aynı şekilde derin oluklu bilyalı rulmana katalog dışı aksiyel yük vermek de risklidir. Bir başka hata, tek rulmanla tüm yükleri taşımaya çalışmaktır. Rulman düzeni, yükün yönüne ve milin termal hareketine göre kurgulanmalıdır. Sağlıklı seçim, sadece rulmanın kendisini değil, tüm yataklama mimarisini kapsar.
+| | 6210 | NU 210 |
+|---|---|---|
+| C/P | 4,64 | 9,19 |
+| L₁₀h | 1.150 saat | 18.700 saat |
+| 20.000 saat için gereken C | 96,2 kN | 75,0 kN |
 
-## Saha senaryosu ve karar mantığı
+Aynı yuvaya giren iki rulmanın ömrü arasında 16 kat fark var. NU 210 hedefin hemen altında kalıyor; bir üst seri olan NU 2210 hedefi rahatça geçer. Bilyalıda kalmak isterseniz 96 kN'luk bir rulman gerekir ve bu, 50 mm milde çok daha iri bir gövde demektir.
 
-Bir helisel dişli milinde yalnız radyal yük için bilyalı rulman seçmek, aksiyel kuvvet devreye girdiğinde yanlış karar olabilir. Rulman tipi seçilirken dış kuvvetlerin yönü ve iki rulman arasındaki iş bölümü çizim üzerinde gösterilmelidir. Aksiyel yükün hangi rulmana aktarıldığı net değilse seçim eksiktir. Bu yaklaşım, okuyucunun tek bir tablo değerini doğrudan tasarım kararı olarak kullanmasını engeller. Hesap sonucu ilk filtreleme için güçlü bir araçtır; ancak nihai seçimde uygulamanın kendi yükleri, malzemeleri, çevresi ve bakım şekli mutlaka dikkate alınmalıdır.
+Yük 2 kN olsaydı 6210 tek başına yaklaşık 73.000 saat verirdi. O durumda makaralı rulman gereksiz, hatta zararlıdır: çok hafif yükte makaralar yuvarlanmak yerine kayar.
 
-## Rulman tipini yük yolu belirler
+## Rulman tiplerinin karşılaştırması
 
-Bilyalı ve makaralı rulman arasında seçim yapılırken ilk bakılacak konu, yükün yönü ve büyüklüğüdür. Bilyalı rulmanlar düşük sürtünme, yüksek devir ve kompakt yerleşimde avantajlıdır. Makaralı tipler ise daha yüksek radyal yükleri taşıma potansiyeli sunabilir; bazı tasarımlar hizasızlığa veya eksenel yüke daha uygun olabilir. Ancak “makaralı daha güçlüdür” genellemesi her durumda doğru değildir. İç boşluk, kafes tipi, yağlama ve montaj geçmesi seçimi belirler. Şaftın ısıl genleşmesi ve gövde toleransı, sabit-serbest yatak düzeni içinde nasıl karşılanacağıyla birlikte planlanmalıdır. En iyi seçim, katalog tipine değil, gerçek yük yolu ve çalışma koşuluna göre yapılır.
+| Tip | Radyal yük | Eksenel yük | Devir | İzin verilen açısal kaçıklık | Tipik yer |
+|---|---|---|---|---|---|
+| Sabit bilyalı (62, 63) | Orta | Orta, iki yön | Yüksek | 2–10 açı dakikası | Elektrik motoru, fan |
+| Eğik bilyalı (72, 73) | Orta | Yüksek, tek yön | Yüksek | Çok düşük | Pompa, takım tezgâhı |
+| Silindirik makaralı (NU, N) | Yüksek | Yok | Yüksek | 3–4 açı dakikası | Kasnaklı motor, redüktör |
+| Konik makaralı (302, 303) | Yüksek | Yüksek, tek yön | Orta | 2–4 açı dakikası | Teker göbeği, konik dişli mili |
+| Oynak makaralı (222, 223) | Çok yüksek | Orta, iki yön | Orta | Yaklaşık 2° | Elek, kırıcı, konveyör tamburu |
+| İğneli (NA, HK) | Yüksek, dar yerde | Yok | Orta | Çok düşük | Şanzıman, planet dişli |
 
-## Uygulama kontrolü
+## Beş adımda seçim
 
-Uygulama kontrolünde radyal-aksiyel yükler, devir, beklenen ömür, hizasızlık, montaj alanı ve yağlama yöntemi birlikte değerlendirilmelidir. Torqyx Rulman Ömrü (L10) Hesaplayıcı, bilyalı ve makaralı seçeneklerde dinamik yük kapasitesinin ömre etkisini ilk karşılaştırma için gösterir.
+1. **Kuvvetleri yönüyle yazın.** Helisel dişli, konik dişli ve pompa çarkı eksenel kuvvet üretir. Yalnız kayış gerginliği varsa yük radyaldir.
+2. **Gereken C değerini hesaplayın.** Yukarıdaki formülü C için çözerseniz: bilyalıda C = P · L^(1/3), makaralıda C = P · L^(3/10). L, milyon devir cinsinden ömürdür.
+3. **Sabit ve serbest yatağı ayırın.** 500 mm'lik çelik mil 40 °C ısınınca 0,23 mm uzar. Bir uçta mili tutan rulman (6210 gibi), öbür uçta kaymaya izin veren rulman (NU gibi) kullanın. İki ucu birden sabitlerseniz rulmanlar birbirini sıkar.
+4. **En küçük yükü kontrol edin.** Kaba kural: bilyalıda yük C'nin en az %1'i, makaralıda en az %2'si olsun. NU 210 için bu 1,5 kN'dur.
+5. **Hizayı değerlendirin.** Mil eğiliyorsa veya yatak yuvaları ayrı gövdelerdeyse silindirik makaralıdan kaçının, oynak makaralıya bakın.
 
-## İlgili Torqyx hesaplayıcısı
+## Sık yapılan hatalar
 
-Bu konudaki temel girdileri hızlıca kontrol etmek için Rulman Ömrü (L10) Hesaplayıcı aracını kullanın.
+- **NU rulmana eksenel yük vermek.** İç bilezikte omuz yoktur, mil yana kayar.
+- **"Makaralı her zaman daha sağlamdır" demek.** Hizasızlıkta makaranın kenarı yola basar ve ömür hızla düşer.
+- **Eğik bilyalı veya konik makaralıyı tek kullanmak.** İkisi de eksenel yükü tek yönde taşır, bu yüzden karşılıklı çift olarak takılır.
+- **Boşluk sınıfını unutmak.** Sıkı geçme ve ısınma iç boşluğu yer. Elektrik motorlarında C3 bu yüzden yaygındır.
 
-<ToolLink href="/tr/tools/bearing-life" title="Rulman Ömrü (L10) Hesaplayıcı" description="Dinamik yük kapasitesi, eşdeğer yük ve devirle L10 ömrünü hesaplayın." />
+## İlgili sayfalar
 
+<ToolLink href="/tr/tools/bearing-life" title="Rulman Ömrü (L10) Hesaplayıcı" description="C, P ve devirden L10 ömrünü saat cinsinden hesaplayın." />
 
-## İlgili mühendislik rehberleri
+- [6205 rulman için L10 ömrü örneği](/tr/blog/6205-rulman-l10-omru-hesaplama-ornegi)
+- [C ve C₀ değerleri ne anlama gelir?](/tr/blog/dinamik-ve-statik-yuk-kapasitesi-c-ve-c0)
+- [Rulman geçme toleransları](/tr/blog/rulman-toleranslari-iso-286-sistemi)
+- [Rulman seçimi için hızlı rehber](/tr/guides/rulman-secimi-icin-hizli-rehber)
 
-- [Rulman Seçimi İçin Hızlı Rehber](/tr/guides/rulman-secimi-icin-hizli-rehber)
-- [Tolerans Zinciri ve GD&T Rehberi](/tr/guides/tolerans-zinciri-ve-gdt-rehberi)
+## Kaynaklar
 
-## Teknik kaynaklar
-
-- ISO 281 - Dynamic load ratings and rating life.
-
-- ISO 76 - Static load ratings.
-
-- ISO 15243 - Rolling bearing damage and failures.
-
-- SKF Rolling Bearings Catalogue - Selection principles.
+- ISO 281: Rulmanlar, dinamik yük sayıları ve anma ömrü
+- ISO 76: Rulmanlar, statik yük sayıları
+- SKF Rulmanlar kataloğu: 6210 ve NU 210 ECP ürün sayfaları

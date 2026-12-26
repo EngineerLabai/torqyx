@@ -404,7 +404,7 @@ function Field({
         className="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-xs outline-none focus:border-slate-900 focus:ring-1 focus:ring-slate-900/40"
         min={min}
         step={step ?? "any"}
-       aria-label="Number input"/>
+       aria-label={label}/>
       {error ? <p className="text-[10px] text-red-600">{error}</p> : null}
     </div>
   );

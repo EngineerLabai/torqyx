@@ -1,4 +1,5 @@
 import type { HeatInput, HeatResult } from "./types";
+import { formatNumber } from "@/utils/number-format";
 import { parseEngineeringNumber } from "@/utils/number-parser";
 
 export const DEFAULT_INPUT: HeatInput = {
@@ -8,11 +9,26 @@ export const DEFAULT_INPUT: HeatInput = {
   thickness: "0.01",
 };
 
-const format = (value: number) => value.toFixed(4);
+const MESSAGES = {
+  tr: {
+    conductivityOrArea: "k ve A değerleri pozitif olmalı.",
+    thickness: "L (kalınlık) pozitif olmalı.",
+    deltaT: "dT değeri geçerli olmalı.",
+  },
+  en: {
+    conductivityOrArea: "k and A must be positive.",
+    thickness: "L (thickness) must be positive.",
+    deltaT: "Enter a valid dT.",
+  },
+} as const;
+
 const toNumber = (value: string, locale?: "tr" | "en"): number =>
   parseEngineeringNumber(value, { locale }) ?? Number.NaN;
 
 export function calculateHeat(input: HeatInput): HeatResult {
+  const locale = input.locale ?? "tr";
+  const messages = MESSAGES[locale];
+  const format = (value: number) => formatNumber(value, locale, { maximumFractionDigits: 4 });
   const k = toNumber(input.conductivity, input.locale);
   const area = toNumber(input.area, input.locale);
   const deltaT = toNumber(input.deltaT, input.locale);
@@ -24,7 +40,7 @@ export function calculateHeat(input: HeatInput): HeatResult {
       resistance: null,
       steps: [],
       formula: "Q = k * A * dT / L",
-      error: "k ve A değerleri pozitif olmalı.",
+      error: messages.conductivityOrArea,
     };
   }
 
@@ -34,7 +50,7 @@ export function calculateHeat(input: HeatInput): HeatResult {
       resistance: null,
       steps: [],
       formula: "Q = k * A * dT / L",
-      error: "L (kalınlık) pozitif olmalı.",
+      error: messages.thickness,
     };
   }
 
@@ -44,7 +60,7 @@ export function calculateHeat(input: HeatInput): HeatResult {
       resistance: null,
       steps: [],
       formula: "Q = k * A * dT / L",
-      error: "dT değeri geçerli olmalı.",
+      error: messages.deltaT,
     };
   }
 

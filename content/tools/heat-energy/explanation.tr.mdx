@@ -21,17 +21,17 @@ A = Q / (U · ΔT_lm)
 Burada $U$ toplam ısı transfer katsayısıdır [W/(m²·K)].
 
 ### 2. Yapı Elemanlarında İletim ve Taşınım Isı Kaybı
-İç ortamdan dış ortama duvar üzerinden transfer edilen ısı akışı, iç/dış taşınım katsayıları ($h_{ic}, h_{dis}$) ve duvar iletim direnci ($s/k$) toplamıyla belirlenir:
+İç ortamdan dış ortama duvar üzerinden transfer edilen ısı akışı, iç/dış taşınım katsayıları ($h_{\text{iç}}, h_{\text{dış}}$) ve duvar iletim direnci ($s/k$) toplamıyla belirlenir:
 
 <Formula label="Toplam Isıl Direnç ve U Değeri">
-R_toplam = (1 / h_ic) + (s / k) + (1 / h_dis) | U = 1 / R_toplam | Q = U · A · (T_ic - T_dis)
+R_toplam = (1 / h_iç) + (s / k) + (1 / h_dış) | U = 1 / R_toplam | Q = U · A · (T_iç - T_dış)
 </Formula>
 
 ### 3. Fotovoltaik Güç Üretim Modeli
 Güneş panelinin anlık ürettiği elektriksel güç ($P$ [W]), panel alanı ($A$), güneş ışınım şiddeti ($G$ [$\text{W/m}^2$]), standart test verimi ($\eta$) ve sıcaklık kayıp katsayısına ($\gamma$) bağlıdır:
 
 <Formula label="PV Panel Çıkış Gücü">
-P = A · G · (η / 100) · [ 1 + (γ / 100) · (T_hucre - 25) ]
+P = A · G · (η / 100) · [ 1 + (γ / 100) · (T_hücre - 25) ]
 </Formula>
 
 ## Değişken Açıklamaları

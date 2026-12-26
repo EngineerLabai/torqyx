@@ -2,7 +2,8 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import matter from "gray-matter";
 import type { Locale } from "../../utils/locale";
-import { toolCatalog, getToolCopy } from "../../tools/_shared/catalog";
+import { listedTools, getToolCopy } from "../../tools/_shared/catalog";
+import { GLOSSARY_TERMS, getGlossaryTermPath } from "../../data/glossary-terms";
 import { standardsManifest, standardsTables, type StandardsCategory } from "../../data/standards";
 import materialsData from "../../data/reference/materials.json";
 import threadsData from "../../data/reference/threads.json";
@@ -16,7 +17,6 @@ import { buildSearchText, type SearchIndexData, type SearchIndexItem } from "../
 import { toolSearchAliases } from "./tool-aliases";
 import { ACTIVE_TOOL_DOCS } from "../tool-docs/registry";
 import { toolDocStandardSchema } from "../tool-docs/schema";
-import { getMessages } from "../../utils/messages";
 
 type LocalizedText = { tr: string; en: string };
 
@@ -110,43 +110,16 @@ const buildReferenceItems = (locale: Locale) => {
   return items;
 };
 
-const buildStandardsHubItems = (locale: Locale) => {
-  const items: SearchIndexItem[] = [];
-  const messages = getMessages(locale);
-  const standardsCopy = messages.pages.standards;
-  const hubTitle = standardsCopy.title ?? standardsCopy.badge ?? "Standards";
-  const hubKeywords = buildKeywords(
-    STANDARD_TERMS[locale],
-    hubTitle,
-    standardsCopy.description,
-    standardsCopy.categoriesDescription,
-  );
-  items.push({
-    id: "standards:hub",
-    type: "standard",
-    title: hubTitle,
-    description: standardsCopy.description,
-    href: withLocalePrefix("/standards", locale),
-    keywords: hubKeywords,
-    searchText: buildSearchText(hubTitle, hubKeywords.join(" ")),
-  });
-
-  standardsManifest.categories.forEach((category) => {
-    const title = category.title[locale];
-    const description = category.description[locale];
-    const keywords = buildKeywords(STANDARD_TERMS[locale], title, description);
-    items.push({
-      id: `standards:category:${category.slug}`,
-      type: "standard",
-      title,
-      description,
-      href: withLocalePrefix(`/standards/${category.slug}`, locale),
-      keywords,
-      searchText: buildSearchText(title, description, keywords.join(" ")),
-    });
-  });
-
-  return items;
+/** Page that shows, or calculates with, each small standards table. */
+const STANDARDS_TABLE_PAGES: Record<string, string> = {
+  "threads-metric.json": "/reference/metrik-dis-olculeri-tablosu",
+  "bolt-grades.json": "/blog/civata-mukavemet-siniflari-8-8-10-9-12-9",
+  "steel-equivalents.json": "/reference/celik-mekanik-ozellikleri-tablosu",
+  "stainless-equivalents.json": "/reference/celik-mekanik-ozellikleri-tablosu",
+  "fit-summary.json": "/tools/tolerance-lab",
+  "basis-cheat-sheet.json": "/tools/tolerance-lab",
+  "pipe-roughness.json": "/tools/pipe-pressure-loss",
+  "minor-losses.json": "/tools/pipe-pressure-loss",
 };
 
 const buildStandardsItems = (locale: Locale) => {
@@ -160,7 +133,6 @@ const buildStandardsItems = (locale: Locale) => {
 
   Object.entries(standardsTables).forEach(([tableId, table]) => {
     const category = tableCategoryMap.get(tableId);
-    const categorySlug = category?.slug ?? standardsManifest.categories[0]?.slug ?? "standards";
     const categoryTitle = category?.title?.[locale] ?? "";
     const tableTitle = table.title[locale];
     const rows = table.rows;
@@ -182,7 +154,7 @@ const buildStandardsItems = (locale: Locale) => {
         type: "standard",
         title: rowTitle,
         description: `${tableTitle}${categoryTitle ? ` · ${categoryTitle}` : ""}`,
-        href: withLocalePrefix(`/standards/${categorySlug}#${table.id}`, locale),
+        href: withLocalePrefix(STANDARDS_TABLE_PAGES[tableId], locale),
         keywords,
         searchText: buildSearchText(tableTitle, categoryTitle, rowTitle, keywords.join(" ")),
       });
@@ -193,7 +165,7 @@ const buildStandardsItems = (locale: Locale) => {
 };
 
 const buildToolItems = (locale: Locale) => {
-  return toolCatalog.map((tool) => {
+  return listedTools.map((tool) => {
     const copy = getToolCopy(tool, locale);
     const turkishCopy = getToolCopy(tool, "tr");
     const englishCopy = getToolCopy(tool, "en");
@@ -285,7 +257,7 @@ const readContentList = async (type: keyof typeof CONTENT_DIRS, locale: Locale):
 
 const buildContentItems = async (locale: Locale) => {
   const items: SearchIndexItem[] = [];
-  const addItems = (type: "blog" | "guide" | "glossary", list: ContentSummary[], basePath: string) => {
+  const addItems = (type: "blog" | "guide", list: ContentSummary[], basePath: string) => {
     list.forEach((entry) => {
       items.push({
         id: `${type}:${entry.slug}`,
@@ -299,15 +271,25 @@ const buildContentItems = async (locale: Locale) => {
     });
   };
 
-  const [blog, guides, glossary] = await Promise.all([
+  const [blog, guides] = await Promise.all([
     readContentList("blog", locale),
     readContentList("guides", locale),
-    readContentList("glossary", locale),
   ]);
 
   addItems("blog", blog, "/blog");
   addItems("guide", guides, "/guides");
-  addItems("glossary", glossary, "/glossary");
+  GLOSSARY_TERMS.forEach((entry) => {
+    const { term, definition } = entry[locale];
+    items.push({
+      id: `glossary:${entry.id}`,
+      type: "glossary",
+      title: term,
+      description: definition,
+      href: withLocalePrefix(getGlossaryTermPath(entry.id), locale),
+      tags: [],
+      searchText: buildSearchText(term, definition, entry.id.replace(/-/g, " ")),
+    });
+  });
   return items;
 };
 
@@ -358,7 +340,6 @@ export const buildSearchIndexData = async (locale: Locale) => {
 
   const rawItems: SearchIndexItem[] = [
     ...buildToolItems(locale),
-    ...buildStandardsHubItems(locale),
     ...buildReferenceItems(locale),
     ...buildStandardsItems(locale),
     ...contentItems,

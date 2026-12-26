@@ -1,65 +1,75 @@
-﻿---
-title: "Düz Dişli mi, Helisel Dişli mi? Farkları ve Kullanım Alanları"
-description: "Düz ve helisel dişlileri ses, yük kapasitesi, aksiyel kuvvet, verim, imalat ve kullanım alanları açısından karşılaştırın."
+---
+title: "Düz Dişli ve Helisel Dişli Farkı: Hangisini Seçmeli?"
+description: "Düz ve helisel dişliyi ses, yük, eksenel kuvvet ve maliyetle karşılaştırın. Helis açısına göre kuvvet tablosu ve çözümlü örnek."
 date: "2026-06-21"
-tags: ["düz dişli ve helisel dişli farkı", "dişli", "dişli tasarımı", "mühendislik hesabı"]
+dateModified: "2026-12-25"
+tags: ["düz dişli", "helisel dişli", "eksenel kuvvet", "kavrama oranı"]
 category: "Güç ve Aktarma"
 draft: false
 readingTime: 5
-canonical: "https://torqyx.com/blog/duz-disli-mi-helisel-disli-mi"
-seoTitle: "Düz Dişli ve Helisel Dişli Farkı Nedir?"
+canonical: "https://torqyx.com/tr/blog/duz-disli-mi-helisel-disli-mi"
 ---
 
-<Image src="/images/blog/duz-disli-mi-helisel-disli-mi.webp" alt="Düz dişli ve helisel dişli farkını gösteren teknik blog görseli" width={1200} height={900} />
+<Image src="/images/blog/duz-disli-mi-helisel-disli-mi.webp" alt="Yan yana duran düz dişli ve helisel dişli" width={1200} height={900} priority />
 
-## Geometri farkı çalışma karakterini değiştirir
+Düz dişlide diş mile paraleldir ve bütün genişliğiyle birden kavrar. Helisel dişlide diş eğiktir, bir uçtan başlayıp kademeli kavrar; bu yüzden daha sessizdir ve daha çok yük taşır. Bedeli, mili yana iten eksenel kuvvettir. Yavaş ve ucuz makinede düz, hızlı ve sessiz olması gereken makinede helisel dişli seçilir.
 
-Düz dişlide dişler mil eksenine paraleldir. Helisel dişlide ise dişler belirli bir helis açısıyla eğimlidir. Bu görünüşte basit fark, temasın nasıl başladığını ve kuvvetlerin hangi yönlerde oluştuğunu değiştirir. Düz dişli çiftinde temas daha ani başlar; yüksek hızlarda bu durum ses ve dinamik yük artışına neden olabilir. Helisel dişlide temas daha kademeli gerçekleşir ve çoğu zaman aynı boyutta daha yumuşak, daha sessiz bir çalışma elde edilir. Bunun bedeli aksiyel kuvvettir. Helis açısı nedeniyle dişli, çevresel ve radyal kuvvetin yanında mil doğrultusunda itme kuvveti üretir. Bu kuvveti taşıyacak rulman düzeni seçilmeden helisel dişli tercih etmek doğru değildir.
+## Karşılaştırma
 
-## Düz dişlinin avantajları
+| | Düz dişli | Helisel dişli |
+|---|---|---|
+| Kavrama | Bir anda, darbeli | Kademeli |
+| Ses | Hız arttıkça yüksek | Düşük |
+| Eksenel kuvvet | Yok | Var, F_a = F_t · tan β |
+| Yük kapasitesi (aynı ölçüde) | Referans | Daha yüksek |
+| Verim (kademe başına) | %98–99 | %97–99 |
+| Rulman | Sabit bilyalı yeter | Eksenel yük taşıyan rulman gerekir |
+| Kayar vites | Uygun | Uygun değil |
+| İmalat | Basit, ucuz | Daha pahalı |
+| Yaygın çevresel hız | Yaklaşık 10 m/s'ye kadar | 10 m/s üzeri için de uygun |
 
-Düz dişli geometri olarak daha basit, imalat ve montaj açısından daha doğrudan bir çözümdür. Aksiyel kuvvet üretmediği için rulman yerleşimi kolaylaşır. Düşük ve orta hızlarda, basit redüksiyonlarda, konumlandırma mekanizmalarında ve maliyetin kritik olduğu tasarımlarda etkili olabilir. Ayrıca ölçüm, ayar ve tersine mühendislik süreçleri daha sade ilerler. Buna karşılık yüksek çevresel hızlarda dişlerin kavramaya girme davranışı gürültüye, titreşime ve çarpma kaynaklı dinamik etkilere daha duyarlı hale gelir. Düz dişli seçildiğinde diş kalitesi, backlash, merkez mesafesi ve gövde rijitliği özellikle önem kazanır.
+## Helis açısı kuvvetleri nasıl değiştirir?
 
-## Helisel dişlinin avantajları ve maliyeti
+**Örnek:** tork 200 N·m, bölüm dairesi çapı 80 mm. Teğetsel kuvvet F_t = 2 · 200 / 0,08 = 5000 N. Normal modül 4 mm, diş genişliği 40 mm, basınç açısı 20°:
 
-Helisel dişliler, daha yüksek örtüşme ve daha kademeli temas sayesinde yüksek devirli redüktörlerde, otomotiv şanzımanlarında ve daha sessiz çalışma istenen birçok sistemde kullanılır. Yük birden fazla diş çifti arasında daha dengeli paylaşılabildiği için uygun tasarımla yük kapasitesi avantajı sağlayabilir. Ancak helis açısı büyüdükçe aksiyel kuvvet de artar. Bu kuvvet, rulman ömrünü ve gövde rijitliği ihtiyacını etkiler. Çift helisel düzen, aksiyel kuvvetleri dengeler fakat üretim ve montajı daha karmaşıktır. Helisel dişli tasarımında diş yönü, helis açısı, basınç açısı, yağlama ve yataklama tek paket olarak değerlendirilmelidir.
+| Helis açısı β | Eksenel kuvvet F_a (N) | Radyal kuvvet F_r (N) | Adım kavrama oranı |
+|---|---|---|---|
+| 0° (düz) | 0 | 1820 | 0 |
+| 10° | 882 | 1848 | 0,55 |
+| 15° | 1340 | 1884 | 0,82 |
+| 20° | 1820 | 1937 | 1,09 |
+| 25° | 2332 | 2008 | 1,35 |
+| 30° | 2887 | 2101 | 1,59 |
 
-## Seçim yaparken hangi sorular sorulmalı?
+Adım kavrama oranı ε_β = b · sin β / (π · m_n) formülüyle bulunur. Değer 1'e ulaşınca dişler tam örtüşür ve çalışma en sessiz halini alır. Bu örnekte 20° yeterlidir. 30°'ye çıkmak sesi biraz daha azaltır, ama rulmana 1000 N'dan fazla ek eksenel yük bindirir. Bu yüzden makine redüktörlerinde 8–20° yaygındır.
 
-Sistemin devir aralığı nedir, ses limiti var mı, alan kısıtı ne düzeyde, rulmanlar aksiyel yük taşıyabiliyor mu, ters yön çalışma var mı ve imalat hassasiyeti hangi seviyede? Bu sorular seçim için iyi bir başlangıçtır. Düşük hızda çalışan, basit ve ekonomik bir güç iletiminde düz dişli yeterli olabilir. Yüksek hız, düşük gürültü ve daha kararlı temas hedefinde helisel dişli öne çıkar. Fakat helisel dişliye geçiş, sadece dişlinin değiştirilmesi değildir; mil, rulman, gövde, yağlama ve üretim toleranslarının da gözden geçirilmesidir.
+## Eksenel kuvvet yönünü bulun
 
-## Kısa örnek
+Kuvvetin yönü helisin sağ mı sol mu olduğuna ve dönüş yönüne bağlıdır; dönüş ters çevrilirse kuvvet de ters döner. İki yönde çalışan makinede rulmanı her iki yöne göre seçin.
 
-Aynı torku taşıyan iki redüktör düşünelim. Düz dişli çözümde radyal yük baskındır ve rulman seçimi daha sade olabilir. Helisel çözümde gürültü azalabilir, fakat aksiyel kuvvet oluşur. Eğer mevcut düzende yalnız derin oluklu bilyalı rulmanlar varsa, helisel dişliye geçmek rulman düzeninin yeniden tasarlanmasını gerektirebilir. Bu nedenle "daha sessiz dişli" talebi, sadece diş profilini değiştirmekle kapanmaz; kuvvet yolunun tamamı incelenmelidir.
+Aynı ara milde iki helisel dişli varsa ikisinin helis yönünü aynı yapın. Biri döndürülen, öbürü döndüren olduğu için eksenel kuvvetler birbirini kısmen götürür. Çok yüksek torkta çift helisel (ok) dişli kuvveti kendi içinde dengeler.
 
-## Saha senaryosu ve karar mantığı
+## Hangisini seçmeliyim?
 
-Helisel dişliye geçişte daha sessiz çalışma hedeflenirken, oluşan aksiyel kuvvetin yataklama düzeninde nereye aktarıldığı çizim üzerinde görülmelidir. Eğer iki helisel dişli aynı yönde veya yanlış yönlerde seçilirse istenmeyen kuvvet yönleri oluşabilir. Helis yönü, mil düzeni ve rulman tipi birlikte kararlaştırılır. Bu yaklaşım, okuyucunun tek bir tablo değerini doğrudan tasarım kararı olarak kullanmasını engeller. Hesap sonucu ilk filtreleme için güçlü bir araçtır; ancak nihai seçimde uygulamanın kendi yükleri, malzemeleri, çevresi ve bakım şekli mutlaka dikkate alınmalıdır.
+- **Çevresel hız 5 m/s altında, ses önemsiz:** Düz dişli.
+- **İnsanların yanında çalışan veya hızlı makine:** Helisel dişli.
+- **Eksende kayan vites dişlisi:** Düz dişli.
+- **Sabit bilyalı rulmanlı mevcut gövde:** Düz dişli. Helisele geçecekseniz önce rulmanı yeniden hesaplayın.
+- **Aynı yerde daha çok tork gerek:** Helisel dişli.
 
-## Gürültü ve yatak yükü açısından fark
+## Düzden helisele geçerken
 
-Düz dişliler eksenel kuvvet üretmediği için yerleşim ve yataklama açısından daha sade bir yapı sağlar. Buna karşılık helisel dişlilerde dişlerin kademeli teması daha yumuşak çalışma ve düşük gürültü sağlayabilir; bunun bedeli helis açısına bağlı bir aksiyel kuvvettir. Bu kuvvet, yatak seçimini ve gövde rijitliğini doğrudan etkiler. Yüksek hızda çalışan bir redüktörde yalnız ses seviyesi için helisel dişliye geçmek yeterli değildir; eksenel yükün nasıl karşılanacağı da hesaplanmalıdır. Düşük maliyetli, kısa mesafeli ve kolay imal edilen aktarmalarda düz dişli çok uygun olabilir. Karar, hız, güç, gürültü hedefi, üretim yöntemi ve yatak düzeninin birlikte değerlendirilmesiyle verilmelidir.
+Aynı takımla kesilen helisel dişlinin bölüm çapı düz dişliden büyüktür: d = m_n · z / cos β. 20 dişli, 4 modüllü düz dişlinin çapı 80 mm, 15° helisel olanınki 82,8 mm'dir. Diş sayılarını değiştirmeden geçerseniz eksen mesafesi tutmaz; ya diş sayısını azaltın ya da helis açısını eksen mesafesine göre ayarlayın.
 
-## Uygulama kontrolü
+## İlgili sayfalar
 
-Uygulama kontrolünde helis açısı seçildiğinde aksiyel kuvvet ve rulman yükü mutlaka tekrar hesaplanmalıdır. Torqyx Helis Dişli Aksiyel Hesaplayıcı, helis açısı ve diş kuvveti üzerinden bu etkiyi ilk tasarım aşamasında görünür hale getirir.
+<ToolLink href="/tr/tools/gear-design/calculators/helix-axial-calculator" title="Helis Dişli Aksiyel Hesaplayıcı" description="Tork, çap ve helis açısından eksenel kuvveti hesaplayın." />
 
-## İlgili Torqyx hesaplayıcısı
+- [Dişli modülü nasıl seçilir?](/tr/blog/disli-modulu-nedir-nasil-secilir)
+- [Evolvent diş profili](/tr/blog/evolvent-dis-profili-nedir)
+- [Bilyalı rulman mı, makaralı rulman mı?](/tr/blog/bilyali-rulman-mi-makarali-rulman-mi)
 
-Bu konudaki temel girdileri hızlıca kontrol etmek için Helis Dişli Aksiyel Hesaplayıcı aracını kullanın.
+## Kaynaklar
 
-<ToolLink href="/tr/tools/gear-design/calculators/helix-axial-calculator" title="Helis Dişli Aksiyel Hesaplayıcı" description="Helis açısı ve torktan aksiyel kuvvet etkisini inceleyin." />
-
-
-## İlgili mühendislik rehberleri
-
-- [Makine Öğesi Ömrü ve Yorulma Rehberi](/tr/guides/makine-ogesi-omru-yorulma-rehberi)
-- [Döner Ekipman Dengeleme ve Titreşim Kontrolü](/tr/guides/doner-ekipman-dengeleme-titresim-kontrolu)
-
-## Teknik kaynaklar
-
-- ISO 21771 - Cylindrical involute gears and gear pairs.
-
-- ISO 6336-1 - Calculation of load capacity of spur and helical gears.
-
-- ISO 1328-1 - Accuracy system for cylindrical gears.
+- ISO 21771: Silindirik evolvent dişliler, kavramlar ve geometri
+- ISO 6336-1: Düz ve helisel dişlilerin yük taşıma kapasitesi

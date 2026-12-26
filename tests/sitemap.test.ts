@@ -21,35 +21,17 @@ describe("sitemap indexability policy", () => {
     expect(paths).toContain("/en/tools/bearing-life");
     expect(paths).not.toContain("/tr/materials");
     expect(paths).not.toContain("/en/materials");
-    expect(paths).toContain("/tr/standards/threads");
-    expect(paths).toContain("/en/standards/threads");
-    expect(paths).not.toContain("/tr/standards/fits");
-    expect(paths).not.toContain("/en/standards/fits");
-    expect(paths).not.toContain("/tr/standards/fluids");
-    expect(paths).not.toContain("/en/standards/fluids");
-    expect(paths).not.toContain("/tr/standards/materials");
-    expect(paths).not.toContain("/en/standards/materials");
+    expect(paths.filter((entryPath) => entryPath.includes("/standards"))).toEqual([]);
     expect(paths).not.toContain("/tr/materials/s235jr");
     expect(paths).not.toContain("/en/materials/s235jr");
   });
 
-  it("excludes local user project records and publishes paired TR/EN changelog URLs", () => {
+  it("excludes local user project records and the noindex changelog", () => {
     const paths = entries.map((entry) => new URL(entry.url).pathname);
 
     expect(paths).not.toContain("/tr/projects");
     expect(paths).not.toContain("/en/projects");
-    expect(paths.filter((path) => path.endsWith("/changelog"))).toEqual(["/tr/changelog", "/en/changelog"]);
-
-    const expectedChangelogLanguages = {
-      tr: "https://torqyx.com/tr/changelog",
-      en: "https://torqyx.com/en/changelog",
-      "x-default": "https://torqyx.com/tr/changelog",
-    };
-
-    const trChangelog = entries.find((entry) => new URL(entry.url).pathname === "/tr/changelog");
-    const enChangelog = entries.find((entry) => new URL(entry.url).pathname === "/en/changelog");
-    expect(trChangelog?.alternates?.languages).toEqual(expectedChangelogLanguages);
-    expect(enChangelog?.alternates?.languages).toEqual(expectedChangelogLanguages);
+    expect(paths.filter((path) => path.endsWith("/changelog"))).toEqual([]);
   });
 
   it("emits only hreflang targets that are also canonical sitemap URLs", () => {
@@ -120,16 +102,17 @@ describe("taxonomy quality gate", () => {
     }
   });
 
-  it("includes enriched EN glossary terms in the sitemap", async () => {
-    const [{ getContentBySlug }] = await Promise.all([
-      import("@/utils/content"),
-    ]);
-    const datum = await getContentBySlug("glossary", "datum", { locale: "en", includeDrafts: false });
-    const sitemapPaths = entries.map((entry) => new URL(entry.url).pathname);
+  it("lists the glossary page and only the terms that keep a page of their own", async () => {
+    const { GLOSSARY_TERMS, isStandaloneGlossaryTerm } = await import("@/data/glossary-terms");
+    const standalone = GLOSSARY_TERMS.filter((term) => isStandaloneGlossaryTerm(term.id)).map((term) => term.id);
 
-    // datum.en.mdx is fully enriched (≥300 words, no boilerplate markers) → must appear in sitemap.
-    expect(datum).toBeTruthy();
-    expect(sitemapPaths).toContain("/en/glossary/datum");
-    expect(sitemapPaths).toContain("/en/glossary");
+    for (const locale of ["tr", "en"] as const) {
+      const listed = entries
+        .map((entry) => new URL(entry.url).pathname)
+        .filter((path) => path.startsWith(`/${locale}/glossary`));
+      expect(listed.sort()).toEqual(
+        [`/${locale}/glossary`, ...standalone.map((id) => `/${locale}/glossary/${id}`)].sort(),
+      );
+    }
   });
 });

@@ -2,6 +2,7 @@
 title: "Thermal and Electrical Systems Guide: Thermal Expansion, Joule Heating, and Stress Analysis"
 description: "Engineering guide on linear thermal expansion, constrained thermal stress, Euler pipe buckling, electrical busbar Joule heating, and IEC 60947 compliance."
 date: "2026-05-27"
+dateModified: "2026-12-26"
 tags: ["thermal expansion", "thermal stress", "Joule heating", "busbar sizing", "EN 13480", "IEC 60947", "heat transfer"]
 category: "Thermal"
 draft: false
@@ -50,11 +51,11 @@ The most catastrophic engineering mistake is erecting **rigidly constrained stru
    Temperature-dependent resistance drift: `R(T) = R_0 * [1 + alpha_e * (T - T_0)]`
    This introduces thermal runaway risk; IEC 60947 mandates appropriate cross-section and enclosure ventilation.
 
-5. **Real-World Case Study: Paper Mill Steam Header Explosion:**
-   - 80-meter carbon steel pipe at `Delta T = 170 °C`: Free thermal growth potential `Delta L = 163.2 mm` (16.3 cm!).
-   - With both ends rigidly anchored: `sigma_th = 418.2 MPa` (nearly double the S235 yield limit of 235 MPa!).
-   - Developed axial thrust: `F_th = 1761 kN` (176 metric tons!). Five times the Euler buckling threshold, the pipe explosively buckled at minute 40, shutting down the plant for 4 days.
-   - Solution: Omega expansion loop plus PTFE-lined sliding guides reduced pipe stress from 418 MPa to 68 MPa, and wall anchor reaction from 176 tons to 4.2 tons.
+5. **Example scenario (made up): a steam line fixed at both ends:**
+   - 80 m of carbon steel pipe (DN200, 219.1 × 6.3 mm) at `Delta T = 170 °C`. Left free, it would grow by `Delta L = 163 mm`.
+   - With both ends rigidly anchored, `sigma_th = 418 MPa`, 1.8 times the yield strength of S235.
+   - The thrust on the anchors is `F_th = 1761 kN`, about 180 tonnes-force. The pipe yields or buckles sideways, or the anchors tear out.
+   - The solution is one anchor in the middle, which splits the growth: each half moves 82 mm and an expansion loop or joint absorbs it. The supports in between must slide.
 
 ## Common mistakes
 
@@ -143,5 +144,3 @@ Aluminum has alpha ≈ 23 × 10^-6 /°C vs. carbon steel at 12 × 10^-6 /°C. In
 
 **When should I use a fixed anchor vs. a sliding support?**
 Every piping expansion system requires at least one fixed anchor to define the direction of thermal movement. Fixed anchors are placed at branch points, pump nozzles, or vessel connections to protect sensitive equipment. Sliding supports allow movement while carrying pipe weight. The spacing between guides must limit pipe lateral displacement to prevent buckling of the expansion joint bellows.
-
-*This guide was prepared by the TORQYX Engineering Team in compliance with EN 13480 and IEC 60947 standards.*

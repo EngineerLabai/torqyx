@@ -17,7 +17,7 @@ const INPUT_META: ToolInputMeta[] = [
 export const pipePressureLossTool: ToolDefinition<PipePressureLossInput, PipePressureLossResult> = {
   id: "pipe-pressure-loss",
   title: "Boru Basınç Kaybı",
-  description: "Darcy–Weisbach ile Re, f ve basınç kaybını hesapla.",
+  description: "Darcy–Weisbach ile Re, f ve basınç kaybını hesaplayın.",
   initialInput: DEFAULT_INPUT,
   calculate: calculatePipePressureLoss,
   InputSection,

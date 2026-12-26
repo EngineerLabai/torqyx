@@ -41,24 +41,24 @@ Farklı enkesit geometrileri için pratik açılımlar şöyledir:
 
 ## Sayılarla Çözümlü Uygulama Örneği
 
-Bir fabrika binasının iklimlendirme santralinde `a = 600 mm` (`0.60 m`) genişliğinde ve `b = 300 mm` (`0.30 m`) yüksekliğinde sac havalandırma kanalı kullanılmaktadır. Kanaldan geçen hava debisi `Q = 1.08 m³/s` (`3888 m³/h`) olup 20 °C havanın kinematik viskozitesi `ν = 1.51 × 10⁻⁵ m²/s` olarak alınmıştır.
+Bir fabrika binasının iklimlendirme santralinde `a = 600 mm` (`0,60 m`) genişliğinde ve `b = 300 mm` (`0,30 m`) yüksekliğinde sac havalandırma kanalı kullanılmaktadır. Kanaldan geçen hava debisi `Q = 1,08 m³/s` (`3888 m³/h`) olup 20 °C havanın kinematik viskozitesi `ν = 1,51 × 10⁻⁵ m²/s` olarak alınmıştır.
 
 1. **Net Kesit Alanı:**
-   `A = 0.60 × 0.30 = 0.18 m²`
+   `A = 0,60 × 0,30 = 0,18 m²`
 2. **Islak Çevre:**
-   `P_islak = 2 × (0.60 + 0.30) = 1.80 m`
+   `P_islak = 2 × (0,60 + 0,30) = 1,80 m`
 3. **Kanalın Hidrolik Çapı:**
-   `D_h = (2 × 0.60 × 0.30) / (0.60 + 0.30) = 0.36 / 0.90 = 0.40 m = 400 mm`
+   `D_h = (2 × 0,60 × 0,30) / (0,60 + 0,30) = 0,36 / 0,90 = 0,40 m = 400 mm`
 4. **Ortalama Akış Hızı:**
-   `v = Q / A = 1.08 / 0.18 = 6.0 m/s`
+   `v = Q / A = 1,08 / 0,18 = 6,0 m/s`
 5. **Eşdeğer Reynolds Sayısı:**
-   `Re = (v · D_h) / ν = (6.0 × 0.40) / (1.51 × 10⁻⁵) = 2.40 / (1.51 × 10⁻⁵) ≈ 158,940`
+   `Re = (v · D_h) / ν = (6,0 × 0,40) / (1,51 × 10⁻⁵) = 2,40 / (1,51 × 10⁻⁵) ≈ 158.940`
 
 Elde edilen Reynolds sayısı 4000 değerinin çok üzerinde olduğu için kanal içindeki hava akışının tam türbülanslı olduğu kesinleşir; Moody diyagramında bağıl pürüzlülük kontrolü için doğrudan `D_h = 400 mm` değeri kullanılır.
 
 ## Mühendislikte Sık Yapılan Yanılgılar
 
-- **Basit Kenar Ortalaması Almak:** Dikdörtgen kesitlerde kenarların aritmetik ortalamasını almak (`(600 + 300)/2 = 450 mm`), hidrolik çapı %12.5 hatalı buldurur; en-boy oranı arttıkça bu hata %30'u aşar.
+- **Basit Kenar Ortalaması Almak:** Dikdörtgen kesitlerde kenarların aritmetik ortalamasını almak (`(600 + 300)/2 = 450 mm`), hidrolik çapı %12,5 hatalı buldurur; en-boy oranı arttıkça bu hata %30'u aşar.
 - **Açık Kanallarda Serbest Sıvı Yüzeyini Çevreye Katmak:** Kanalizasyon veya oluk gibi üstü açık akışlarda hava ile temas eden sıvı yüzeyi katı çeper oluşturmadığı için ıslak çevre hesabına dahil edilmemelidir.
 - **Yüksek En-Boy Oranında Simetri Varsayımı:** `a/b > 4` olan dar yarık kesitlerde köşe ikincil girdapları sürtünmeyi artırdığından standart hidrolik çap formülü yerine literatür düzeltme faktörleri uygulanmalıdır.
 

@@ -1,8 +1,5 @@
 import Link from "next/link";
-import {
-  Wrench, Move, RotateCw, CircleDot, Droplets,
-  Ruler, Flame, ArrowUpDown, ShieldCheck
-} from "lucide-react";
+import { ArrowUpDown, CircleDot, Cog, Droplets, Flame, Gauge, Move, RotateCw, Wrench } from "lucide-react";
 import type { Locale } from "@/utils/locale";
 import { getMessages } from "@/utils/messages";
 import { getToolCopy, toolCatalog } from "@/tools/_shared/catalog";
@@ -14,27 +11,27 @@ type PopularCalculatorsSectionProps = {
 
 const POPULAR_CALC_IDS = [
   { id: "bolt-calculator", icon: Wrench },
-  { id: "bending-stress", icon: Move },
-  { id: "shaft-torsion", icon: RotateCw },
+  { id: "torque-power", icon: Gauge },
   { id: "bearing-life", icon: CircleDot },
-  { id: "pipe-pressure-loss", icon: Droplets },
-  { id: "tolerance-lab", icon: Ruler },
+  { id: "shaft-torsion", icon: RotateCw },
+  { id: "bending-stress", icon: Move },
   { id: "fillet-weld", icon: Flame },
+  { id: "gear-module", icon: Cog },
+  { id: "pipe-pressure-loss", icon: Droplets },
   { id: "hydraulic-cylinder", icon: ArrowUpDown },
-  { id: "sanity-check", icon: ShieldCheck },
 ] as const;
 
 export default function PopularCalculatorsSection({ locale }: PopularCalculatorsSectionProps) {
   const copy = getMessages(locale).home.popularCalculators;
   const tools = POPULAR_CALC_IDS
-    .map((item, i) => {
+    .map((item) => {
       const tool = toolCatalog.find((t) => t.id === item.id) ?? null;
       const toolCopy = tool ? getToolCopy(tool, locale) : null;
       return {
         ...item,
         tool,
         title: toolCopy?.title ?? "",
-        description: toolCopy?.description ?? copy.items[i]?.description ?? "",
+        description: toolCopy?.description ?? "",
       };
     })
     .filter((item): item is typeof item & { tool: NonNullable<typeof item.tool> } => Boolean(item.tool));

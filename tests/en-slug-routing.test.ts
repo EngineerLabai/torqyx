@@ -97,7 +97,7 @@ describe("EN guide and blog slug localization", () => {
     const strainTagRes = proxy(new NextRequest("https://torqyx.com/tr/tags/sekil-degistirme"));
     expect(strainTagRes.status).toBe(301);
     expect(new URL(strainTagRes.headers.get("location") ?? "").pathname).toBe(
-      "/tr/glossary/strain",
+      "/tr/tools/simple-stress",
     );
 
     const feedRes = proxy(new NextRequest("https://torqyx.com/tr/changelog/feed.xml"));

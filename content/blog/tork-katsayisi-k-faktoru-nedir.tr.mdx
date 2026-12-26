@@ -1,68 +1,96 @@
-﻿---
-title: "Tork Katsayısı (K Faktörü) Nedir?"
-description: "Cıvata bağlantılarında K faktörünün neyi temsil ettiğini, sürtünmenin ön yükü nasıl değiştirdiğini ve neden sabit kabul edilmemesi gerektiğini öğrenin."
+---
+title: "Tork Katsayısı (K Faktörü) Nedir? Tablo ve Hesap"
+description: "K faktörü torku ön yüke bağlar: T = K · F · d. Sürtünmeye göre K tablosu, torkun nereye gittiği, M12 örneği ve ölçümle K bulma."
 date: "2026-06-12"
-tags: ["tork katsayısı K faktörü", "cıvata", "cıvata bağlantısı", "mühendislik hesabı"]
+dateModified: "2026-12-25"
+tags: ["K faktörü", "tork katsayısı", "cıvata ön yükü", "sürtünme katsayısı"]
 category: "Bağlantı Elemanları ve Mukavemet"
 draft: false
-readingTime: 5
-canonical: "https://torqyx.com/blog/tork-katsayisi-k-faktoru-nedir"
+readingTime: 6
+canonical: "https://torqyx.com/tr/blog/tork-katsayisi-k-faktoru-nedir"
 ---
 
-<Image src="/images/blog/tork-katsayisi-k-faktoru-nedir.webp" alt="Tork katsayısı K faktörünü gösteren teknik blog görseli" width={1200} height={900} />
+<Image src="/images/blog/tork-katsayisi-k-faktoru-nedir.webp" alt="Cıvata sıkma torku ile ön yük arasındaki ilişki" width={1200} height={900} priority />
 
-## K faktörü neden kullanılır?
+K faktörü, cıvataya uygulanan tork ile cıvatada oluşan ön yükü birbirine bağlayan birimsiz katsayıdır. Bütün sürtünmeyi tek sayıda toplar. Kuru veya hafif yağlı çelikte yaklaşık 0,20, iyi yağlanmış cıvatada yaklaşık 0,15 alınır.
 
-Cıvata sıkma torkunu hedef ön yüke bağlamak için sık kullanılan sade ifade T = K x F x d biçimindedir. Burada T sıkma torku, F hedef ön yük, d nominal çap ve K tork katsayısıdır. K faktörü bazen yanlış biçimde doğrudan sürtünme katsayısı olarak anlatılır. Aslında K; diş sürtünmesi, başaltı veya somun altı sürtünmesi, kaplama, yağlama, yüzey pürüzlülüğü ve geometri gibi birçok etkiyi tek sayıda toplayan pratik bir katsayıdır. Bu nedenle tek bir K değeri her ürün ve her montaj koşulu için geçerli değildir.
+$$T = K \cdot F_V \cdot d$$
 
-## Torkun büyük bölümü nereye gider?
+- T: sıkma torku (N·m)
+- F_V: ön yük (kN)
+- d: anma çapı (mm)
 
-Uygulanan torkun küçük bir bölümü cıvatayı elastik olarak uzatıp ön yük üretir. Büyük bölümü ise dişlerde ve başaltı yüzeyinde sürtünmeye harcanır. Bu yüzden yüzey durumu değiştiğinde aynı tork farklı sıkma kuvveti oluşturabilir. Kaplamasız / siyah yüzey (K = 0,30), çinko kaplı veya bilinmiyor (K = 0,20), yağlanmış (K = 0,18) ve kadmiyum kaplı (K = 0,16) bağlantılar aynı hedef ön yük için farklı tork gerektirir. Montaj teknisyenleri bu farkı bilmeden sabit tork uygularsa bazı bağlantılar düşük ön yükte kalırken bazıları akma sınırına yaklaşabilir.
+Örnek: M12 cıvatada 36 kN ön yük, K = 0,20 için T = 0,20 · 36 · 12 = 86 N·m.
 
-## K değeri nasıl seçilmeli?
+## Torkun çoğu cıvatayı germez
 
-Düşük riskli genel uygulamalarda üretici tavsiyesi veya kurum içi doğrulanmış tablo kullanılabilir. Ancak emniyet kritik, yüksek adetli veya dar ön yük toleranslı bağlantılarda K değeri testle belirlenmelidir. ISO 16047 tipi tork-sıkma kuvveti testleri, belirli cıvata-somun-pul-kaplama kombinasyonu için gerçek davranışı görmeye yardımcı olur. Test koşulunda yağlayıcı türü, kaplama, sıkma hızı ve tekrar sayısı da kaydedilmelidir. Bir ürün için doğrulanan K değerini başka kaplama veya başka tedarikçi için doğrudan kullanmak doğru değildir.
+Sürtünme katsayısı 0,12 olan bir M12 cıvatada uygulanan torkun dağılımı:
 
-## K faktörü ile tasarım sınırları
+| Nereye gider? | Pay |
+|---|---|
+| Başaltı sürtünmesi | %47 |
+| Diş sürtünmesi | %39 |
+| Cıvatayı germek (ön yük) | %14 |
 
-K faktörü, ön boyutlandırma ve montaj talimatı için kullanışlıdır; fakat bağlantının tüm davranışını temsil etmez. Oturma kaybı, sıcaklık çevrimi, titreşim, yumuşak ara katmanlar ve dinamik yükler ayrıca değerlendirilmelidir. Yalnız hesapta K değerini düşürerek daha düşük tork bulmak, cıvata için daha güvenli bir sonuç anlamına gelmeyebilir. Düşük sürtünme aynı torkta daha yüksek ön yük doğurabilir ve cıvatayı veya bağlanan parçayı aşırı yükleyebilir. Bu nedenle tork değeri yanında hedef ön yük aralığı ve sürtünme koşulu mutlaka belirtilmelidir.
+Torkun yalnız yedide biri işe yarar. Bu yüzden sürtünmedeki küçük bir değişim ön yükte büyük fark yaratır.
 
-## Pratik montaj notları
+## Sürtünmeye göre K ve ön yük
 
-Montaj talimatında "M10 - 45 Nm" ifadesi tek başına yetersizdir. Daha iyi bir talimat; cıvata sınıfını, kaplamayı, yağlama durumunu, pul tipini, hedef torku ve sıkma sırasını içerir. Ekipman kalibrasyonu ile yüzey hazırlığı da bu talimatın parçasıdır. Kritik bir hata araştırmasında, cıvatanın kırıldığı veya gevşediği noktada önce gerçek torkun değil, gerçek ön yükün değişmiş olabileceği düşünülmelidir.
+M12, standart hatve (1,75 mm), diş ve başaltında aynı sürtünme katsayısı:
 
-## Saha senaryosu ve karar mantığı
+| Sürtünme μ | Tipik yüzey | K | 80 N·m ile ön yük (kN) | 40 kN için tork (N·m) |
+|---|---|---|---|---|
+| 0,08 | MoS₂ macun, mumlu kaplama | 0,115 | 58 | 55 |
+| 0,10 | Yağlı fosfat, çinko lamel (yağlayıcılı) | 0,14 | 48 | 66 |
+| 0,12 | İyi yağlanmış çelik | 0,16 | 41 | 77 |
+| 0,14 | Hafif yağlı çelik | 0,18 | 36 | 88 |
+| 0,16 | Kuru, işlenmiş yüzey | 0,21 | 32 | 99 |
+| 0,20 | Kuru paslanmaz, kuru çinko | 0,25 | 26 | 121 |
 
-Bir üretim hattında yağlanmış cıvatalara (K = 0,18) kaplamasız yüzey torku (K = 0,30) uygulandığında, ön yük yaklaşık %67 yükselir ve cıvatayı akma veya kopma riskine sokar. Aynı torkun yüzey koşuluna göre farklı sıkma kuvvetine dönüştüğünü görünür kılmak, montaj hatalarını azaltır. Bu yaklaşım, okuyucunun tek bir tablo değerini doğrudan tasarım kararı olarak kullanmasını engeller. Hesap sonucu ilk filtreleme için güçlü bir araçtır; ancak nihai seçimde K faktörünün sahada ±%25 ve üzeri dağılım gösterebildiği unutulmamalı ve kritik bağlantılarda tam VDI 2230 veya üretici verisi esas alınmalıdır.
+Aynı 80 N·m, yüzeye göre 26 kN ile 58 kN arasında ön yük veriyor. M12 8.8'in kanıt yükü 48,9 kN'dur: ilk satırda cıvata akar, son satırda bağlantı gevşek kalır.
 
-## K faktörü kullanılırken belirsizlik yönetimi
+## K nereden gelir?
 
-Tork katsayısı, sıkma torku ile elde edilen ön yük arasındaki ilişkiyi pratik olarak ifade etse de sabit bir malzeme özelliği değildir. Diş sürtünmesi, baş altı sürtünmesi, kaplama, yağlama, yüzey pürüzlülüğü ve takım doğruluğu K değerini değiştirebilir. Bu nedenle katalogdaki tek bir K değerini her montaja uygulamak, aynı torkta büyük ön yük farkları yaratabilir. Kritik bağlantılarda tork-açı yöntemi, cıvata uzama ölçümü veya deneysel tork-gerilim testi daha güvenilir sonuç verebilir. K faktörüyle yapılan hesap, hedef tork için iyi bir başlangıç sağlar; ancak yüksek güvenilirlik gereken yerlerde proses doğrulamasının yerini tutmaz.
+K, VDI 2230'daki tork denkleminin kısaltılmış halidir:
 
-## Süreç teyidi
+$$K = \frac{0{,}16 \cdot P + 0{,}58 \cdot \mu_G \cdot d_2 + \mu_K \cdot D_{Km}/2}{d}$$
 
-Montaj talimatında yüzey ve kaplama tanımı (kaplamasız, çinko kaplı, yağlanmış veya kadmiyum kaplı) açık değilse K faktörüyle verilen tork değeri güvenilir kabul edilmemelidir. Sürtünme koşulu yazılı ve tekrar edilebilir olmalıdır.
+P hatve, d₂ bölüm çapı, D_Km başaltı sürtünme çapıdır. M12'de P = 1,75, d₂ = 10,863 ve D_Km ≈ 15 mm'dir. Üç terim sırasıyla yukarıdaki tablodaki %14, %39 ve %47'yi verir. Diş ile başaltı farklı yüzeyse (pul kaplamalı, diş yağlı) iki sürtünmeyi ayrı yazın.
 
-## Uygulama kontrolü
+## En tehlikeli hata: kuru torku yağlı cıvataya uygulamak
 
-Uygulama kontrolünde K faktörü, cıvata-somun-pul-kaplama kombinasyonuna bağlı olarak tanımlanmalı ve mümkün olduğunda testle doğrulanmalıdır. Torqyx Cıvata Ön Yük ve Sıkma Torku Hesaplayıcı, hedef ön yük ve tork arasındaki ilişkiyi ilk değerlendirme için görünür hale getirir.
+Servis kitabındaki değer kuru diş içindir, montajcı cıvatayı yağlar ve aynı torku uygular. K = 0,20'den 0,15'e inince ön yük üçte bir artar. %75 ile sıkılması gereken cıvata tam kanıt yüküne ulaşır ve bir sonraki sıkmada uzar.
 
-## İlgili Torqyx hesaplayıcısı
+Kural: yağlama değişirse tork da değişir. Tablodaki "kuru" ve "yağlı" sütunlarını karıştırmayın.
 
-Bu konudaki temel girdileri hızlıca kontrol etmek için Cıvata Ön Yük ve Sıkma Torku Hesaplayıcı aracını kullanın.
+## K'yi kendiniz ölçün
 
-<ToolLink href="/tr/tools/bolt-calculator" title="Cıvata Ön Yük ve Sıkma Torku Hesaplayıcı" description="Çap, diş adımı, proof oranı (c = 0,75 / 0,90) ve yüzey tork faktörü K varsayımlarını kontrol edin." />
+Kritik bağlantıda tablo yetmez. Üç yol var:
 
+1. **Yük hücresi veya yük pulu:** En doğrudan yol. ISO 16047 deney yöntemini tanımlar.
+2. **Uzama ölçümü:** İki ucuna ulaşılan cıvatada boyu mikrometreyle sıkmadan önce ve sonra ölçün. Uzama, ön yükle orantılıdır.
+3. **Ultrasonik ölçüm:** Tek uçtan ulaşılan cıvata için.
 
-## İlgili mühendislik rehberleri
+En az 5 cıvatayla ölçün, K = T / (F · d) ile hesaplayın ve dağılıma bakın. Torkla sıkmada aynı partide bile ön yük %25–30 oynar. Bu yetmiyorsa açı kontrollü sıkmaya geçin.
 
-- [Cıvata Başı Şekilleri ve Türleri](/tr/guides/civata-basi-sekilleri-ve-turleri)
-- [Korozyon Direnci ve Paslanmaz Çelik Seçimi](/tr/guides/korozyon-direnci-paslanmaz-celik-secimi)
+## Pratik kurallar
 
-## Teknik kaynaklar
+- Bütün cıvataları aynı durumda sıkın: hepsi kuru veya hepsi aynı yağla yağlanmış.
+- Kullanılmış cıvata ve somunun K değeri yenisinden yüksektir.
+- Pulu değiştirmek, cıvatayı değiştirmek kadar etkilidir; torkun yarısı orada harcanır.
+- Darbeli anahtarla K hesabı yapılmaz. Son sıkmayı tork anahtarıyla yapın.
 
-- VDI 2230 Part 1 - High duty bolted joints.
+## İlgili sayfalar
 
-- ISO 16047 - Torque/clamp force testing.
+<ToolLink href="/tr/tools/bolt-calculator" title="Cıvata Ön Yük ve Sıkma Torku Hesaplayıcı" description="Çap, sınıf ve K katsayısından ön yükü ve sıkma torkunu hesaplayın." />
 
-- ISO 898-1 - Mechanical properties of fasteners.
+- [Cıvata sıkma torku tablosu](/tr/referans/civata-sikma-torku-tablosu)
+- [M12 10.9 cıvata sıkma torku örneği](/tr/blog/m12-10-9-civata-sikma-torku-hesaplama)
+- [VDI 2230'a göre cıvata ön yükü](/tr/blog/civata-on-yuku-vdi-2230)
+- [Tork anahtarı nasıl kullanılır?](/tr/blog/tork-anahtari-nasil-dogru-kullanilir)
+
+## Kaynaklar
+
+- VDI 2230 Bölüm 1: Yüksek dayanımlı cıvata bağlantıları
+- ISO 16047: Tork ve sıkma kuvveti deneyi
+- ISO 898-1: Cıvataların mekanik özellikleri

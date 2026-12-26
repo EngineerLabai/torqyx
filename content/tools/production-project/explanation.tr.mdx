@@ -29,14 +29,14 @@ OEE (%) = (Kullanılabilirlik [%] / 100) × (Performans [%] / 100) × (Kalite [%
 Sac parçanın kesme çevresi boyunca zımbanın uygulaması gereken kesme kuvveti ($F$ [N]) ve pres tonajı:
 
 <Formula label="Kalıp Kesme Kuvveti ve Tonaj">
-F_kesme = L_cevre · t · τ_kesme · S [N] | Tonaj = F_kesme / (9810) [Ton]
+F_kesme = L_çevre · t · τ_kesme · S [N] | Tonaj = F_kesme / (9810) [Ton]
 </Formula>
 
 Burada:
-- $L_{cevre}$: Parçanın dış kontur ve delik toplam kesme çevre uzunluğu [mm]
+- $L_{\text{çevre}}$: Parçanın dış kontur ve delik toplam kesme çevre uzunluğu [mm]
 - $t$: Sac metal et kalınlığı [mm]
-- $\tau_{kesme}$: Sac malzemenin kayma mukavemeti [MPa] ($\approx 0.8 \times R_m$)
-- $S$: Pres ve kalıp aşınma güvenlik faktörü (Tipik 1.2 – 1.3)
+- $\tau_{kesme}$: Sac malzemenin kayma mukavemeti [MPa] ($\approx 0{,}8 \times R_m$)
+- $S$: Pres ve kalıp aşınma güvenlik faktörü (Tipik 1,2 – 1,3)
 
 ### 4. Elektrik Motoru Güç Hesabı
 Milden aktarılan tork ($T$ [N·m]) ve devir ($n$ [rpm]) ile anlık mil gücü ve yük faktörlü tüketim:
@@ -71,7 +71,7 @@ P_mil = (T · n) / 9550 [kW] | P_tuketim = P_mil · (Yük Faktörü [%] / 100)
     </tr>
     <tr>
       <td>Kesme Çevresi</td>
-      <td>L_cevre</td>
+      <td>L_çevre</td>
       <td>mm</td>
       <td>Sac parçadaki çevre ve delik konturlarının toplam boyu</td>
     </tr>
@@ -91,7 +91,7 @@ P_mil = (T · n) / 9550 [kW] | P_tuketim = P_mil · (Yük Faktörü [%] / 100)
       <td>Pres Emniyeti</td>
       <td>S</td>
       <td>boyutsuz</td>
-      <td>Zımba körelmesi ve saç toleransı için emniyet katsayısı (1.2–1.3)</td>
+      <td>Zımba körelmesi ve saç toleransı için emniyet katsayısı (1,2–1,3)</td>
     </tr>
   </tbody>
 </Table>

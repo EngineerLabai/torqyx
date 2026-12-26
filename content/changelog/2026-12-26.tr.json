@@ -1,0 +1,23 @@
+[
+  {
+    "version": "2026.12.26",
+    "date": "2026-12-26",
+    "tool": "Hesaplayıcılar",
+    "badge": "fixed",
+    "description": "- Dişli kuvveti ve helis hesaplayıcılarında radyal kuvvet helis açısını hesaba katmıyordu. F_r = F_t · tan α_n / cos β olarak düzeltildi.\n- Diş boşluğu hesaplayıcısı ısınmanın etkisini yanlış ekliyordu. Artık gövde ile dişlinin genleşme farkından hesaplanıyor.\n- Çekme gerilmesi hesaplayıcısında C45 için 600 MPa yerine 430 MPa akma dayanımı kullanılıyor. Uzama ve gereken kesit eklendi."
+  },
+  {
+    "version": "2026.12.26",
+    "date": "2026-12-26",
+    "tool": "Tablolar",
+    "badge": "fixed",
+    "description": "- M16 cıvatanın ISO 273 geçiş deliği düzeltildi: normal 17,5 mm, geniş 18,5 mm (önceki değerler 18 ve 19 mm idi).\n- Metrik diş tablosuna M27–M36, ince dişler, diş dibi çapları ve kör delik derinliği hesabı eklendi.\n- Çelik tablosuna kesit kalınlığına göre akma dayanımı eklendi."
+  },
+  {
+    "version": "2026.12.26",
+    "date": "2026-12-26",
+    "tool": "Yazılar ve rehberler",
+    "badge": "fixed",
+    "description": "- Press-fit rehberindeki 50 mm geçme tablosu ISO 286-2 değerleriyle yeniden hesaplandı.\n- C45 ve 42CrMo4 örneklerinde akma dayanımı kesit kalınlığına göre düzeltildi.\n- 25 Türkçe yazı tablo ve çözümlü örnekle yeniden yazıldı, aynı konudaki yazılar birleştirildi."
+  }
+]

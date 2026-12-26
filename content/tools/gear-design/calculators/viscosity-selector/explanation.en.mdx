@@ -1,63 +1,31 @@
 {/* Tool: gear-design/calculators/viscosity-selector */}
-<Callout type="info" title="Engineering Scope">
-This tool maps tooth specific loading, pitch line velocity, and operating temperatures to recommended ISO 3448 / AGMA 9005 industrial gear oil viscosity grades (ISO VG 68 through VG 460) to maintain elastohydrodynamic lubricant film integrity.
-</Callout>
+Two things decide how thick the oil in an enclosed gearbox should be: how fast the teeth move and how hard they are loaded. A slow, heavily loaded gear needs thick oil because its speed cannot build an oil film. In a fast gear thick oil is only churned into heat.
 
-## Governing Formulas & Methodology
+## How the calculator chooses
 
-Kinematic pitch velocity and unit loading:
-
-<Formula label="Pitch Velocity and Tooth Load Factor">
-v = (π · d · n) / 60000 | ks = Ft / b
+<Formula label="Pitch line speed and load">
+v = π · d · n / 60000   |   k_s = F_t / b
 </Formula>
 
-Empirical lubrication ratio index:
+The grade follows from the ratio k_s / v, with d in mm, n in rpm, F_t in N and b in mm.
 
-<Formula label="Viscosity Selection Index">
-Index = ks / v = (Ft / b) / v
-</Formula>
+| k_s / v | Starting grade |
+|---|---|
+| Below 0.8 | ISO VG 46 |
+| 0.8 to 2 | ISO VG 68 |
+| 2 to 4 | ISO VG 100 |
+| 4 to 7 | ISO VG 150 |
+| 7 to 12 | ISO VG 220 |
+| 12 to 25 | ISO VG 320 |
+| 25 to 45 | ISO VG 460 |
+| Above 45 | ISO VG 680 |
 
-## Standard ISO Viscosity Grades (ISO 3448)
+Three corrections are then applied:
 
-<Table>
-  <thead>
-    <tr>
-      <th>ISO VG Grade</th>
-      <th>Midpoint Kinematic Viscosity at 40°C (mm²/s)</th>
-      <th>Typical Application Regimes</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>ISO VG 68</td>
-      <td>68</td>
-      <td>High speed (v &gt; 15 m/s), light load, circulating pressure lubrication</td>
-    </tr>
-    <tr>
-      <td>ISO VG 100</td>
-      <td>100</td>
-      <td>Medium-high speed (10 - 15 m/s), moderate load</td>
-    </tr>
-    <tr>
-      <td>ISO VG 150</td>
-      <td>150</td>
-      <td>General industrial drives (5 - 10 m/s), splash lubricated</td>
-    </tr>
-    <tr>
-      <td>ISO VG 220</td>
-      <td>220</td>
-      <td>Standard industrial standard workhorse (2 - 6 m/s), splash bath</td>
-    </tr>
-    <tr>
-      <td>ISO VG 320 / 460</td>
-      <td>320 / 460</td>
-      <td>Low speed (v &lt; 2 m/s), heavy shock load, mining and crushers</td>
-    </tr>
-  </tbody>
-</Table>
+- Spray lubrication above 15 m/s: one grade thinner
+- Splash or bath with k_s above 40 N/mm and speed below 6 m/s: one grade thicker
+- Oil above 85 °C: one grade thicker
 
-## Thermal & Additive Requirements
+## Limits
 
-<Callout type="warning" title="Viscosity Selection Criteria">
-Operating at higher viscosity than required leads to excessive churning friction, increased gearbox bulk temperature, and hydraulic power loss. Conversely, under-viscous lubricants cause asperities to penetrate the oil film, resulting in accelerated adhesive wear and tooth surface pitting.
-</Callout>
+This is a first choice. If the gearbox maker prints a grade on the nameplate, use that. Worm gearboxes follow other rules and usually need VG 460 to 680. The additive matters too: heavily loaded steel gears need an anti-wear oil (CLP to DIN 51517-3).

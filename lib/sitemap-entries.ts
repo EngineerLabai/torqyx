@@ -3,7 +3,6 @@ import { getIndexableContentList } from "@/utils/content";
 import { getReferenceTableDates, type ReferenceTableMeta } from "@/data/reference-tables-meta";
 import { getToolLastUpdated } from "@/data/tool-documentation";
 import { toolCatalog } from "@/tools/_shared/catalog";
-import { standardsManifest } from "@/data/standards";
 import { materials } from "@/src/data/materials";
 import { getToolGuideBySlug } from "@/lib/tool-guides";
 import { withLocalePrefix } from "@/utils/locale-path";
@@ -11,7 +10,8 @@ import { SITE_URL, buildLanguageAlternates } from "@/utils/seo";
 import { getCategoryIndex, getTagIndex } from "@/utils/taxonomy";
 import { getToolIndexReadyLocales } from "@/utils/tool-content-readiness";
 import { isMaterialIndexable } from "@/utils/material-indexing";
-import { INDEXING_CONFIG, MATERIALS_LIST_INDEXABLE, isStandardsPageIndexable } from "@/config/indexing";
+import { INDEXING_CONFIG, MATERIALS_LIST_INDEXABLE } from "@/config/indexing";
+import { MOVED_PATHS } from "@/config/moved-paths";
 
 const resolveUrl = (path: string) => new URL(path, SITE_URL).toString();
 export const SITEMAP_LOCALES = ["tr", "en"] as const;
@@ -46,7 +46,6 @@ const baseStaticPaths = [
 const staticPaths = [
   ...baseStaticPaths,
   ...(INDEXING_CONFIG.showSalesPolicy ? ["/satis-iade-teslimat"] : []),
-  ...(INDEXING_CONFIG.indexStandards ? ["/standards"] : []),
   ...(INDEXING_CONFIG.indexProjectHub
     ? [
         "/project-hub",
@@ -81,7 +80,7 @@ const NOINDEX_TOOL_HREFS = new Set(["/tools/gear-design/simulations"]);
 const toolRoutes = Array.from(
   new Map(
     toolCatalog
-      .filter((tool) => tool.href.startsWith("/tools/") && !NOINDEX_TOOL_HREFS.has(tool.href))
+      .filter((tool) => tool.href.startsWith("/tools/") && !NOINDEX_TOOL_HREFS.has(tool.href) && !(tool.href in MOVED_PATHS))
       .map((tool) => [tool.href, tool]),
   ).values(),
 );
@@ -177,18 +176,7 @@ export async function buildSitemapEntries(localeFilter?: SitemapLocale): Promise
       : null;
     const refLastModified = toOptionalDate(refDates?.dateModified);
     SITEMAP_LOCALES.forEach((locale) => {
-      const localeContent = localizedContent.find((content) => content.locale === locale);
-      if (path === "/glossary" && (localeContent?.glossary.length ?? 0) < 3) return;
-      const supportedLocales =
-        path === "/glossary"
-          ? localizedContent
-              .filter((content) => content.glossary.length >= 3)
-              .map((content) => content.locale)
-          : undefined;
-      addEntry(path, locale, {
-        supportedLocales,
-        ...(refLastModified ? { lastModified: refLastModified } : {}),
-      });
+      addEntry(path, locale, refLastModified ? { lastModified: refLastModified } : {});
     });
   });
 
@@ -213,13 +201,6 @@ export async function buildSitemapEntries(localeFilter?: SitemapLocale): Promise
       });
     });
   }
-
-  SITEMAP_LOCALES.forEach((locale) => {
-    addEntry("/changelog", locale, {
-      changeFrequency: "weekly",
-      priority: 0.8,
-    });
-  });
 
   for (const { locale, blog, guides, glossary } of localizedContent) {
     blog.forEach((post) => {
@@ -303,14 +284,6 @@ export async function buildSitemapEntries(localeFilter?: SitemapLocale): Promise
         priority: 0.95,
       });
     }
-
-    standardsManifest.categories.forEach((category) => {
-      if (!isStandardsPageIndexable(category.slug)) return;
-      addEntry(`/standards/${category.slug}`, locale, {
-        changeFrequency: "monthly",
-        priority: 0.65,
-      });
-    });
   }
 
   return entries;

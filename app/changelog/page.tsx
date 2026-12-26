@@ -5,7 +5,7 @@ import ChangelogToolFilter from "@/components/changelog/ChangelogToolFilter";
 import MDXRenderer from "@/components/mdx/MDXRenderer";
 import { getBrandCopy } from "@/config/brand";
 import { getMessages } from "@/utils/messages";
-import { buildPageMetadata } from "@/utils/metadata";
+import { NOINDEX_FOLLOW_ROBOTS, buildPageMetadata } from "@/utils/metadata";
 import { getChangelogEntries, type ChangelogBadge } from "@/utils/changelog";
 import { buildLocalizedCanonical, buildBreadcrumbJsonLd } from "@/utils/seo";
 import { getLocaleFromCookies } from "@/utils/locale-server";
@@ -45,6 +45,8 @@ export async function generateMetadata() {
     description: copy.description,
     path: "/changelog",
     locale,
+    // Release notes help returning users, not searchers.
+    robots: NOINDEX_FOLLOW_ROBOTS,
     alternatesLanguages: {
       tr: buildLocalizedCanonical("/changelog", "tr"),
       en: buildLocalizedCanonical("/changelog", "en"),

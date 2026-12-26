@@ -1,32 +1,23 @@
-## Örnek 1: Helis 20 derece
+## Örnek 1: 15° ile 25° arasındaki fark
 
-Helis açısı 20 derece için aksiyel kuvvet.
+Tork 150 N·m, bölüm dairesi çapı 100 mm. Teğetsel kuvvet ikisinde de 3.000 N'dur.
 
-**Girdiler**
-- Tangensiyel kuvvet 1500 N
-- Helis açısı 20
+| | β = 15° | β = 25° |
+|---|---|---|
+| Eksenel kuvvet F_a | 804 N | 1.399 N |
+| Radyal kuvvet F_r | 1.130 N | 1.205 N |
 
-**Çıktılar**
-- Aksiyel kuvvet ~546 N
+Helis açısını 10° büyütmek eksenel kuvveti %74 artırır, radyal kuvveti ise yalnız %7.
 
-**Notlar**
-- Rulman seçiminde kullan.
+## Örnek 2: Eksenel kuvvetin rulmana etkisi
 
-## Örnek 2: Helis 15 derece
+Bu dişliyi taşıyan sabit bilyalı rulmana 1.200 N radyal ve 1.399 N eksenel yük gelsin. F_a / F_r = 1,17 olduğu için eksenel yük eşdeğer yüke katılır. Y = 1,6 alınırsa:
 
-Helis açısı 15 derece için aksiyel kuvvet.
+- P = 0,56 · 1.200 + 1,6 · 1.399 = **2.910 N**
 
-**Girdiler**
-- Tangensiyel kuvvet 3000 N
-- Helis açısı 15
+Eksenel kuvveti unutan biri P = 1.200 N bulur ve rulman ömrünü (2.910 / 1.200)³ ≈ 14 kat fazla hesaplar.
 
-**Çıktılar**
-- Aksiyel kuvvet ~804 N
+## İlgili sayfalar
 
-**Notlar**
-- Beta artarsa eksenel kuvvet artar.
-
-
-## İlgili içerikler
-- <a href="/tr/guides/rulman-secimi-icin-hizli-rehber">Rulman seçimi için hızlı rehber</a>
-- <a href="/tr/glossary/backlash">Backlash terimi</a>
+- [Rulman ömrü hesabı](/tr/tools/bearing-life)
+- [Bilyalı rulman mı, makaralı rulman mı?](/tr/blog/bilyali-rulman-mi-makarali-rulman-mi)

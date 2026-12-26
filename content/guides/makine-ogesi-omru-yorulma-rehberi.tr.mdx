@@ -23,7 +23,7 @@ Bu rehber, dinamik veya çevrimsel yük altında çalışan şaftlar, cıvatalar
 
 ## Problem / Amaç
 
-Mekanik arızaların %80'inden fazlası statik aşırı yükten değil, malzeme akma sınırının ($R_e$) çok altındaki gerilmelerde gerçekleşen dinamik yorulmadan (fatigue failure) kaynaklanır. Statik güvenlik faktörüne ($S \ge 1.5$) güvenerek dinamik gerilmeleri göz ardı etmek:
+Mekanik arızaların %80'inden fazlası statik aşırı yükten değil, malzeme akma sınırının ($R_e$) çok altındaki gerilmelerde gerçekleşen dinamik yorulmadan (fatigue failure) kaynaklanır. Statik güvenlik faktörüne ($S \ge 1{,}5$) güvenerek dinamik gerilmeleri göz ardı etmek:
 - Çentik köklerinde mikro çatlakların sessizce ilerlemesine,
 - Parçanın hiçbir boyutsal akma veya haber vermeksizin aniden gevrek şekilde kopmasına (catastrophic brittle fracture),
 - Şaft ve rulman hatlarında zincirleme mekanik yıkımlara yol açar.
@@ -45,13 +45,13 @@ Mekanik arızaların %80'inden fazlası statik aşırı yükten değil, malzeme 
    Gerilme oranı: `R = σ_min / σ_max` *(Tam tersinir yükte `R = -1`, sıfırdan başlayan tekrarlı yükte `R = 0`)*.
 
 2. **Düzeltilmiş Yorulma Mukavemetini ($S_e$) Marin Yöntemiyle Bulun:**
-   Laboratuvar numunesi dayanımı (`S_e' ≈ 0.5 × S_ut`) gerçek parça koşullarına uyarlanır:
+   Laboratuvar numunesi dayanımı (`S_e' ≈ 0,5 × S_ut`) gerçek parça koşullarına uyarlanır:
    
 `S_e = k_a × k_b × k_c × k_d × k_e × S_e'`
 
    - $k_a$: Yüzey pürüzlülüğü faktörü (işlenmiş, taşlanmış, dövülmüş),
-   - `k_b`: Boyut faktörü (`d > 8 mm` için `k_b ≈ 1.24 × d^(-0.107)`),
-   - $k_c$: Yük tipi faktörü (eğilme için 1.0, eksenel için 0.85, burulma için 0.577),
+   - `k_b`: Boyut faktörü (`d > 8 mm` için `k_b ≈ 1,24 × d^(-0.107)`),
+   - $k_c$: Yük tipi faktörü (eğilme için 1,0, eksenel için 0,85, burulma için 0,577),
    - $k_e$: Çentik duyarlılığı ve güvenilirlik faktörü ($k_e = 1 / K_f$).
 
 3. **Goodman Kriteri ile Güvenlik Faktörünü ($n_f$) Hesaplayın:**
@@ -59,14 +59,14 @@ Mekanik arızaların %80'inden fazlası statik aşırı yükten değil, malzeme 
    
 `(σ_a / S_e) + (σ_m / S_ut) = 1 / n_f ⇒ n_f = 1 / ((σ_a / S_e) + (σ_m / S_ut))`
 
-   `n_f ≥ 1.3–2.0` koşulu sağlandığında parça sonsuz ömre (`N ≥ 10⁶–10⁷` çevrim) sahiptir.
+   `n_f ≥ 1,3–2,0` koşulu sağlandığında parça sonsuz ömre (`N ≥ 10⁶–10⁷` çevrim) sahiptir.
 
 <GuideDiagram variant="goodman-fatigue-envelope" />
 
 4. **Kademeli Yüklerde Miner Kuralı ile Ömür Tüketimini Hesaplayın:**
    Farklı gerilme bloklarında harcanan çevrimler ($n_i$) ve o seviyedeki kırılma ömrü ($N_i$) için:
    
-`D = Σ (n_i / N_i) ≤ 1.0`
+`D = Σ (n_i / N_i) ≤ 1,0`
 
 
 5. **Çözümlü Endüstriyel Mil Yorulma Örneği:**
@@ -75,14 +75,14 @@ Mekanik arızaların %80'inden fazlası statik aşırı yükten değil, malzeme 
    - Ortalama gerilme: `σ_m = (220 + (−80)) / 2 = 70 MPa`
    - Goodman güvenlik katsayısı:
      
-`(1 / n_f) = (150 / 360) + (70 / 900) = 0.4167 + 0.0778 = 0.4945 ⇒ n_f = 2.02`
+`(1 / n_f) = (150 / 360) + (70 / 900) = 0,4167 + 0,0778 = 0,4945 ⇒ n_f = 2,02`
 
-   - *Sonuç:* $n_f = 2.02 > 1.50$ olduğundan şaft sonsuz ömür bölgesinde güvenle çalışır.
+   - *Sonuç:* $n_f = 2{,}02 > 1{,}50$ olduğundan şaft sonsuz ömür bölgesinde güvenle çalışır.
 
 ## Sık hatalar
 
-- **Statik Emniyet Katsayısını Yorulma İçin Yeterli Görmek:** Bir şaft statik olarak 3 kat emniyetli görünürken yorulma katsayısı $0.8$ olabilir ve 50.000 çevrimde kırılabilir.
-- **Kademeli Kesitlerde Çentik Yarıçapını Küçük Bırakmak:** Şaft kademesinde $r/d$ oranının $0.05$ yerine $0.15$ yapılması gerilme yığılmasını yarı yarıya düşürür.
+- **Statik Emniyet Katsayısını Yorulma İçin Yeterli Görmek:** Bir şaft statik olarak 3 kat emniyetli görünürken yorulma katsayısı $0{,}8$ olabilir ve 50.000 çevrimde kırılabilir.
+- **Kademeli Kesitlerde Çentik Yarıçapını Küçük Bırakmak:** Şaft kademesinde $r/d$ oranının $0{,}05$ yerine $0{,}15$ yapılması gerilme yığılmasını yarı yarıya düşürür.
 - **Yüzey İşleme İzlerini ve Pürüzlülüğü İhmal Etmek:** Kaba tornalanmış bir yüzey, taşlanmış veya parlatılmış yüzeye göre yorulma dayanımını %35'e kadar düşürür.
 - **Korozyon ve Çevresel Etkileri Unutmak:** Korozif ortamda çelik malzemelerin net bir yorulma limiti ($S_e$) kalmaz; Wöhler eğrisi sürekli aşağıya doğru meyleder.
 
@@ -121,7 +121,7 @@ Makroskobik olarak "deniz dalgası" (beach mark) izleri olarak görülür; kırm
 
 **Malzeme yorulma limiti (Se') tahmin kuralı (Shigley):**
 
-- `Se' ≈ 0.504 * Sut` (MPa), Sut ≤ 1.400 MPa ise
+- `Se' ≈ 0,504 * Sut` (MPa), Sut ≤ 1.400 MPa ise
 - Sut > 1.400 MPa ise Se' = 700 MPa (plastik sınır)
 
 **Test ortamı etkisi:** Laboratuvar S-N eğrisi ideal koşulda elde edilir. Saha faktörleri (korozyon, sıcaklık, yüzey kalitesi) gerçek yorulma limitini önemli ölçüde düşürür.
@@ -130,9 +130,9 @@ Makroskobik olarak "deniz dalgası" (beach mark) izleri olarak görülür; kırm
 
 | İşlem | Etki | Ömür Faktörü |
 |---|---|---|
-| Taşlama ve parlatma | Yüzey pürüzlülüğünü düşürür | 1.2–1.5× |
-| Gülle atma (shot peening) | Basma artık gerilmesi oluşturur | 1.5–3× |
-| Rulo haddeleme (roller burnishing) | Yüzey soğuk şekillendirme | 1.5–2.5× |
+| Taşlama ve parlatma | Yüzey pürüzlülüğünü düşürür | 1,2–1,5× |
+| Gülle atma (shot peening) | Basma artık gerilmesi oluşturur | 1,5–3× |
+| Rulo haddeleme (roller burnishing) | Yüzey soğuk şekillendirme | 1,5–2,5× |
 | Nitrürleme / karbürleme | Sert kabuk + basma artık gerilmesi | 2–4× |
 | Lazer şok peening | Derin basma artık gerilmesi | 2–5× |
 

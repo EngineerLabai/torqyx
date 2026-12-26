@@ -1,32 +1,23 @@
-## Örnek 1: Tangensiyel kuvvet
+## Örnek 1: Düz dişlide yatak kuvveti
 
-Dişli kuvveti hesaplama.
+Tork 80 N·m, bölüm dairesi çapı 100 mm, basınç açısı 20°.
 
-**Girdiler**
-- Tork 80 Nm
-- Hatve yarıçapı 50 mm
+- Teğetsel kuvvet: F_t = 2000 · 80 / 100 = 1.600 N
+- Radyal kuvvet: F_r = 1.600 · tan 20° = 582 N
+- Mile gelen bileşke: √(1.600² + 582²) = **1.703 N**
 
-**Çıktılar**
-- Tangensiyel kuvvet ~1600 N
+Rulmanlar bu bileşkeyi paylaşır. Dişli iki yatağın ortasındaysa her birine yaklaşık 850 N düşer.
 
-**Notlar**
-- Verimi ayrı düşün.
+## Örnek 2: Aynı dişli 15° helisel olursa
 
-## Örnek 2: Daha büyük tork
+- F_t değişmez: 1.600 N
+- F_r = 1.600 · tan 20° / cos 15° = 603 N
+- F_a = 1.600 · tan 15° = **429 N**
 
-Daha büyük tork için kuvvet.
+Yeni gelen 429 N'luk eksenel kuvveti yataklardan biri taşımalıdır. NU tipi silindirik makaralı rulman bunu yapamaz.
 
-**Girdiler**
-- Tork 200 Nm
-- Hatve yarıçapı 75 mm
+## İlgili sayfalar
 
-**Çıktılar**
-- Tangensiyel kuvvet ~2660 N
-
-**Notlar**
-- Yük paylaşımı için emniyet katsayısı ekle.
-
-
-## İlgili içerikler
-- <a href="/tr/guides/rulman-secimi-icin-hizli-rehber">Rulman seçimi için hızlı rehber</a>
-- <a href="/tr/glossary/backlash">Backlash terimi</a>
+- [Rulman ömrü hesabı](/tr/tools/bearing-life)
+- [Mil burulma hesabı](/tr/tools/shaft-torsion)
+- [Düz ve helisel dişli farkı](/tr/blog/duz-disli-mi-helisel-disli-mi)

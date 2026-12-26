@@ -1,32 +1,22 @@
-## Örnek 1: Kesme hızı
+## Örnek 1: 12 mm freze için devir ve ilerleme
 
-Kesme hızı kontrolü.
+Karbür freze, 4 ağız, V_c = 180 m/dk, f_z = 0,08 mm, a_p = 2 mm, a_e = 8 mm.
 
-**Girdiler**
-- Çap 10 mm
-- RPM 3000
+- Devir: 1000 · 180 / (π · 12) = **4.775 d/dak**
+- İlerleme: 4.775 · 4 · 0,08 = **1.528 mm/dk**
+- Talaş debisi: 2 · 8 · 1.528 / 1000 = 24,4 cm³/dk
 
-**Çıktılar**
-- Kesme hızı ~94 m/dk
+Tezgâh en çok 4.000 d/dak dönüyorsa hız 151 m/dk'ya iner. İlerlemeyi de aynı oranda, 1.280 mm/dk'ya düşürün; yoksa ağız başına talaş kalınlaşır.
 
-**Notlar**
-- Takım limitlerini kontrol et.
+## Örnek 2: 20 mm'de H7/g6
 
-## Örnek 2: Tolerans sınıfı
+- Delik H7: 0 / +21 µm
+- Mil g6: –7 / –20 µm
+- En küçük boşluk 7 µm, en büyük boşluk **41 µm**
 
-Tolerans sınıfı seçimi.
+Elle kayan, boşluğu hissedilmeyen bir geçmedir. Parça dönmeyecek ve merkezlenecekse H7/k6 seçilir.
 
-**Girdiler**
-- Delik 20 mm
-- Tolerans: H7
+## İlgili sayfalar
 
-**Çıktılar**
-- Tolerans bandı 0/+0.021 mm
-
-**Notlar**
-- Tabloya göre doğrula.
-
-
-## İlgili içerikler
-- <a href="/tr/guides/rulman-secimi-icin-hizli-rehber">Rulman seçimi için hızlı rehber</a>
-- <a href="/tr/glossary/backlash">Backlash terimi</a>
+- [CNC için malzeme ve kesme verisi](/tr/guides/cnc-makineleme-malzeme-secimi)
+- [H7/g6 boşluk hesabı](/tr/blog/h7-g6-gecme-toleransi-bosluk-hesabi)

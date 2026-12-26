@@ -2,6 +2,7 @@
 title: "Viskozite sınıflandırması ve yağ seçimi rehberi"
 description: "ISO VG, SAE ve AGMA viskozite sınıflarını işletme sıcaklığına, hıza ve uygulamaya göre doğru seçmek için mühendislik notları. ISO 3448 ve DIN 51519 referanslı."
 date: "2026-05-09"
+dateModified: "2026-12-26"
 tags: ["viskozite", "yağlama", "ISO VG", "SAE", "AGMA", "yağ seçimi"]
 category: "Akışkanlar"
 draft: false
@@ -9,7 +10,7 @@ readingTime: 10
 ---
 
 <Callout type="info" title="Kullanım notu">
-Bu rehber hızlı mühendislik kontrolü için hazırlanmıştır. Nihai yağ seçiminde yağ üreticisinin teknik veri sayfası ve uygulama spesifikasyonu ile birlikte değerlendirme yapınız.
+Nihai yağ seçiminde yağ üreticisinin teknik veri sayfası ve uygulama spesifikasyonu ile birlikte değerlendirme yapınız.
 </Callout>
 
 ## Problem / Amaç
@@ -128,11 +129,20 @@ Farklı markalar aynı VG sınıfını ve API kategoriyi paylaşsa da katkı pak
 
 Yüksek çalışma sıcaklığı yağın oksidasyon ve termal bozunma hızını artırır. 10°C her artış oksidatif bozunma hızını yaklaşık 2 kat hızlandırır (Arrhenius yaklaşımı). Aşırı ısınan sistemlerde katalogdaki yağ değişim aralığı ikiye bölünmelidir.
 
-## Vaka özeti — TORQYX Mühendislik Ekibi
+## Örnek senaryo: soğukta kalkamayan redüktör
 
-Bir endüstriyel redüktörde ISO VG 220 mineral yağ kullanılıyordu. Kış aylarında (ortam –5°C) yağ pompalama güçlüğü yaşanıyor, motor kalkış süresi uzuyor ve yüksek akım alarmları tetikleniyordu.
+*Bu senaryo, yöntemin nasıl uygulandığını göstermek için kurgulanmıştır; belirli bir tesisi anlatmaz.*
 
-İnceleme: yağın –5°C'deki kinematik viskozitesi yaklaşık 2.200 cSt'e çıkıyordu; pompa tasarım sınırı 400 cSt'ti. Çözüm: kış operasyonu için ISO VG 68 PAO (polialfeolefin) sentetik yağa geçildi. PAO'nun VI ≈ 145 olması sayesinde –5°C'de yaklaşık 280 cSt ve 80°C'de 18 cSt sağlandı; her iki uç da yeterliydi. Kalkış alarmları durdu; yıllık enerji tüketimi %4 azaldı.
+Açık sahadaki bir redüktör ISO VG 220 mineral yağla çalışıyor. Yağ pompasının üst sınırı 2000 cSt, dişliler için üreticinin istediği en düşük viskozite 80 °C'de 30 cSt olsun. Kışın karter –5 °C'ye iniyor. ASTM D341 bağıntısıyla yaklaşık viskoziteler (cSt):
+
+| Yağ | –5 °C | 0 °C | 40 °C | 80 °C | Sonuç |
+|---|---|---|---|---|---|
+| Mineral VG 220 (VI 95) | 9.600 | 5.500 | 220 | 35 | Soğukta pompalanamaz |
+| PAO VG 220 | 4.200 | 2.700 | 220 | 47 | Soğukta pompalanamaz |
+| PAO VG 150 | 2.600 | 1.700 | 150 | 34 | 0 °C'de uygun |
+| PAO VG 68 | 970 | 660 | 68 | 18 | Sıcakta film zayıf |
+
+Hiçbir yağ tek başına iki sınırı da –5 °C'de sağlamıyor. VG 68'e geçmek kalkışı kurtarır ama sıcakta dişliyi korumaz. Doğru seçim PAO VG 150 ile karteri 0 °C'nin üstünde tutan bir ısıtıcıdır. Yağ seçerken yalnız kalkışa değil, çalışma sıcaklığına da bakılmasının nedeni budur.
 
 ## İlgili hesaplayıcılar
 
@@ -142,8 +152,8 @@ Bir endüstriyel redüktörde ISO VG 220 mineral yağ kullanılıyordu. Kış ay
 
 ## İlgili sözlük terimleri
 
-- [Viskozite](/tr/glossary/viscosity)
-- [Reynolds sayısı](/tr/glossary/reynolds-number)
+- [Viskozite](/tr/glossary#viscosity)
+- [Reynolds sayısı](/tr/glossary#reynolds-number)
 - [Yük Kaybı](/tr/glossary/head-loss)
 
 ## Sık sorulan sorular
@@ -166,4 +176,4 @@ Geniş sıcaklık aralığında çalışan sistemlerde (mevsimsel ortam değişi
 
 ---
 
-*Bu rehber, TORQYX Mühendislik Ekibi tarafından hazırlanmıştır. Referanslar: ISO 3448, DIN 51519, SAE J300, AGMA 9005, ISO 15380.*
+*Referanslar: ISO 3448, DIN 51519, SAE J300, AGMA 9005, ISO 15380.*

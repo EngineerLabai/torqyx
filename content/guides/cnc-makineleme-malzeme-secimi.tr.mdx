@@ -2,6 +2,7 @@
 title: "İmalat Teknolojileri ve CNC İşleme Rehberi: Kesme Hızı, İlerleme ve Taylor Takım Ömrü"
 description: "CNC freze ve tornalamada kesme hızı Vc, diş başına ilerleme fz, talaş hacmi MRR, Taylor takım ömrü denklemi ve hassas taşlama mühendislik kılavuzu."
 date: "2026-05-26"
+dateModified: "2026-12-26"
 tags: ["CNC işleme", "kesme hızı", "Taylor takım ömrü", "talaşlı imalat", "taşlama", "ISO 3685", "titanyum işleme"]
 category: "İmalat"
 draft: false
@@ -44,17 +45,18 @@ Mühendislik optimizasyonu; talaş kaldırma debisi (MRR) ile takım ömrü (T) 
 
 4. **Taylor Takım Ömrü Denklemine Göre Parametreyi Optimize Edin:**
    `V_c * T^m = C`
-   Kaplamalı karbür için `m = 0.25 - 0.40`. Kesme hızı yüzde 20 arttırıldığında takım ömrü yaklaşık yüzde 60 kısalır! Kaba talaşta en yüksek verim **orta kesme hızı + yüksek ilerleme/derinlik** kombinasyonuyla elde edilir.
+   Kaplamalı karbür için `m = 0,25 - 0,40`. Kesme hızı yüzde 20 arttırıldığında takım ömrü yaklaşık yüzde 60 kısalır! Kaba talaşta en yüksek verim **orta kesme hızı + yüksek ilerleme/derinlik** kombinasyonuyla elde edilir.
 
-5. **Gerçek Dünya Vaka Analizi: Ti-6Al-4V Titanyum Freze Operasyonu:**
-   - Çelik parametreleriyle `V_c = 140 m/dk` uygulandı. Isı iletkenliği düşük titanyumda kesme ısısının yüzde 75'i takım ucuna hapsedildi, takım 4 dakikada kırıldı.
-   - Çözüm: `V_c = 55 m/dk` + 5 ağızlı değişken helisli AlTiSiN kaplı frez + 70 bar içten soğutma. Takım ömrü 4 dakikadan 85 dakikaya yükseldi, parça başı maliyet yüzde 65 düştü.
+5. **Örnek senaryo (kurgusal): Ti-6Al-4V'yi çelik parametresiyle frezelemek:**
+   - Çelik için ayarlanmış `V_c = 140 m/dk` titanyuma uygulanıyor. Titanyum ısıyı kötü ilettiği için ısının büyük bölümü talaşla gitmez, kesici ağızda kalır ve ağız dakikalar içinde bozulur.
+   - Taylor bağıntısıyla (`m = 0,3`) hızı 140'tan 55 m/dk'ya indirmek ömrü `(140/55)^(1/0,3)` ≈ 22 kat artırır: 4 dakikalık ömür yaklaşık 90 dakika olur.
+   - Hız düşünce kaybedilen verim, diş sayısı fazla ve değişken helisli frezle, küçük yanal paso ve yüksek basınçlı içten soğutmayla geri kazanılır.
 
 ## Sık hatalar
 
-- **Takım Salgısını (Runout) İhmal Etmek:** Tutucu salgısı 0.015 mm olduğunda 4 ağızlı frezede dişler eşit yük taşımaz; takım ömrü yüzde 50 düşer. Hidrolik veya shrink-fit tutucu kullanılmalıdır.
+- **Takım Salgısını (Runout) İhmal Etmek:** Tutucu salgısı 0,015 mm olduğunda 4 ağızlı frezede dişler eşit yük taşımaz; takım ömrü yüzde 50 düşer. Hidrolik veya shrink-fit tutucu kullanılmalıdır.
 - **Zıt Yönlü (Conventional) Frezeleme Yapmak:** Modern CNC tezgahlarda her zaman tırmanarak (climb milling) kesilmelidir; zıt yönde kesici ağız metal yüzeyini ezerek köreltir.
-- **Taşlamada Aşırı Paso:** Finiş taşlamada 0.05 mm tek pas yerine 0.005-0.015 mm kademeli paso alınmalıdır; aşırı paso yüzeyde görünmez mikro çatlaklar açar.
+- **Taşlamada Aşırı Paso:** Finiş taşlamada 0,05 mm tek pas yerine 0,005-0.015 mm kademeli paso alınmalıdır; aşırı paso yüzeyde görünmez mikro çatlaklar açar.
 - **İş Mili Güç-Tork Grafiğini Okumamak:** Düşük devirde büyük çaplı matkapla delik delerken motor tabanının altına düşmek tork açlığına ve fener milinin bayılmasına yol açar.
 
 ## İlgili hesaplayıcılar
@@ -113,7 +115,7 @@ Ra değeri Rt'nin yaklaşık 1/4'üdür: `Ra ≈ Rt / 4`
 
 Örnek: f = 0,12 mm/devir, r_epsilon = 0,4 mm → `Rt = 0,0144 / 3,2 = 0,0045 mm = 4,5 μm` → `Ra ≈ 1,13 μm`.
 
-Ra ≤ 0.8 μm için ya ilerleme azaltılır (f ≤ 0.08 mm/devir) ya da uç yarıçapı büyütülür.
+Ra ≤ 0,8 μm için ya ilerleme azaltılır (f ≤ 0,08 mm/devir) ya da uç yarıçapı büyütülür.
 
 ## Sık sorulan sorular
 
@@ -123,7 +125,7 @@ Tırmanan frezelemede kesici ağız en kalın talaştan başlayarak inceye doğr
 
 ### Soru: Titanyum işlerken neden özel koşullar gerekiyor?
 
-Titanyumun ısı iletkenliği düşüktür (6.7 W/m·K vs çelik için 50 W/m·K); kesme ısısının büyük bölümü takuç ucunda birikir. Reaktif özelliği nedeniyle yüksek sıcaklıkta takıma yapışır. Bu nedenle düşük kesme hızı, yüksek ilerleme ve bol soğutma zorunludur.
+Titanyumun ısı iletkenliği düşüktür (6,7 W/m·K vs çelik için 50 W/m·K); kesme ısısının büyük bölümü takuç ucunda birikir. Reaktif özelliği nedeniyle yüksek sıcaklıkta takıma yapışır. Bu nedenle düşük kesme hızı, yüksek ilerleme ve bol soğutma zorunludur.
 
 ### Soru: HSS ile karbür arasındaki fiyat farkını haklı kılan nedir?
 
@@ -135,6 +137,3 @@ Karbür takımlar HSS'ye göre 5–15 kat daha pahalıdır; ancak çok daha yük
 - **DIN 6580:** Talaş kaldırmada hareketler ve geometriler terminolojisi.
 - **ISO 513:** Kesici takım malzemeleri için uygulama kategorileri.
 
----
-
-*Bu rehber, TORQYX Mühendislik Ekibi tarafından ISO 3685 standartları çerçevesinde hazırlanmıştır.*

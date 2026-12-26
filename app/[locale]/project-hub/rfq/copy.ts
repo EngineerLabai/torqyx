@@ -67,7 +67,7 @@ export const RFQ_COPY: Record<Locale, {
       imageAlt: "RFQ takip paneli",
     },
     formTitle: "Yeni RFQ satırı",
-    formSubtitle: "Müşteri, parça ve teklif detaylarını tek satırda topla.",
+    formSubtitle: "Müşteri, parça ve teklif detaylarını tek satırda toplayın.",
     formCta: "RFQ ekle",
     filtersTitle: "Filtreler ve sıralama",
     tableTitle: "RFQ listesi",

@@ -10,7 +10,7 @@ readingTime: 6
 canonical: "https://torqyx.com/blog/darcy-weisbach-boru-basinc-kaybi"
 ---
 
-<Image src="/images/blog/darcy-weisbach-denklemi-boru-basinc-kaybi.webp" alt="Darcy-Weisbach boru akışı ve sürtünme basınç kaybı şeması" width={1200} height={900} caption="Düz boru sürtünme kaybı ve hız profilinin şematik gösterimi." />
+<Image src="/images/blog/darcy-weisbach-denklemi-boru-basinc-kaybi.webp" alt="Darcy-Weisbach boru akışı ve sürtünme basınç kaybı şeması" width={1200} height={900} caption="Düz boru sürtünme kaybı ve hız profilinin şematik gösterimi." priority />
 
 Boru hatlarında basınç kaybı hesabı, pompa basma yüksekliğini (H) ve yıllık enerji tüketimini doğrudan belirler. Ampirik Hazen-Williams yaklaşımı yalnızca ortam sıcaklığındaki suyla sınırlıyken, Darcy-Weisbach denklemi momentum korunumuna dayanır ve yoğunluk ile viskozitesi bilinen tüm tek fazlı Newtonyen akışkanlarda (su, termal yağ, hidrolik yağ, basınçlı hava) geçerlidir.
 
@@ -28,18 +28,18 @@ Sabit debide akış hızı `v = 4 * Q / (π * D²)` olduğu için hız çapın k
 
 ## Adım adım basınç kaybı hesabı
 
-1. **Ortalama akış hızını hesaplayın:** `v = 4 * Q / (π * D²)`. Su hatlarında genellikle `1.0 - 2.5 m/s`, pompa basma hatlarında `3.0 - 5.0 m/s` aralığı gürültü ve erozyon açısından sınır kabul edilir.
+1. **Ortalama akış hızını hesaplayın:** `v = 4 * Q / (π * D²)`. Su hatlarında genellikle `1,0 - 2,5 m/s`, pompa basma hatlarında `3,0 - 5,0 m/s` aralığı gürültü ve erozyon açısından sınır kabul edilir.
 2. **Reynolds sayısını kontrol edin:** `Re = ρ * v * D / μ = v * D / ν`.
    - `Re < 2300`: Laminer akış. Duvar pürüzlülüğü etkisizdir ve `f = 64 / Re` olur.
    - `2300 <= Re <= 4000`: Geçiş bölgesi. Akış kararsız olduğu için güvenli tarafta kalmak adına türbülanslı formüller esas alınır.
    - `Re > 4000`: Türbülanslı akış. Sürtünme faktörü hem `Re` değerine hem de bağıl pürüzlülüğe (`ε / D`) bağlıdır.
 3. **Sürtünme faktörünü bulun:** Türbülanslı akışta kapalı formdaki Colebrook-White eşitliği iterasyonla çözülür:
 
-`1 / sqrt(f) = -2 * log10( (ε / (3.71 * D)) + (2.51 / (Re * sqrt(f))) )`
+`1 / sqrt(f) = -2 * log10( (ε / (3,71 * D)) + (2,51 / (Re * sqrt(f))) )`
 
 Ön tasarım için iterasyonsuz Haaland veya Swamee-Jain yaklaşımları yüzde 2 altında sapmayla kullanılabilir:
 
-`1 / sqrt(f) = -1.8 * log10( (ε / (3.7 * D))^1.11 + 6.9 / Re )`
+`1 / sqrt(f) = -1.8 * log10( (ε / (3,7 * D))^1,11 + 6,9 / Re )`
 
 ## Düz boru kaybı ve yerel kayıplar
 
@@ -49,33 +49,33 @@ Darcy-Weisbach yalnızca düz borudaki ana sürtünme kaybını verir. Gerçek b
 
 | Eleman | Tip | Yaklaşık K katsayısı |
 | --- | --- | --- |
-| 90° standart dirsek | Kısa yarıçap | 1.5 |
-| 90° uzun yarıçaplı dirsek | Geniş yarıçap | 0.4 |
-| Küresel / sürgülü vana | Tam açık | 0.2 |
-| Glob vana | Tam açık | 6.0 - 10.0 |
-| Ani daralma | `d2 / d1 = 0.5` | 0.5 |
+| 90° standart dirsek | Kısa yarıçap | 1,5 |
+| 90° uzun yarıçaplı dirsek | Geniş yarıçap | 0,4 |
+| Küresel / sürgülü vana | Tam açık | 0,2 |
+| Glob vana | Tam açık | 6,0 - 10,0 |
+| Ani daralma | `d2 / d1 = 0,5` | 0,5 |
 | Ani genişleme | Borda-Carnot | `(1 - A1 / A2)²` |
 
 Uzun iletim hatlarında toplam kaybın büyük bölümünü düz boru sürtünmesi oluştururken, kompakt makine veya eşanjör devrelerinde armatür ve filtre kayıpları düz boruyu geçebilir. Filtrelerin temiz ve kirli basınç farkları hesapta ayrı ayrı kontrol edilmelidir.
 
 ## Sayısal örnek: DN50 su hattı
 
-**Senaryo:** İç çapı `D = 52 mm` olan `40 m` uzunluğundaki çelik borudan `20 °C` sıcaklıkta `Q = 8 m³/h` (`0.00222 m³/s`) su basılıyor. Hatta `3` adet 90° kısa yarıçaplı dirsek ve `1` adet tam açık vana (`ΣK = 4.9`) var. Yeni ticari çelik için `ε = 0.046 mm`, su için `ρ = 998 kg/m³` ve `μ = 0.001002 Pa·s` alınsın.
+**Senaryo:** İç çapı `D = 52 mm` olan `40 m` uzunluğundaki çelik borudan `20 °C` sıcaklıkta `Q = 8 m³/h` (`0,00222 m³/s`) su basılıyor. Hatta `3` adet 90° kısa yarıçaplı dirsek ve `1` adet tam açık vana (`ΣK = 4,9`) var. Yeni ticari çelik için `ε = 0,046 mm`, su için `ρ = 998 kg/m³` ve `μ = 0,001002 Pa·s` alınsın.
 
-1. Akış hızı: `v = (8 / 3600) / (π * 0.052² / 4) ≈ 1.05 m/s`
-2. Reynolds sayısı: `Re = 998 * 1.05 * 0.052 / 0.001002 ≈ 54 380` (türbülanslı akış)
-3. Bağıl pürüzlülük: `ε / D = 0.046 / 52 ≈ 0.000885`
-4. Sürtünme katsayısı (Haaland): `f ≈ 0.0226`
-5. Düz boru sürtünme kaybı: `ΔP_düz = 0.0226 * (40 / 0.052) * (998 * 1.05² / 2) ≈ 9.56 kPa`
-6. Yerel kayıplar: `ΔP_yerel = 4.9 * (998 * 1.05² / 2) ≈ 2.70 kPa`
-7. Toplam hat basınç düşümü: `ΔP_toplam ≈ 12.26 kPa` (`≈ 1.25 m` su sütunu)
+1. Akış hızı: `v = (8 / 3600) / (π * 0,052² / 4) ≈ 1,05 m/s`
+2. Reynolds sayısı: `Re = 998 * 1,05 * 0,052 / 0,001002 ≈ 54 380` (türbülanslı akış)
+3. Bağıl pürüzlülük: `ε / D = 0,046 / 52 ≈ 0,000885`
+4. Sürtünme katsayısı (Haaland): `f ≈ 0,0226`
+5. Düz boru sürtünme kaybı: `ΔP_düz = 0,0226 * (40 / 0,052) * (998 * 1,05² / 2) ≈ 9,56 kPa`
+6. Yerel kayıplar: `ΔP_yerel = 4,9 * (998 * 1,05² / 2) ≈ 2,70 kPa`
+7. Toplam hat basınç düşümü: `ΔP_toplam ≈ 12,26 kPa` (`≈ 1,25 m` su sütunu)
 
 Hidrolik güç gereksinimi `P_hid = Q * ΔP_toplam` eşitliğiyle bulunur; motor gücü belirlenirken pompa hidrolik verimi ve motor verimi hesaba katılmalıdır.
 
 ## Uygulamada sık yapılan hatalar
 
 - **Fanning ile Darcy faktörünü karıştırmak:** Darcy katsayısı Fanning katsayısının 4 katıdır; yanlış değer seçimi kaybı dört kat eksik gösterir.
-- **Sıcaklık ve korozyon etkisini atlamak:** Yağ devrelerinde sıcaklık düştükçe viskozite hızla yükselir. Eski karbon çelik borularda korozyon pürüzlülüğü `0.045 mm` seviyesinden `0.15 - 0.5 mm` bandına çıkabilir.
+- **Sıcaklık ve korozyon etkisini atlamak:** Yağ devrelerinde sıcaklık düştükçe viskozite hızla yükselir. Eski karbon çelik borularda korozyon pürüzlülüğü `0,045 mm` seviyesinden `0,15 - 0,5 mm` bandına çıkabilir.
 - **Tek çalışma noktasıyla yetinmek:** Hat hem normal debi hem olası maksimum debi ve kirli filtre senaryosunda kontrol edilmelidir.
 
 ## İlgili araç ve rehberler

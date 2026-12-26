@@ -196,7 +196,7 @@ export function InsulationHeatLossProfileDiagram({ locale }: DiagramProps) {
           {isTr ? "Boru" : "Pipe"}
         </text>
         <text x="220" y="190" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#b45309">
-          {isTr ? "Yalıtım (λ = 0.035–0.045 W/m·K)" : "Insulation (λ = 0.035–0.045 W/m·K)"}
+          {isTr ? "Yalıtım (λ = 0,035–0,045 W/m·K)" : "Insulation (λ = 0.035–0.045 W/m·K)"}
         </text>
         <text x="435" y="190" textAnchor="middle" fontSize="10" fontWeight="700" fill="#475569">
           {isTr ? "Ortam T_∞" : "Ambient T_∞"}
@@ -270,7 +270,7 @@ export function TitaniumStrengthTemperatureDiagram({ locale }: DiagramProps) {
       {/* Al 7075 */}
       <path d="M 90 66 Q 185 88 265 188 L 325 212" fill="none" stroke="#d97706" strokeWidth="2.8" />
       <text x="195" y="148" fontSize="10.5" fontWeight="700" fill="#b45309">
-        Al 7075-T6 (&gt;150°C düşer)
+        {isTr ? "Al 7075-T6 (150 °C üstünde düşer)" : "Al 7075-T6 (drops above 150 °C)"}
       </text>
       {/* 316L SS */}
       <path d="M 90 175 L 525 188" fill="none" stroke="#64748b" strokeWidth="2.5" strokeDasharray="5 3" />

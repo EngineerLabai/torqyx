@@ -50,10 +50,10 @@ export function getAdvisorInsights(
         title: t(locale, "Sürtünme durumu eksik", "Friction condition is missing"),
         message: t(
           locale,
-          "Sürtünme seçilmezse tork tahmini sapabilir. Kuru/yağlı/kaplamalı seçimi yap.",
+          "Sürtünme seçilmezse tork tahmini sapabilir. Kuru/yağlı/kaplamalı seçimi yapın.",
           "Torque estimates can drift without a friction assumption. Choose dry/oiled/coated.",
         ),
-        actionHref: "/standards/threads",
+        actionHref: "/blog/tork-katsayisi-k-faktoru-nedir",
       });
     }
 
@@ -66,7 +66,7 @@ export function getAdvisorInsights(
           "Tipik ön yük %50–90 Re aralığındadır. Daha düşük değerler gevşemeye, yüksek değerler akmaya yaklaşabilir.",
           "Typical preload sits around 50–90% of Re. Lower values may loosen; higher values can approach yielding.",
         ),
-        actionHref: "/standards/threads",
+        actionHref: "/reference/civata-sikma-torku-tablosu",
       });
     }
 
@@ -76,7 +76,7 @@ export function getAdvisorInsights(
         title: t(locale, "Yüksek kalite – düşük ön yük", "High grade with low preload"),
         message: t(
           locale,
-          "12.9 kalite için düşük ön yük seçildi. Cıvata sınıfını ve çalışma koşullarını doğrula.",
+          "12.9 kalite için düşük ön yük seçildi. Cıvata sınıfını ve çalışma koşullarını doğrulayın.",
           "A low preload was set for grade 12.9. Verify the bolt class and service conditions.",
         ),
       });
@@ -88,10 +88,10 @@ export function getAdvisorInsights(
         title: t(locale, "Özel ölçü seçildi", "Custom size selected"),
         message: t(
           locale,
-          "Standart dışı ölçülerde diş profili ve toleransları çizim/standartla doğrula.",
+          "Standart dışı ölçülerde diş profili ve toleransları çizim/standartla doğrulayın.",
           "For custom dimensions, confirm thread profile and tolerances with the drawing/standard.",
         ),
-        actionHref: "/standards/threads",
+        actionHref: "/reference/metrik-dis-olculeri-tablosu",
       });
     }
   }
@@ -107,7 +107,7 @@ export function getAdvisorInsights(
         title: t(locale, "RPM sıfır", "RPM is zero"),
         message: t(
           locale,
-          "Devir 0 ise tork tanımsız olur. Giriş devrini doğrula.",
+          "Devir 0 ise tork tanımsız olur. Giriş devrini doğrulayın.",
           "Torque is undefined at 0 rpm. Please verify input speed.",
         ),
         actionHref: "/reference",
@@ -120,7 +120,7 @@ export function getAdvisorInsights(
         title: t(locale, "Verim tipik aralık dışında", "Efficiency below typical range"),
         message: t(
           locale,
-          "Mekanik verim genellikle %90–98 aralığındadır. Daha düşükse kayıpları doğrula.",
+          "Mekanik verim genellikle %90–98 aralığındadır. Daha düşükse kayıpları doğrulayın.",
           "Mechanical efficiency is typically 90–98%. If lower, verify losses and assumptions.",
         ),
       });
@@ -134,7 +134,7 @@ export function getAdvisorInsights(
           title: t(locale, "Olağandışı tork seviyesi", "Unusual torque level"),
           message: t(
             locale,
-            "kW ve rpm kombinasyonu alışılmadık bir tork veriyor. Birim ve oranları kontrol et.",
+            "kW ve rpm kombinasyonu alışılmadık bir tork veriyor. Birim ve oranları kontrol edin.",
             "The kW-rpm combination yields an unusual torque. Double-check units and ratios.",
           ),
           actionHref: "/reference",
@@ -156,10 +156,10 @@ export function getAdvisorInsights(
         title: t(locale, "Pürüzlülük varsayıldı", "Roughness assumed"),
         message: t(
           locale,
-          "Pürüzlülük 0 ise boru yüzeyi pürüzsüz kabul edilir. Eski/korozif hatlarda ε gir.",
+          "Pürüzlülük 0 ise boru yüzeyi pürüzsüz kabul edilir. Eski/korozif hatlarda ε girin.",
           "With roughness at 0, the pipe is treated as smooth. Enter ε for aged or rough lines.",
         ),
-        actionHref: "/standards/fluids",
+        actionHref: "/blog/darcy-weisbach-boru-basinc-kaybi",
       });
     }
 
@@ -178,7 +178,7 @@ export function getAdvisorInsights(
             "Re < 2000: laminer akış. Sürtünme katsayısı f=64/Re yaklaşımı kullanılır.",
             "Re < 2000 indicates laminar flow. Use f=64/Re for friction factor.",
           ),
-          actionHref: "/standards/fluids",
+          actionHref: "/blog/reynolds-sayisi-laminar-turbulansli-akis",
         });
       } else if (Re >= 2000 && Re <= 4000) {
         insights.push({
@@ -186,10 +186,10 @@ export function getAdvisorInsights(
           title: t(locale, "Geçiş bölgesi", "Transitional regime"),
           message: t(
             locale,
-            "Re 2000–4000 aralığında; sonuçlar hassas olabilir. Deney veya güvenli katsayı kullan.",
+            "Re 2000–4000 aralığında; sonuçlar hassas olabilir. Deney veya güvenli katsayı kullanın.",
             "Re is 2000–4000; results can be sensitive. Consider testing or a safety factor.",
           ),
-          actionHref: "/standards/fluids",
+          actionHref: "/blog/reynolds-sayisi-laminar-turbulansli-akis",
         });
       } else if (Re > 100000) {
         insights.push({
@@ -200,7 +200,7 @@ export function getAdvisorInsights(
             "Re yüksek: türbülanslı akış. Pürüzlülük ve lokal kayıplar sonucu etkiler.",
             "High Re indicates turbulent flow. Roughness and minor losses affect the result.",
           ),
-          actionHref: "/standards/fluids",
+          actionHref: "/blog/reynolds-sayisi-laminar-turbulansli-akis",
         });
       }
 
@@ -210,7 +210,7 @@ export function getAdvisorInsights(
           title: t(locale, "Yüksek akış hızı", "High flow velocity"),
           message: t(
             locale,
-            "Hız 5 m/s üzerindeyse gürültü/erozyon riski artabilir. Hat boyutu ve malzemeyi gözden geçir.",
+            "Hız 5 m/s üzerindeyse gürültü/erozyon riski artabilir. Hat boyutu ve malzemeyi gözden geçirin.",
             "Velocities above 5 m/s may increase noise/erosion risk. Revisit pipe size and material.",
           ),
         });
@@ -230,10 +230,10 @@ export function getAdvisorInsights(
       if (jMin < 0.02 * moduleVal) {
         insights.push({
           severity: "warn",
-          title: t(locale, "Backlash düşük olabilir", "Backlash may be too small"),
+          title: t(locale, "Boşluk az olabilir", "Backlash may be too small"),
           message: t(
             locale,
-            "Min backlash değeri düşük görünüyor. Isıl genleşme ve üretim toleranslarını dikkate al.",
+            "En küçük boşluk az görünüyor. Isıl genleşmeyi ve üretim toleranslarını hesaba katın.",
             "Minimum backlash looks low. Account for thermal expansion and manufacturing tolerances.",
           ),
           actionHref: "/reference",
@@ -249,7 +249,7 @@ export function getAdvisorInsights(
           title: t(locale, "Düşük diş sayısı riski", "Low tooth count risk"),
           message: t(
             locale,
-            "Merkez mesafesi/modül oranı düşük. Toplam diş sayısı az olabilir; undercut riski için kontrol et.",
+            "Eksen mesafesinin modüle oranı düşük. Diş sayısı az olabilir; alttan kesilmeyi kontrol edin.",
             "Center distance to module ratio is low. Total tooth count may be small; check for undercut risk.",
           ),
         });
@@ -262,7 +262,7 @@ export function getAdvisorInsights(
         title: t(locale, "Yüksek sıcaklık farkı", "Large temperature delta"),
         message: t(
           locale,
-          "Sıcaklık farkı yüksekse backlash termal genleşme ile değişir. Tasarım boşluğu bırak.",
+          "Isınma fazla. Gövde ile dişlilerin farklı genleşmesi boşluğu değiştirir; aşağıdaki ısınmış değerlere bakın.",
           "Large temperature changes will shift backlash. Allow thermal clearance in the design.",
         ),
       });
@@ -279,7 +279,7 @@ export function getAdvisorInsights(
         title: t(locale, "Formül hatası", "Formula error"),
         message: t(
           locale,
-          "Formül veya değişkenlerde hata var. Sembol isimlerini ve operatörleri kontrol et.",
+          "Formül veya değişkenlerde hata var. Sembol isimlerini ve operatörleri kontrol edin.",
           "There is a formula/variable error. Check symbol names and operators.",
         ),
       });
@@ -319,7 +319,7 @@ export function getAdvisorInsights(
       title: t(locale, "Rapor oluştur", "Generate a report"),
       message: t(
         locale,
-        "Hesabı kayıt altına almak için rapor çıktısı oluşturabilirsin.",
+        "Hesabı kayıt altına almak için rapor çıktısı oluşturabilirsiniz.",
         "Create a report output to document this calculation.",
       ),
       actionHref: context.reportUrl,

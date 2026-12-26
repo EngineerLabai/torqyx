@@ -12,7 +12,7 @@ const formatNumber = (value: number | null, digits = 3, locale: "tr" | "en") =>
 const COPY = {
   tr: {
     title: "Sonuç Akışı",
-    description: "Sonucu, ne yaptık / nasıl hesapladık / ne anlama geliyor şeklinde aşama aşama görürsün.",
+    description: "Sonucu, ne yaptık / nasıl hesapladık / ne anlama geliyor şeklinde aşama aşama görürsünüz.",
     step1Title: "1. Ne yaptık?",
     step1Desc: "Yay sabiti ve maksimum yer değiştirmeye göre F-x noktalarını oluşturduk.",
     step2Title: "2. Nasıl hesapladık?",

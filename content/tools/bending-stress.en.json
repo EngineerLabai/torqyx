@@ -53,14 +53,14 @@
     },
     {
       "title": "Solid circular steel shaft as a simply-supported beam",
-      "description": "A 300 mm shaft with a 30 mm diameter carries a 0.5 kN central load. Material: C45 (Re = 600 MPa, E = 210 000 MPa).",
+      "description": "A 300 mm shaft with a 30 mm diameter carries a 0.5 kN central load. Material: C45 +QT (Re = 430 MPa for 16–40 mm, E = 210 000 MPa).",
       "inputs": {
         "Beam length, L": "300 mm",
         "Force, F": "0.5 kN",
         "Cross-section": "Circular",
         "Diameter, d": "30 mm",
         "Young's modulus, E": "210 000 MPa",
-        "Yield strength, Re": "600 MPa"
+        "Yield strength, Re": "430 MPa"
       },
       "outputs": {
         "Max bending moment, M_max": "0.038 kN·m",
@@ -68,7 +68,7 @@
         "Section modulus, W": "2 651 mm³",
         "Bending stress, σ": "14.1 MPa",
         "Mid-span deflection, δ": "0.0054 mm",
-        "Safety factor, n": "42.4"
+        "Safety factor, n": "30.4"
       },
       "inputValues": {
         "beamLengthMm": "300",
@@ -77,7 +77,7 @@
         "widthMm": "30",
         "heightMm": "30",
         "youngModulus": "210000",
-        "yieldStrength": "600"
+        "yieldStrength": "430"
       },
       "expected": {
         "maxMoment": 37500,
@@ -85,7 +85,7 @@
         "sectionModulus": 2650.7188,
         "sigma": 14.147,
         "deflection": 0.00536,
-        "safety": 42.41
+        "safety": 30.395
       },
       "notes": [
         "A high static safety factor indicates adequate static bending capacity; shaft deflection and torsional fatigue should be verified separately.",

@@ -211,8 +211,8 @@ const fluidsHvacTool: ReportTool = {
     en: "Δp = f·(L/D)·ρ·v^2/2 | Re = ρ·v·D/μ | Q = A·v",
   },
   assumptions: {
-    tr: ["Su 20°C, ?=1000 kg/m³, µ=1 cP varsayılmıştır.", "Yerel kayıplar ve armatür etkileri dahil değildir."],
-    en: ["Water at 20°C with ?=1000 kg/m³ and µ=1 cP assumed.", "Minor losses and fittings are not included."],
+    tr: ["Su 20°C, ρ = 1000 kg/m³, μ = 1 cP varsayılmıştır.", "Yerel kayıplar ve armatür etkileri dahil değildir."],
+    en: ["Water at 20°C with ρ = 1000 kg/m³ and μ = 1 cP assumed.", "Minor losses and fittings are not included."],
   },
   references: {
     tr: [{ title: "Crane TP-410 (Akışkanlar el kitabı)" }, { title: "ASHRAE Fundamentals" }],

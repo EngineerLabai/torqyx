@@ -51,7 +51,7 @@ export const eightDCopy: Record<Locale, EightDCopy> = {
     },
     title: "8D Rapor İskeleti (Etkileşimli Taslak)",
     description:
-      "Müşteri şikayetleri ve kritik uygunsuzluklar için 8D adımlarını yapılandırılmış şekilde doldur. Geçici/kalıcı aksiyonları, kök neden analizini ve yayılım planını aynı dosyada sakla.",
+      "Müşteri şikayetleri ve kritik uygunsuzluklar için 8D adımlarını yapılandırılmış şekilde doldur. Geçici/kalıcı aksiyonları, kök neden analizini ve yayılım planını aynı dosyada saklayın.",
     caseTitle: "Vaka Temel Bilgileri",
     fields: {
       caseId: { label: "Vaka / Şikayet No", placeholder: "Örn: Q-2025-118" },
@@ -70,7 +70,7 @@ export const eightDCopy: Record<Locale, EightDCopy> = {
         title: "D0 - Acil Kontrol / Geçici Önlem",
         subtitle: "Müşteriyi ve hattı koru",
         guidance: [
-          "Sevkiyat stop / izolasyon / 100% kontrol kararını ve kapsamını yaz.",
+          "Sevkiyat stop / izolasyon / 100% kontrol kararını ve kapsamını yazın.",
           "Geçici önlemin uygulanma tarihi ve sorumlusu.",
           "İzole edilen miktar, lokasyon, parti/lot bilgisi.",
         ],
@@ -100,7 +100,7 @@ export const eightDCopy: Record<Locale, EightDCopy> = {
           "Görsel kanıt / müşteri şikayeti referansı.",
         ],
         placeholder:
-          "Örn: Ürün ABC123, Operasyon 40 (delme). Kusur: Delik çapı 8.00±0.05 yerine 8.15 mm (oversize). Etkilenen lot: 24B-17, 1.250 adet; tespit: müşteri giriş kontrolü 12.12.2025. Kusur oranı: %3,5 (PPM 35.000).",
+          "Örn: Ürün ABC123, Operasyon 40 (delme). Kusur: Delik çapı 8,00±0,05 yerine 8,15 mm (oversize). Etkilenen lot: 24B-17, 1.250 adet; tespit: müşteri giriş kontrolü 12.12.2025. Kusur oranı: %3,5 (PPM 35.000).",
       },
       {
         id: "d3",
@@ -124,7 +124,7 @@ export const eightDCopy: Record<Locale, EightDCopy> = {
           "Varsayım doğrulaması: deney, ölçüm, veri analizi.",
         ],
         placeholder:
-          "5 Why özeti: 1) Çap büyük çünkü matkap aşınmış. 2) Aşınmayı operatör fark etmedi çünkü ölçüm sıklığı 2 saatte bir. 3) Ölçüm sıklığı düşük çünkü önceki risk sınıfı yanlış (M). 4) Risk sınıfı yanlış çünkü PFMEA güncel değil (yeni müşteri toleransı girilmemiş). Doğrulama: aşınmış takımla deneme; çap 8.14-8.16 mm.",
+          "5 Why özeti: 1) Çap büyük çünkü matkap aşınmış. 2) Aşınmayı operatör fark etmedi çünkü ölçüm sıklığı 2 saatte bir. 3) Ölçüm sıklığı düşük çünkü önceki risk sınıfı yanlış (M). 4) Risk sınıfı yanlış çünkü PFMEA güncel değil (yeni müşteri toleransı girilmemiş). Doğrulama: aşınmış takımla deneme; çap 8,14-8.16 mm.",
       },
       {
         id: "d5",
@@ -136,7 +136,7 @@ export const eightDCopy: Record<Locale, EightDCopy> = {
           "Kaynak ihtiyacı ve riskler.",
         ],
         placeholder:
-          "Aksiyon: Matkap takım ömrü 2.000 adet → 1.200 adete indirilecek; otomatik sayaçlı takım değişimi. PFMEA & CP revizyonu. Doğrulama: 3 lot pilot, Cpk >= 1.33; MSA tekrarlanacak. Hedef: 22.12.2025, sorumlu: E. Şahin.",
+          "Aksiyon: Matkap takım ömrü 2.000 adet → 1.200 adete indirilecek; otomatik sayaçlı takım değişimi. PFMEA & CP revizyonu. Doğrulama: 3 lot pilot, Cpk >= 1,33; MSA tekrarlanacak. Hedef: 22.12.2025, sorumlu: E. Şahin.",
       },
       {
         id: "d6",
@@ -148,7 +148,7 @@ export const eightDCopy: Record<Locale, EightDCopy> = {
           "Müşteri geri bildirimi (varsa PPAP/ISIR).",
         ],
         placeholder:
-          "Pilot 3 lot (3x1.200 adet): çap ort 8.01, Cpk 1.48. İlk sevkiyat sonrası sahada sıfır hata. PPAP seviye 3 dosyası gönderildi; müşteri 02.01.2026 onayı.",
+          "Pilot 3 lot (3x1.200 adet): çap ort 8,01, Cpk 1.48. İlk sevkiyat sonrası sahada sıfır hata. PPAP seviye 3 dosyası gönderildi; müşteri 02.01.2026 onayı.",
       },
       {
         id: "d7",
@@ -208,7 +208,7 @@ export const eightDCopy: Record<Locale, EightDCopy> = {
     ],
     checklist: {
       title: "Hızlı Kontrol Listesi",
-      description: "Raporu gönderirken aşağıdakileri gözden geçir.",
+      description: "Raporu gönderirken aşağıdakileri gözden geçirin.",
       reset: "Formu temizle",
       items: [
         "D0 ve D3 aksiyonlarında kapsam, tarih ve sorumlu tanımlı mı?",

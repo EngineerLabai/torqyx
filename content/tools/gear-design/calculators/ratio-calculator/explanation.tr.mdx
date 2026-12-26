@@ -1,26 +1,29 @@
 {/* Tool: gear-design/calculators/ratio-calculator */}
-<Callout type="info" title="Mühendislik Kapsamı">
-Bu araç; tek ve çok kademeli dişli redüktörlerde toplam çevrim oranını (i), kademe dağılımını, çıkış torkunu ve verim kaybını hesaplar.
-</Callout>
+Çevrim oranı, giriş milinin çıkış milinden kaç kat hızlı döndüğünü söyler. Oran devri böler, torku çarpar. Hesaplayıcı tek kademe için çıkış devrini ve torku verir.
 
-## Formüller ve Hesaplama Metodolojisi
+## Bağıntılar
 
-Tek kademe ve çok kademeli dişli mekanizması toplam çevrim oranı ($i_{top}$):
-
-<Formula label="Çevrim Oranı Bağıntısı">
-i_k = z_cark,k / z_pinyon,k | i_top = i₁ · i₂ · ... · i_k = n_giris / n_cikis
+<Formula label="Tek kademe">
+i = z₂ / z₁ = n₁ / n₂   |   T₂ = T₁ · i · η
 </Formula>
 
-Toplam mekanik verim ($\eta_{top}$) ve çıkış torku ($T_{cikis}$):
-
-<Formula label="Çıkış Torku ve Verim">
-η_top = η₁ · η₂ · ... · η_k | T_cikis = T_giris · i_top · η_top
+<Formula label="Çok kademe">
+i_toplam = i₁ · i₂ · … · i_k   |   η_toplam = η₁ · η₂ · … · η_k
 </Formula>
 
-Düz ve helisel dişli kademelerinde kademe başına tipik verim $\eta \approx 0.97–0.985$'tir.
+Alt indis 1 giriş, 2 çıkış dişlisini gösterir. Çok kademeli kutuda her kademeyi ayrı hesaplayıp sonucu bir sonrakinin girişine yazın.
 
-## Doğrulama ve Güvenlik Uyarıları
+## Kademe başına tipik değerler
 
-<Callout type="warning" title="Kademe Dağılım Kuralı">
-Tek kademede silindirik dişliler için maksimum çevrim oranı tipik olarak $i \le 6–8$ olmalıdır; daha yüksek oranlarda redüktör boyutu ve pinyon diş sayısı optimizasyonu için iki veya üç kademeli mimari seçilmelidir.
-</Callout>
+| Dişli türü | En büyük oran | Verim |
+|---|---|---|
+| Düz ve helisel | 6–8 | %97–98,5 |
+| Konik | 5–6 | %96–98 |
+| Sonsuz vida | 60–80 | %50–90, oran büyüdükçe düşer |
+
+6–8'den büyük oran tek kademede yapılırsa büyük dişli ve gövde gereksiz büyür. İki kademede oranları birbirine yakın seçmek gövdeyi küçük tutar.
+
+## Dikkat edilecekler
+
+- Verim yalnız torku etkiler, devri değiştirmez.
+- Diş sayılarının ortak böleni olmamalıdır (20/60 yerine 20/61 gibi). Böylece aynı dişler her turda karşılaşmaz ve aşınma eşit dağılır.

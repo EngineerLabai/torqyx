@@ -16,7 +16,7 @@ const INPUT_META: ToolInputMeta[] = [
 export const bearingLifeTool: ToolDefinition<BearingLifeInput, BearingLifeResult> = {
   id: "bearing-life",
   title: "Rulman Ömrü (L10)",
-  description: "Temel L10 ömrünü ve a1 ile ayarlanmış Lna ömrünü ayrı hesapla.",
+  description: "Temel L10 ömrünü ve a1 ile ayarlanmış Lna ömrünü ayrı hesaplayın.",
   initialInput: DEFAULT_INPUT,
   calculate: calculateBearingLife,
   InputSection,

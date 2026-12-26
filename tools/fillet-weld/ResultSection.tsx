@@ -26,7 +26,7 @@ const COPY = {
       { symbol: "sigma_izin", description: "İzin verilen gerilme (MPa)." },
     ],
     notes: [
-      "0.707 katsayısı boğaz kalınlığından gelir.",
+      "0,707 katsayısı boğaz kalınlığından gelir.",
       "Gerçek katsayılar standartlara göre değişir.",
     ],
   },

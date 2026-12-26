@@ -102,7 +102,7 @@ export const kaizenCopy: Record<Locale, KaizenCopy> = {
         },
         metricsBefore: {
           label: "Ölçülebilir metrikler (önce)",
-          placeholder: "Örn: Çevrim ort 54 sn, OEE 68%, hurda %1.2, operatör adım sayısı 24.",
+          placeholder: "Örn: Çevrim ort 54 sn, OEE 68%, hurda %1,2, operatör adım sayısı 24.",
         },
         metricsAfter: {
           label: "Ölçülebilir metrikler (sonra)",
@@ -131,7 +131,7 @@ export const kaizenCopy: Record<Locale, KaizenCopy> = {
     },
     actions: {
       title: "Aksiyon Listesi",
-      description: "Sahip, tarih ve durumla takip et. İstersen tamamlananları silmek için çöp kutusu.",
+      description: "Sahip, tarih ve durumla takip edin. İsterseniz tamamlananları silmek için çöp kutusu.",
       add: "Aksiyon ekle",
       placeholders: {
         task: "Aksiyon (Örn: Malzeme arabası tek yönlü düzenle)",

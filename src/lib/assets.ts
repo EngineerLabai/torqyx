@@ -94,7 +94,6 @@ const TOOL_HERO_ASSETS: Record<string, string> = {
   "hydraulic-cylinder": "/images/pump-diagram.webp",
   "belt-length": "/images/belt-pulley.webp",
   "gear-design": "/images/gear-tooth-profile.webp",
-  "gear-calculators": "/images/gear-tooth-profile.webp",
   "gear-backlash": "/images/gear-tooth-profile.webp",
   "gear-contact-ratio": "/images/gear-tooth-profile.webp",
   "gear-force-torque": "/images/gear-tooth-profile.webp",

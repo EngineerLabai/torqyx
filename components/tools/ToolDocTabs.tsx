@@ -25,6 +25,10 @@ const TAB_IDS = ["calculator", "explanation", "examples"] as const;
 
 type TabId = (typeof TAB_IDS)[number];
 
+/** Tab titles are small, so the headings inside the text have to be smaller than in an article. */
+const DOC_CLASS =
+  "mdx-content space-y-5 [&_h2]:mt-7 [&_h2]:text-xl [&_h3]:mt-5 [&_h3]:text-base [&>h2:first-child]:mt-0";
+
 type ToolDocTabsProps = {
   slug: string;
   children: ReactNode;
@@ -167,7 +171,7 @@ export default function ToolDocTabs({ slug, children, initialDocs = null }: Tool
 
     if (docs?.explanation) {
       return (
-        <div className="mdx-content space-y-6">
+        <div className={DOC_CLASS}>
           <MDXClient source={docs.explanation} />
         </div>
       );
@@ -193,7 +197,7 @@ export default function ToolDocTabs({ slug, children, initialDocs = null }: Tool
 
     if (docs.examples.kind === "mdx") {
       return (
-        <div className="mdx-content space-y-6">
+        <div className={DOC_CLASS}>
           <MDXClient source={docs.examples.source} />
         </div>
       );

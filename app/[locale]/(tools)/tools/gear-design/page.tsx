@@ -1,3 +1,4 @@
+import { getToolCopy, listedTools } from "@/tools/_shared/catalog";
 import Link from "next/link";
 import type { Metadata } from "next";
 import PageShell from "@/components/layout/PageShell";
@@ -30,7 +31,7 @@ const SECTIONS_TR: Section[] = [
           "Diş sayısı ve aktarım oranı ilişkisi: i = z2/z1; küçük diş sayısında undercut ve profil kaydırma ihtiyacı doğar.",
           "Adım (pitch), hatve, taksimat dairesi: hatve dairesi çevresindeki diş aralığı π·m; hatve doğrusu heliste helis açısına bağlıdır.",
           "Referans dairesi, taban dairesi, kafa ve dip daireleri: temas çizgisi taban dairesinde başlar, kafa/dip boşlukları temas güvenliği sağlar.",
-          "Basınç açısı (20° / 17.5° / 14.5°): açı küçüldükçe sessizlik artar ama diş dibi zayıflar; 20° güncel standart, yüksek yükte daha rijit.",
+          "Basınç açısı (20° / 17,5° / 14,5°): açı küçüldükçe sessizlik artar ama diş dibi zayıflar; 20° güncel standart, yüksek yükte daha rijit.",
         ],
       },
     ],
@@ -58,7 +59,7 @@ const SECTIONS_TR: Section[] = [
       {
         title: "2.3 Konik Dişliler",
         points: [
-          "Eksenleri kesişen miller için; yüz genişliği boyunca modül değişir.",
+          "Eksenleri kesişen miller için; diş genişliği boyunca modül değişir.",
           "Spiral konik daha sessiz ve yüksek yük paylaşımı sunar; straight bevel daha basit ama gürültülü.",
           "İmalat ve kontrol: özel takım/tezgah (Gleason/Klingelnberg) ve hassas ayar gerekir.",
         ],
@@ -90,9 +91,8 @@ const SECTIONS_TR: Section[] = [
     ],
   },
   {
-    title: "3. Dişli Hesaplamaları (Ana Teknik İçerik)",
-    intro:
-      "Trafiğin ana kaynağı olacak hesap ve kontrol başlıkları. Her alt başlık ileride otomatik hesaplayıcıya dönüşebilir.",
+    title: "3. Dişli Hesaplamaları",
+    intro: "Kuvvet, modül, helis, boşluk, verim ve gürültü hesaplarında kullanılan bağıntılar ve kontrol noktaları.",
     items: [
       {
         title: "3.1 Güç – Tork – Gerilme Hesaplamaları",
@@ -263,8 +263,8 @@ const SECTIONS_TR: Section[] = [
       {
         title: "5.2 Yüzey Sertleştirme (Sementasyon, Nitrasyon)",
         points: [
-          "Sementasyon: 0.8–1.2 mm karbonlama, ardından temperleme; yüksek yüzey sertliği (58–62 HRC).",
-          "Nitrasyon: düşük sıcaklık, düşük deformasyon; 0.2–0.6 mm derinlik, iyi aşınma/yorulma direnci.",
+          "Sementasyon: 0,8–1,2 mm karbonlama, ardından temperleme; yüksek yüzey sertliği (58–62 HRC).",
+          "Nitrasyon: düşük sıcaklık, düşük deformasyon; 0,2–0,6 mm derinlik, iyi aşınma/yorulma direnci.",
           "Seçim: diş boyutu, deformasyon toleransı, yük spektrumu ve maliyet.",
         ],
       },
@@ -340,7 +340,7 @@ const SECTIONS_TR: Section[] = [
       {
         title: "7.1 Göbek Tasarımı",
         points: [
-          "dGD ≥ 1.5·dM kriteri (göbek dış çapı ≥ 1.5×dişli modülü*diş sayısı / π).",
+          "dGD ≥ 1,5·dM kriteri (göbek dış çapı ≥ 1,5×dişli modülü*diş sayısı / π).",
           "Dolu malzeme – dövme – döküm karşılaştırması: dayanım, maliyet, çarpılma riskleri.",
           "Transport delikleri ve ağırlık optimizasyonu; balansı etkilemeyecek simetrik yerleşim.",
         ],
@@ -424,54 +424,6 @@ const SECTIONS_TR: Section[] = [
         points: [
           "Yanlış hızalama → kenar yüklenmesi, lokal pitting/scuffing.",
           "Önleme: şim/mesnet ayarı, lead correction/crowning ile yük dağılımı düzeltme.",
-        ],
-      },
-    ],
-  },
-  {
-    title: "10. Online Hesaplayıcılar",
-    intro:
-      "Modül, oran, kuvvet, backlash, helis aksiyel kuvvet ve yağ viskozitesi seçici gibi etkileşimli araçlar.",
-    items: [
-      {
-        title: "10.1 Modül ve Geometri Hesaplayıcı",
-        points: [
-          "Dişli boyutu ve diş sayısına göre modül hesaplama ve standart seri eşleme.",
-          "Adım, taksimat dairesi ve kafa/dip çapları çıktısı.",
-        ],
-      },
-      {
-        title: "10.2 Çevresel Kuvvet – Tork Hesaplayıcı",
-        points: [
-          "Ft = 2·T / d; Fr ve helisli dişlilerde Fa otomatik hesap.",
-          "Güç, rpm, çap/modül girişiyle doğrudan yatak yükleri tahmini.",
-        ],
-      },
-      {
-        title: "10.3 Backlash & Temas Oranı Hesaplayıcı",
-        points: [
-          "Min/nom/max backlash; helis/düz dişli için tolerans tabanlı hesap.",
-          "εα ve εβ profil temas oranları ile gürültü ve NVH tahmini.",
-        ],
-      },
-    ],
-  },
-  {
-    title: "11. Dişli Üretim Simülasyonları",
-    intro: "Mühendisler ve öğrenciler için kinematik hareket ve kesme simülasyonları.",
-    items: [
-      {
-        title: "11.1 Azdırma (Hobbing) Kesim Simülasyonu",
-        points: [
-          "Hob sarmal hareketi, radyal/eksenel besleme ve helis açısı ayarı.",
-          "Evolvent diş formunun sürekli talaş kaldırma ile oluşumu.",
-        ],
-      },
-      {
-        title: "11.2 Profil Taşlama & Honlama",
-        points: [
-          "Sertleştirilmiş dişli yüzeylerinde taşlama ve mikro yapı kontrolü.",
-          "Superfinish işlemi ile ayna yüzey ve mikron seviyesi pürüzlülük.",
         ],
       },
     ],
@@ -772,48 +724,6 @@ const SECTIONS_EN: Section[] = [
       },
     ],
   },
-  {
-    title: "10. Interactive Engineering Calculators",
-    intro: "Access our dedicated online calculation tools for sizing modules, torque, backlash, and helix parameters.",
-    items: [
-      {
-        title: "10.1 Module and Geometry Calculator",
-        points: [
-          "Calculate standard module, reference pitch circle, addendum, dedendum, and root fillet parameters.",
-        ],
-      },
-      {
-        title: "10.2 Tooth Forces & Torque Sizing",
-        points: [
-          "Direct computation of tangential force Ft, separating radial force Fr, and helical thrust force Fa.",
-        ],
-      },
-      {
-        title: "10.3 Backlash & Contact Ratio Sizing",
-        points: [
-          "Compute minimum/maximum operational backlash and transverse/overlap contact ratios (εα, εβ).",
-        ],
-      },
-    ],
-  },
-  {
-    title: "11. Gear Manufacturing Simulations",
-    intro: "Interactive kinematic motion studies illustrating generating machining mechanisms for students and design engineers.",
-    items: [
-      {
-        title: "11.1 Continuous Gear Hobbing Kinematics",
-        points: [
-          "Hob spindle synchronized continuous cutting simulation with radial and axial feed directions.",
-        ],
-      },
-      {
-        title: "11.2 Gear Shaper Generating Action",
-        points: [
-          "Vertical reciprocating stroke and rotary index motions for internal ring gears and cluster teeth.",
-        ],
-      },
-    ],
-  },
 ];
 
 const COPY = {
@@ -822,8 +732,6 @@ const COPY = {
     statusBadge: "Kapsamlı Rehber",
     title: "Dişli temelleri, tipleri, hesaplamalar ve üretim metotları teknik rehberi",
     desc: "Dişli geometrisi, DIN/ISO hesaplamaları, imalat metotları, malzeme/ısıl işlem ve arıza kök-neden analizlerini kapsayan teknik rehber. Her kartı genişleterek maddeleri okuyabilir, online hesap modüllerini kullanabilirsiniz.",
-    calculatorsBtn: "Online hesaplayıcıları aç",
-    simulationsBtn: "Simülasyon sayfasını aç",
     cardsBadge: "Açılır kartlar",
     openLabel: "Açık",
     closedLabel: "Aç",
@@ -833,8 +741,6 @@ const COPY = {
     statusBadge: "Technical Guide",
     title: "Comprehensive Engineering Guide to Gear Design, Sizing & Manufacturing",
     desc: "In-depth technical reference covering gear geometry fundamentals, DIN 3990 / ISO 6336 stress calculations, machining processes, heat treatment specs, and root-cause failure analysis. Expand any card to inspect design formulas and launch online calculators.",
-    calculatorsBtn: "Open Online Calculators",
-    simulationsBtn: "Open Manufacturing Simulations",
     cardsBadge: "Accordion sections",
     openLabel: "Expanded",
     closedLabel: "Expand",
@@ -865,8 +771,7 @@ export default async function GearDesignPage() {
   const sections = isEn ? SECTIONS_EN : SECTIONS_TR;
 
   const initialDocs = await getToolDocsResponse("gear-design", locale);
-  const calculatorsHref = withLocalePrefix("/tools/gear-design/calculators", locale);
-  const simulationsHref = withLocalePrefix("/tools/gear-design/simulations", locale);
+  const calculators = listedTools.filter((tool) => tool.href.startsWith("/tools/gear-design/calculators/"));
 
   return (
     <PageShell>
@@ -890,6 +795,28 @@ export default async function GearDesignPage() {
           </div>
         </section>
 
+        <section id="disli-hesaplayicilari" className="scroll-mt-24 space-y-3">
+          <h2 className="text-lg font-semibold text-slate-900">
+            {isEn ? "Gear calculators" : "Dişli hesaplayıcıları"}
+          </h2>
+          <ul className="grid gap-3 md:grid-cols-2">
+            {calculators.map((tool) => {
+              const copy = getToolCopy(tool, locale);
+              return (
+                <li key={tool.id}>
+                  <Link
+                    href={withLocalePrefix(tool.href, locale)}
+                    className="block h-full rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-sky-300 hover:shadow-md"
+                  >
+                    <span className="text-sm font-semibold text-slate-900">{copy.title}</span>
+                    <span className="mt-1 block text-[13px] leading-relaxed text-slate-600">{copy.description}</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+
         <section className="space-y-5">
           {sections.map((section) => (
             <article
@@ -900,28 +827,11 @@ export default async function GearDesignPage() {
                 <div className="space-y-1">
                   <h2 className="text-base font-semibold text-slate-900">{section.title}</h2>
                   <p className="text-sm text-slate-700">{section.intro}</p>
-                  {section.title.startsWith("10.") && (
-                    <Link
-                      href={calculatorsHref}
-                      className="inline-flex w-fit items-center gap-2 rounded-full border border-sky-200 bg-sky-50 px-3 py-1 text-[11px] font-semibold text-sky-700 transition hover:border-sky-300 hover:bg-sky-100"
-                    >
-                      {t.calculatorsBtn}
-                      <span className="text-[12px]">→</span>
-                    </Link>
-                  )}
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="rounded-full bg-slate-100 px-3 py-1 text-[11px] font-semibold text-slate-700">
                     {t.cardsBadge}
                   </span>
-                  {section.title.startsWith("11.") && (
-                    <Link
-                      href={simulationsHref}
-                      className="rounded-full border border-slate-300 bg-white px-3 py-1 text-[11px] font-semibold text-slate-800 transition hover:border-slate-400 hover:bg-slate-100"
-                    >
-                      {t.simulationsBtn}
-                    </Link>
-                  )}
                 </div>
               </header>
 

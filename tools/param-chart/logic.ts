@@ -1,4 +1,5 @@
 import type { ChartInput, ChartResult, ChartPoint } from "./types";
+import { formatNumber } from "@/utils/number-format";
 import { parseEngineeringNumber } from "@/utils/number-parser";
 
 export const DEFAULT_INPUT: ChartInput = {
@@ -7,11 +8,28 @@ export const DEFAULT_INPUT: ChartInput = {
   steps: "6",
 };
 
-const format = (value: number) => value.toFixed(3);
+const MESSAGES = {
+  tr: {
+    stiffness: "k değeri pozitif olmalı.",
+    displacement: "Maksimum yer değiştirme pozitif olmalı.",
+    steps: "En az 2 adım seçin.",
+    stepSize: "Adım boyu",
+  },
+  en: {
+    stiffness: "k must be positive.",
+    displacement: "Maximum displacement must be positive.",
+    steps: "Choose at least 2 steps.",
+    stepSize: "Step size",
+  },
+} as const;
+
 const toNumber = (value: string, locale?: "tr" | "en"): number =>
   parseEngineeringNumber(value, { locale }) ?? Number.NaN;
 
 export function calculateChart(input: ChartInput): ChartResult {
+  const locale = input.locale ?? "tr";
+  const messages = MESSAGES[locale];
+  const format = (value: number) => formatNumber(value, locale, { maximumFractionDigits: 4 });
   const stiffness = toNumber(input.stiffness, input.locale);
   const maxDisplacement = toNumber(input.maxDisplacement, input.locale);
   const stepsRaw = toNumber(input.steps, input.locale);
@@ -24,7 +42,7 @@ export function calculateChart(input: ChartInput): ChartResult {
       maxForce: null,
       steps: [],
       formula: "F = k * x",
-      error: "k değeri pozitif olmalı.",
+      error: messages.stiffness,
     };
   }
 
@@ -35,7 +53,7 @@ export function calculateChart(input: ChartInput): ChartResult {
       maxForce: null,
       steps: [],
       formula: "F = k * x",
-      error: "Maksimum yer değiştirme pozitif olmalı.",
+      error: messages.displacement,
     };
   }
 
@@ -46,7 +64,7 @@ export function calculateChart(input: ChartInput): ChartResult {
       maxForce: null,
       steps: [],
       formula: "F = k * x",
-      error: "En az 2 adım seçin.",
+      error: messages.steps,
     };
   }
 
@@ -62,7 +80,7 @@ export function calculateChart(input: ChartInput): ChartResult {
 
   const steps = [
     `x_max = ${format(maxDisplacement)} mm = ${format(maxDisplacement / 1000)} m`,
-    `Adim boyu = ${format(maxDisplacement)} / (${stepsCount} - 1) = ${format(stepSize)} mm`,
+    `${messages.stepSize} = ${format(maxDisplacement)} / (${stepsCount} - 1) = ${format(stepSize)} mm`,
     `F_max = k * x_max = ${format(stiffness)} * ${format(maxDisplacement / 1000)} = ${format(maxForce)} N`,
   ];
 

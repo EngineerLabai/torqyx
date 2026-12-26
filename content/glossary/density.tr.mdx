@@ -22,7 +22,7 @@ Dönen ve hareket eden makine elemanlarında eylemsizlik kuvvetleri (`F = m * a`
 ## Mühendislik uygulaması ve standartlar
 
 Mekanik tasarımda sık kullanılan metallerin tipik yoğunlukları:
-- **Karbon ve Alaşımlı Çelikler:** `7850 kg/m^3` (`7.85 g/cm^3`)
+- **Karbon ve Alaşımlı Çelikler:** `7850 kg/m^3` (`7,85 g/cm^3`)
 - **Dökme Demir (Pik / Sfero):** `7100 - 7300 kg/m^3`
 - **Titanyum (Ti-6Al-4V):** `4430 kg/m^3` (Çeliğe göre %43 daha hafif)
 - **Alüminyum Alaşımları (6082, 7075):** `2700 - 2800 kg/m^3` (Çeliğe göre yaklaşık 3 kat hafif)
@@ -32,22 +32,22 @@ Mekanik tasarımda sık kullanılan metallerin tipik yoğunlukları:
 <Callout type="info" title="Hesaplama Örneği">
 `D = 60 mm` çapında ve `L = 500 mm` uzunluğunda dolu bir milin kütlesi:
 
-`V = (π × 0.06² / 4) × 0.50 ≈ 0.001414 m³`
+`V = (π × 0,06² / 4) × 0,50 ≈ 0,001414 m³`
 
-- Çelik ise: `m = 0.001414 × 7850 = 11.1 kg`
-- Alüminyum ise: `m = 0.001414 × 2700 = 3.8 kg`
+- Çelik ise: `m = 0,001414 × 7850 = 11,1 kg`
+- Alüminyum ise: `m = 0,001414 × 2700 = 3,8 kg`
 </Callout>
 
 ## Çözümlü Eylemsizlik Momenti (Dinamik) Karşılaştırması
 
-Yüksek devirli bir paketleme makinesinde `D = 160 mm` dış çaplı, `d = 40 mm` iç delikli ve `b = 35 mm` kalınlıklı bir aktarma tamburu Çelik (`7,850 kg/m³`) yerine Alüminyum 7075-T6 (`2,810 kg/m³`) olarak tasarlanırsa:
-- **Hacim:** `V = (π / 4) × (0.16² − 0.04²) × 0.035 = 6.60 × 10⁻⁴ m³`.
-- **Kütle:** Çelik tambur `5.18 kg` iken Alüminyum tambur `1.85 kg` gelir (`%64.3` hafifler).
-- **Atalet momenti (`I = 0.5 · m · (R² + r²)`):** Çelik `0.0176 kg·m²` vs. Alüminyum `0.0063 kg·m²` — motorun hızlanma torku neredeyse üçte birine iner.
+Yüksek devirli bir paketleme makinesinde `D = 160 mm` dış çaplı, `d = 40 mm` iç delikli ve `b = 35 mm` kalınlıklı bir aktarma tamburu Çelik (`7.850 kg/m³`) yerine Alüminyum 7075-T6 (`2.810 kg/m³`) olarak tasarlanırsa:
+- **Hacim:** `V = (π / 4) × (0,16² − 0,04²) × 0,035 = 6,60 × 10⁻⁴ m³`.
+- **Kütle:** Çelik tambur `5,18 kg` iken Alüminyum tambur `1,85 kg` gelir (`%64,3` hafifler).
+- **Atalet momenti (`I = 0,5 · m · (R² + r²)`):** Çelik `0,0176 kg·m²` vs. Alüminyum `0,0063 kg·m²` — motorun hızlanma torku neredeyse üçte birine iner.
 
 ## Sık Tasarım ve Uygulama Hataları
 
-- **Birim dönüşümünde `g/cm³` ile `kg/m³` arasında 1000 katsayısını unutmak:** `7.85 g/cm³ = 7,850 kg/m³ = 7.85 × 10⁻⁶ kg/mm³` olarak tutarlı tutulmalıdır.
+- **Birim dönüşümünde `g/cm³` ile `kg/m³` arasında 1000 katsayısını unutmak:** `7,85 g/cm³ = 7.850 kg/m³ = 7,85 × 10⁻⁶ kg/mm³` olarak tutarlı tutulmalıdır.
 - **Sıcaklıkla sıvı yoğunluğu değişimini ihmal etmek:** `20 °C` su `998 kg/m³` iken `90 °C` su `965 kg/m³`'tür ve pompa/debi hesabını etkiler.
 
 ## İlgili hesaplayıcılar ve kaynaklar

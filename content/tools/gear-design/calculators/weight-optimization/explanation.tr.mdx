@@ -1,26 +1,26 @@
 {/* Tool: gear-design/calculators/weight-optimization */}
-<Callout type="info" title="Mühendislik Kapsamı">
-Bu araç; büyük çaplı dişli çarklarda dayanımı düşürmeden atalet momentini ve parça ağırlığını azaltmak için web kalınlığı, flanş/göbek oranları ve hafifletme deliklerini optimize eder.
-</Callout>
+Büyük dişlinin gövdesi çoğu zaman gerekenden kalındır. Gövdeye delik veya cep açmak kütleyi ve dönen parçanın ataletini azaltır. Hesaplayıcı, gövdeden boşalttığınız hacim oranına göre yeni kütleyi verir.
 
-## Formüller ve Hesaplama Metodolojisi
+## Bağıntılar
 
-Dolu silindirik dişli diski kütle atalet momenti ($J_{dolu}$):
-
-<Formula label="Kütle Atalet Momenti">
-J = (1 / 2) · m_disli · r² [kg·m²]
+<Formula label="Kütle">
+V = π/4 · (D² – d²) · b   |   m = V · ρ   |   m_hafif = m · (1 – boşaltma oranı)
 </Formula>
 
-Hafifletme cebi ve gövde web kalınlığı ($b_w$) tasarım kuralı:
+D dış çap, d mil deliği çapı, b genişliktir. Kütle atalet momenti dolu disk için J = ½ · m · r² ile bulunur. Dış çapa yakın malzeme ataleti en çok artıran bölümdür.
 
-<Formula label="Web ve Çember Kalınlığı">
-b_w ≈ 0.25 - 0.35 · b | s_R ≈ 2.0 - 2.5 · m_n
-</Formula>
+## Boşaltırken bırakılacak kalınlıklar
 
-Burada $s_R$ diş dibi altındaki çember et kalınlığıdır; diş dibi çatlaklarını önlemek için asla modülün 2 katının altına inilmemelidir.
+| Bölge | Başlangıç değeri |
+|---|---|
+| Dişlerin altındaki halka | En az 2,5–3 · m |
+| Gövde (web) | 0,25–0,35 · b |
+| Göbek dış çapı | 1,6–2 · mil çapı |
 
-## Doğrulama ve Güvenlik Uyarıları
+Halka modülün 2 katından ince olursa dişle birlikte esner. Dişlerin temas izi bozulur ve kırılma diş dibi yerine halkadan başlar.
 
-<Callout type="warning" title="Önemli Uyarılar">
-Diş çemberi kalınlığının ($s_R$) yetersiz olması jant esnemesine ve diş kavrama hattının bozulmasına neden olur.
-</Callout>
+## Dikkat edilecekler
+
+- Delik sayısını diş sayısının böleni yapmayın; titreşim artar.
+- Yüksek devirde boşaltma simetrik olmalı, parça sonra balanslanmalıdır.
+- Hesap yalnız kütleyi verir, dayanımı kontrol etmez.

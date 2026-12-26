@@ -63,7 +63,7 @@ const COPY = {
     subBadge: "Çoklu Hesap",
     title: "Makine Elemanları Hızlı Paket",
     desc: "Öğrenciler ve mühendislerin sık aradığı üç temel kontrol: (1) rulman L10 ömrü, (2) kamalı milde kesme/ezilme, (3) basit düz dişli yükleri (Ft, Fr) ve tork. Hızlı kontrol amaçlıdır; katalog/standart değerleri mutlaka doğrulayın.",
-    positivePrompt: "Pozitif değerler gir.",
+    positivePrompt: "Pozitif değerler girin.",
     bearingTitle: "1) Rulman L10 Ömrü (temel)",
     cLabel: "C dinamik [kN]",
     pLabel: "P eşdeğer [kN]",
@@ -491,7 +491,6 @@ function Field({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         className="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-xs outline-none focus:border-slate-900 focus:ring-1 focus:ring-slate-900/40"
-        aria-label="Number input"
       />
       {helper && <span className="text-[10px] text-slate-500">{helper}</span>}
     </label>

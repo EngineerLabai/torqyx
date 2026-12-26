@@ -2,6 +2,7 @@
 title: "Cıvata başı şekilleri ve türleri rehberi"
 description: "Altı köşe, alyan, bombe baş ve havşa baş cıvataların tasarım, montaj, tork ve servis gereksinimleri açısından mühendislik karşılaştırması. ISO 4762, ISO 4014 ve DIN 931 referanslı."
 date: "2026-05-09"
+dateModified: "2026-12-26"
 tags: ["cıvata", "bağlantı", "tork", "ISO", "bağlantı elemanları"]
 category: "Bağlantı Elemanları"
 draft: false
@@ -10,7 +11,7 @@ seoDescription: "Altı köşe, alyan, bombe ve havşa baş cıvataların ISO 476
 ---
 
 <Callout type="info" title="Kullanım notu">
-Bu rehber hızlı mühendislik kontrolü için hazırlanmıştır. Kritik tasarım kararlarında ilgili standart (ISO 4014, ISO 4762, DIN 931), tedarikçi verisi ve sorumlu mühendis onayı gerekir.
+Kritik tasarım kararlarında ilgili standart (ISO 4014, ISO 4762, DIN 931), tedarikçi verisi ve sorumlu mühendis onayı gerekir.
 </Callout>
 
 ## Problem / Amaç
@@ -39,7 +40,7 @@ Cıvata başı seçimi şu değişkenleri doğrudan etkiler:
 
 ### Adım 1 — Takım erişimini ve boşlukları belirle
 
-Tasarım aşamasında her cıvata konumu için iki boyutu kontrol et:
+Tasarım aşamasında her cıvata konumu için iki boyutu kontrol edin:
 
 **Üstten erişim:** Anahtarın veya tornavidanın başa dikey inebilmesi için gereken boşluk. Altı köşe için açık ağızlı anahtar genişliği (SW) + yan boşluk; alyan baş için L-anahtar dönme yarıçapı; bombe baş için torx/yıldız ucu dönme boşluğu.
 
@@ -78,7 +79,7 @@ Yüzeyde kaplama varsa (çinko, fosfat, Geomet, Dacromet) baş tipi kaplama büt
 
 ### Adım 5 — Standart baş tipleriyle parça ağacını sınırlandır
 
-Proje boyunca farklı baş tiplerinin karışması takım envanterini, montaj talimatlarını ve hata riskini artırır. Mümkünse iki veya üç tipte standardizasyon yap:
+Proje boyunca farklı baş tiplerinin karışması takım envanterini, montaj talimatlarını ve hata riskini artırır. Mümkünse iki veya üç tipte standardizasyon yapın:
 
 - **Yapısal bağlantılar:** Altı köşe (ISO 4014 / 4017)
 - **Dar alan, yüksek tork:** Alyan baş (ISO 4762)
@@ -109,11 +110,18 @@ ISO 7380 bombe başın tork kapasitesi sınırlıdır. Yüksek ön yük gerektir
 
 Siyah fosfat kaplama korozyon koruması açısından zayıftır. Dış ortamda veya kimyasal maruziyet altında A2-70 paslanmaz veya Geomet kaplı altı köşe tercih edilmelidir.
 
-## Vaka özeti — TORQYX Mühendislik Ekibi
+## Örnek senaryo: sık sökülen kapakta yuva sıyrılması
 
-Bir makine gövdesinde vida kapakları alyan baş M6 × 12, ISO 4762 ile birleştirilmişti. Kapak 5 mm kalınlığında aluminyum alaşımdı. Saha servis döngüsünde ortalama her 3 ayda bir sökülen cıvataların yuvaları, 8–10 döngü sonunda kullanılamaz hale geldi; montaj takımı sürçüyor, ön yük uygulanamıyordu.
+*Bu senaryo, yöntemin nasıl uygulandığını göstermek için kurgulanmıştır; belirli bir tesisi anlatmaz.*
 
-Analiz şunu gösterdi: kör delik kenar payı yetersizdi, başa tam giriş yapılamıyor ve her sıkma-sökme döngüsünde yuva burkuluyordu. Çözüm: giriş derinliği optimize edilen Torx başlı M6 ISO 14583 cıvataya geçiş. Sonuç 18 döngü sonrasında bile sağlam yuva bütünlüğü.
+Alüminyum gövdedeki 5 mm kalınlığında bir bakım kapağı M6 × 12 imbus cıvatayla (ISO 4762) tutuluyor ve üç ayda bir sökülüyor. Bir süre sonra altı köşe yuvalar yuvarlaklaşıyor ve anahtar dönüyor. Kontrol sırası:
+
+1. **Diş kavraması.** 12 mm boydan 5 mm kapak düşünce gövdede 7 mm diş kalır, yani 1,2·d. Alüminyumda başlangıç önerisi 1,5·d = 9 mm'dir. M6 × 16 seçilirse kavrama 11 mm olur.
+2. **Anahtar girişi.** M6 imbusta anahtar ağzı 5 mm, yuva derinliği en az 3 mm'dir. Yuvadaki boya ve talaş girişi azaltır, kuvvet köşelere yığılır.
+3. **Baş tipi.** Sık sökülen yerde altı loblu (Torx) yuva kuvveti daha geniş yüzeye yayar. Aynı havşaya oturan karşılığı ISO 14579'dur.
+4. **Gövdedeki diş.** Alüminyumda sık sökme dişi de aşındırır; dişli çelik kovan (insert) takmak gövdeyi korur.
+
+Sonuç: yalnız cıvata başını değiştirmek yetmez. Önce boy M6 × 16'ya çıkarılır, sonra Torx yuva ve gerekirse insert eklenir.
 
 ## İlgili hesaplayıcılar
 
@@ -123,9 +131,9 @@ Analiz şunu gösterdi: kör delik kenar payı yetersizdi, başa tam giriş yap�
 
 ## İlgili sözlük terimleri
 
-- [Tork](/tr/glossary/torque)
-- [Gerilme](/tr/glossary/stress)
-- [Tolerans](/tr/glossary/tolerance)
+- [Tork](/tr/glossary#torque)
+- [Gerilme](/tr/glossary#stress)
+- [Tolerans](/tr/glossary#tolerance)
 
 ## Sık sorulan sorular
 
@@ -147,4 +155,4 @@ ISO 4762'ye göre M8 alyan başın iç altı köşe boyutu 6 mm'dir (SW6). Giri�
 
 ---
 
-*Bu rehber, TORQYX Mühendislik Ekibi tarafından hazırlanmıştır. Referanslar: ISO 4014, ISO 4762, ISO 7380, ISO 10642, VDI 2230.*
+*Referanslar: ISO 4014, ISO 4762, ISO 7380, ISO 10642, VDI 2230.*

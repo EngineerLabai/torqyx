@@ -1,4 +1,4 @@
-import { toolCatalog, type ToolCatalogItem } from "@/tools/_shared/catalog";
+import { listedTools, toolCatalog, type ToolCatalogItem } from "@/tools/_shared/catalog";
 
 export type RelatedLink = {
   slug: string;
@@ -19,17 +19,17 @@ export type ToolCategoryGroup = {
 export const toolCategories: ToolCategoryGroup[] = [
   {
     category: "Mechanical",
-    tools: toolCatalog.filter(tool => tool.category === "Mechanical"),
+    tools: listedTools.filter(tool => tool.category === "Mechanical"),
     relatedCategories: ["General Engineering", "Automotive"],
   },
   {
     category: "General Engineering",
-    tools: toolCatalog.filter(tool => tool.category === "General Engineering"),
+    tools: listedTools.filter(tool => tool.category === "General Engineering"),
     relatedCategories: ["Mechanical"],
   },
   {
     category: "Automotive",
-    tools: toolCatalog.filter(tool => tool.category === "Automotive"),
+    tools: listedTools.filter(tool => tool.category === "Automotive"),
     relatedCategories: ["Mechanical"],
   },
 ];
@@ -37,12 +37,10 @@ export const toolCategories: ToolCategoryGroup[] = [
 // Araçlar arası mantıksal bağlantılar
 const toolRelationships: Record<string, string[]> = {
   // Dişli tasarımı zinciri
-  "gear-design": ["gear-calculators", "gear-ratio", "gear-module", "gear-force-torque", "gear-contact-ratio", "gear-backlash", "gear-helix-axial", "gear-viscosity", "gear-weight", "gear-simulations"],
-  "gear-calculators": ["gear-ratio", "gear-module", "gear-force-torque"],
+  "gear-design": ["gear-ratio", "gear-module", "gear-force-torque", "gear-contact-ratio", "gear-backlash", "gear-helix-axial", "gear-viscosity", "gear-weight"],
   "gear-ratio": ["torque-power", "shaft-torsion"],
   "gear-force-torque": ["shaft-torsion", "bearing-life"],
   "gear-contact-ratio": ["gear-backlash", "gear-helix-axial"],
-  "gear-simulations": ["gear-weight", "gear-force-torque"],
 
   // Cıvata tasarımı zinciri
   "bolt-calculator": ["bolt-database", "shaft-torsion", "fillet-weld"],
@@ -174,7 +172,7 @@ export function getLinkSuggestions(currentToolSlug: string): RelatedLink[] {
 
   // Aynı kategorideki diğer araçlar (eğer yeterli bağlantı yoksa)
   if (suggestions.length < 3) {
-    const sameCategoryTools = toolCatalog.filter(tool =>
+    const sameCategoryTools = listedTools.filter(tool =>
       tool.category === currentTool.category && tool.id !== currentToolSlug
     );
 
@@ -216,7 +214,7 @@ export function getLinkSuggestions(currentToolSlug: string): RelatedLink[] {
 export function buildInternalLinkingMap(): Record<string, RelatedLink[]> {
   const linkingMap: Record<string, RelatedLink[]> = {};
 
-  toolCatalog.forEach(tool => {
+  listedTools.forEach(tool => {
     linkingMap[tool.id] = getLinkSuggestions(tool.id);
   });
 

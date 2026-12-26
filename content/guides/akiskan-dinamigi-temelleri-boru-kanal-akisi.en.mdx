@@ -2,6 +2,7 @@
 title: "Fluid Mechanics and Pipe Flow Guide: Laminar, Turbulent, Reynolds, and Cavitation"
 description: "Comprehensive engineering guide on flow regimes (Laminar vs Turbulent), Reynolds number, Darcy-Weisbach head loss, Colebrook-White equation, and pump NPSH cavitation."
 date: "2026-05-23"
+dateModified: "2026-12-26"
 tags: ["fluid mechanics", "Reynolds number", "Darcy-Weisbach", "cavitation", "NPSH", "pipe friction", "ISO 5167"]
 category: "Fluids"
 draft: false
@@ -51,10 +52,11 @@ Selecting an undersized pipe diameter produces excessive flow velocities, drivin
    `NPSH_a = (P_atm - P_vapor) / (rho * g) + z_s - h_f,suction`
    Requirement: `NPSH_a >= NPSH_r + 0.5 m safety margin`
 
-5. **Real-World Case Study: Chemical Plant Solvent Transfer Pump:**
-   - DN80 suction pipe produced `v = 6.63 m/s` (recommended max is 2 m/s), total suction loss `h_f = 14.77 m`.
-   - `NPSH_a = 8.12 - 1.5 - 14.77 = -8.15 m`! The pump ran fully vapor-locked, honeycombing the impeller within 3 weeks.
-   - Solution: Suction upgraded to DN150, `v = 1.88 m/s`, `NPSH_a = 8.30 m` (safety margin 5.10 m). Zero cavitation over 3 subsequent years.
+5. **Example scenario (made up): a narrow suction pipe and cavitation:**
+   - Water at 20 °C, `Q = 120 m³/h`, the pump sits 1.5 m above the water surface, the suction line is 12 m long, and local losses add up to `K = 4`. The pump needs `NPSH_r = 3.5 m`.
+   - DN80: `v = 6.2 m/s`, suction loss `13.1 m`, `NPSH_a = 10.1 - 1.5 - 13.1 = -4.5 m`. A negative value means the pump can never deliver this flow.
+   - DN100: `v = 3.7 m/s`, `NPSH_a = 4.5 m`. It works, but with only 1 m of margin.
+   - DN150: `v = 1.7 m/s`, `NPSH_a = 7.9 m`. The margin is 4.4 m, which is why suction velocity is kept below 2 m/s.
 
 ## Common mistakes
 
@@ -152,6 +154,3 @@ Keep the suction line short and large-bore, avoid high-resistance valves and elb
 - **DIN EN 10255:** Non-alloy steel tubes suitable for welding and threading.
 - **Crane Technical Paper No. 410:** Flow of Fluids Through Valves, Fittings and Pipe.
 
----
-
-*This guide was prepared by the TORQYX Engineering Team in accordance with ISO 5167 and Crane TP 410 standards.*

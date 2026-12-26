@@ -1,0 +1,23 @@
+Three checks that come up in almost every drive: bearing life, key stress and gear tooth force.
+
+## Formulas
+
+<Formula label="Bearing (ISO 281)">
+L₁₀ = (C / P)³ million revolutions   |   L₁₀h = 10⁶ · L₁₀ / (60 · n)
+</Formula>
+
+<Formula label="Parallel key">
+F = 2000 · T / d   |   τ = F / (b · L)   |   σ = F / (h/2 · L)
+</Formula>
+
+<Formula label="Spur gear">
+F_t = 2000 · T / d₁   |   F_r = F_t · tan α
+</Formula>
+
+T is in N·m, all lengths are in mm, forces are in N. Roller bearings use the exponent 10/3 instead of 3; the bearing life calculator offers both.
+
+## Reading the results
+
+- **Bearing:** 20,000–30,000 hours suits machines that run one shift for years. Check the static load factor C₀/P₀ too when the bearing turns slowly or takes shocks.
+- **Key:** bearing stress on the side of the key decides, not shear. Use the length that really carries load, without the rounded ends.
+- **Gear:** these forces load the shaft and the bearings. They are not a strength check of the teeth.

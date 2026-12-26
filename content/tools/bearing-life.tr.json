@@ -2,9 +2,9 @@
   "version": "1.0",
   "lastUpdated": "2026-02-07",
   "howTo": [
-    "Dinamik yük C ve eşdeğer yük P değerlerini gir.",
-    "Rulman tipini (bilyalı/masuralı) ve devir değerini seç.",
-    "Güvenilirlik katsayısı a1 gir; temel L10/L10h ile ayarlanmış Lna/Lnah sonuçlarını ayrı kontrol et."
+    "Dinamik yük C ve eşdeğer yük P değerlerini girin.",
+    "Rulman tipini (bilyalı/masuralı) ve devir değerini seçin.",
+    "Güvenilirlik katsayısı a1 girin; temel L10/L10h ile ayarlanmış Lna/Lnah sonuçlarını ayrı kontrol edin."
   ],
   "formula": "L10 = (C/P)^p | L10h = (L10·10^6)/(60·n) | Lna = a1·L10 | p = 3 (bilyalı), p = 10/3 (makaralı)",
   "examples": [

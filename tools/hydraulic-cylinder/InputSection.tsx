@@ -5,7 +5,7 @@ import type { HydraulicCylinderInput } from "./types";
 export default function InputSection({ input, onChange, errors }: ToolInputProps<HydraulicCylinderInput>) {
   const { locale } = useLocale();
   const copy = locale === "tr"
-    ? { title: "Hidrolik silindir hesapları", description: "Basınç, çap ve debi ile kuvvet ve hızları hesapla.", pressure: "Basınç", bore: "Silindir çapı", rod: "Mil çapı", flow: "Debi" }
+    ? { title: "Hidrolik silindir hesapları", description: "Basınç, çap ve debi ile kuvvet ve hızları hesaplayın.", pressure: "Basınç", bore: "Silindir çapı", rod: "Mil çapı", flow: "Debi" }
     : { title: "Hydraulic cylinder calculations", description: "Calculate force and speed from pressure, diameters, and flow.", pressure: "Pressure", bore: "Bore diameter", rod: "Rod diameter", flow: "Flow rate" };
   const handleChange = <K extends keyof HydraulicCylinderInput>(key: K, value: HydraulicCylinderInput[K]) => {
     onChange({ ...input, [key]: value });

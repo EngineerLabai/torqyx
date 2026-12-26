@@ -3,7 +3,7 @@ import { PAID_PLANS_ENABLED } from "@/config/features";
 import HeroSection from "@/sections/home/HeroSection";
 import FeaturedGuidesSection from "@/sections/home/FeaturedGuidesSection";
 import PopularCalculatorsSection from "@/sections/home/PopularCalculatorsSection";
-import PopularToolsSection from "@/sections/home/PopularToolsSection";
+import LookupTablesSection from "@/sections/home/LookupTablesSection";
 import ValuePropsSection from "@/sections/home/ValuePropsSection";
 import { getBrandCopy } from "@/config/brand";
 import { getLocaleFromCookies } from "@/utils/locale-server";
@@ -57,9 +57,9 @@ export default async function Home() {
       <WebPageJsonLd />
       <HeroSection locale={locale} />
       {PAID_PLANS_ENABLED ? <ValuePropsSection locale={locale} /> : null}
-      <FeaturedGuidesSection locale={locale} />
       <PopularCalculatorsSection locale={locale} />
-      <PopularToolsSection locale={locale} />
+      <LookupTablesSection locale={locale} />
+      <FeaturedGuidesSection locale={locale} />
     </main>
   );
 }

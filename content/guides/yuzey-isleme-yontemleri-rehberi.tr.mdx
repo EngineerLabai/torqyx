@@ -4,6 +4,7 @@ description: >-
   Sıcak daldırma galvaniz, eloksal (anodize), sert krom, akımsız nikel, korozyon
   direnci, kaplama toleransı ve hidrojen kırılganlığı rehberi.
 date: '2026-05-09'
+dateModified: "2026-12-26"
 tags:
   - yüzey işleme
   - kaplama
@@ -32,7 +33,7 @@ Malzeme seçiminde en yüksek mukavemetli alaşım tercih edilse bile, servis or
 
 - Servis ortamının koroziflik sınıfı (ISO 12944 C1'den C5-M'ye kadar) belirlenmiştir.
 - Kaplama kalınlığı montaj tolerans zincirine dahil edilmiş; diş ve geçme bölgelerinde ham talaşlı imalat ölçüsü buna göre ayarlanmıştır.
-- Kaplanacak yüzeylerde keskin köşeler kırılarak radyal geçişler ($R \ge 1.0\text{ mm}$) sağlanmıştır.
+- Kaplanacak yüzeylerde keskin köşeler kırılarak radyal geçişler ($R \ge 1{,}0\text{ mm}$) sağlanmıştır.
 
 ## Adım adım yöntem
 
@@ -43,7 +44,7 @@ Malzeme seçiminde en yüksek mukavemetli alaşım tercih edilse bile, servis or
    - **Elektro-Galvaniz (Çinko Kaplama - ISO 2081):** $8 - 15\ \mu\text{m}$ kalınlık; ince toleranslı makine parçaları ve cıvatalar için mavi/sarı pasivasyonlu ekonomik koruma.
    - **Sert Eloksal / Hard Anodize (Type III - ISO 7599):** $25 - 50\ \mu\text{m}$ alümina tabakası; alüminyuma $60\text{ HRC}$ eşdeğeri yüzey sertliği, elektrik yalıtımı ve aşınma direnci kazandırır.
    - **Akımsız Nikel (Electroless Nickel - ISO 4527):** $10 - 25\ \mu\text{m}$ fosforlu nikel; kör deliklerde dahi %100 homojen et kalınlığı, $50 - 65\text{ HRC}$ sertlik ve üstün kimyasal direnç.
-   - **Sert Krom Kaplama:** $20 - 100\ \mu\text{m}$; hidrolik silindir milleri, düşük sürtünme katsayısı ($\mu \approx 0.12$) ve $68 - 72\text{ HRC}$ aşınma dayanımı.
+   - **Sert Krom Kaplama:** $20 - 100\ \mu\text{m}$; hidrolik silindir milleri, düşük sürtünme katsayısı ($\mu \approx 0{,}12$) ve $68 - 72\text{ HRC}$ aşınma dayanımı.
 
 2. **Kaplama Kalınlığının Çap ve Vidalara Etkisini Hesaplayın:**
    Dış çapta kaplama her iki tarafta kalınlık ($t$) kadar büyür, deliklerde ise küçülür:
@@ -67,10 +68,10 @@ Malzeme seçiminde en yüksek mukavemetli alaşım tercih edilse bile, servis or
 5. **Çözümlü Endüstriyel İmalat Senaryosu:**
    `d = 25 mm` h6 (`0 / -9 µm`) toleransında taşlanmış bir mil üzerine `15 ± 3 µm` akımsız nikel kaplama yapılacaktır:
    - İki taraflı kaplama artışı: `2 × (12–18 µm) = +24 ile +36 µm`.
-   - Eğer mil nominal 25.000 mm işlenip kaplanırsa son çap `25.024–25.036 mm` olur ve h6 toleransının (`24.991–25.000 mm`) tamamen dışına çıkarak rulmana girmez!
+   - Eğer mil nominal 25,000 mm işlenip kaplanırsa son çap `25,024–25,036 mm` olur ve h6 toleransının (`24,991–25,000 mm`) tamamen dışına çıkarak rulmana girmez!
    - **Mühendislik Çözümü:** Ham taşlama toleransı kaplama payı kadar geriye çekilmelidir:
      
-`d_ham = [24.991 − 0.036, 25.000 − 0.024] = 24.955–24.976 mm`
+`d_ham = [24,991 − 0,036, 25,000 − 0,024] = 24,955–24,976 mm`
 
    - Bu sayede kaplama sonrası parça tam h6 toleransı içine oturur.
 
@@ -85,7 +86,6 @@ Malzeme seçiminde en yüksek mukavemetli alaşım tercih edilse bile, servis or
 
 - [Malzeme Kütüphanesi ve Mekanik Dayanım Değerleri](/tr/materials)
 - [Cıvata Mukavemeti ve Tork Hesabı](/tr/tools/bolt-calculator)
-- [Fikstür ve Merkezleme Araçları](/tr/fixture-tools)
 - [Birim Dönüştürücü](/tr/tools/unit-converter)
 
 ## Kaplama Kalınlığı — Ölçüm Yöntemleri ve Doğrulama
@@ -98,7 +98,7 @@ Kaplama kalınlığının üretim sonrası doğrulanması kalite kontrol süreci
 |---|---|---|---|
 | Manyetik indüksiyon | Manyetik substrat üzeri ferromanyetik olmayan kaplama | Çinko, krom, boya / çelik | ±5% |
 | Girdap akımı | İletken substrat üzeri iletken kaplama | Nikel / alüminyum | ±3–5% |
-| Parlatma ve optik | Metalografik kesit mikroskobu | Her malzeme | ±0.5 μm |
+| Parlatma ve optik | Metalografik kesit mikroskobu | Her malzeme | ±0,5 μm |
 | Florasan X-ışını (XRF) | Elementin karakteristik X-ışını | İnce film, alaşım kontrolü | ±1–3% |
 | Tartım yöntemi | Kaplama öncesi/sonrası kütle farkı | Toplu partiler | Yüksek hassasiyet |
 

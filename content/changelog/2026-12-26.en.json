@@ -1,0 +1,23 @@
+[
+  {
+    "version": "2026.12.26",
+    "date": "2026-12-26",
+    "tool": "Calculators",
+    "badge": "fixed",
+    "description": "- The gear force and helix calculators left the helix angle out of the radial force. It is now F_r = F_t · tan α_n / cos β.\n- The backlash calculator added the effect of heating wrongly. It now uses the difference in expansion between housing and gears.\n- The tensile stress calculator now uses a yield strength of 430 MPa for C45 instead of 600 MPa. Length change and required area were added."
+  },
+  {
+    "version": "2026.12.26",
+    "date": "2026-12-26",
+    "tool": "Tables",
+    "badge": "fixed",
+    "description": "- Corrected the ISO 273 clearance holes for M16: normal 17.5 mm, loose 18.5 mm (previously 18 and 19 mm).\n- Added M27–M36, fine threads, minor diameters, and a blind hole depth calculator to the metric thread table.\n- Added yield strength by section size to the steel table."
+  },
+  {
+    "version": "2026.12.26",
+    "date": "2026-12-26",
+    "tool": "Articles and guides",
+    "badge": "fixed",
+    "description": "- Recalculated the 50 mm fit table in the press-fit guide from ISO 286-2 values.\n- Corrected the yield strength of C45 and 42CrMo4 examples for section size.\n- Merged articles that covered the same topic and added worked examples and tables."
+  }
+]

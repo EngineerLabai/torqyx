@@ -126,7 +126,7 @@ export default function MonteCarloPanel({ session, onSessionChange, copy, locale
               })
             }
             className="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs"
-            aria-label="Number input"
+            aria-label={copy.iterationsLabel}
           />
         </div>
         <div className="flex items-end">

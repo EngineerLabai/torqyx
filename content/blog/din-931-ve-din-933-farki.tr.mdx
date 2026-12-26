@@ -1,62 +1,96 @@
-﻿---
+---
 title: "DIN 931 ve DIN 933 Arasındaki Fark Nedir?"
-description: "DIN 931 ve DIN 933 altıgen başlı cıvataların tam diş-yarım diş farkını, kullanım alanlarını ve doğru seçim mantığını öğrenin."
+description: "DIN 931 yarım diş, DIN 933 tam diş cıvatadır. Diş boyu tablosu, ISO 4014 ve ISO 4017 karşılıkları, M12 için boy seçimi örneği."
 date: "2026-06-24"
-tags: ["DIN 931 DIN 933 farkı", "cıvata", "standartlar", "mühendislik hesabı"]
+dateModified: "2026-12-25"
+tags: ["DIN 931", "DIN 933", "ISO 4014", "ISO 4017", "altı köşe cıvata"]
 category: "Bağlantı Elemanları ve Mukavemet"
 draft: false
-readingTime: 5
-canonical: "https://torqyx.com/blog/din-931-ve-din-933-farki"
+readingTime: 6
+canonical: "https://torqyx.com/tr/blog/din-931-ve-din-933-farki"
 ---
 
-<Image src="/images/blog/din-931-ve-din-933-farki.webp" alt="DIN 931 ve DIN 933 cıvata farkını gösteren teknik blog görseli" width={1200} height={900} />
+<Image src="/images/blog/din-931-ve-din-933-farki.webp" alt="Yarım diş DIN 931 ve tam diş DIN 933 cıvata" width={1200} height={900} priority />
 
-## Temel fark: dişin gövde boyunca uzanması
+DIN 931 yarım diş, DIN 933 tam diş altı köşe başlı cıvatadır. DIN 931'de başın altında dişsiz bir gövde vardır; DIN 933'te diş başa kadar çıkar. Baş ölçüleri, hatveleri ve dayanım sınıfları aynıdır. Kısa kural: yük enine geliyorsa DIN 931, kısa boy veya kılavuz çekilmiş delik varsa DIN 933.
 
-DIN 931 ve DIN 933, altıgen başlı cıvatalar için sık görülen iki tanımlamadır. En pratik fark şudur: DIN 931 tipinde cıvatanın gövdesinin bir kısmı dişsiz şaft olarak kalır; DIN 933 tipinde ise nominal boyun büyük bölümünde tam diş bulunur. Bu fark görünüşten daha önemlidir çünkü bağlantıdaki yük dağılımını, kesme düzlemini, parça hizalamasını ve yorulma davranışını etkiler. Aynı çap ve aynı mukavemet sınıfında iki cıvata, diş konumu nedeniyle aynı şekilde davranmaz. Bu yüzden parça listesinde sadece M10 veya M12 yazmak eksiktir; uzunluk, diş formu, kalite sınıfı ve standart bilgisi birlikte verilmelidir.
+## DIN 931 ve DIN 933 karşılaştırması
 
-## DIN 931 ne zaman avantaj sağlar?
+| | DIN 931 | DIN 933 |
+|---|---|---|
+| Diş | Yarım, gövdenin bir bölümü düz | Tam boy |
+| Güncel karşılığı | ISO 4014 | ISO 4017 |
+| Enine (kesme) yük | Uygun, düz gövde taşır | Uygun değil, diş kesiti zayıf |
+| Eksenel yük, ön yük | Uygun | Uygun |
+| Kılavuzlu kör delik | Sınırlı | Uygun |
+| Boy seçimi | Diş bitimine dikkat ister | Esnek |
+| Tipik kullanım | Flanş, şase, mafsal | Kapak, braket, saç, ayar |
 
-Yarım dişli cıvata, dişsiz şaftın bağlantıdaki deliklerden geçtiği uygulamalarda avantajlıdır. Kesme yükünün diş kökleri yerine daha büyük kesitli şaft üzerinden taşınması, aşınma ve yorulma açısından daha iyi sonuç verebilir. Ayrıca hassas hizalama gereken iki plakanın veya makine gövdesinin bağlandığı yerlerde düzgün şaft bölgesi konumlandırmaya yardımcı olur. Ancak bunun için cıvata boyu ve diş boyu doğru seçilmelidir. Dişsiz bölüm bağlantı kalınlığını uygun şekilde geçmeli; dişli kısım kesme düzlemine veya sıkılan parça içinde istenmeyen bir bölgeye gelmemelidir. Çok kısa ya da yanlış uzunluk seçildiğinde yarım dişin beklenen avantajı kaybolur.
+## DIN 931'de diş boyu ne kadardır?
 
-## DIN 933 ne zaman tercih edilir?
+Diş boyu cıvata çapına ve toplam boya bağlıdır: L ≤ 125 mm için 2d + 6, 125–200 mm için 2d + 12, daha uzun cıvatada 2d + 25.
 
-Tam dişli cıvatalar, farklı bağlama kalınlıklarında esneklik sağladığı için bakım, konstrüksiyon ve genel montajda çok kullanışlıdır. Somunun cıvata boyunca farklı konumlarda kullanılabilmesi, kısa bağlantılarda yeterli diş kavrama sağlanması ve stok yönetiminin kolaylaşması önemli avantajlardır. Saplama benzeri kullanım, ara parça bağlama veya kör delik uygulamalarında da tam diş pratik olabilir. Buna karşılık kesme yükü doğrudan dişli bölgede taşınıyorsa kök kesiti ve çentik etkisi dikkate alınmalıdır. Tam dişli cıvata yanlış seçildiğinde, özellikle titreşimli ve yüksek kesme yüklü bağlantılarda diş kökleri istenmeyen yük yoğunluğu oluşturabilir.
+| Cıvata | L ≤ 125 mm | 125 &lt; L ≤ 200 mm | L &gt; 200 mm |
+|---|---|---|---|
+| M6 | 18 | 24 | 37 |
+| M8 | 22 | 28 | 41 |
+| M10 | 26 | 32 | 45 |
+| M12 | 30 | 36 | 49 |
+| M16 | 38 | 44 | 57 |
+| M20 | 46 | 52 | 65 |
+| M24 | 54 | 60 | 73 |
 
-## ISO karşılıkları ve teknik resim dili
+Değerler mm cinsinden diş boyudur. Düz gövde boyu yaklaşık L eksi diş boyudur; araya birkaç hatvelik geçiş bölgesi girer.
 
-Tedarikçilerde DIN 931 ve DIN 933 isimleri hâlâ yaygın olsa da ISO 4014 ve ISO 4017 gibi karşılıklar da sık görülür. Sipariş veya teknik resim hazırlanırken yalnız standardın adını yazmak yerine çap, adım, boy, mukavemet sınıfı, kaplama ve gerekiyorsa tolerans bilgisi belirtilmelidir. Örneğin "M12 x 1,75 x 80, 8.8, ISO 4014, çinko kaplamalı" ifadesi belirsizliği azaltır. Cıvata ile somunun, pulun ve montaj koşulunun da uyumlu olması gerekir. Standart adı geometriyi anlatır; bağlantının güvenli olduğunu tek başına garanti etmez.
+## Neden enine yükte yarım diş?
 
-## Seçim yaparken sorulacak sorular
+M12 cıvatanın düz gövdesi 113 mm², dişli bölgesinin gerilme alanı 84,3 mm²'dir. Kesme düzlemi düz gövdeden geçerse aynı cıvata yaklaşık %34 daha büyük bir kesitle çalışır. Üstelik diş dibindeki çentik kesme bölgesinin dışında kalır.
 
-Bağlantı kesme mi, çekme mi, yoksa ikisini birlikte mi taşıyor? Kesme düzlemi nerede oluşuyor? Parçaların toplam kavrama kalınlığı nedir? Somun için yeterli diş boyu var mı? Cıvata kör deliğe giriyorsa dipte boşluk kalıyor mu? Bu sorular yanıtlanmadan tam diş veya yarım diş seçimi sadece alışkanlığa göre yapılmış olur. Özellikle makine şasesi, flanş, kalıp ve yüksek titreşimli ekipmanlarda bu küçük seçim, uzun vadede gevşeme ve yorulma performansını etkiler.
+Tam diş cıvata mafsalda pim gibi kullanılırsa dişler delik yüzeyini ezer ve boşluk zamanla büyür.
 
-## Saha senaryosu ve karar mantığı
+## Boy seçimi örneği: iki 20 mm levha, M12
 
-Yarım dişli bir cıvatada düz şaft bölgesi, kesme düzlemini doğru konumda taşıyacak şekilde seçilmelidir. Bağlanan parçaların toplam kalınlığı ile diş boyu uyuşmuyorsa, teorik avantaj pratikte kaybolur. Aynı durum tam dişli cıvatada somun için yeterli kavrama boyu bırakılmadığında da geçerlidir. Bu yaklaşım, okuyucunun tek bir tablo değerini doğrudan tasarım kararı olarak kullanmasını engeller. Hesap sonucu ilk filtreleme için güçlü bir araçtır; ancak nihai seçimde uygulamanın kendi yükleri, malzemeleri, çevresi ve bakım şekli mutlaka dikkate alınmalıdır.
+1. Sıkılan kalınlık: 2 × 20 = 40 mm
+2. İki pul (ISO 7089): 2 × 2,5 = 5 mm
+3. Somun yüksekliği (ISO 4032): 10,8 mm
+4. Somundan çıkan 2–3 diş: yaklaşık 5 mm
+5. Toplam 60,8 mm, standart boy **M12 × 65**
 
-## Uygulama kontrolü
+DIN 931'de bu cıvatanın diş boyu 30 mm, düz gövdesi yaklaşık 35 mm'dir. Levhaların ayrım düzlemi başın altındaki puldan itibaren 22,5 mm'de kalır, yani kesme düz gövdeden geçer. Seçim uygundur.
 
-Uygulama kontrolünde cıvatanın düz şaftı, bağlanan parça kalınlığı ve kesme düzlemi çizim üzerinde birlikte görülmelidir. Cıvata Veri Merkezi üzerinden boyut, adım ve temel sınıf bilgilerini kontrol ederek satın alma tanımını daha açık hale getirebilirsiniz.
+Aynı kontrolün ikinci yarısı da önemlidir: diş, sıkılan kalınlığın içinde başlamalıdır. Bağlantı 40 mm yerine 25 mm olsaydı 65 mm'lik DIN 931'in somunu dişsiz gövdeye dayanırdı. Anahtar sıkı hissettirir, ama ön yük oluşmaz. Bu, sahada en sık görülen DIN 931 hatasıdır.
 
-## İlgili Torqyx hesaplayıcısı
+## ISO karşılıkları ve anahtar ağzı
 
-Bu konudaki temel girdileri hızlıca kontrol etmek için Cıvata Veri Merkezi aracını kullanın.
+DIN 931 yerine ISO 4014, DIN 933 yerine ISO 4017 geçmiştir. Çoğu ölçüde cıvatalar birbirinin yerine takılır. Anahtar ağzı ise dört ölçüde farklıdır:
 
-<ToolLink href="/tr/tools/bolt-database" title="Cıvata Veri Merkezi" description="Metrik ve imperial cıvata ölçülerini hızlıca karşılaştırın." badge="Hesaplayıcı" />
+| | M10 | M12 | M14 | M22 |
+|---|---|---|---|---|
+| DIN 931 / 933 | 17 | 19 | 22 | 32 |
+| ISO 4014 / 4017 | 16 | 18 | 21 | 34 |
 
+Lokma boşluğu dar olan yerlerde çizime hangi standardın geçerli olduğunu yazın.
 
-## İlgili mühendislik rehberleri
+## Hangisini seçmeliyim?
 
-- [Cıvata Başı Şekilleri ve Türleri](/tr/guides/civata-basi-sekilleri-ve-turleri)
-- [Korozyon Direnci ve Paslanmaz Çelik Seçimi](/tr/guides/korozyon-direnci-paslanmaz-celik-secimi)
+- **Enine yük, titreşim, mafsal:** DIN 931 / ISO 4014. Düz gövde kesme düzlemini geçmeli.
+- **Kılavuzlu delik, ince saç, kısa boy:** DIN 933 / ISO 4017. Yarım diş cıvatanın diş boyu delik derinliğine yetmeyebilir.
+- **Eksenel yüklü flanş:** İkisi de olur. Uzun düz gövde daha esnektir; ön yük kaybına ve yorulmaya karşı küçük bir avantaj sağlar.
+- **Tek kalemde stok:** DIN 933 daha esnektir, ama kesme yüklü bağlantılara karışmaması için ayrı işaretleyin.
 
-## Teknik kaynaklar
+Dayanımı diş tipi değil, baştaki sınıf işareti belirler: 8.8 DIN 931 ile 8.8 DIN 933 aynı malzeme dayanımına sahiptir.
 
-- DIN 931 - Hexagon head bolts with shank.
+## İlgili sayfalar
 
-- DIN 933 - Hexagon head screws with full thread.
+<ToolLink href="/tr/tools/bolt-database" title="Metrik ve İnç Cıvata Veri Merkezi" description="Ölçü, hatve, gerilme alanı ve dayanım sınıfını karşılaştırın, torku hesaplayın." />
 
-- ISO 4014 - Hexagon head bolts, product grades A and B.
+- [Cıvata sıkma torku tablosu](/tr/referans/civata-sikma-torku-tablosu)
+- [Metrik diş ölçüleri ve matkap çapları](/tr/referans/metrik-dis-olculeri-tablosu)
+- [Cıvata mukavemet sınıfları: 8.8, 10.9, 12.9](/tr/blog/civata-mukavemet-siniflari-8-8-10-9-12-9)
+- [Cıvata başı şekilleri](/tr/guides/civata-basi-sekilleri-ve-turleri)
 
-- ISO 4017 - Hexagon head screws, product grades A and B.
+## Kaynaklar
+
+- ISO 4014 ve ISO 4017: Altı köşe başlı cıvatalar
+- ISO 898-1: Cıvataların mekanik özellikleri
+- ISO 4032: Altı köşe somunlar · ISO 7089: Düz pullar

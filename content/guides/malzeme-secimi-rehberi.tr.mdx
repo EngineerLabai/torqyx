@@ -2,6 +2,7 @@
 title: "Mühendislik Malzeme Seçimi ve Mekanik Özellikler Rehberi: ISO 6892-1 ve ASTM E8"
 description: "Çekme mukavemeti, akma dayanımı, elastisite modülü, süneklik, Hooke kanunu ve malzeme seçim matrisi. ISO 6892-1 ve EN 10083 mühendislik kılavuzu."
 date: "2026-05-25"
+dateModified: "2026-12-26"
 tags: ["malzeme seçimi", "çekme mukavemeti", "akma dayanımı", "elastisite modülü", "süneklik", "ISO 6892-1", "çelik kaliteleri"]
 category: "Malzeme"
 draft: false
@@ -47,17 +48,17 @@ Tasarımcıların düştüğü en yaygın hata, kataloglardaki en yüksek **Çek
    - `A > %12`: Sünek malzeme (yapı çelikleri, östenitik paslanmazlar)
    Düşük sıcaklık uygulamalarında `KV (-20 °C)` Charpy değeri kontrol edilmelidir.
 
-4. **Gerçek Dünya Vaka Analizi: Hidrolik Ekskavatör Bom Mafsal Pimi:**
-   - C45 çeliği 58 HRC'ye komple sertleştirildi: `R_m = 1150 MPa`, `A = %3`, `KV (-10 °C) = 6 Joule`.
-   - Eksi 10 °C maden ocağında pim sert kaya darbesinde cam gibi kırıldı, 850.000 TL hasar oluştu.
-   - Çözüm: 42CrMo4 ıslah çeliği (çekirdek 28-32 HRC, `A = %14`, `KV = 35 Joule`) + yüzey indüksiyonla 56-60 HRC sertleştirme. Revize pim 8.000 saati sıfır arızayla tamamladı.
+4. **Örnek senaryo (kurgusal): soğukta darbe gören mafsal pimi:**
+   - C45 pim aşınmasın diye 55 HRC'nin üstünde, bütün kesitiyle sertleştiriliyor. Yüzey sert olur, ama çekirdek de gevrekleşir: kopma uzaması yaklaşık %3'e, darbe enerjisi birkaç joule'e iner.
+   - Eksi 10 °C'de ani darbe gelirse pim eğilmeden, uyarı vermeden kırılır.
+   - Doğru yol iki isteği ayırmaktır: tok çekirdek için ıslah edilmiş 42CrMo4 (28–32 HRC, `A ≥ %12`, oda sıcaklığında `KV ≥ 35 J`), aşınma için yalnız yüzeyde indüksiyonla sertleştirme (54–58 HRC). Soğuk ortamda darbe enerjisi çalışma sıcaklığında istenir.
 
 ## Sık hatalar
 
 - **Yüksek Mukavemeti Yüksek Yorulma Ömrü Sanmak:** 1200 MPa üzerindeki çeliklerde yüzey pürüzlülüğü yorulma limitini hızla düşürür. Ham yüzeyli yüksek mukavemetli çelik, taşlanmış orta mukavemetli çelikten daha çabuk çatlayabilir.
 - **Korozyon Tipini Yanlış Teşhis Etmek:** Klorlu deniz suyunda AISI 304 paslanmaz oyuklaşma (pitting) korozyonuna uğrar. Bu ortamlarda AISI 316 veya Dubleks 2205 seçilmelidir.
 - **Galvanik Korozyonu Unutmak:** Alüminyum gövdeye paslanmaz cıvata doğrudan vidalanırsa alüminyum anot gibi erir. İzolasyon pulları gereklidir.
-- **Kaynaklanabilirlik Sınırını Aşmak:** `CEV > 0.45%` olan çelikler ön ısıtmasız kaynak edilirse HAZ'da hidrojen çatlaması oluşur.
+- **Kaynaklanabilirlik Sınırını Aşmak:** `CEV > 0,45%` olan çelikler ön ısıtmasız kaynak edilirse HAZ'da hidrojen çatlaması oluşur.
 
 ## İlgili hesaplayıcılar
 
@@ -79,7 +80,7 @@ Gerçek mühendislik tasarımında tek bir parametre üzerinden malzeme seçmek 
 | İşlenebilirlik | 15% | 9 | 6 | 5 | 9 | 3 |
 | Maliyet | 20% | 10 | 7 | 5 | 6 | 1 |
 | Özgül ağırlık | 15% | 4 | 4 | 4 | 9 | 8 |
-| **Toplam** | 100% | **5.15** | **5.85** | **5.95** | **7.60** | **6.50** |
+| **Toplam** | 100% | **5,15** | **5,85** | **5,95** | **7,60** | **6,50** |
 
 Puan: 1 (en zayıf) — 10 (en iyi). Bu tablo sabit değil; ağırlıklar uygulamaya göre değiştirilmelidir.
 
@@ -116,6 +117,3 @@ Birincil gerekçe ağırlık kısıtı veya korozyon direncidir. Havacılık, me
 - **ASTM E8 / E8M:** Standard Test Methods for Tension Testing of Metallic Materials.
 - **EN 10083-1 / EN 10083-3:** Islah çelikleri - Teknik teslim şartları.
 
----
-
-*Bu rehber, TORQYX Mühendislik Ekibi tarafından ISO 6892-1 standartları çerçevesinde hazırlanmıştır.*

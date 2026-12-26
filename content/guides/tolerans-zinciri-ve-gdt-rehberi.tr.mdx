@@ -2,6 +2,7 @@
 title: "Geometrik Ölçülendirme ve Toleranslandırma (GD&T) Rehberi: ASME Y14.5 ve ISO 1101"
 description: "GD&T sembolleri, Datum Referans Çerçevesi (3-2-1), Dairesel ve Toplam Salgı, Eşmerkezlilik, Konum Toleransı ve MMC bonus tolerans hesabı mühendislik kılavuzu."
 date: "2026-05-24"
+dateModified: "2026-12-26"
 tags: ["GD&T", "ASME Y14.5", "ISO 1101", "salgı toleransı", "eşmerkezlilik", "paralellik", "datum", "kalite kontrol"]
 category: "Tolerans"
 draft: false
@@ -43,10 +44,10 @@ Geometrik Ölçülendirme ve Toleranslandırma (GD&T - Geometric Dimensioning an
    MMC modifiyeri `(M)` eklenen delik konumunda, gerçek delik çapı büyüdükçe ek bonus tolerans tanınır:
    `Toplam_Tolerans = Belirtilen_Tolerans + (Gercek_Delik - Minimum_Delik)`
 
-4. **Gerçek Dünya Vaka Analizi: CNC Fener Mili (Spindle) Kovanı:**
-   - 18.000 d/dk çalışan fener mili kovanında `0.008 mm Eşmerkezlilik` şartı üretilen 50 kovanın 38'ini hurdaya göndermiş ve 18.000 d/dk'da rulman kasılarak yağlanma sorununa yol açmıştır.
-   - GD&T revizyonu: Eşmerkezlilik yerine `Datum A-B'ye göre 0.005 mm Toplam Salgı (Total Runout)` ve `0.006 mm Konum Toleransı (Position)` verilmiştir.
-   - Sonuç: Hurda oranı yüzde 76'dan yüzde 2'nin altına düşmüş; CMM ölçüm süresi 45 dakikadan 6 dakikaya inmiştir.
+4. **Örnek senaryo (kurgusal): fener mili kovanında eşmerkezlilik yerine salgı:**
+   - 18.000 d/dak dönen bir kovanın çiziminde `0,008 mm eşmerkezlilik` yazıyor. Bu tolerans, yüzeyin değil orta noktaların oluşturduğu eksenin kontrol edilmesini ister; ölçmek için her kesitte karşılıklı noktalar toplanır ve koordinat ölçüm cihazı (CMM) gerekir.
+   - Parçanın işlevi ise rulman yuvası dönerken yüzeyin ne kadar oynadığıyla ilgilidir. Bunu doğrudan veren tolerans, `A-B datumuna göre 0,005 mm toplam salgıdır`.
+   - Toplam salgı, parça iki yatakta döndürülüp komparatörle tezgâh başında ölçülür. ASME Y14.5-2018 bu nedenle eşmerkezlilik ve simetri sembollerini kaldırmış, yerlerine salgı, konum ve profil toleranslarını önermiştir.
 
 ## Sık hatalar
 
@@ -107,10 +108,10 @@ Datum A, B, C sıralaması montaj sırasının tersine kurulmamalıdır. Parçan
 
 Delik çapı en küçük olduğunda (MMC) parça en çok malzemeye sahiptir. Montaj boşluğu en dar bu noktadadır. MMC modifiyeri `(M)` ile, gerçek delik çapı MMC'den büyüdükçe bonus tolerans tanınır.
 
-Örnek: Delik M12 H7 (+0 / +0.018 mm). Konum toleransı MMC'de `0.05 mm` belirtilmiş.
-- MMC delik çapı = 12.000 mm → Konum toleransı = 0.05 mm
-- Gerçek çap = 12.012 mm → Bonus = 12.012 - 12.000 = 0.012 → Toplam = 0.062 mm
-- Gerçek çap = 12.018 mm → Bonus = 0.018 → Toplam = 0.068 mm
+Örnek: Delik M12 H7 (+0 / +0,018 mm). Konum toleransı MMC'de `0,05 mm` belirtilmiş.
+- MMC delik çapı = 12,000 mm → Konum toleransı = 0,05 mm
+- Gerçek çap = 12,012 mm → Bonus = 12,012 - 12,000 = 0,012 → Toplam = 0,062 mm
+- Gerçek çap = 12,018 mm → Bonus = 0,018 → Toplam = 0,068 mm
 
 Bu yaklaşım gereksiz ıskartayı önler.
 
@@ -147,6 +148,3 @@ Eşmerkezlilik (concentricity), eksenin gerçek konumunu median noktaları üzer
 - **ISO 1101:2017:** Geometrical product specifications (GPS) - Geometrical tolerancing.
 - **ISO 5459:** Geometrical product specifications (GPS) - Datums and datum systems.
 
----
-
-*Bu rehber, TORQYX Mühendislik Ekibi tarafından ASME Y14.5 normları doğrultusunda hazırlanmıştır.*

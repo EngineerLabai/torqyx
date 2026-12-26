@@ -91,7 +91,7 @@ export const pokaYokeCopy: Record<Locale, PokaYokeCopy> = {
     },
     title: "Poka-Yoke Fikir Kartı",
     description:
-      "Hata önleyici fikirlerini tanımla, tipini belirle (önleyici/algılayıcı/uyarıcı), uygulanabilirliğini ve beklenen etkiyi yaz, aksiyonlarla takip et. Basit bir onay ve doğrulama planı için temel alanlar içerir.",
+      "Hata önleyici fikirlerini tanımlayın, tipini belirle (önleyici/algılayıcı/uyarıcı), uygulanabilirliğini ve beklenen etkiyi yazın, aksiyonlarla takip edin. Basit bir onay ve doğrulama planı için temel alanlar içerir.",
     basics: {
       title: "Temel Bilgiler",
       reset: "Formu temizle",
@@ -152,7 +152,7 @@ export const pokaYokeCopy: Record<Locale, PokaYokeCopy> = {
         },
         expectedEffect: {
           label: "Beklenen etki",
-          placeholder: "Örn: Yanlış yön montajını fiziksel olarak engelle; hedef O=2, D=3; PPM < 100.",
+          placeholder: "Örn: Yanlış yön montajını fiziksel olarak engelleyin; hedef O=2, D=3; PPM < 100.",
         },
         feasibility: {
           label: "Uygulanabilirlik / kaynak",
@@ -193,7 +193,7 @@ export const pokaYokeCopy: Record<Locale, PokaYokeCopy> = {
     },
     actions: {
       title: "Aksiyon Listesi",
-      description: "Sahip, tarih ve durum ile takip et. Satır ekle/sil ile listeyi daralt ya da genişlet.",
+      description: "Sahip, tarih ve durum ile takip edin. Satır ekle/sil ile listeyi daraltın ya da genişlet.",
       add: "Aksiyon ekle",
       placeholders: {
         task: "Aksiyon (Örn: Kılavuz pimi tasarla ve üret)",

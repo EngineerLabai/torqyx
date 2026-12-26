@@ -97,7 +97,7 @@ export const speedFromPowerAndTorque = (powerKw: number, torqueNm: number): numb
 export const torquePowerTool: ToolDefinition<TorquePowerInputs, TorquePowerResults> = {
   id: "torque-power",
   title: "Güç - Tork - Devir",
-  description: "kW, hp ve rpm ilişkisine göre tork veya güç hesabını yap.",
+  description: "kW, hp ve rpm ilişkisine göre tork veya güç hesabını yapın.",
   categories: ["Mechanical"],
   tags: ["torque"],
   lastUpdated: getToolLastUpdated("torque-power"),

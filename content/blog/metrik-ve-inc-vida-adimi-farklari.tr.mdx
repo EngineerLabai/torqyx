@@ -1,61 +1,101 @@
-﻿---
+---
 title: "Metrik ve İnç Vida Adımı Farkları: Hangi Durumda Hangisi Kullanılır?"
-description: "Metrik diş adımı ile inç sistemindeki TPI farkını, UNC-UNF kullanımını ve yanlış eşleştirme risklerini teknik örneklerle inceleyin."
+description: "Hatve ve TPI dönüşümü, UNC ölçüleri tablosu, M8 ile 5/16 karışması, G ve NPT boru dişleri ve dişi doğru ölçme adımları."
 date: "2026-06-27"
-tags: ["metrik ve inç vida adımı farkları", "cıvata", "cıvata bağlantısı", "mühendislik hesabı"]
+dateModified: "2026-12-25"
+tags: ["metrik diş", "TPI", "UNC", "UNF", "boru dişi", "hatve"]
 category: "Bağlantı Elemanları ve Mukavemet"
 draft: false
-readingTime: 5
-canonical: "https://torqyx.com/blog/metrik-ve-inc-vida-adimi-farklari"
+readingTime: 7
+canonical: "https://torqyx.com/tr/blog/metrik-ve-inc-vida-adimi-farklari"
 seoTitle: "Metrik ve İnç Vida Adımı (TPI) Farkı Nedir?"
 ---
 
-<Image src="/images/blog/metrik-ve-inc-vida-adimi-farklari.webp" alt="Metrik ve inç vida adımı farklarını gösteren teknik blog görseli" width={1200} height={900} />
+<Image src="/images/blog/metrik-ve-inc-vida-adimi-farklari.webp" alt="Metrik ve inç dişlerde hatve ile TPI karşılaştırması" width={1200} height={900} priority />
 
-## Aynı görünen dişler her zaman uyumlu değildir
+Metrik vidada adım iki diş tepesi arasındaki mesafedir ve milimetre yazılır: M8 × 1,25. İnç vidada bir inçteki (25,4 mm) diş sayısı yazılır: 5/16-18. Biri mesafe, öteki sayıdır; bu yüzden metrikte sayı büyüdükçe diş kabalaşır, inçte incelir.
 
-Vida bağlantılarında metrik ve inç sistemleri arasındaki fark yalnız ölçü birimi değildir. Metrik sistemde cıvata M10 x 1,5 gibi ifade edilir; ilk değer nominal dış çapı milimetre olarak, ikinci değer ise iki diş tepesi arasındaki eksenel mesafeyi milimetre olarak belirtir. İnç sisteminde ise 3/8-16 UNC biçimi yaygındır. Burada 3/8 inç nominal çapı, 16 ise bir inç uzunlukta bulunan diş sayısını yani TPI değerini gösterir. Başka bir deyişle metrikte "bir dişin ilerleme mesafesi", inç sisteminde ise "bir inçte kaç diş olduğu" yazılır. Bu ters anlatım, sahada sık yapılan ölçüm ve tedarik hatalarının temel nedenidir.
+## Hatve ile TPI dönüşümü
 
-## Adım ve TPI arasındaki ilişki
+$$P\,[\text{mm}] = \frac{25{,}4}{TPI} \qquad TPI = \frac{25{,}4}{P}$$
 
-Dönüşüm mantığı basittir: bir inç 25,4 mm olduğuna göre inç vida adımı mm cinsinden 25,4 / TPI ile bulunur. Örneğin 16 TPI için teorik adım 1,5875 mm'dir. Bu değer M10 x 1,5'e yakın görünse bile diş çapı, tolerans sistemi, kök ve tepe geometrisi ile üretim standardı aynı olmayabilir. Bu nedenle "yakın adım" uyumluluk anlamına gelmez. Cıvata kısa süre elle tutuyor gibi görünse dahi çapraz diş açma, diş sıyırma veya sahte sıkılık oluşabilir. Özellikle bakımda eski bir inç cıvatayı metrik benzeri bir parça ile değiştirmek, parçayı ilk anda monte etse bile servis sırasında ciddi hasara neden olabilir.
+Örnek: 18 TPI, 1,411 mm hatve demektir. M8'in 1,25 mm hatvesi ise 20,3 TPI'ye karşılık gelir.
 
-## UNC, UNF ve metrik kaba-ince diş karşılaştırması
+## İnç vida ölçüleri ve en yakın metrik
 
-İnç sisteminde UNC genel amaçlı kaba seri, UNF ise daha ince dişli seri olarak bilinir. Metrik tarafta da standart adım ve ince adım seçenekleri vardır. İnce adımın avantajı aynı boyda daha büyük çekirdek kesiti, daha hassas ayar ve belirli uygulamalarda daha yüksek sökülme direnci sağlayabilmesidir. Buna karşılık kirlenme, darbe ve diş hasarına karşı kaba diş daha hoşgörülü olabilir. Seçim, üretim hattındaki standartlaşma, servis altyapısı, malzeme kalınlığı, titreşim ve diş açılan malzemenin dayanımıyla ilişkilidir. Metrik veya inç seçimi genellikle ürünün kökeni ve ekosisteminden gelir: Avrupa ve Türkiye odaklı makine sistemlerinde ISO metrik dişler, Kuzey Amerika kökenli ekipmanlarda ise Unified serileri daha yaygındır.
+UNC (kaba) serinin yaygın ölçüleri. Matkap çapı çap eksi hatve kuralıyla verilmiştir.
 
-## Hangi durumda hangi sistem tercih edilmeli?
+| İnç vida | Çap (mm) | Hatve (mm) | Matkap (mm) | Karıştırılan metrik |
+|---|---|---|---|---|
+| 1/4-20 | 6,35 | 1,270 | 5,1 | M6 × 1 |
+| 5/16-18 | 7,94 | 1,411 | 6,5 | M8 × 1,25 |
+| 3/8-16 | 9,53 | 1,588 | 7,9 | M10 × 1,5 |
+| 1/2-13 | 12,70 | 1,954 | 10,7 | M12 × 1,75 |
+| 5/8-11 | 15,88 | 2,309 | 13,6 | M16 × 2 |
+| 3/4-10 | 19,05 | 2,540 | 16,5 | M20 × 2,5 |
+| 1-8 | 25,40 | 3,175 | 22,2 | M24 × 3 |
 
-Yeni bir tasarımda, mevcut üretim ve servis ekosistemi metrikse metrik sistemde kalmak; takım, mastar, kesici ve yedek parça standardını sadeleştirir. İnç sistemli bir makineye ek parça tasarlanıyorsa, sırf atölyede metrik takım bulunduğu için metrik dişe geçmek doğru değildir. Eşleşen somun, saplama, kör tapa ve servis kılavuzu aynı standardı kullanmalıdır. Hidrolik, pnömatik ve ithal ekipmanlarda vida bağlantısının yanında boru dişi tipi de ayrıca kontrol edilmelidir; BSP, NPT ve UNF gibi ifadeler birbirinin yerine kullanılamaz. Teknik resimde çap, adım/TPI, tolerans sınıfı ve diş derinliği net verilmelidir.
+UNF (ince) seride aynı çapta diş sayısı artar: 1/4-28, 5/16-24, 3/8-24, 1/2-20.
 
-## Sahada güvenli doğrulama
+## M8 ile 5/16 neden birbirine girer gibi yapar?
 
-Bir dişi tanımlamak için yalnız kumpasla dış çap ölçmek yeterli değildir. Diş tarağı ile adım veya TPI teyit edilmeli, gerekiyorsa geçer-geçmez mastarı kullanılmalı ve teknik resimle karşılaştırma yapılmalıdır. Diş hasarlıysa yeni cıvatayı zorlayarak denemek yerine deliğin standardı doğrulanmalıdır. Birim dönüşümünde de ölçülerin hangi tarafının milimetre, hangisinin inç olduğu kayıt altına alınmalıdır. Bu basit adımlar, özellikle bakım ve fason üretim süreçlerinde yanlış diş nedeniyle oluşan hurda ve duruşları azaltır.
+Çapları yalnız 0,06 mm farklıdır, somun ilk turlarda döner. Hatve farkı ise her turda 0,16 mm birikir. Yaklaşık dördüncü turda dişler yarım hatve kaymış olur ve bağlantı sıkışır. Anahtarla zorlanırsa diş sıyrılır. Tork yüksek görünür ama ön yük oluşmaz.
 
-## Saha senaryosu ve karar mantığı
+Kural: vida ilk 5–6 turda elle rahat dönmüyorsa durulur, zorlanmaz.
 
-Bakım sırasında bir makineden çıkan 3/8-16 UNC cıvatanın yerine M10 x 1,5 benzeri bir ürün takılmaya çalışılırsa, çap veya adım yakın görünse bile dişler uyumlu olmayabilir. Zorlama ile başlayan montaj, karşı parçadaki dişi geri dönülmesi zor biçimde bozabilir. Bu yaklaşım, okuyucunun tek bir tablo değerini doğrudan tasarım kararı olarak kullanmasını engeller. Hesap sonucu ilk filtreleme için güçlü bir araçtır; ancak nihai seçimde uygulamanın kendi yükleri, malzemeleri, çevresi ve bakım şekli mutlaka dikkate alınmalıdır.
+## Dişi doğru ölçme
 
-## Uygulama kontrolü
+1. **Çapı ölçün.** Kumpasla diş üstü çapını alın. Dış dişte değer anma ölçüsünden 0,1–0,2 mm küçük çıkar; bu normaldir.
+2. **Hatveyi ölçün.** Diş tarağı kullanın. Yoksa 11 diş tepesi sayın ve aradaki 10 hatveyi ölçüp 10'a bölün.
+3. **Karşılaştırın.** Çap 7,9 ve 10 hatve 12,5 mm ise M8 × 1,25; 14,1 mm ise 5/16-18.
+4. **Açıya bakın.** Metrik ve UN dişlerin açısı 60°, Whitworth ve G boru dişinin açısı 55°'dir. Tarak oturuyor ama ışık sızıyorsa açı farklıdır.
+5. **Başa bakın.** Metrik cıvatada 8.8 gibi rakam yazar. İnç cıvatada çizgi vardır: 3 çizgi Grade 5, 6 çizgi Grade 8.
 
-Uygulama kontrolünde nominal çap, adım veya TPI, diş serisi, tolerans sınıfı ve eşleşen somun bilgisi aynı parça kaydında bulunmalıdır. Torqyx Cıvata Veri Merkezi, metrik ve imperial ölçüleri ilk karşılaştırma için hızlıca görmenize yardımcı olur; nihai seçimde teknik resim ve mastar doğrulaması esastır.
+## Boru dişinde "1/2 inç" 12,7 mm değildir
 
-## İlgili Torqyx hesaplayıcısı
+Boru dişinin adı, eskiden borunun yaklaşık iç çapını anlatırdı. Dişin gerçek çapı çok daha büyüktür:
 
-Bu konudaki temel girdileri hızlıca kontrol etmek için Cıvata Veri Merkezi aracını kullanın.
+| Boru dişi (G, 55°) | Diş üstü çapı (mm) | TPI | Hatve (mm) |
+|---|---|---|---|
+| G 1/8 | 9,73 | 28 | 0,907 |
+| G 1/4 | 13,16 | 19 | 1,337 |
+| G 3/8 | 16,66 | 19 | 1,337 |
+| G 1/2 | 20,96 | 14 | 1,814 |
+| G 3/4 | 26,44 | 14 | 1,814 |
+| G 1 | 33,25 | 11 | 2,309 |
 
-<ToolLink href="/tr/tools/bolt-database" title="Cıvata Veri Merkezi" description="Metrik ve imperial cıvata ölçülerini hızlıca karşılaştırın." badge="Hesaplayıcı" />
+G dişi silindiriktir ve contayla sızdırmazlık sağlar. NPT ise konik ve 60°'dir, sızdırmazlığı dişin kendisi ve bant yapar. 1/2 ve 3/4 ölçülerinde ikisinin TPI değeri aynı olduğundan birbirine birkaç diş girer, ama sızdırır.
 
+## Hangi durumda hangisi?
 
-## İlgili mühendislik rehberleri
+- **Yeni tasarım, Türkiye ve Avrupa:** ISO metrik kaba diş. Yedek parça ve takım her yerde bulunur.
+- **İnce cidar, hassas ayar, titreşim:** metrik ince diş, örneğin M10 × 1,25.
+- **Amerikan makinesi veya havacılık parçası:** mevcut diş neyse o. Deliği metrik kılavuzla yeniden açmak cidarı inceltir ve eski parçayla uyumu bozar.
+- **Hidrolik ve pnömatik:** üreticinin portuna bakın. Avrupa'da G, Amerika'da NPT ve UNF tabanlı SAE portları yaygındır.
 
-- [Standart Birim Sistemi Rehberi](/tr/guides/standart-birim-sistemi-rehberi)
-- [Cıvata Başı Şekilleri ve Türleri](/tr/guides/civata-basi-sekilleri-ve-turleri)
+Aynı makinede iki sistem birlikte kullanılıyorsa cıvataları ayrı kutuda ve etiketli saklayın. Karışıklık en çok M8–5/16 ve M10–3/8 çiftlerinde olur.
 
-## Teknik kaynaklar
+## Dayanım sınıfları denk mi?
 
-- ISO 68-1 - Basic profile for ISO general purpose metric screw threads.
+| İnç sınıfı | Çekme dayanımı | En yakın metrik |
+|---|---|---|
+| SAE Grade 2 | 510 MPa | 4.8 – 5.8 |
+| SAE Grade 5 | 830 MPa | 8.8 |
+| SAE Grade 8 | 1030 MPa | 10.9 |
 
-- ISO 261 - ISO general purpose metric screw threads - General plan.
+Yakındırlar, ama tork değerleri taşınamaz: çap ve hatve farklı olduğundan gerilme alanı da farklıdır.
 
-- ASME B1.1 - Unified inch screw threads.
+## İlgili sayfalar
+
+<ToolLink href="/tr/tools/bolt-database" title="Metrik ve İnç Cıvata Veri Merkezi" description="Metrik, UNC ve UNF ölçülerini, gerilme alanlarını ve sınıfları karşılaştırın." />
+
+- [Metrik diş ölçüleri ve matkap çapı tablosu](/tr/referans/metrik-dis-olculeri-tablosu)
+- [Birim dönüştürücü](/tr/tools/unit-converter)
+- [Cıvata sıkma torku tablosu](/tr/referans/civata-sikma-torku-tablosu)
+
+## Kaynaklar
+
+- ISO 261 ve ISO 724: Metrik diş serisi ve temel ölçüler
+- ASME B1.1: Unified inç vida dişleri
+- ISO 228-1: Silindirik boru dişleri (G) · ASME B1.20.1: NPT boru dişleri
+- SAE J429: İnç cıvataların mekanik özellikleri

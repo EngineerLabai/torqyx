@@ -15,7 +15,7 @@ const INPUT_META: ToolInputMeta[] = [
 export const filletWeldTool: ToolDefinition<FilletWeldInput, FilletWeldResult> = {
   id: "fillet-weld",
   title: "Köşe Kaynak Boyutlandırma",
-  description: "Yük, kaynak boyu ve izin verilen gerilme ile gerekli a boyutunu hesapla.",
+  description: "Yük, kaynak boyu ve izin verilen gerilme ile gerekli a boyutunu hesaplayın.",
   initialInput: DEFAULT_INPUT,
   calculate: calculateFilletWeld,
   InputSection,

@@ -34,7 +34,7 @@ export const calculateBearingLife = (input: BearingLifeInput): BearingLifeResult
       Lna: null,
       Lnah: null,
       exponent: null,
-      error: "Pozitif C, P, devir ve a1 değeri gir.",
+      error: input.locale === "en" ? "Enter positive values for C, P, speed, and a1." : "C, P, devir ve a1 için pozitif değer girin.",
     };
   }
 

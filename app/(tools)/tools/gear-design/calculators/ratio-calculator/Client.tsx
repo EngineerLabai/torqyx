@@ -210,7 +210,7 @@ export default function RatioCalculatorPage({ initialDocs }: RatioCalculatorClie
 
 function Header({ copy }: { copy: { back: string; badge: string; title: string; description: string } }) {
   const { locale } = useLocale();
-  const calculatorsHref = withLocalePrefix("/tools/gear-design/calculators", locale);
+  const calculatorsHref = withLocalePrefix("/tools/gear-design#disli-hesaplayicilari", locale);
   return (
     <section className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(56,189,248,0.08),transparent_28%),radial-gradient(circle_at_80%_0%,rgba(59,130,246,0.08),transparent_24%)]" />
@@ -261,7 +261,7 @@ function Field({
         value={value}
         onChange={(event) => onChange(event.target.value)}
         className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-slate-900 focus:ring-1 focus:ring-slate-900/30"
-       aria-label="Number input"/>
+      />
       {error ? <span className="text-[10px] text-red-600">{error}</span> : null}
     </label>
   );

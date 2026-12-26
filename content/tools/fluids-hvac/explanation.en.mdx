@@ -1,0 +1,27 @@
+Three quick checks on one page: pressure loss of water in a pipe, duct size from air speed, and air flow from air changes per hour.
+
+## Formulas
+
+<Formula label="Pipe">
+v = 4 · Q / (π · D²)   |   Re = ρ · v · D / μ   |   Δp = f · (L / D) · ρ · v² / 2
+</Formula>
+
+<Formula label="Duct and ventilation">
+A = Q / v   |   D = √(4 · A / π)   |   Q = V · ACH
+</Formula>
+
+Enter flow in m³/h; the calculator converts it to m³/s. The pipe check uses water at 20 °C (1000 kg/m³, 1 mPa·s). The friction factor comes from the Haaland equation, which stays within about 2% of Colebrook.
+
+## Typical values
+
+| Where | Speed |
+|---|---|
+| Pump suction | 0.5–1.5 m/s |
+| Pump discharge, water | 1.5–3 m/s |
+| Office air duct | 4–6 m/s |
+| Industrial air duct | 6–10 m/s |
+
+## Limits
+
+- Elbows, valves and tees are not included. In short lines they can lose more than the pipe itself.
+- For oil or glycol use the pipe pressure loss calculator, where density and viscosity can be entered.

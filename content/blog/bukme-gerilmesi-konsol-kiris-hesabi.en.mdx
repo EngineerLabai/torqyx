@@ -2,7 +2,7 @@
 title: "Cantilever Beam Bending Stress & Deflection: Worked Engineering Example"
 description: "Step-by-step cantilever beam calculation for section modulus Wb, second moment of area I, maximum root bending stress, and tip deflection."
 date: "2026-12-01"
-dateModified: "2026-12-03"
+dateModified: "2026-12-26"
 tags: ["bending stress", "cantilever beam", "moment", "deflection", "strength"]
 category: "Fasteners & Strength"
 draft: false
@@ -25,7 +25,7 @@ f_max = (F × L³) / (3 × E × I)    (tip deflection [mm])
 
 ## Worked Example: Rectangular Steel Cantilever Arm
 
-**Scenario:** Width `b = 30 mm`, height `h = 50 mm`, cantilever span `L = 400 mm`, end force `F = 5 kN = 5,000 N`, quenched & tempered C45 steel (`R_e = 490 MPa`, `E = 210,000 MPa`).
+**Scenario:** Width `b = 30 mm`, height `h = 50 mm`, cantilever span `L = 400 mm`, end force `F = 5 kN = 5,000 N`, quenched and tempered C45 steel (`R_e = 370 MPa` at 30 mm thickness, `E = 210,000 MPa`).
 
 ### Step 1 — Cross-Section Properties
 
@@ -40,7 +40,7 @@ I   = (30 × 50³) / 12 = 312,500 mm⁴
 M_max = 5,000 × 400 = 2,000,000 N·mm
 σ_b   = 2,000,000 / 12,500 = 160.0 MPa
 
-Safety factor: S = R_e / σ_b = 490 / 160 = 3.06
+Safety factor: S = R_e / σ_b = 370 / 160 = 2.31
 ```
 
 ### Step 3 — Elastic Tip Deflection (`f_max`)
@@ -58,7 +58,7 @@ f_max = 320,000,000,000 / 196,875,000,000 ≈ 1.63 mm
 | `5` | `400` | `160.0` | `1.63` |
 | `8` | `500` | `320.0` | `5.08` |
 
-Notice the key lesson at `8 kN / 500 mm`: stress stays below yield (`S = 1.53`), yet **`5.08 mm` elastic tip droop** violates alignment limits on almost any fixture or conveyor track—increasing vertical section height `h` resolves deflection far faster than upgrading steel strength (`I ∝ h³`).
+At `8 kN / 500 mm` the stress reaches `320 MPa` and almost no yield margin is left (`S = 1.16`). The **`5.08 mm` tip deflection** is also too much for a precise fixture. A taller section fixes both: stress falls with `h²` and deflection with `h³`.
 
 ## Related Calculators and Guides
 

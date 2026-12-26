@@ -3,18 +3,15 @@
     "labels": {
       "sectionCalculators": "Hesaplayıcılar",
       "sectionTools": "Araçlar",
-      "sectionStandards": "Standartlar",
       "sectionQuality": "Kalite",
       "sectionContact": "İletişim",
       "sectionGeneral": "Genel",
-      "linkGearCalculators": "Dişli Hesaplayıcılar",
       "linkToolLibrary": "Hesaplayıcı Kütüphanesi",
       "linkTorquePower": "Tork / Güç",
       "linkProjectHub": "Proje Merkezi",
       "linkQualityTools": "Kalite Araçları",
       "linkFixtureTools": "Fikstür Araçları",
-      "linkReference": "Hızlı Referans",
-      "linkStandards": "Standartlar",
+      "linkReference": "Tüm tablolar",
       "linkSupport": "Bize Ulaşın",
       "linkPrivacy": "Gizlilik",
       "linkCookies": "Çerez Politikası",
@@ -27,7 +24,7 @@
       "linkEditorialPolicy": "Editoryal Politika",
       "sectionFaq": "SSS",
       "linkFaq": "SSS",
-      "sectionReference": "Referans",
+      "sectionReference": "Tablolar",
       "linkGuides": "Rehberler",
       "linkGlossary": "Sözlük",
       "linkMethodology": "Metodoloji ve Doğrulama",
@@ -38,21 +35,28 @@
       "catFluidsHeat": "Akışkanlar ve Isı",
       "catManufacturingTolerance": "İmalat ve Tolerans",
       "catUtilities": "Genel Araçlar",
-      "allCalculators": "Tüm Hesaplayıcılar"
+      "allCalculators": "Tüm Hesaplayıcılar",
+      "linkBoltTorqueTable": "Cıvata sıkma torkları",
+      "linkThreadTable": "Metrik diş ve matkap çapları",
+      "linkKeyTable": "Kama ölçüleri (DIN 6885)",
+      "linkSteelTable": "Çelik mekanik özellikleri",
+      "linkViscosityTable": "Yağ viskozite sınıfları (ISO VG)",
+      "sectionAbout": "Hakkında",
+      "linkAboutSite": "TORQYX hakkında"
     },
     "descriptions": {
       "sectionCalculators": "Dişli, tork, kuvvet ve mekanik hesaplayıcılar.",
       "sectionTools": "Şablon, rehber ve proje araçları.",
       "sectionContact": "Geri bildirim ve destek kanalları.",
-      "sectionStandards": "Mühendislik standartları ve hızlı başvuru kaynakları.",
       "sectionQuality": "Kalite planlama ve problem çözme araçları.",
       "sectionFaq": "Sık sorulan sorulara hızlı yanıtlar.",
-      "sectionReference": "Standartlar, terimler sözlüğü, hızlı referans ve kalite araçları.",
+      "sectionReference": "Cıvata, diş, kama, çelik ve yağ için ölçü ve değer tabloları.",
       "descPowerDrives": "Motor gücü, tork, kayışlar, miller ve dişli hesapları.",
       "descFastenersStrength": "Cıvata ön yükü, kaynak, kiriş sehim ve gerilme analizleri.",
       "descFluidsHeat": "Boru basınç kaybı, hidrolik silindir ve termal iletim.",
       "descManufacturingTolerance": "Tolerans yığını analizi, malzeme kartları ve kaplamalar.",
-      "descUtilities": "Birim dönüştürücü, mantık kontrol labı ve referanslar."
+      "descUtilities": "Birim dönüştürücü, mantık kontrol labı ve referanslar.",
+      "sectionAbout": "Siteyi kim hazırlıyor, hesaplar nasıl kontrol ediliyor, bize nasıl ulaşılır."
     },
     "badges": {
       "new": "Yeni",
@@ -69,21 +73,19 @@
     "logout": "Çıkış",
     "unavailable": "Kimlik doğrulama şu an kullanılamıyor.",
     "checking": "Giriş kontrol ediliyor...",
-    "readOnlyFallback": "Şu an anonim moddasın - içerikleri okuyabilirsin.",
+    "readOnlyFallback": "Şu an anonim moddasın - içerikleri okuyabilirsiniz.",
     "errorTitle": "Giriş kontrolünde hata",
-    "errorDescription": "Kimlik doğrulama yanıt vermedi. Lütfen tekrar dene.",
+    "errorDescription": "Kimlik doğrulama yanıt vermedi. Lütfen tekrar deneyin.",
     "loginHint": "Google ile güvenli giriş yaparak favori ve kayıtlı hesaplara ulaşın.",
     "retry": "Tekrar dene"
   },
   "home": {
     "hero": {
-      "seoH1": "Mekanik Mühendislik Hesaplayıcıları — Görünür Formüller ve Referanslar",
       "eyebrow": "Mekanik mühendislik hesaplayıcıları",
       "headline": "Excel'i Bırakın. İzlenebilir Mekanik Hesaplar.",
-      "subheadline": "Mekanik mühendislik hesapları için formül kırılımını, birim kontrollerini ve raporlanabilir çıktıları aynı akışta inceleyin.",
-      "subtitle": "Görünür formüller, birim kontrolleri, açık varsayımlar ve araca özgü referanslarla deterministik mekanik hesap akışları.",
+      "subheadline": "Cıvata, rulman, dişli, mil, kaynak ve boru hesaplarını ücretsiz yapın. Formülleri ve varsayımları görün, sonucu kendiniz kontrol edin.",
       "ctaPrimary": "Hesaplayıcıları Aç",
-      "ctaSecondary": "Hesaplayıcıları İncele",
+      "ctaSecondary": "Tablolara Bak",
       "socialProof": "Standart referanslı mekanik hesap araçları",
       "trustBadge": "Uygulanabilir referanslar her aracın hesap notlarında belirtilir",
       "supportNote": "Tüm hesaplayıcılar kayıt gerektirmeden ücretsiz kullanılabilir.",
@@ -107,11 +109,11 @@
     "about": {
       "kicker": "Hakkında",
       "title": "TORQYX: Metodoloji odaklı mühendislik çalışma alanı",
-      "lead": "Pratik mühendislik kararlarını ve tekrarlanabilir hesapları metodoloji odaklı bir akışta topla.",
+      "lead": "Pratik mühendislik kararlarını ve tekrarlanabilir hesapları metodoloji odaklı bir akışta toplayın.",
       "cardOneTitle": "Metodoloji / Akış",
-      "cardOneBody": "Problemi adımlara böl, varsayımları netleştir ve tutarlı hesap akışını izle.",
+      "cardOneBody": "Problemi adımlara bölün, varsayımları netleştirin ve tutarlı hesap akışını izleyin.",
       "cardTwoTitle": "Manuel + Görsel",
-      "cardTwoBody": "Formüller, tablolar ve görsel ipuçlarıyla süreci okunur ve izlenebilir tut."
+      "cardTwoBody": "Formüller, tablolar ve görsel ipuçlarıyla süreci okunur ve izlenebilir tutun."
     },
     "useCases": {
       "kicker": "Ne için kullanılır?",
@@ -120,11 +122,11 @@
       "items": [
         {
           "title": "Hesapları doğrula",
-          "description": "Formülleri, birimleri ve varsayımları görünür bir akışta kontrol et."
+          "description": "Formülleri, birimleri ve varsayımları görünür bir akışta kontrol edin."
         },
         {
           "title": "Kararları hızlandır",
-          "description": "Tutarlı girdiler ve kartlarla geri dönüşü azalt."
+          "description": "Tutarlı girdiler ve kartlarla geri dönüşü azaltın."
         },
         {
           "title": "Metod notlarını topla",
@@ -189,7 +191,7 @@
       "library": {
         "badge": "Bağlamla keşfet",
         "title": "Mühendislik iş akışını oluştur",
-        "body": "Bir hesaplamadan ilgili araçlara, referanslara ve rehberlere aynı yerde geç.",
+        "body": "Bir hesaplamadan ilgili araçlara, referanslara ve rehberlere aynı yerde geçin.",
         "bullets": [
           "İlgili hesaplayıcılar ve referanslar",
           "Araca özgü varsayımlar ve limitler",
@@ -201,13 +203,6 @@
           "Sonraki ilgili rehberi aç"
         ]
       }
-    },
-    "showcase": {
-      "kicker": "Öne çıkan hesaplayıcılar",
-      "title": "Öne çıkan hesaplayıcılarla başla",
-      "description": "Sık karşılaşılan mekanik hesap türleri için seçilmiş araçlar.",
-      "tryNow": "Şimdi Dene →",
-      "cta": "Tüm hesaplayıcılar"
     },
     "testimonials": {
       "kicker": "Kullanıcı yorumu",
@@ -327,13 +322,44 @@
           "description": "Girilen değerlerin birim tutarlılığını ve mühendislik aralıklarını otomatik kontrol."
         }
       ]
+    },
+    "lookupTables": {
+      "kicker": "Hızlı başvuru",
+      "title": "Tablolar ve sözlük",
+      "description": "Atölyede ve çizim başında en çok aranan ölçüler ve değerler.",
+      "items": {
+        "boltTorque": {
+          "title": "Cıvata sıkma torkları",
+          "description": "M3–M36, 8.8, 10.9 ve 12.9 sınıfı, kuru ve yağlı."
+        },
+        "threads": {
+          "title": "Metrik diş ve matkap çapları",
+          "description": "Hatve, diş dibi, kılavuz matkabı ve kör delik derinliği."
+        },
+        "keys": {
+          "title": "Kama ölçüleri (DIN 6885)",
+          "description": "Mil çapına göre kama kesiti, kanal derinliği ve tolerans."
+        },
+        "steels": {
+          "title": "Çelik mekanik özellikleri",
+          "description": "Kesit kalınlığına göre akma dayanımı ve çelik karşılıkları."
+        },
+        "viscosity": {
+          "title": "Yağ viskozite sınıfları",
+          "description": "ISO VG 2–1500 için 40 °C viskozite sınırları."
+        },
+        "glossary": {
+          "title": "Mühendislik sözlüğü",
+          "description": "51 terimin kısa tanımı, formülü ve tipik değeri."
+        }
+      }
     }
   },
   "pages": {
     "tools": {
       "badge": "Araç Kütüphanesi",
       "title": "Mekanik Mühendislik Hesap Araçları",
-      "description": "Hesaplayıcı, paket ve rehberleri filtrele, ihtiyacın olanı tek tıkla aç.",
+      "description": "Hesaplayıcı, paket ve rehberleri filtreleyin, ihtiyacınız olanı tek tıkla açın.",
       "imageAlt": "Hesaplayıcı kütüphanesi filtreleri ve araç kartları"
     },
     "projects": {
@@ -342,7 +368,7 @@
       "description": "Hesap sonuçlarını ve raporları düzenlemek için yerel projeler.",
       "imageAlt": "Kaydedilmiş hesap kartlarını listeleyen proje görünümü",
       "emptyTitle": "Henüz proje yok.",
-      "emptyDescription": "Herhangi bir araçtan hesap kaydederek proje oluşturabilirsin.",
+      "emptyDescription": "Herhangi bir araçtan hesap kaydederek proje oluşturabilirsiniz.",
       "projectLabel": "Proje",
       "itemCount": "{count} kayıt",
       "openReport": "Raporu aç",
@@ -384,7 +410,7 @@
       "imageAlt": "Filtreli malzeme kütüphanesi araması",
       "search": {
         "title": "Malzeme ara",
-        "description": "Kalite, standart veya kategori yazarak listeyi daralt.",
+        "description": "Kalite, standart veya kategori yazarak listeyi daraltın.",
         "label": "Arama",
         "placeholder": "S235, 6061-T6, AISI 1045, EN 10025..."
       },
@@ -458,15 +484,15 @@
     "standards": {
       "badge": "Standartlar",
       "title": "Standartlar Merkezi",
-      "description": "Diş, malzeme, geçme ve akışkan özetlerini tek merkezde topla.",
+      "description": "Diş, malzeme, geçme ve akışkan özetlerini tek merkezde toplayın.",
       "imageAlt": "Diş ve geçme tablolarını içeren standartlar merkezi",
       "categoriesTitle": "Kategoriler",
-      "categoriesDescription": "Standart ve özet tabloları konuya göre keşfet.",
+      "categoriesDescription": "Standart ve özet tabloları konuya göre keşfedin.",
       "categoryBadge": "Kategori",
       "categoryCta": "Kategoriyi aç",
       "categoryPage": {
         "searchTitle": "Standartlarda arama",
-        "searchDescription": "Bu kategorideki tüm tabloları filtrele.",
+        "searchDescription": "Bu kategorideki tüm tabloları filtreleyin.",
         "searchLabel": "Tablolarda ara",
         "searchPlaceholder": "ISO 286, M12, pürüzlülük...",
         "exportCta": "CSV indir",
@@ -478,12 +504,12 @@
     "sanityCheck": {
       "badge": "Mühendislik Kontrol Laboratuvarı",
       "title": "Mühendislik Kontrol Laboratuvarı",
-      "description": "Değişkenleri, birimleri ve formül sonucunu tek ekranda doğrula.",
+      "description": "Değişkenleri, birimleri ve formül sonucunu tek ekranda doğrulayın.",
       "howToTitle": "Nasıl kullanılır?",
       "howToSteps": [
-        "Değişkenleri birimleri ve aralıklarıyla gir.",
-        "Formülü yaz ve beklenen çıktı birimini seç.",
-        "Tarama veya Monte Carlo ile duyarlılığı incele."
+        "Değişkenleri birimleri ve aralıklarıyla girin.",
+        "Formülü yazın ve beklenen çıktı birimini seçin.",
+        "Tarama veya Monte Carlo ile duyarlılığı inceleyin."
       ],
       "tabs": {
         "sweep": "Duyarlılık Tarama",
@@ -584,13 +610,13 @@
       "badgeTitle": "Proje Merkezi",
       "badgeSubtitle": "Proje - RFQ - Parça / Revizyon Takibi",
       "title": "Proje, RFQ ve revizyonları tek panelden yönet",
-      "description": "Projeleri, RFQ teklif süreçlerini ve parça revizyonlarını tek ekranda takip et.",
+      "description": "Projeleri, RFQ teklif süreçlerini ve parça revizyonlarını tek ekranda takip edin.",
       "cta": "Modülü Aç"
     },
     "savedCalculations": {
       "kicker": "Kayıtlı Hesaplar",
       "title": "Kayıtlı Hesaplarım",
-      "description": "Daha önce kaydettiğin hesapları gör, tekrar aç veya temizle."
+      "description": "Daha önce kaydettiğiniz hesapları görün, tekrar açın veya temizleyin."
     },
     "blog": {
       "badge": "Makaleler",
@@ -614,7 +640,7 @@
       "summary": "{start}-{end} / {total} yazı",
       "pageSummary": "Sayfa {page} / {total}",
       "clearFilters": "Tüm filtreleri temizle",
-      "empty": "Aradığın kriterlere uygun yazı bulunamadı.",
+      "empty": "Aradığınız kriterlere uygun yazı bulunamadı.",
       "readingTime": "{count} dk okuma",
       "prev": "Önceki",
       "next": "Sonraki"
@@ -664,7 +690,7 @@
       },
       "card": {
         "title": "Dişli Oranı Hesaplayıcı",
-        "description": "Diş sayıları ve giriş devrini gir; oran, çıkış devri ve torku (verim dahil) hesapla.",
+        "description": "Diş sayıları ve giriş devrini girin; oran, çıkış devri ve torku (verim dahil) hesaplayın.",
         "status": "Aktif"
       },
       "fields": {
@@ -835,7 +861,7 @@
         "diagramTitle": "Bağlantı Şeması ve Analiz",
         "diagramEmpty": "Girdiler eklendiğinde şema oluşur.",
         "reportTitle": "Detaylı DIN 6885 Raporu",
-        "reportDesc": "Hesaplama adımları, emniyet sınırları ve şemalarla birlikte PDF raporu oluştur.",
+        "reportDesc": "Hesaplama adımları, emniyet sınırları ve şemalarla birlikte PDF raporu oluşturun.",
         "downloadPdf": "PDF Rapor İndir",
         "note": "Kama malzemesinin akma ve kesme emniyet sınırlarını bu değerlerle karşılaştırın."
       }
@@ -890,7 +916,7 @@
     },
     "notFound": {
       "title": "Sayfa bulunamadı",
-      "description": "Bu bağlantı kaldırılmış veya taşınmış olabilir. Hesaplayıcı Kütüphanesi ile hesaplayıcılara hızlı ulaşabilirsin.",
+      "description": "Bu bağlantı kaldırılmış veya taşınmış olabilir. Hesaplayıcı Kütüphanesi ile hesaplayıcılara hızlı ulaşabilirsiniz.",
       "primaryCta": "Hesaplayıcı Kütüphanesi",
       "secondaryCta": "Ana sayfaya dön"
     },
@@ -944,7 +970,7 @@
         "submitFailed": "Talep gönderilemedi."
       },
       "success": "Talebin alındı. En kısa sürede geri döneceğiz.",
-      "successToast": "Talebin alındı - en kısa sürede sana dönüş yapılacak."
+      "successToast": "Talebiniz alındı. En kısa sürede dönüş yapılacak."
     },
     "commentStream": {
       "kicker": "Canlı",
@@ -959,17 +985,17 @@
       "logoutPending": "Çıkış yapılıyor...",
       "placeholders": {
         "loading": "Bağlantı hazırlanıyor...",
-        "demo": "Demo modunda yorum bırak...",
+        "demo": "Demo modunda yorum bırakın...",
         "authUnavailable": "Kimlik doğrulama şu an kullanılamıyor.",
-        "signedIn": "Fikrini yaz...",
-        "signedOut": "Yorum göndermek için giriş yap."
+        "signedIn": "Fikrini yazın...",
+        "signedOut": "Yorum göndermek için giriş yapın."
       },
       "helpers": {
         "loading": "Yorum sistemi yükleniyor.",
         "demo": "Demo modunda yorumlar kayıt edilmez.",
         "authUnavailable": "Kimlik doğrulama şu anda devre dışı.",
         "signedIn": "Yorumlar Firestore'a kaydedilecek.",
-        "signedOut": "Önce giriş yapmalısın."
+        "signedOut": "Önce giriş yapmalısınız."
       },
       "submit": {
         "idle": "Yorumu Gönder",
@@ -984,7 +1010,7 @@
       "demoUser": "Demo Kullanıcı",
       "userFallback": "Kullanıcı",
       "loading": "Yorumlar yükleniyor...",
-      "empty": "İlk yorumu sen bırak.",
+      "empty": "İlk yorumu siz bırakın.",
       "newLabel": "Yeni"
     },
     "search": {
@@ -1020,14 +1046,14 @@
       "necessaryLabel": "Gerekli",
       "necessaryDescription": "Dil, güvenlik, oturum ve tercih yönetimi gibi temel işlevler için zorunludur.",
       "analyticsLabel": "Analitik",
-      "analyticsDescription": "Kullanımı ölçmemize ve deneyimi iyileştirmemize yardımcı olur; yalnızca izin verirsen etkinleşir.",
+      "analyticsDescription": "Kullanımı ölçmemize ve deneyimi iyileştirmemize yardımcı olur; yalnızca izin verirseniz etkinleşir.",
       "advertisingLabel": "Reklam",
-      "advertisingDescription": "Reklam gösterimi, kişiselleştirme ve performans ölçümü için kullanılır; yalnızca izin verirsen etkinleşir.",
+      "advertisingDescription": "Reklam gösterimi, kişiselleştirme ve performans ölçümü için kullanılır; yalnızca izin verirseniz etkinleşir.",
       "alwaysOn": "Her zaman açık"
     },
     "toolLibrary": {
       "scenarioSection": {
-        "kicker": "Ne yapmak istiyorsun?",
+        "kicker": "Ne yapmak istiyorsunuz?",
         "title": "Senaryoya göre hızlı yönlendirme",
         "description": "En yaygın ihtiyaca göre ilgili hesaplayıcılara hızlı ulaş."
       },
@@ -1065,7 +1091,7 @@
         {
           "id": "visualize",
           "title": "Grafik görmek istiyorum",
-          "description": "Parametrelerden grafik veya eğriler oluştur.",
+          "description": "Parametrelerden grafik veya eğriler oluşturun.",
           "links": [
             {
               "label": "Yay Kuvvet Grafiği",
@@ -1073,24 +1099,24 @@
             },
             {
               "label": "Dişli Hesaplayıcılar",
-              "href": "/tools/gear-design/calculators"
+              "href": "/tools/gear-design"
             }
           ]
         }
       ],
       "requestSection": {
-        "title": "Yeni bir araca mı ihtiyacın var?",
-        "description": "Girdi ve çıktı ihtiyacını yaz. En çok talep edilen araçları önceleyeceğiz.",
+        "title": "Yeni bir araca mı ihtiyacınız var?",
+        "description": "Hangi girdiyle hangi sonucu istediğinizi yazın. En çok talep edilen araçları önceleyeceğiz.",
         "cta": "Bir araç iste",
         "ctaAria": "Bir araç iste"
       },
       "filterSection": {
         "title": "Filtrele",
         "loading": "Filtreleniyor...",
-        "description": "Tür, kategori ve etiket seçerek araçları daraltabilirsin.",
+        "description": "Tür, kategori ve etiket seçerek araçları daraltabilirsiniz.",
         "clear": "Filtreleri Temizle",
         "apply": "Filtreleri Uygula",
-        "note": "Seçimleri yaptıktan sonra filtreleri uygula.",
+        "note": "Seçimleri yaptıktan sonra filtreleri uygulayın.",
         "typeLabel": "Tür",
         "categoryLabel": "Kategori",
         "allCategories": "Tüm kategoriler",
@@ -1104,7 +1130,7 @@
       },
       "emptyState": {
         "title": "Eşleşen araç bulunamadı.",
-        "description": "Başka bir kategori, etiket veya arama terimi deneyebilirsin.",
+        "description": "Başka bir kategori, etiket veya arama terimi deneyebilirsiniz.",
         "reset": "Tüm filtreleri sıfırla"
       },
       "labels": {
@@ -1161,7 +1187,7 @@
         "delete": "Sil",
         "share": "Paylaşım linki kopyala",
         "shareCopied": "Link kopyalandı.",
-        "shareFailed": "Kopyalama başarısız. Linki manuel kopyalayabilirsin.",
+        "shareFailed": "Kopyalama başarısız. Linki manuel kopyalayabilirsiniz.",
         "export": "Raporu aç",
         "lastSaved": "Son kayıt",
         "restoreNotice": "Paylaşım linkinden oturum geri yüklendi."
@@ -1198,7 +1224,7 @@
         "unitMatch": "Birim kontrolü uygun",
         "dimensionless": "birimsiz",
         "errorTitle": "Formül hatası",
-        "errorBody": "Sembolleri, birimleri ve formülü kontrol et."
+        "errorBody": "Sembolleri, birimleri ve formülü kontrol edin."
       },
       "sweepPanel": {
         "title": "Duyarlılık tarama",
@@ -1209,11 +1235,11 @@
         "chartTitle": "Tarama grafiği",
         "resultLabel": "Sonuç",
         "empty": "Tarama çalıştırınca grafik görünür.",
-        "rangeMissing": "Seçilen değişken için min/maks gir."
+        "rangeMissing": "Seçilen değişken için min/maks girin."
       },
       "monteCarloPanel": {
         "title": "Monte Carlo",
-        "description": "Dağılımları kullanarak çıktı dağılımını gör.",
+        "description": "Dağılımları kullanarak çıktı dağılımını görün.",
         "iterationsLabel": "Iterasyon",
         "run": "Monte Carlo çalıştır",
         "running": "Çalışıyor...",
@@ -1240,7 +1266,7 @@
       },
       "errorBoundary": {
         "title": "Bir hata oldu.",
-        "description": "Formülü ve girdileri kontrol edip tekrar dene.",
+        "description": "Formülü ve girdileri kontrol edip tekrar deneyin.",
         "cta": "Yenile"
       }
     },
@@ -1248,13 +1274,13 @@
       "similar": {
         "eyebrow": "Benzer hesaplayıcılar",
         "title": "İlgili hesaplayıcılar",
-        "description": "Aynı kategori veya benzer etiketlere sahip hesaplayıcıları burada bulabilirsin.",
+        "description": "Aynı kategorideki diğer hesaplar.",
         "cta": "Hesaplayıcıyı Aç"
       },
       "helpful": {
         "eyebrow": "Diğer öneriler",
-        "title": "Şunlar da işine yarayabilir",
-        "description": "Yaklaşık ihtiyaçlar için farklı hesaplayıcıları gözden geçirebilirsin.",
+        "title": "Şunlar da işinize yarayabilir",
+        "description": "Yaklaşık ihtiyaçlar için farklı hesaplayıcıları gözden geçirebilirsiniz.",
         "cta": "Hesaplayıcıyı Aç"
       }
     },
@@ -1286,7 +1312,7 @@
       "note": "Not",
       "guidesTitle": "Rehberler",
       "guidesHeading": "İlgili rehberler",
-      "guidesDesc": "Benzer etiketli rehberlere göz at.",
+      "guidesDesc": "Bu hesabın konusunu anlatan rehberler.",
       "glossaryTitle": "Sözlük",
       "glossaryHeading": "İlgili terimler",
       "glossaryDesc": "Hesaplayıcıyla aynı kavramlara bakan terimler.",
@@ -1315,7 +1341,7 @@
     },
     "comparePanel": {
       "title": "Karşılaştırma Modu",
-      "description": "Aynı girdi setiyle 2-3 senaryo oluştur, sonuçları yan yana karşılaştır.",
+      "description": "Aynı girdi setiyle 2-3 senaryo oluşturun, sonuçları yan yana karşılaştırın.",
       "scenario": "Senaryo",
       "label": "Opsiyonel etiket",
       "add": "Senaryo Ekle",
@@ -1326,20 +1352,20 @@
       "metricLabel": "Metrik",
       "emptyMetrics": "Karşılaştırılabilir metrik bulunamadı.",
       "shareSuccess": "Link kopyalandı.",
-      "shareFail": "Kopyalama başarısız. Linki manuel kopyalayabilirsin.",
+      "shareFail": "Kopyalama başarısız. Linki manuel kopyalayabilirsiniz.",
       "separator": " - "
     },
     "toolActions": {
       "shareTitle": "Paylaş & Rapor",
-      "shareDescription": "Paylaşılabilir link oluştur veya yazdırılabilir raporu aç.",
+      "shareDescription": "Paylaşılabilir link oluşturun veya yazdırılabilir raporu açın.",
       "share": "Linki Kopyala",
       "report": "PDF / Yazdır",
       "shareSuccess": "Link kopyalandı.",
-      "shareFail": "Kopyalama başarısız. Linki manuel kopyalayabilirsin."
+      "shareFail": "Kopyalama başarısız. Linki manuel kopyalayabilirsiniz."
     },
     "toolDataActions": {
       "title": "Proje ve Dışa Aktarım",
-      "description": "Hesabı yerel projeye kaydet veya giriş/çıktıları dışa aktar.",
+      "description": "Hesabı yerel projeye kaydedin veya giriş/çıktıları dışa aktar.",
       "openProjects": "Projeleri aç",
       "projectLabel": "Projeye kaydet",
       "newProject": "Yeni proje",
@@ -1403,7 +1429,7 @@
       "chartEmpty": "Grafik için geçerli değerler girin.",
       "resultEmpty": "Sonuçları görmek için hatalı alanları düzeltin.",
       "actionsTitle": "Paylaş & Rapor",
-      "actionsDescription": "Paylaşılabilir link oluştur veya yazdırılabilir raporu aç.",
+      "actionsDescription": "Paylaşılabilir link oluşturun veya yazdırılabilir raporu açın.",
       "calcFailed": "Hesaplama başarısız. Girdileri kontrol edin.",
       "required": "Zorunlu alan.",
       "invalidNumber": "Geçerli sayı girin.",
@@ -1417,10 +1443,10 @@
       "description": "Favoriler, son kullanılanlar ve özel öneriler tek yerde.",
       "imageAlt": "Kayıtlı, son kullanılan ve önerilen araçları gösteren panel",
       "favorites": "Favoriler",
-      "favoritesDescription": "Sık kullandığın hesaplayıcıların listesi.",
+      "favoritesDescription": "Sık kullandığınız hesaplayıcılar.",
       "favoritesEmpty": "Henüz favori eklemedin.",
       "recents": "Son kullanılanlar",
-      "recentsDescription": "Kaldığın yerden devam et.",
+      "recentsDescription": "Kaldığınız yerden devam edin.",
       "recentsEmpty": "Henüz bir hesaplayıcı açılmadı.",
       "recommended": "Önerilen",
       "recommendedDescription": "Son kullanılanlarınla benzer kategori veya etiketlerden seçildi.",
@@ -1437,10 +1463,10 @@
     },
     "savedCalculations": {
       "title": "Kayıtlı Hesaplarım",
-      "description": "Kayıtlar sadece bu cihazda saklanır. Tekrar açmak veya silmek için listeden istediğin kaydı kullanabilirsin.",
+      "description": "Kayıtlar sadece bu cihazda saklanır. Tekrar açmak veya silmek için listeden istediğiniz kaydı kullanabilirsiniz.",
       "loading": "Kayıtlar yükleniyor...",
       "emptyTitle": "Kayıtlı hesap bulunamadı.",
-      "emptyHint": "Bir hesaplayıcıda \"Kaydet\" butonunu kullanarak kayıt oluşturabilirsin.",
+      "emptyHint": "Bir hesaplayıcıda \"Kaydet\" butonunu kullanarak kayıt oluşturabilirsiniz.",
       "toolLibrary": "Hesaplayıcı Kütüphanesi'ne git",
       "reopen": "Tekrar Aç",
       "delete": "Sil",
@@ -1450,14 +1476,14 @@
     },
     "requestToolForm": {
       "title": "Araç iste",
-      "description": "Problemi ve girdi/çıktı yapısını yazarak yeni aracı hızla tarif edebilirsin.",
+      "description": "Problemi ve girdi/çıktı yapısını yazarak yeni aracı hızla tarif edebilirsiniz.",
       "issueTitle": "Araç isteği",
       "issueTitlePrefix": "Araç isteği",
       "back": "Hesaplayıcı Kütüphanesi",
       "submit": "İstek Gönder",
       "copy": "Kopyala",
       "copied": "Kopyalandı.",
-      "copyFail": "Kopyalama başarısız. Metni manuel kopyalayabilirsin.",
+      "copyFail": "Kopyalama başarısız. Metni manuel kopyalayabilirsiniz.",
       "history": "Gönderilen istekler",
       "emptyHistory": "Henüz istek yok.",
       "storageNote": "Tarayıcınızda yerel olarak saklanır.",
@@ -1500,10 +1526,10 @@
     },
     "unitConverter": {
       "input": {
-        "title": "Hangi dönüşümü yapmak istiyorsun?",
-        "description": "Önce kategoriyi seç, sonra kaynak ve hedef birimi belirle. Değeri girdiğinde sonuç otomatik güncellenir.",
+        "title": "Hangi dönüşümü yapmak istiyorsunuz?",
+        "description": "Önce kategoriyi seçin, sonra kaynak ve hedef birimi belirleyin. Değeri girdiğinde sonuç otomatik güncellenir.",
         "categoryLabel": "Hangi kategori üzerinde çalışıyorsun?",
-        "fromLabel": "Hangi birimden başlıyorsun?",
+        "fromLabel": "Hangi birimden başlıyorsunuz?",
         "toLabel": "Hangi birime dönüşecek?",
         "valueLabel": "Kaç birim?",
         "valuePlaceholder": "Örn. 100",
@@ -1517,13 +1543,13 @@
       },
       "result": {
         "title": "Sonuç Akışı",
-        "description": "Sonucu, ne yaptık / nasıl hesapladık / ne anlama geliyor şeklinde aşama aşama görürsün.",
+        "description": "Sonucu, ne yaptık / nasıl hesapladık / ne anlama geliyor şeklinde aşama aşama görürsünüz.",
         "step1Title": "1. Ne yaptık?",
-        "step1Body": "Girdiğin değeri önce temel birime çevirdik, sonra hedef birime dönüştürdük.",
+        "step1Body": "Girdiğiniz değeri önce temel birime çevirdik, sonra hedef birime dönüştürdük.",
         "step2Title": "2. Nasıl hesapladık?",
         "formulaLabel": "Formül",
         "step3Title": "3. Sonuç ne anlama geliyor?",
-        "step3Body": "Bu değer, girdiğin miktarın hedef birimdeki karşılığıdır. Temel birim: {baseValue} {baseUnit}"
+        "step3Body": "Bu değer, girdiğiniz miktarın hedef birimdeki karşılığıdır. Temel birim: {baseValue} {baseUnit}"
       },
       "visual": {
         "title": "Görsel Akış",
@@ -1552,7 +1578,7 @@
         "variables": [
           {
             "symbol": "V_in",
-            "description": "Girdiğin değer."
+            "description": "Girdiğiniz değer."
           },
           {
             "symbol": "V_out",
@@ -1583,12 +1609,12 @@
     },
     "toolHistory": {
       "title": "Kayıtlı Hesaplar",
-      "description": "Kaydettiğin hesaplar sadece bu cihazda saklanır. En son {count} kayıt tutulur.",
+      "description": "Kaydettiğiniz hesaplar sadece bu cihazda saklanır. En son {count} kayıt tutulur.",
       "viewAll": "Tüm kayıtları gör",
       "save": "Kaydet",
       "clear": "Kayıtları Temizle",
-      "errorNoResult": "Geçerli sonuç olmadan kayıt alamazsın.",
-      "hintSave": "Mevcut sonucu tek tıkla sakla.",
+      "errorNoResult": "Geçerli sonuç olmadan kayıt yapılamaz.",
+      "hintSave": "Mevcut sonucu tek tıkla saklayın.",
       "feedback": {
         "storeError": "Kayıt işlemi başarısız. Tarayıcı alanı dolu olabilir.",
         "saveSuccess": "Kayıt başarıyla oluşturuldu.",
@@ -1597,14 +1623,14 @@
         "clearError": "Kayıtları temizlerken hata oldu."
       },
       "loading": "Kayıtlar yükleniyor...",
-      "empty": "Henüz kayıtlı hesap yok. Sonucu kaydetmek için yukarıdaki butonu kullan.",
+      "empty": "Henüz kayıtlı hesap yok. Sonucu kaydetmek için yukarıdaki butonu kullanın.",
       "inputs": "Parametreler",
       "outputs": "Sonuç"
     },
     "advisorPanel": {
       "title": "Mühendislik Danışmanı",
       "subtitle": "Girdilere göre hızlı kontroller, aralıklar ve sonraki adım önerileri.",
-      "empty": "Şu anda bir danışman notu yok. Girdileri değiştirerek önerileri görebilirsin.",
+      "empty": "Şu anda bir danışman notu yok. Girdileri değiştirerek önerileri görebilirsiniz.",
       "severity": {
         "critical": "Kritik",
         "warn": "Uyarılar",
@@ -1616,7 +1642,7 @@
     "authModal": {
       "badge": "Google ile Giriş",
       "title": "Hesap geçmişini kaydet ve yönet",
-      "description": "Google hesabınla giriş yaparak hesaplamalarını kaydedebilir ve daha sonra kolayca görüntüleyebilirsin.",
+      "description": "Google hesabınla giriş yaparak hesaplamalarını kaydedebilir ve daha sonra kolayca görüntüleyebilirsiniz.",
       "note": "İsteğe bağlıdır; tüm hesaplayıcılar giriş yapmadan da kullanılabilir.",
       "close": "Kapat"
     },

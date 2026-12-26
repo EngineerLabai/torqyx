@@ -23,7 +23,7 @@ export default function ActionCard({
   description,
   href,
   badge,
-  ctaLabel = "Detaylari Gor",
+  ctaLabel = "Detayları Gör",
   toolId,
 }: ActionCardProps) {
   const { locale } = useLocale();
@@ -36,8 +36,8 @@ export default function ActionCard({
   return (
     <article className="flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 text-sm shadow-sm transition hover:border-slate-300 hover:shadow-md">
       <div className="space-y-2">
-        <div className="flex items-start justify-between gap-2">
-          <h3 className="break-words text-base font-semibold leading-snug text-slate-900">{title}</h3>
+        <div className="flex flex-wrap items-start justify-between gap-2">
+          <h3 className="min-w-[60%] flex-1 break-words text-base font-semibold leading-snug text-slate-900">{title}</h3>
           <div className="flex flex-wrap items-center gap-2">
             {access && accessLabel ? <AccessBadge access={access} label={accessLabel} /> : null}
             {resolvedBadge ? (

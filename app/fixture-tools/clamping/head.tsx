@@ -5,7 +5,7 @@ import { getLocaleFromCookies } from "@/utils/locale-server";
 const copy = {
   tr: {
     title: "Sıkma / Bağlama Planlama",
-    description: "Sıkma noktalarını, reaksiyonları ve kuvvet yolunu planla.",
+    description: "Sıkma noktalarını, reaksiyonları ve kuvvet yolunu planlayın.",
   },
   en: {
     title: "Clamping Plan",

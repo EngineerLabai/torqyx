@@ -115,11 +115,20 @@ describe("SEO canonicalization, domain redirects, and sitemap integrity", () => 
       expect(targetRes.headers.get("location")).toBeNull();
     }
 
-    // Unique interactive content on standards/threads is preserved (no redirect)
-    for (const threadsPath of ["/tr/standards/threads", "/en/standards/threads"]) {
-      const res = proxy(new NextRequest(`https://torqyx.com${threadsPath}`));
-      expect(res.status).toBe(200);
-      expect(res.headers.get("location")).toBeNull();
+    // The standards pages were merged into the tables and tools that carry the same data
+    const mergedStandards: Array<[string, string]> = [
+      ["/tr/standards", "/tr/referans"],
+      ["/en/standards", "/en/reference"],
+      ["/tr/standards/threads", "/tr/referans/metrik-dis-olculeri-tablosu"],
+      ["/en/standards/threads", "/en/reference/metric-thread-dimensions-table"],
+      ["/tr/standards/materials", "/tr/referans/celik-mekanik-ozellikleri-tablosu"],
+      ["/en/standards/fluids", "/en/tools/pipe-pressure-loss"],
+      ["/tr/standards/fits", "/tr/tools/tolerance-lab"],
+    ];
+    for (const [sourcePath, expectedTarget] of mergedStandards) {
+      const res = proxy(new NextRequest(`https://torqyx.com${sourcePath}`));
+      expect(res.status, sourcePath).toBe(301);
+      expect(new URL(res.headers.get("location") ?? "").pathname, sourcePath).toBe(expectedTarget);
     }
   });
 
@@ -155,16 +164,7 @@ describe("SEO canonicalization, domain redirects, and sitemap integrity", () => 
     expect(paths).toContain("/en/reference");
     expect(paths).not.toContain("/tr/materials");
     expect(paths).not.toContain("/en/materials");
-    expect(paths).toContain("/tr/standards/threads");
-    expect(paths).toContain("/en/standards/threads");
-    expect(paths).not.toContain("/tr/standards");
-    expect(paths).not.toContain("/en/standards");
-    expect(paths).not.toContain("/tr/standards/fits");
-    expect(paths).not.toContain("/en/standards/fits");
-    expect(paths).not.toContain("/tr/standards/fluids");
-    expect(paths).not.toContain("/en/standards/fluids");
-    expect(paths).not.toContain("/tr/standards/materials");
-    expect(paths).not.toContain("/en/standards/materials");
+    expect(paths.filter((entryPath) => entryPath.includes("/standards"))).toEqual([]);
     expect(paths).not.toContain("/tr/materials/s235jr");
     expect(paths).not.toContain("/en/materials/s235jr");
     expect(paths).not.toContain("/tr/tools/gear-design/simulations");
@@ -188,14 +188,10 @@ describe("SEO canonicalization, domain redirects, and sitemap integrity", () => 
     }
   }, 30000);
 
-  it("marks materials list and non-thread standards noindex/follow, keeps /standards/threads indexable, and emits parameterless canonicals", async () => {
+  it("marks the materials list noindex/follow and emits parameterless canonicals", async () => {
     const [
       { generateMetadata: materialsListMeta },
       { generateMetadata: materialDetailMeta },
-      { generateMetadata: fitsMeta },
-      { generateMetadata: fluidsMeta },
-      { generateMetadata: stdMaterialsMeta },
-      { generateMetadata: threadsMeta },
       { generateMetadata: contactMeta },
       { generateMetadata: toolsMeta },
       { generateMetadata: blogMeta },
@@ -204,10 +200,6 @@ describe("SEO canonicalization, domain redirects, and sitemap integrity", () => 
     ] = await Promise.all([
       import("@/app/[locale]/materials/page"),
       import("@/app/[locale]/materials/[id]/page"),
-      import("@/app/[locale]/standards/fits/page"),
-      import("@/app/[locale]/standards/fluids/page"),
-      import("@/app/[locale]/standards/materials/page"),
-      import("@/app/[locale]/standards/threads/page"),
       import("@/app/iletisim/page"),
       import("@/app/(tools)/tools/page"),
       import("@/app/(blog)/blog/page"),
@@ -221,21 +213,6 @@ describe("SEO canonicalization, domain redirects, and sitemap integrity", () => 
       expect(matListRobots?.index).toBe(false);
       expect(matListRobots?.follow).toBe(true);
       expect(matListMeta.alternates?.canonical).toBe(`https://torqyx.com/${locale}/materials`);
-
-      for (const [slug, fn] of [
-        ["fits", fitsMeta],
-        ["fluids", fluidsMeta],
-        ["materials", stdMaterialsMeta],
-      ] as const) {
-        const meta = await fn({ params: Promise.resolve({ locale }) });
-        const robots = meta.robots as { index?: boolean; follow?: boolean } | undefined;
-        expect(robots?.index, `${locale}/standards/${slug}`).toBe(false);
-        expect(robots?.follow, `${locale}/standards/${slug}`).toBe(true);
-      }
-
-      const threads = await threadsMeta({ params: Promise.resolve({ locale }) });
-      expect((threads.robots as { index?: boolean } | undefined)?.index).not.toBe(false);
-      expect(threads.alternates?.canonical).toBe(`https://torqyx.com/${locale}/standards/threads`);
     }
 
     const matDetailEn = await materialDetailMeta({ params: Promise.resolve({ locale: "en", id: "s235jr" }) });

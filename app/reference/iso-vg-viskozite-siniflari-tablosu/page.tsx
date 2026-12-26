@@ -1,3 +1,4 @@
+import { formatNumber } from "@/utils/number-format";
 import type { Metadata } from "next";
 import Link from "next/link";
 import ReferenceTableShell from "@/components/reference/ReferenceTableShell";
@@ -118,9 +119,9 @@ export default async function IsoVgViscosityTablePage() {
               {ISO_VG_ROWS.map((row) => (
                 <tr key={row.grade} className="hover:bg-slate-50/70">
                   <td className="whitespace-nowrap px-4 py-3 font-semibold text-slate-900">{row.grade}</td>
-                  <td className="whitespace-nowrap px-4 py-3 font-medium text-emerald-700">{row.midpoint}</td>
-                  <td className="whitespace-nowrap px-4 py-3">{row.min40}</td>
-                  <td className="whitespace-nowrap px-4 py-3">{row.max40}</td>
+                  <td className="whitespace-nowrap px-4 py-3 font-medium text-emerald-700">{formatNumber(row.midpoint, locale, { maximumFractionDigits: 2 })}</td>
+                  <td className="whitespace-nowrap px-4 py-3">{formatNumber(row.min40, locale, { maximumFractionDigits: 2 })}</td>
+                  <td className="whitespace-nowrap px-4 py-3">{formatNumber(row.max40, locale, { maximumFractionDigits: 2 })}</td>
                   <td className="px-4 py-3 text-slate-600">{isTr ? row.useTr : row.useEn}</td>
                 </tr>
               ))}

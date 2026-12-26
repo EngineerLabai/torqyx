@@ -2,6 +2,7 @@
 title: "Shaft Sizing: Torsional Stress and Angle of Twist"
 description: "Pre-size a solid shaft from torque, allowable shear stress, and angle of twist. Understand why torsion is only the starting point—not the whole design."
 date: "2026-06-14"
+dateModified: "2026-12-25"
 tags: ["shaft design", "torsional stress", "torque transmission"]
 category: "Power & Drivetrain"
 draft: false
@@ -9,7 +10,7 @@ readingTime: 5
 canonical: "https://torqyx.com/blog/saft-boyutlandirma-tork-burulma-gerilmesi"
 ---
 
-<Image src="/images/blog/saft-boyutlandirma-tork-burulma-gerilmesi.webp" alt="Technical diagram showing shaft torsion and shear stress distribution" width={1200} height={900} caption="Shaft torsion: shear stress and angle of twist for a solid circular cross-section." />
+<Image src="/images/blog/saft-boyutlandirma-tork-burulma-gerilmesi.webp" alt="Technical diagram showing shaft torsion and shear stress distribution" width={1200} height={900} caption="Shaft torsion: shear stress and angle of twist for a solid circular cross-section." priority />
 
 ## Torque alone does not size a shaft
 
@@ -17,7 +18,34 @@ The primary function of a shaft is torque transmission, but in practice a shaft 
 
 **τ = 16T / (π d³)**
 
-where T is torque (N·mm), d is shaft diameter (mm), and τ is shear stress (MPa). Because diameter appears as a cube, a 10% diameter increase reduces shear stress by roughly 27%. The torsion formula is an essential first filter — but it is not a complete design.
+where T is torque (N·mm), d is shaft diameter (mm), and τ is shear stress (MPa). Because diameter appears as a cube, a 10% diameter increase reduces shear stress by roughly 25%. The torsion formula is an essential first filter — but it is not a complete design.
+
+## Worked example: 15 kW at 960 rpm
+
+**Data:** quenched and tempered C45 with R_e = 430 MPa for diameters of 16–40 mm (EN 10083-2), safety factor S = 3.
+
+| Step | Calculation | Result |
+|---|---|---|
+| Torque | 9550 · 15 / 960 | 149.2 N·m |
+| Allowable shear stress | 430 / (1.732 · 3) | 82.8 MPa |
+| Minimum diameter | ∛(16 · 149,200 / (π · 82.8)) | 20.9 mm |
+
+That diameter covers pure torsion only. With a keyway and belt or gear loads, start at 25–28 mm.
+
+## Shaft diameter by power and speed
+
+C45 (R_e = 430 MPa), S = 3, torsion only:
+
+| Power (kW) | Speed (rpm) | Torque (N·m) | Minimum (mm) | Starting size (mm) |
+|---|---|---|---|---|
+| 5.5 | 1450 | 36.2 | 13.1 | 18–20 |
+| 7.5 | 1450 | 49.4 | 14.5 | 20 |
+| 11 | 960 | 109.4 | 18.9 | 25 |
+| 15 | 960 | 149.2 | 20.9 | 25–28 |
+| 22 | 1450 | 144.9 | 20.7 | 25–28 |
+| 37 | 960 | 368.1 | 28.3 | 35 |
+
+The fast 22 kW shaft and the slow 15 kW shaft need almost the same diameter. Torque sizes a shaft, not power.
 
 ## Why angle of twist matters
 

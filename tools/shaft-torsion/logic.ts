@@ -35,7 +35,7 @@ export const calculateShaftTorsion = (input: ShaftTorsionInput): ShaftTorsionRes
       thetaRad: null,
       thetaDeg: null,
       safety: null,
-      error: "Pozitif ve sonlu değerler girin.",
+      error: input.locale === "en" ? "Enter positive values." : "Pozitif değerler girin.",
     };
   }
 
@@ -60,7 +60,7 @@ export const calculateShaftTorsion = (input: ShaftTorsionInput): ShaftTorsionRes
       thetaRad: null,
       thetaDeg: null,
       safety: null,
-      error: "Girdiler hesaplama aralığının dışında.",
+      error: input.locale === "en" ? "Inputs are outside the calculation range." : "Girdiler hesaplama aralığının dışında.",
     };
   }
 

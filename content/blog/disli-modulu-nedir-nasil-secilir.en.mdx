@@ -2,6 +2,7 @@
 title: "What is Gear Module? Sizing and Selection Guide"
 description: "Master metric gear module sizing: understand the m = d/z relationship, standard module series (ISO 54 / DIN 780), bending strength, and undercut limits."
 date: "2026-06-22"
+dateModified: "2026-12-25"
 tags: ["gear module", "gear design", "spur gear", "mechanical engineering"]
 category: "Power & Drivetrain"
 draft: false
@@ -9,7 +10,7 @@ readingTime: 5
 canonical: "https://torqyx.com/blog/disli-modulu-nedir-nasil-secilir"
 ---
 
-<Image src="/images/blog/disli-modulu-nedir-nasil-secilir.webp" alt="Technical diagram demonstrating gear module geometry and tooth sizing" width={1200} height={900} caption="Gear module definition: relationship between pitch diameter, tooth count, and tooth size." />
+<Image src="/images/blog/disli-modulu-nedir-nasil-secilir.webp" alt="Technical diagram demonstrating gear module geometry and tooth sizing" width={1200} height={900} caption="Gear module definition: relationship between pitch diameter, tooth count, and tooth size." priority />
 
 ## The module defines the geometric scale of a gear
 
@@ -62,6 +63,30 @@ Selecting a module is not a standalone geometric exercise; it involves balancing
 
 4. **Pitch line velocity and acoustic noise**:
    At high rotational speeds (v > 10 m/s), smaller modules with larger tooth counts generate higher contact overlap ratios (contact ratio ε_α > 1.4), producing significantly lower vibration, smoother mesh transition, and quieter gearbox operation than coarse teeth.
+
+## Small or large module? The trade-off at a fixed pitch diameter
+
+Changing the module while the pitch diameter stays the same changes the tooth count: a 120 mm gear holds 60 teeth at m = 2 but only 24 at m = 5.
+
+| | Small module, many teeth | Large module, few teeth |
+|---|---|---|
+| Tooth root strength | Low | High |
+| Shock load tolerance | Weak | Good |
+| Contact ratio | High | Low |
+| Noise and vibration | Low | High |
+| Undercut risk | Low | High on the pinion |
+| Typical use | Servo axes, machine tools, fast gearboxes | Conveyors, cranes, mixers |
+
+## Worked example: module for 200 N·m
+
+**Data:** pinion torque T₁ = 200 N·m, z₁ = 20, ratio 3 (z₂ = 60), face width b = 10·m, quenched and tempered C45 with an allowable root stress of 180 MPa, load factor K = 1.6, Lewis form factor Y = 0.32.
+
+1. **Minimum module:** m ≥ ∛[2·K·T₁ / (z₁ · 10 · Y · σ)] = ∛[640,000 / 11,520] = 3.82 mm.
+2. **Standard value:** the next Series 1 module is 4 mm.
+3. **Check:** the tangential force is F_t = 2·T₁/d₁ = 5,000 N and the root stress about 156 MPa, below the limit. With m = 3 the same check gives 370 MPa.
+4. **Geometry:** d₁ = 80 mm, d₂ = 240 mm, centre distance 160 mm, face width 40 mm.
+
+Treat this as a first choice. The final design still needs ISO 6336 checks for root and contact stress.
 
 ## Sizing procedure and iterative refinement
 

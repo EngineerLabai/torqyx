@@ -2,11 +2,11 @@
   "version": "1.0",
   "lastUpdated": "2026-02-07",
   "howTo": [
-    "Güç ve devir değerini gir.",
-    "Mekanik verimi (η) yüzde olarak belirle.",
-    "Tablodan ideal tork, verimli tork ve hp değerini kontrol et."
+    "Güç ve devir değerini girin.",
+    "Mekanik verimi (η) yüzde olarak belirleyin.",
+    "Tablodan ideal tork, verimli tork ve hp değerini kontrol edin."
   ],
-  "formula": "P(kW) = T(N·m) * n(rpm) / 9550 | T = 9550 * P / n | hp = kW * 1.34102 | T_eff = T * η",
+  "formula": "P(kW) = T(N·m) * n(rpm) / 9550 | T = 9550 * P / n | hp = kW * 1,34102 | T_eff = T * η",
   "examples": [
     {
       "title": "5,5 kW motor",

@@ -1,13 +1,14 @@
 {
   "version": "1.1.0",
-  "lastUpdated": "2026-10-15",
+  "lastUpdated": "2026-12-26",
   "howTo": [
     "Enter the applied tensile or compressive force F in newtons (N).",
     "Enter the resisting cross-sectional area A in square millimetres (mm²).",
-    "Select the material grade to establish the reference yield strength Re (MPa).",
-    "Review the resulting nominal stress σ = F / A and static safety factor n = Re / σ."
+    "Enter the length L in millimetres. The length change is calculated for it.",
+    "Select the material. The yield strength Re fills in by itself; change it if your material certificate gives another value.",
+    "Read the stress, the length change, and the safety factor."
   ],
-  "formula": "σ = F / A | n = Re / σ",
+  "formula": "σ = F / A | n = Re / σ | ΔL = F · L / (E · A)",
   "examples": [
     {
       "title": "Tensile tie rod in structural steel S355",

@@ -6,11 +6,11 @@ import type { ChartInput } from "./types";
 
 const COPY = {
   tr: {
-    title: "Hangi senaryoyu görselleştirmek istiyorsun?",
-    description: "Yay sabiti ve maksimum yer değiştirmeyi gir. Grafik otomatik oluşur.",
-    stiffnessLabel: "Yay sabiti (k) nedir? (N/m)",
-    displacementLabel: "Maksimum yer değiştirme kaç mm?",
-    stepsLabel: "Kaç adımda örnekleyelim?",
+    title: "Yay değerleri",
+    description: "Yay sabitini ve en büyük yer değiştirmeyi girin. Grafik kendiliğinden çizilir.",
+    stiffnessLabel: "Yay sabiti k (N/m)",
+    displacementLabel: "En büyük yer değiştirme (mm)",
+    stepsLabel: "Tablodaki nokta sayısı",
     stiffnessPlaceholder: "Örn. 500",
     displacementPlaceholder: "Örn. 20",
     stepsPlaceholder: "Örn. 6",

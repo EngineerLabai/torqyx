@@ -72,13 +72,13 @@ export const toolMethodNotes: Record<string, ToolMethodNotesByLocale> = {
         },
         {
           name: "Tork faktörü (K)",
-          range: "0.16–0.30 (veya özel K)",
+          range: "0,16–0,30 (veya özel K)",
           impact: "Yüzey ve yağlama durumunu temsil eder; ±%25 ve üzeri dağılım gösterebilir.",
         },
         {
           name: "Ön yük oranı (c)",
           unit: "c · Sp",
-          range: "0.75 (sökülür) / 0.90 (kalıcı)",
+          range: "0,75 (sökülür) / 0,90 (kalıcı)",
           impact: "Hedef ön yük Fi ve tork T doğrudan bu oranla ölçeklenir.",
         },
       ],
@@ -100,8 +100,8 @@ export const toolMethodNotes: Record<string, ToolMethodNotesByLocale> = {
         inputs: {
           "Nominal çap": "M10 (d=10 mm, P=1.5 mm)",
           "Kalite": "8.8 (Sp=580 MPa)",
-          "Tork faktörü K": "0.20 (Bilinmiyor / Çinko kaplı)",
-          "Ön yük oranı c": "0.75 (Sökülüp tekrar takılan)",
+          "Tork faktörü K": "0,20 (Bilinmiyor / Çinko kaplı)",
+          "Ön yük oranı c": "0,75 (Sökülüp tekrar takılan)",
         },
         outputs: {
           "As": "57.99 mm²",
@@ -118,14 +118,14 @@ export const toolMethodNotes: Record<string, ToolMethodNotesByLocale> = {
             "Tork faktörü K sahada ±%25 ve üzeri dağılım gösterebildiğinden aynı tork farklı ön yükler doğurur. Kritik bağlantılarda tam VDI 2230 hesabı, tork+açı veya gerinim ölçümü tercih edilir.",
         },
         {
-          question: "Ön yük oranı c = 0.75 mi 0.90 mı olmalı?",
+          question: "Ön yük oranı c = 0,75 mi 0,90 mı olmalı?",
           answer:
-            "Sökülüp tekrar takılan bağlantılarda varsayılan c = 0.75, kalıcı (yeniden kullanılmayan) bağlantılarda c = 0.90 alınır. VDI 2230'daki %90 oranı eşdeğer akma gerilmesi kullanımına dayandığı için proof yükü oranıyla doğrudan aynı değildir.",
+            "Sökülüp tekrar takılan bağlantılarda varsayılan c = 0,75, kalıcı (yeniden kullanılmayan) bağlantılarda c = 0,90 alınır. VDI 2230'daki %90 oranı eşdeğer akma gerilmesi kullanımına dayandığı için proof yükü oranıyla doğrudan aynı değildir.",
         },
         {
           question: "Yağlama torku nasıl etkiler?",
           answer:
-            "Yağlama K katsayısını düşürür (ör. 0.30'dan 0.18'e); aynı torkla çok daha yüksek ön yük oluşur ve cıvata aşırı gerilebilir.",
+            "Yağlama K katsayısını düşürür (ör. 0,30'dan 0,18'e); aynı torkla çok daha yüksek ön yük oluşur ve cıvata aşırı gerilebilir.",
         },
         {
           question: "İnç (UNC/UNF) cıvatalar için geçerli mi?",
@@ -354,8 +354,8 @@ export const toolMethodNotes: Record<string, ToolMethodNotesByLocale> = {
   "simple-stress": {
     tr: {
       intro: [
-        "Eksenel çekme yükü altında kesit gerilmesini ve emniyet katsayısını hesaplar.",
-        "Malzeme akma dayanımı ile karşılaştırma yaparak hızlı bir dayanım kontrolü sağlar.",
+        "Çubuk, saplama, askı veya bağlantı laması gibi yalnız ekseni boyunca yüklenen parçalar için kullanılır.",
+        "Gerilmeyi malzemenin akma dayanımıyla karşılaştırır ve parçanın ne kadar uzadığını verir.",
       ],
       inputs: [
         {
@@ -372,8 +372,14 @@ export const toolMethodNotes: Record<string, ToolMethodNotesByLocale> = {
         },
         {
           name: "Malzeme",
-          range: "S235, S355, C45...",
-          impact: "Akma dayanımı Re değerini belirler.",
+          range: "S235, S355, C45, 42CrMo4, 304, 6082-T6",
+          impact: "Akma dayanımını ve elastisite modülünü belirler. Akma dayanımını elle de değiştirebilirsiniz.",
+        },
+        {
+          name: "Boy (L)",
+          unit: "mm",
+          range: "10–10000",
+          impact: "Uzamayı doğru orantılı artırır, gerilmeyi değiştirmez.",
         },
       ],
       formula: {
@@ -381,8 +387,9 @@ export const toolMethodNotes: Record<string, ToolMethodNotesByLocale> = {
         expressions: [
           "σ = F / A",
           "n = Re / σ",
+          "ΔL = F · L / (E · A)",
         ],
-        notes: ["A mm² girildiğinde σ değeri MPa çıkar."],
+        notes: ["Kuvvet N, alan mm² girildiğinde gerilme MPa çıkar. E çelikte 210 GPa, paslanmazda 200 GPa, alüminyumda 70 GPa alınır."],
       },
       assumptions: [
         "Eksenel yükleme ve düzgün gerilme dağılımı varsayılır.",
@@ -392,19 +399,21 @@ export const toolMethodNotes: Record<string, ToolMethodNotesByLocale> = {
         inputs: {
           "Kuvvet": "8000 N",
           "Alan": "100 mm²",
+          "Boy": "500 mm",
           "Malzeme": "S235",
         },
         outputs: {
-          "Gerilme": "≈ 80 MPa",
-          "Emniyet katsayısı": "≈ 2.9",
+          "Gerilme": "80 MPa",
+          "Emniyet katsayısı": "2,94",
+          "Uzama": "0,19 mm",
         },
-        interpretation: "Emniyet katsayısı 2’nin üzerinde olduğu için statik çekme için güvenli kabul edilir.",
+        interpretation: "Emniyet katsayısı 2’nin üstünde. Parçada 20 mm genişlik kaybettiren bir delik olsaydı net kesitle yeniden hesaplamak gerekirdi.",
       },
       faqs: [
         {
-          question: "Basınç yüklerinde de kullanılabilir mi?",
+          question: "Basma yükünde de kullanılabilir mi?",
           answer:
-            "Gerilme hesabı aynı olsa da basınçta burkulma riski vardır. İnce elemanlarda burkulma ayrıca kontrol edilmelidir.",
+            "Gerilme aynı bağıntıyla bulunur, ama ince ve uzun parça bu gerilmeye ulaşmadan burkulur. Burkulmayı ayrıca kontrol edin.",
         },
         {
           question: "Kesme veya eğilme gerilmesi için uygun mu?",
@@ -414,7 +423,7 @@ export const toolMethodNotes: Record<string, ToolMethodNotesByLocale> = {
         {
           question: "Hangi emniyet katsayısı yeterli?",
           answer:
-            "Statik yüklerde genellikle 1.5–2 arası, dinamik yüklerde daha yüksek değerler tercih edilir.",
+            "Yükü iyi bilinen durağan parçalarda 1,5–2 yeterlidir. Darbeli veya değişken yükte 3 ve üstü alınır, ayrıca yorulma hesabı yapılır.",
         },
       ],
     },

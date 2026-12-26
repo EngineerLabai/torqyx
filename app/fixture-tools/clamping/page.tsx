@@ -206,7 +206,7 @@ const clampingCopy: Record<"tr" | "en", ClampingCopy> = {
       directionNote: "İşleme yönü notu",
       warningTitle: "Uyarılar",
       noWarnings: "Kritik uyarı yok. Kuvvet yolu ve deformasyon doğrulamasını yine kontrol edin.",
-      lowFriction: "μ < 0.15: Sürtünme düşük, mekanik stopper/pim önerilir.",
+      lowFriction: "μ < 0,15: Sürtünme düşük, mekanik stopper/pim önerilir.",
       highForce: "Yüksek kıskaç kuvveti: Temas alanını artırın veya ilave reaksiyon noktası ekleyin.",
       useStopper: "Yanal yük için ayrı stopper/pin kullanımı önerildi.",
       missingInputs: "Sonuç için pozitif ağırlık, SF, μ ve kıskaç sayısı girin.",
@@ -838,7 +838,7 @@ function NumberField({ label, value, onChange }: { label: string; value: string;
         value={value}
         onChange={(event) => onChange(event.target.value)}
         className="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-xs outline-none focus:border-slate-900 focus:ring-1 focus:ring-slate-900/40"
-       aria-label="Number input"/>
+      />
     </label>
   );
 }

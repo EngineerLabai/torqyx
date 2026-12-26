@@ -1,68 +1,97 @@
-﻿---
+---
 title: "Şaft Boyutlandırma: Tork ve Burulma Gerilmesi Hesabı"
-description: "Şaft çapını tork, burulma gerilmesi ve burulma açısı üzerinden ön boyutlandırın; eğilme, yorulma ve kama etkisini unutmayın."
+description: "Güç ve devirden mil çapı hesabı: burulma gerilmesi formülü, 15 kW çözümlü örnek, çap tablosu, burulma açısı ve eğilme kontrolü."
 date: "2026-06-14"
-tags: ["şaft boyutlandırma", "tork ve aktarma", "mühendislik hesabı"]
+dateModified: "2026-12-25"
+tags: ["mil çapı hesabı", "şaft boyutlandırma", "burulma gerilmesi", "tork"]
 category: "Güç ve Aktarma"
 draft: false
-readingTime: 5
-canonical: "https://torqyx.com/blog/saft-boyutlandirma-tork-burulma-gerilmesi"
+readingTime: 7
+canonical: "https://torqyx.com/tr/blog/saft-boyutlandirma-tork-burulma-gerilmesi"
 ---
 
-<Image src="/images/blog/saft-boyutlandirma-tork-burulma-gerilmesi.webp" alt="Şaft boyutlandırma ve burulma gerilmesini gösteren teknik blog görseli" width={1200} height={900} />
+<Image src="/images/blog/saft-boyutlandirma-tork-burulma-gerilmesi.webp" alt="Dolu milde burulma gerilmesinin dağılımı" width={1200} height={900} priority />
 
-## Şaft çapı sadece torka göre belirlenmez
+Mil çapı hesabı dört adımdır: güç ve devirden torku bulun, malzemeden izin verilen gerilmeyi çıkarın, en küçük çapı hesaplayın, sonra burulma açısını ve eğilmeyi kontrol edin. İlk üç adım birkaç dakika sürer. Hataların çoğu dördüncü adım atlandığında ortaya çıkar.
 
-Bir şaftın temel görevi tork iletmek olabilir; fakat gerçek uygulamada şaft aynı anda eğilme, eksenel yük, çentik etkisi, kama yuvası, rulman reaksiyonu ve yorulma yükü de taşır. İlk ön boyutlandırmada burulma gerilmesi önemli bir başlangıç kriteridir. Dolu dairesel bir şaft için basitleştirilmiş gerilme ilişkisi tau = 16T / (pi d^3) olarak yazılabilir. Burada T tork, d çap ve tau kayma gerilmesidir. Çapın küp kuvvetiyle etkili olması, küçük çap değişimlerinin gerilme üzerinde büyük fark yaratabildiğini gösterir. Ancak bu formül tek başına nihai tasarım için yeterli değildir.
+## Formüller
 
-## Burulma açısı neden önemlidir?
+$$T = 9550 \cdot \frac{P}{n} \qquad \tau = \frac{16\,T}{\pi d^3} \qquad d \ge \sqrt[3]{\frac{16\,T}{\pi\,\tau_{izin}}}$$
 
-Şaft yeterince sağlam olabilir ama fazla dönebilir. Burulma açısı, özellikle konum hassasiyeti, senkron hareket veya dişli temasının kararlı olması gereken sistemlerde kritik hale gelir. Burulma açısı tork, şaft boyu, malzemenin kayma modülü ve polar atalet momentiyle ilişkilidir. Uzun ve ince şaftlarda gerilme kabul edilebilir görünse bile elastik dönme fazla olabilir. Bu durum redüktör backlash'iyle birleştiğinde konum hatası, titreşim veya kontrol kararsızlığı yaratabilir. Bu nedenle şaft boyutlandırmasında hem dayanım hem rijitlik kontrolü yapılmalıdır.
+$P$ kW, $n$ d/dak ve $T$ N·m cinsindendir; gerilme hesabında tork N·mm'ye çevrilir. İzin verilen kayma gerilmesi von Mises ölçütüyle bulunur:
 
-## Tasarım adımları
+$$\tau_{izin} = \frac{R_e}{\sqrt{3} \cdot S}$$
 
-İlk olarak motor veya aktarma elemanından gelen maksimum ve sürekli tork belirlenir. İkinci adımda şaft üzerindeki kasnak, dişli, zincir ve kaplin kuvvetlerinden doğan eğilme momentleri hesaplanır. Üçüncü adımda kesit değişimleri, kama kanalı, segman yuvası ve omuz radyüsleri gibi çentik bölgeleri değerlendirilir. Dördüncü adımda seçilen malzemenin akma, yorulma ve yüzey durumuna göre izin verilen gerilmeler belirlenir. Sonra şaft çapı, burulma ve birleşik gerilme koşullarına göre iteratif olarak seçilir. Rulman yerleri, geçmeler ve imalat toleransları da bu geometriyi etkiler.
+Gerilme çapın küpüyle azalır. Çapı %10 büyütmek burulma gerilmesini yaklaşık %25 düşürür.
 
-## Kama, kaplin ve dişli etkisi
+## Çözümlü örnek: 15 kW, 960 d/dak
 
-Şaftın en zayıf noktası çoğu zaman nominal gövde çapı değildir. Kama yuvası kesit alanını azaltır ve çentik etkisi oluşturur. Dişli veya kasnak göbeği yanlış geçmeyle monte edilirse şaft yüzeyinde fretting, aşınma veya ilave eğilme doğabilir. Kaplin hizasızlığı ise özellikle uzun şaftlarda tekrarlı eğilme yükü yaratır. Bu nedenle şaft hesabı, güç iletim elemanlarından bağımsız düşünülemez. İyi bir tasarımda dişli ve rulman yerleşimi, eğilme momentini ve sehimleri azaltacak şekilde yapılır.
+**Veriler:** C45 ıslah çeliği, 16–40 mm çap aralığında R_e = 430 MPa (EN 10083-2), emniyet katsayısı S = 3.
+
+| Adım | Hesap | Sonuç |
+|---|---|---|
+| Tork | 9550 · 15 / 960 | 149,2 N·m |
+| İzin verilen gerilme | 430 / (1,732 · 3) | 82,8 MPa |
+| En küçük çap | ∛(16 · 149.200 / (π · 82,8)) | 20,9 mm |
+
+Bu çap yalnız saf burulma içindir. Kama kanalı gerilmeyi yükseltir, kayış ve dişli ise eğilme ekler. Bu yüzden ilk seçim 25–28 mm olmalıdır.
+
+## Güç ve devire göre mil çapı tablosu
+
+C45 (R_e = 430 MPa), S = 3, yalnız burulma:
+
+| Güç (kW) | Devir (d/dak) | Tork (N·m) | En küçük çap (mm) | Başlangıç önerisi (mm) |
+|---|---|---|---|---|
+| 5,5 | 1450 | 36,2 | 13,1 | 18–20 |
+| 7,5 | 1450 | 49,4 | 14,5 | 20 |
+| 11 | 960 | 109,4 | 18,9 | 25 |
+| 15 | 960 | 149,2 | 20,9 | 25–28 |
+| 22 | 1450 | 144,9 | 20,7 | 25–28 |
+| 37 | 960 | 368,1 | 28,3 | 35 |
+
+22 kW'lık hızlı mil ile 15 kW'lık yavaş mil neredeyse aynı çapı ister. Mili güç değil tork belirler.
+
+## Burulma açısı kontrolü
+
+Mil kırılmadan da fazla dönebilir. Dönme açısı:
+
+$$\theta = \frac{T L}{G J} \qquad J = \frac{\pi d^4}{32}$$
+
+Çelikte $G$ yaklaşık 80 GPa'dır. Yukarıdaki 149 N·m tork için bir metrede:
+
+| Çap (mm) | Burulma gerilmesi (MPa) | Dönme (derece/m) |
+|---|---|---|
+| 25 | 48,6 | 2,8 |
+| 28 | 34,6 | 1,8 |
+| 30 | 28,1 | 1,3 |
+
+Genel makinelerde metre başına 0,25–1° sık kullanılan sınırdır. Dayanım açısından rahat olan 25 mm mil, uzun bir hatta bu sınırı aşar. Uzun ve hassas millerde çapı gerilme değil dönme açısı belirler.
+
+## Eğilme eklenirse
+
+Kasnak veya dişli mile yan kuvvet uygular. Eğilme ve burulma birlikteyken von Mises eşdeğer gerilmesi kullanılır:
+
+$$\sigma_{v} = \sqrt{\sigma_b^2 + 3\tau^2} \qquad \sigma_b = \frac{32\,M}{\pi d^3}$$
+
+28 mm milde, yatağın 60 mm dışındaki kasnağa 1200 N kayış çekmesi etkisin. Eğilme gerilmesi 33 MPa, burulma 35 MPa, eşdeğer gerilme 69 MPa olur; akmaya karşı emniyet yaklaşık 6'dır. Bu değer yüksek görünür, ama dönen milde eğilme her turda yön değiştirir. Kama kanalında çentik etkisi ve yüzey pürüzlülüğü hesaba katıldığında yorulma emniyeti bunun çok altına iner. Kesin hesap DIN 743 ile yapılır.
 
 ## Sık yapılan hatalar
 
-Sadece nominal torkla hesap yapmak, dinamik yük katsayılarını ve kalkış momentini atlamak en yaygın hatadır. İkinci hata, şaft çapını gerilmeye göre seçip burulma açısını kontrol etmemektir. Üçüncü hata, kama kanalı veya diş açılmış bölgelerde çentik etkisini yok saymaktır. Dördüncü hata ise yüksek dayanımlı malzeme kullanınca her geometrinin güvenli olacağını düşünmektir. Yorulma dayanımı yüzey kalitesi, çentik, korozyon ve gerilme yığılmasıyla ciddi biçimde değişir.
+- **Yalnız nominal torku kullanmak.** Asenkron motorun kalkış ve devrilme torku nominalin 2–3 katıdır.
+- **Kama kanalını yok saymak.** Kanal hem kesiti küçültür hem gerilmeyi yığar. En dar kesit çoğu zaman oradadır.
+- **Daha dayanımlı çelikle mili inceltmek.** Çeliklerin rijitliği hemen hemen aynıdır. İnce mil, çeliği ne olursa olsun daha çok döner.
+- **Kasnağı yatağa uzak bırakmak.** Eğilme momenti mesafeyle doğru orantılıdır; 60 mm yerine 120 mm, eğilme gerilmesini iki katına çıkarır.
 
-## Saha senaryosu ve karar mantığı
+## Kendi değerlerinizle hesaplayın
 
-Bir şaftta dişli veya kasnak konumu rulmanlara uzaksa, aynı torkta eğilme momenti büyür. Bu nedenle sadece burulma denkleminden çıkan çapla imalata gitmek risklidir. Şaft boyu ve yatak aralığı değişince sehim ve yorulma koşulları da değişir. Bu yaklaşım, okuyucunun tek bir tablo değerini doğrudan tasarım kararı olarak kullanmasını engeller. Hesap sonucu ilk filtreleme için güçlü bir araçtır; ancak nihai seçimde uygulamanın kendi yükleri, malzemeleri, çevresi ve bakım şekli mutlaka dikkate alınmalıdır.
+<ToolLink href="/tr/tools/shaft-torsion" title="Mil Burulma Gerilmesi ve Burulma Açısı Hesabı" description="Tork, çap ve uzunluktan gerilmeyi, dönme açısını ve emniyet katsayısını hesaplayın." />
 
-## Burulma hesabına eklenmesi gerekenler
+- [Kama ölçüleri ve tolerans tablosu](/tr/referans/kama-olculeri-ve-tolerans-tablosu)
+- [Kama tasarımı](/tr/guides/kama-tasarimi-101)
+- [42CrMo4 mü, C45 mi?](/tr/blog/42crmo4-c45-mil-malzemesi-secimi)
+- [Tork ve güç arasındaki fark](/tr/blog/tork-ve-guc-arasindaki-fark)
 
-Şaft çapı yalnız izin verilen kayma gerilmesiyle seçilmemelidir. Kama kanalı, omuz geçişi, segman yuvası ve kesit değişimleri gerilme yığılması oluşturabilir. Eğilme momenti ile burulma aynı anda bulunuyorsa eşdeğer gerilme yaklaşımı kullanılmalı; özellikle dönen millerde yorulma etkisi göz ardı edilmemelidir. Rijitlik de çoğu uygulamada dayanım kadar önemlidir: çok ince bir şaft kırılmadan çalışsa bile fazla burulabilir, hizalamayı bozabilir veya titreşimi artırabilir. Ayrıca kritik devir, yatak açıklığı, kaplin tipi ve üretim toleransları şaft tasarımının parçasıdır. Nihai çap seçiminde hem statik dayanım hem de çalışma kalitesi kontrol edilmelidir.
+## Kaynaklar
 
-## Kontrolün tamamlanması
-
-Son çap belirlendikten sonra seçilen malzemenin yorulma dayanımı, yüzey işlemi ve imalat yöntemi de teknik resimde açıkça belirtilmelidir. Böylece hesapta kabul edilen sınırlar, üretimde farkında olmadan zayıflatılmaz.
-
-## Uygulama kontrolü
-
-Uygulama kontrolünde maksimum tork, çevrimsel tork, şaft boyu, malzeme, kesit değişimleri ve izin verilen burulma açısı birlikte tanımlanmalıdır. Torqyx Mil Burulma Hesaplayıcı, tork-çap-uzunluk ilişkisini ilk ön boyutlandırmada hızlıca değerlendirmenizi sağlar.
-
-## İlgili Torqyx hesaplayıcısı
-
-Bu konudaki temel girdileri hızlıca kontrol etmek için Mil Burulma Hesaplayıcı aracını kullanın.
-
-<ToolLink href="/tr/tools/shaft-torsion" title="Mil Burulma Hesaplayıcı" description="Tork, çap ve uzunluğa göre burulma gerilmesi ve dönme açısını hesaplayın." />
-
-
-## İlgili mühendislik rehberleri
-
-- [Kama Tasarımı 101 Rehberi](/tr/guides/kama-tasarimi-101)
-- [Press-Fit Bağlantıları ve Tolerans Seçimi](/tr/guides/press-fit-baglantilari-tolerans-secimi)
-
-## Teknik kaynaklar
-
-- Shigley's Mechanical Engineering Design - Shaft design and fatigue chapters.
-
-- ISO 281 - Rolling bearings - Dynamic load ratings and rating life.
-
-- DIN 743 - Calculation of load capacity of shafts and axles.
+- DIN 743: Millerin ve aksların taşıma kapasitesi hesabı
+- Shigley's Mechanical Engineering Design: mil tasarımı ve yorulma bölümleri

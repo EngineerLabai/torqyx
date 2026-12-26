@@ -2,9 +2,9 @@
   "version": "1.0",
   "lastUpdated": "2026-02-07",
   "howTo": [
-    "Tork, çap, uzunluk ve kayma modülünü gir.",
-    "İzin verilen kayma gerilmesi varsa ekle.",
-    "Kayma gerilmesi, dönme açısı ve emniyeti kontrol et."
+    "Tork, çap, uzunluk ve kayma modülünü girin.",
+    "İzin verilen kayma gerilmesi varsa ekleyin.",
+    "Kayma gerilmesi, dönme açısı ve emniyeti kontrol edin."
   ],
   "formula": "τ = 16·T / (π·d^3) | J = π·d^4/32 | θ = (T·L)/(J·G)",
   "examples": [

@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { formatNumberFixed, localizeDecimals } from "@/utils/number-format";
+import type { Locale } from "@/utils/locale";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import {
   BOLT_PROPERTY_CLASSES,
@@ -15,7 +17,7 @@ type GradeFilter = "all" | BoltPropertyClass;
 
 const COPY = {
   tr: {
-    searchPlaceholder: "Cıvata ölçüsü ara (örn: M12, M8, 1.75)...",
+    searchPlaceholder: "Cıvata ölçüsü ara (örn: M12, M8, 1,75)...",
     allPitches: "Tüm Adımlar",
     coarsePitch: "Kaba Adım",
     finePitch: "İnce Adım",
@@ -33,17 +35,18 @@ const COPY = {
       torqueUncoated: "Kaplamasız (K=0,30)",
       torqueStandard: "Çinko / Bilinmiyor (K=0,20)",
       torqueLubricated: "Yağlanmış (K=0,18)",
-      action: "Hesaplayıcı",
+      action: "Kendi değeriniz",
     },
-    tableFootnote: "* Tüm tork ve ön yük değerleri ISO 898-1 proof gerilmesinin %75'i (F_i = 0,75 · A_s · S_p) üzerinden T = K · F_i · d formülüyle TORQYX Cıvata Hesaplayıcı motoru tarafından deterministik olarak hesaplanmıştır.",
-    calculateBtn: "Kendi Değerinle Hesapla",
+    tableFootnote: "* Tüm tork ve ön yük değerleri ISO 898-1 proof gerilmesinin %75'i (F_i = 0,75 · A_s · S_p) üzerinden T = K · F_i · d formülüyle hesaplanmıştır. Cıvata hesaplayıcısı aynı değerleri verir.",
+    calculateBtn: "Hesapla",
+    preloadNote: "Ön yük: S_p'nin %75'i (ISO 898-1)",
     coarseBadge: "Kaba",
     fineBadge: "İnce",
     emptyTitle: "Eşleşen cıvata bulunamadı",
     emptyDesc: "Arama teriminizi veya filtreleri değiştirerek tekrar deneyin.",
     calcBannerTitle: "Kalıcı Bağlantı (c = 0,90) veya Özel K Katsayısı mı Gerekiyor?",
     calcBannerDesc: "Kaplamasız (K=0,30), çinko/standart (K=0,20) ve yağlanmış (K=0,18) ön ayarlarının ötesinde kadmiyum kaplı (K=0,16), özel K değeri veya kalıcı bağlantı (%90 proof yükü) için etkileşimli hesaplayıcıyı kullanın. Kritik bağlantılarda tam VDI 2230 hesabı veya üretici verisi kullanın.",
-    calcBannerCta: "Bolt Calculator'ı Başlat",
+    calcBannerCta: "Cıvata hesaplayıcısını aç",
   },
   en: {
     searchPlaceholder: "Search bolt size (e.g. M12, M8, 1.75)...",
@@ -64,10 +67,11 @@ const COPY = {
       torqueUncoated: "Uncoated (K=0.30)",
       torqueStandard: "Zinc / Unknown (K=0.20)",
       torqueLubricated: "Lubricated (K=0.18)",
-      action: "Calculator",
+      action: "Your values",
     },
-    tableFootnote: "* All torque and clamp load values are deterministically calculated at 75% of ISO 898-1 proof stress (F_i = 0.75 · A_s · S_p) via T = K · F_i · d using the TORQYX Bolt Calculator engine.",
-    calculateBtn: "Calculate with Own Values",
+    tableFootnote: "* All torque and clamp load values are calculated at 75% of ISO 898-1 proof stress (F_i = 0.75 · A_s · S_p) with T = K · F_i · d. The bolt calculator gives the same values.",
+    calculateBtn: "Calculate",
+    preloadNote: "Preload: 75% of S_p (ISO 898-1)",
     coarseBadge: "Coarse",
     fineBadge: "Fine",
     emptyTitle: "No matching bolts found",
@@ -78,19 +82,19 @@ const COPY = {
   },
 } as const;
 
-function formatTorque(val: number): string {
+function formatTorque(val: number, locale: Locale): string {
   if (val < 10) {
-    return val.toFixed(2);
+    return formatNumberFixed(val, locale, 2);
   }
-  return val.toFixed(1);
+  return formatNumberFixed(val, locale, 1);
 }
 
-function formatArea(val: number): string {
-  return val < 10 ? val.toFixed(2) : val.toFixed(1);
+function formatArea(val: number, locale: Locale): string {
+  return formatNumberFixed(val, locale, val < 10 ? 2 : 1);
 }
 
-function formatForce(val: number): string {
-  return val < 10 ? val.toFixed(2) : val.toFixed(1);
+function formatForce(val: number, locale: Locale): string {
+  return formatNumberFixed(val, locale, val < 10 ? 2 : 1);
 }
 
 export default function BoltTorqueTableClient() {
@@ -102,7 +106,7 @@ export default function BoltTorqueTableClient() {
   const [gradeFilter, setGradeFilter] = useState<GradeFilter>("all");
 
   const filteredRows = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = query.trim().toLowerCase().replace(",", ".");
 
     return BOLT_TORQUE_TABLE_DATA.filter((row: BoltTorqueRow) => {
       // Query filter
@@ -160,9 +164,9 @@ export default function BoltTorqueTableClient() {
 
       {/* Filter and Search Bar */}
       <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-wrap items-center gap-3">
           {/* Search Input */}
-          <div className="relative flex-1 max-w-md">
+          <div className="relative min-w-[230px] flex-1">
             <input
               type="text"
               value={query}
@@ -271,7 +275,7 @@ export default function BoltTorqueTableClient() {
         {/* Counter */}
         <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-3 text-[11px] text-slate-500">
           <span>{copy.showingResults(filteredRows.length, BOLT_TORQUE_TABLE_DATA.length)}</span>
-          <span className="font-mono text-slate-400">Preload: 75% Sp (ISO 898-1)</span>
+          <span className="font-mono text-slate-400">{copy.preloadNote}</span>
         </div>
       </div>
 
@@ -292,33 +296,33 @@ export default function BoltTorqueTableClient() {
         <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
           <div className="overflow-x-auto">
             <table className="min-w-full border-collapse text-left text-xs">
-              <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold text-slate-600 uppercase tracking-wider">
+              <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold text-slate-600">
                 <tr>
-                  <th scope="col" className="px-4 py-3.5 whitespace-nowrap">
+                  <th scope="col" className="sticky left-0 z-10 bg-slate-50 px-3 py-3 align-bottom">
                     {copy.tableHeaders.size}
                   </th>
-                  <th scope="col" className="px-3 py-3.5 text-center whitespace-nowrap">
+                  <th scope="col" className="px-2 py-3 text-center align-bottom">
                     {copy.tableHeaders.pitchType}
                   </th>
-                  <th scope="col" className="px-3 py-3.5 text-center whitespace-nowrap">
+                  <th scope="col" className="px-2 py-3 text-center align-bottom">
                     {copy.tableHeaders.grade}
                   </th>
-                  <th scope="col" className="px-3 py-3.5 text-right whitespace-nowrap">
+                  <th scope="col" className="px-2.5 py-3 text-right align-bottom">
                     {copy.tableHeaders.as} <span className="font-normal text-slate-400">[mm²]</span>
                   </th>
-                  <th scope="col" className="px-3 py-3.5 text-right whitespace-nowrap">
+                  <th scope="col" className="px-2.5 py-3 text-right align-bottom">
                     {copy.tableHeaders.fv} <span className="font-normal text-slate-400">[kN]</span>
                   </th>
-                  <th scope="col" className="px-4 py-3.5 text-right whitespace-nowrap bg-amber-50/50 text-amber-900">
+                  <th scope="col" className="px-2.5 py-3 text-right align-bottom bg-amber-50/50 text-amber-900">
                     {copy.tableHeaders.torqueUncoated} <span className="font-normal text-amber-700">[N·m]</span>
                   </th>
-                  <th scope="col" className="px-4 py-3.5 text-right whitespace-nowrap bg-blue-50/50 text-blue-900">
+                  <th scope="col" className="px-2.5 py-3 text-right align-bottom bg-blue-50/50 text-blue-900">
                     {copy.tableHeaders.torqueStandard} <span className="font-normal text-blue-700">[N·m]</span>
                   </th>
-                  <th scope="col" className="px-4 py-3.5 text-right whitespace-nowrap bg-emerald-50/50 text-emerald-900">
+                  <th scope="col" className="px-2.5 py-3 text-right align-bottom bg-emerald-50/50 text-emerald-900">
                     {copy.tableHeaders.torqueLubricated} <span className="font-normal text-emerald-700">[N·m]</span>
                   </th>
-                  <th scope="col" className="px-4 py-3.5 text-center whitespace-nowrap">
+                  <th scope="col" className="px-2.5 py-3 text-center align-bottom">
                     {copy.tableHeaders.action}
                   </th>
                 </tr>
@@ -333,14 +337,18 @@ export default function BoltTorqueTableClient() {
                       className="transition-colors hover:bg-slate-50/80 group"
                     >
                       {/* Bolt Size */}
-                      <td className="px-4 py-3 whitespace-nowrap font-semibold text-slate-900">
+                      <td className="sticky left-0 z-10 whitespace-nowrap bg-white px-3 py-2.5 font-semibold text-slate-900 group-hover:bg-slate-50">
                         <div className="flex items-center gap-2">
-                          <span className="font-mono text-sm">{row.threadLabel}</span>
+                          <span className="font-mono text-sm">
+                            {localizeDecimals(row.threadLabel, locale)}
+                            {/* The class column scrolls away on a phone, so repeat it here. */}
+                            <span className="block text-[11px] font-medium text-slate-500 sm:hidden">{row.grade}</span>
+                          </span>
                         </div>
                       </td>
 
                       {/* Pitch Type */}
-                      <td className="px-3 py-3 text-center whitespace-nowrap">
+                      <td className="px-2 py-2.5 text-center whitespace-nowrap">
                         <span
                           className={`inline-flex items-center rounded-md px-2 py-0.5 text-[10px] font-semibold ${
                             row.pitchType === "coarse"
@@ -353,7 +361,7 @@ export default function BoltTorqueTableClient() {
                       </td>
 
                       {/* Grade */}
-                      <td className="px-3 py-3 text-center whitespace-nowrap">
+                      <td className="px-2 py-2.5 text-center whitespace-nowrap">
                         <span
                           className={`inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-bold ${
                             row.grade === "8.8"
@@ -368,36 +376,36 @@ export default function BoltTorqueTableClient() {
                       </td>
 
                       {/* Tensile Stress Area As */}
-                      <td className="px-3 py-3 text-right whitespace-nowrap font-mono text-slate-600">
-                        {formatArea(row.As)}
+                      <td className="px-2.5 py-2.5 text-right whitespace-nowrap font-mono text-slate-600">
+                        {formatArea(row.As, locale)}
                       </td>
 
                       {/* Preload Force Fv */}
-                      <td className="px-3 py-3 text-right whitespace-nowrap font-mono font-medium text-slate-800">
-                        {formatForce(row.Fv)}
+                      <td className="px-2.5 py-2.5 text-right whitespace-nowrap font-mono font-medium text-slate-800">
+                        {formatForce(row.Fv, locale)}
                       </td>
 
                       {/* Uncoated Torque */}
-                      <td className="px-4 py-3 text-right whitespace-nowrap font-mono font-bold text-amber-800 bg-amber-50/30">
-                        {formatTorque(row.torqueUncoated)}
+                      <td className="px-2.5 py-2.5 text-right whitespace-nowrap font-mono font-bold text-amber-800 bg-amber-50/30">
+                        {formatTorque(row.torqueUncoated, locale)}
                       </td>
 
                       {/* Zinc / Unknown Standard Torque */}
-                      <td className="px-4 py-3 text-right whitespace-nowrap font-mono font-bold text-blue-800 bg-blue-50/30">
-                        {formatTorque(row.torqueStandard)}
+                      <td className="px-2.5 py-2.5 text-right whitespace-nowrap font-mono font-bold text-blue-800 bg-blue-50/30">
+                        {formatTorque(row.torqueStandard, locale)}
                       </td>
 
                       {/* Lubricated Torque */}
-                      <td className="px-4 py-3 text-right whitespace-nowrap font-mono font-bold text-emerald-800 bg-emerald-50/30">
-                        {formatTorque(row.torqueLubricated)}
+                      <td className="px-2.5 py-2.5 text-right whitespace-nowrap font-mono font-bold text-emerald-800 bg-emerald-50/30">
+                        {formatTorque(row.torqueLubricated, locale)}
                       </td>
 
                       {/* Action CTA */}
-                      <td className="px-4 py-3 text-center whitespace-nowrap">
+                      <td className="px-2.5 py-2.5 text-center whitespace-nowrap">
                         <Link
                           href={calculatorUrl}
                           className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 shadow-sm transition hover:border-emerald-500 hover:bg-emerald-50 hover:text-emerald-700"
-                          title={`${row.threadLabel} (${row.grade})`}
+                          title={`${localizeDecimals(row.threadLabel, locale)} (${row.grade})`}
                         >
                           <span>{copy.calculateBtn}</span>
                           <span className="text-[10px]">↗</span>

@@ -1,59 +1,38 @@
 {/* Tool: gear-design/calculators/backlash-calculator */}
-<Callout type="info" title="Engineering Scope">
-This calculator determines recommended operational backlash boundaries for cylindrical involute gears based on module, face width, and thermal expansion differentials between gears and gearboxes under ISO 1328 and DIN 3967 standards.
-</Callout>
+Backlash is the clearance left between the non-working flanks of two meshing teeth. Too little and the gears bind when they warm up; too much and the teeth knock whenever the load reverses.
 
-## Governing Formulas & Methodology
+## What the calculator does
 
-Nominal backlash calculation based on DIN 3967 empirical practice:
-
-<Formula label="Backlash Boundaries and Thermal Expansion">
-j_nom = 0.04 · m + 0.001 · b | j_min = 0.8 · j_nom | j_max = 1.2 · j_nom
+<Formula label="Backlash when cold">
+j_nom = 0.04 · m + 0.001 · b   |   j_min = 0.8 · j_nom   |   j_max = 1.2 · j_nom
 </Formula>
 
-Thermal elongation across operating center distance (a):
+When the gearbox warms up, the housing and the gears expand by different amounts and the shafts move apart:
 
-<Formula label="Center Distance Thermal Growth">
-Δa = a · (α_housing · ΔT_housing - α_gear · ΔT_gear)
+<Formula label="Effect of heating">
+Δa = a · Δα · ΔT   |   Δj = 2 · Δa · tan 20°
 </Formula>
 
-## Parameter Definitions
+Δα is the expansion coefficient of the housing minus that of the gears. A positive result opens the backlash, a negative one closes it.
 
-<Table>
-  <thead>
-    <tr>
-      <th>Parameter</th>
-      <th>Unit</th>
-      <th>Definition</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Module (m)</td>
-      <td>mm</td>
-      <td>Standard gear module</td>
-    </tr>
-    <tr>
-      <td>Face Width (b)</td>
-      <td>mm</td>
-      <td>Axial gear tooth width</td>
-    </tr>
-    <tr>
-      <td>Center Distance (a)</td>
-      <td>mm</td>
-      <td>Operating distance between pinion and gear rotational axes</td>
-    </tr>
-    <tr>
-      <td>Thermal Expansion Coeff (α_th)</td>
-      <td>µm/(m·°C)</td>
-      <td>Linear thermal coefficient (Steel: ~11.5, Aluminum: ~23, Cast Iron: ~10.5)</td>
-    </tr>
-  </tbody>
-</Table>
+| Housing (steel gears) | Δα [µm/m·°C] | Backlash when warm |
+|---|---|---|
+| Aluminium | about +11.6 | Grows |
+| Steel | 0 | Unchanged |
+| Cast iron | about –1 | Shrinks very slightly |
 
-## Functional Significance of Backlash
+The table assumes that housing and gears reach the same temperature. At start-up the gears heat first and the backlash closes for a while, which is why gearboxes started cold under load tend to bind in the first few minutes.
 
-<Callout type="warning" title="Critical Design Balance">
-- Insufficient Backlash: Results in tooth interference during thermal transients, lubricant film breakdown, friction spikes, micro-welding, and tooth flank scuffing.
-- Excessive Backlash: Generates torsional impact shocks upon torque reversal, audible gear rattle, and excessive kinematic hysteresis in positioning servo loops.
-</Callout>
+## Symbols and units
+
+| Symbol | Unit | Meaning |
+|---|---|---|
+| m | mm | Module |
+| b | mm | Face width |
+| a | mm | Centre distance |
+| ΔT | °C | Temperature rise above assembly temperature |
+| j | mm | Circumferential backlash at the pitch circle |
+
+## Limits
+
+The first line is a rule of thumb for a starting value, not a table from a standard. The backlash on the drawing comes from the tooth thickness allowance in DIN 3967 and the centre distance tolerance of the housing.

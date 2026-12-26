@@ -1,11 +1,11 @@
 ﻿## Hesaplama Açıklaması
 
 <Callout type="info" title="Nasıl kullanılır?">
-<StepList title="Kısa adımlar" steps={["Cıvata ölçüsü ve ISO 898-1 sınıfını seç", "Ön yük oranı c (0.75 veya 0.90) ile yüzey K faktörünü belirle", "Gerilme alanı, ön yük ve torku oku"]} />
+<StepList title="Kısa adımlar" steps={["Cıvata ölçüsü ve ISO 898-1 sınıfını seçin", "Ön yük oranı c (0,75 veya 0,90) ile yüzey K faktörünü belirleyin", "Gerilme alanı, ön yük ve torku oku"]} />
 </Callout>
 
 <Formula label="Gerilme alanı, ön yük, tork">
-As = (π/4) · (d - 0.9382·P)^2
+As = (π/4) · (d - 0,9382·P)^2
 Fi = c · As · Sp
 T = K · Fi · (d / 1000)
 </Formula>
@@ -16,7 +16,7 @@ ISO metrik cıvata bağlantılarında gerilme alanını, proof gerilmesi (S_p) b
 **Varsayımlar**
 - ISO metrik diş profili (gerilme alanı formülü) kullanılır.
 - K tork faktörü yağlama ve kaplama koşullarını tek ampirik sabitte temsil eder (±%25+ saha dağılımı).
-- Ön yük ISO 898-1 proof gerilmesi S_p üzerinden hesaplanır; c = 0.75 sökülüp takılan, c = 0.90 kalıcı bağlantılar içindir.
+- Ön yük ISO 898-1 proof gerilmesi S_p üzerinden hesaplanır; c = 0,75 sökülüp takılan, c = 0,90 kalıcı bağlantılar içindir.
 
 **Birimler**
 - d, P: mm
@@ -39,7 +39,7 @@ Tork katsayısı K sahada ±%25 ve üzeri sapma gösterir. Kritik bağlantılard
   locale="tr"
   version="v1.1"
   lastUpdated="2026-02-07"
-  assumptions={["ISO metrik diş", "Ampirik K katsayısı", "Ön yük S_p'ye göre (c = 0.75 / 0.90)"]}
+  assumptions={["ISO metrik diş", "Ampirik K katsayısı", "Ön yük S_p'ye göre (c = 0,75 / 0,90)"]}
   references={["ISO 898-1", "Shigley / Machinery's Handbook", "ISO 68-1"]}
 />
 
@@ -48,25 +48,25 @@ Tork katsayısı K sahada ±%25 ve üzeri sapma gösterir. Kritik bağlantılard
 ### Örnek 1: M8 kaplamasız bağlantı
 
 **Girdiler**
-- d = 8 mm, P = 1.25 mm
+- d = 8 mm, P = 1,25 mm
 - Sınıf: 8.8 (S_p = 580 MPa)
-- Ön yük oranı c: 0.75 (%75 S_p, sökülüp takılan bağlantı)
-- Tork faktörü K: 0.30 (kaplamasız / siyah yüzey)
+- Ön yük oranı c: 0,75 (%75 S_p, sökülüp takılan bağlantı)
+- Tork faktörü K: 0,30 (kaplamasız / siyah yüzey)
 
 **Çıktılar**
-- As = 36.61 mm²
-- F_i = 15.92 kN
-- T = 38.22 N·m
+- As = 36,61 mm²
+- F_i = 15,92 kN
+- T = 38,22 N·m
 
 ### Örnek 2: M10 yağlanmış bağlantı
 
 **Girdiler**
-- d = 10 mm, P = 1.5 mm
+- d = 10 mm, P = 1,5 mm
 - Sınıf: 10.9 (S_p = 830 MPa)
-- Ön yük oranı c: 0.75 (%75 S_p, sökülüp takılan bağlantı)
-- Tork faktörü K: 0.18 (yağlanmış)
+- Ön yük oranı c: 0,75 (%75 S_p, sökülüp takılan bağlantı)
+- Tork faktörü K: 0,18 (yağlanmış)
 
 **Çıktılar**
-- As = 57.99 mm²
-- F_i = 36.10 kN
-- T = 64.98 N·m
+- As = 57,99 mm²
+- F_i = 36,10 kN
+- T = 64,98 N·m

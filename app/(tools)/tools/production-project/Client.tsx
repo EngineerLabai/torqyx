@@ -68,7 +68,7 @@ const COPY = {
       { label: "Pres", value: 74 },
       { label: "Güç", value: 88 },
     ],
-    positivePrompt: "Pozitif değerler gir.",
+    positivePrompt: "Pozitif değerler girin.",
     taktTitle: "1) Takt Time",
     taktTimeLabel: "Net süre (dk/mesai)",
     demandLabel: "Talep (adet/mesai)",
@@ -91,7 +91,7 @@ const COPY = {
     loadHelper: "Tipik: 70-90%",
     powerLoaded: "P (kW) - yükte",
     powerNote:
-      "Not: P[kW] = T[Nm] x n[rpm] / 9550. Servis faktörleri ve verim için motor datasına bak.",
+      "Not: P[kW] = T[Nm] x n[rpm] / 9550. Servis faktörleri ve verim için motor datasına bakın.",
   },
   en: {
     badge: "Production & Project",

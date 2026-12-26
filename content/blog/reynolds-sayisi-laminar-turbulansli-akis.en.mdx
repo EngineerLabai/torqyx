@@ -4,6 +4,7 @@ description: >-
   Understand the dimensionless Reynolds number formula Re = rho v D / mu and the
   physics distinguishing laminar, transitional, and turbulent pipe flow.
 date: '2026-06-04'
+dateModified: "2026-12-25"
 tags:
   - Reynolds number explained
   - fluid mechanics
@@ -15,7 +16,7 @@ readingTime: 5
 canonical: 'https://torqyx.com/en/blog/reynolds-number-laminar-turbulent-flow'
 ---
 
-<Image src="/images/blog/reynolds-sayisi-laminar-turbulansli-akis.webp" alt="Technical diagram illustrating laminar streamline vs turbulent eddy flow in pipes" width={1200} height={900} caption="Streamline parabolic velocity profile (laminar) versus turbulent boundary mixing." />
+<Image src="/images/blog/reynolds-sayisi-laminar-turbulansli-akis.webp" alt="Technical diagram illustrating laminar streamline vs turbulent eddy flow in pipes" width={1200} height={900} caption="Streamline parabolic velocity profile (laminar) versus turbulent boundary mixing." priority />
 
 ## What Does the Reynolds Number Quantify?
 
@@ -56,8 +57,44 @@ The boundary between 2,300 and 4,000 is not a rigid barrier. Pipe vibrations, ab
 ## Temperature and Viscosity Sensitivity
 
 Fluid viscosity is intensely temperature-dependent. For ISO VG 46 mineral hydraulic oil:
-- At 20 °C ($\nu \approx 120\text{ cSt}$), flow through a return line may be completely laminar ($Re < 1000$).
-- At 60 °C ($\nu \approx 25\text{ cSt}$), the same volumetric flow accelerates $Re$ fivefold, transitioning the line into turbulent flow and fundamentally altering cooling and pressure dynamics.
+- At 20 °C ($\nu \approx 134\text{ cSt}$), flow through a return line is usually laminar.
+- At 60 °C ($\nu \approx 21\text{ cSt}$), the same volumetric flow raises $Re$ about sixfold and can take the line into the transition range.
+
+## Which Fluid Flows in Which Regime?
+
+At 1.5 m/s in a 50 mm bore pipe:
+
+| Fluid | ν (cSt) | Re | Regime |
+|---|---|---|---|
+| Water, 20 °C | 1.00 | 74,700 | Turbulent |
+| Water, 60 °C | 0.475 | 157,900 | Turbulent |
+| ISO VG 46 oil, 40 °C | 46 | 1,630 | Laminar |
+| Air, 20 °C | 15.1 | 4,970 | Turbulent |
+
+## Worked Example 1: Hydraulic Oil Line
+
+A 15 m line with a 20 mm bore carries 18.85 L/min of ISO VG 46 oil at 40 °C (ν = 46 cSt, ρ = 875 kg/m³).
+
+1. Velocity: v = Q/A = 1.0 m/s
+2. Reynolds number: Re = 1.0 · 0.020 / (46 · 10⁻⁶) = 435, so the flow is laminar
+3. Friction factor: f = 64/435 = 0.147
+4. Pressure loss: ΔP = 32·μ·L·v/D² = 48,300 Pa, or 0.48 bar
+
+At 10 °C the same oil is about 260 cSt. Re falls to 76 and the loss rises to 2.7 bar, which is why filter bypass valves open on a cold start.
+
+## Worked Example 2: Water Line
+
+A 50 m commercial steel pipe with an 80 mm bore (ε = 0.045 mm) carries water at 2.5 m/s and 20 °C.
+
+1. Reynolds number: Re = 2.5 · 0.080 / 10⁻⁶ = 200,000, so the flow is turbulent
+2. Haaland equation: f = 0.0190
+3. Pressure loss: ΔP = f·(L/D)·ρv²/2 ≈ 37,000 Pa, or 0.37 bar
+
+## Limits of the Thresholds
+
+- **Rectangular ducts** use the [hydraulic diameter](/en/glossary/hydraulic-diameter), D_h = 2ab/(a + b).
+- **External flow over a flat plate** changes regime near Re = 5 · 10⁵, based on plate length.
+- **Stirred tanks** define Re with the impeller diameter and have different limits.
 
 ## Related Torqyx Calculation Tool
 

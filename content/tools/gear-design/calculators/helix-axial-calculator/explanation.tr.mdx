@@ -1,52 +1,32 @@
 {/* Tool: gear-design/calculators/helix-axial-calculator */}
-<Callout type="info" title="Mühendislik Kapsamı">
-Bu araç; helisel dişlilerde helis açısının (β) kavrama oranı, akustik gürültü ve eksenel itme kuvveti (Fa) üzerindeki etkisini optimize eder.
-</Callout>
+Helisel dişlinin dişleri eğik olduğundan diş kuvvetinin bir bölümü mil boyunca iter. Hesaplayıcı bu eksenel kuvveti, teğetsel ve radyal kuvvetle birlikte verir. Eksenel kuvvet hangi rulmanın seçileceğini belirler.
 
-## Formüller ve Hesaplama Metodolojisi
+## Bağıntılar
 
-Helis açısı ($\beta$), dişli genişliği ($b$) ve normal modül ($m_n$) ile helis kavrama oranı ($\epsilon_\beta$):
-
-<Formula label="Helis Kavrama Oranı">
-ε_β = (b · sin(β)) / (π · m_n)
+<Formula label="Tork ve teğetsel kuvvet">
+T = 9550 · P / n   |   F_t = 2000 · T / d
 </Formula>
 
-Helis açısından kaynaklanan eksenel itme kuvvetinin teğetsel kuvvete oranı:
-
-<Formula label="Eksenel İtme Oranı">
-F_a / F_t = tan(β)
+<Formula label="Eksenel ve radyal kuvvet">
+F_a = F_t · tan(β)   |   F_r = F_t · tan(α_n) / cos(β)
 </Formula>
 
-- $\beta = 8^\circ \to F_a = 0.14 \times F_t$
-- $\beta = 15^\circ \to F_a = 0.27 \times F_t$
-- $\beta = 25^\circ \to F_a = 0.47 \times F_t$
+P kW, n d/dak, T N·m, d mm, kuvvetler N cinsindendir.
 
-## Değişken Açıklamaları
+## Helis açısı büyüdükçe eksenel kuvvet
 
-<Table>
-  <thead>
-    <tr>
-      <th>Parametre</th>
-      <th>Birim</th>
-      <th>Açıklama</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Helis Açısı (β)</td>
-      <td>derece</td>
-      <td>Tek kademeli helisel dişlide tipik 8°–20°, çift helis (çavuş) dişlide 25°–45°</td>
-    </tr>
-    <tr>
-      <td>Eksenel Kuvvet (Fa)</td>
-      <td>N</td>
-      <td>Yataklara binen eksenel reaksiyon kuvveti</td>
-    </tr>
-  </tbody>
-</Table>
+| β | F_a / F_t | Yaygın kullanım |
+|---|---|---|
+| 8° | 0,14 | Düşük eksenel yük, düze yakın çalışma |
+| 15° | 0,27 | Genel amaçlı redüktör |
+| 20° | 0,36 | Sessiz çalışan redüktör |
+| 25° | 0,47 | Konik makaralı veya eğik bilyalı rulman ister |
+| 30° | 0,58 | Çoğunlukla çift helisel (çavuş) dişlide |
 
-## Doğrulama ve Güvenlik Uyarıları
+Çift helisel dişlide iki yarının eksenel kuvvetleri birbirini götürür. Bu yüzden helis açısı 25–45° arasında seçilebilir.
 
-<Callout type="warning" title="Önemli Uyarılar">
-Helis açısını gereksiz yere büyük seçmek ($\beta > 20^\circ$) eksenel kuvveti aşırı büyüterek rulman maliyetini ve sürtünme ısısını artırır.
-</Callout>
+## Dikkat edilecekler
+
+- Dönme yönü değişince eksenel kuvvetin yönü de değişir. İki yönde çalışan milde her iki yön için rulman hesabı yapın.
+- NU ve N tipi silindirik makaralı rulmanlar eksenel yük taşımaz.
+- Sonuç, darbesiz ve sabit tork içindir. Kalkış torku ve darbe için yük katsayısını ayrıca uygulayın.

@@ -1,0 +1,26 @@
+## Example 1: Tension and shear at the same time
+
+Area 200 mm², axial force 20 kN, shear force 8 kN, material S235.
+
+- Normal stress: 100 MPa
+- Shear stress: 40 MPa
+- Von Mises: √(100² + 3 × 40²) = 121.7 MPa
+- Safety factor: 235 / 121.7 = **1.93**
+
+Looking at tension alone gives 2.35. Shear lowers the safety factor by almost a fifth.
+
+## Example 2: Fixing the ends makes a bar 4 times stiffer in buckling
+
+Steel bar, 1,200 mm long, I = 20,000 mm⁴:
+
+| Ends | K | Critical load |
+|---|---|---|
+| Both pinned | 1.0 | 28.8 kN |
+| Both fixed | 0.5 | 115 kN |
+
+No real joint is perfectly fixed, so welded ends are taken as K = 0.65–0.8. Divide the critical load by at least 3; a slightly bent bar buckles well below the Euler load.
+
+## Related pages
+
+- [How to choose a safety factor](/en/blog/factor-of-safety-engineering-calculations)
+- [Beam bending and deflection](/en/guides/beam-bending-deflection-euler-bernoulli)

@@ -1,34 +1,24 @@
-## Örnek 1: Modül 2
+## Örnek 1: Alüminyum gövdede ısınan redüktör
 
-Modül 2 dişli için bosluk.
+Modül 2 mm, diş genişliği 30 mm, eksen mesafesi 150 mm. Gövde alüminyum, dişliler çelik; redüktör 40 °C ısınıyor.
 
-**Girdiler**
-- Modül 2
-- Diş sayısı 20/40
-- Bosluk hedefi 0.05-0.10 mm
+- Soğukta boşluk: 0,04 · 2 + 0,001 · 30 = 0,110 mm (0,088–0,132 mm arası)
+- Gövde ile dişlinin genleşme farkı 11,6 µm/m·°C olduğundan eksenler 0,070 mm açılır.
+- Boşluk 2 · 0,070 · tan 20° = 0,051 mm artar.
+- Isınınca nominal boşluk **0,161 mm** olur.
 
-**Çıktılar**
-- Backlash aralığı 0.05-0.10 mm
+Konumlama ekseninde bu artış önemlidir; ya gövde çelik seçilir ya da boşluksuz dişli kullanılır.
 
-**Notlar**
-- Isıl genleşme için pay bırak.
+## Örnek 2: Dökme demir gövde
 
-## Örnek 2: Modül 4
+Modül 6 mm, genişlik 75 mm, eksen mesafesi 240 mm. Dökme demir çelikten biraz az genleşir (fark yaklaşık –1 µm/m·°C) ve makine 50 °C ısınıyor.
 
-Modül 4 dişli için bosluk.
+- Soğukta boşluk: 0,315 mm
+- Değişim: –0,009 mm
 
-**Girdiler**
-- Modül 4
-- Diş sayısı 18/54
-- Bosluk hedefi 0.10-0.20 mm
+Dökme demir gövdede ısınma boşluğu neredeyse değiştirmez. Ağır redüktörlerde bu malzemenin seçilmesinin bir nedeni de budur.
 
-**Çıktılar**
-- Backlash aralığı 0.10-0.20 mm
+## İlgili sayfalar
 
-**Notlar**
-- Montaj toleransi ile kontrol et.
-
-
-## İlgili içerikler
-- <a href="/tr/guides/rulman-secimi-icin-hizli-rehber">Rulman seçimi için hızlı rehber</a>
-- <a href="/tr/glossary/backlash">Backlash terimi</a>
+- [Dişli ömrünü kısaltan 6 tasarım hatası](/tr/blog/disli-omrunu-kisaltan-tasarim-hatalari)
+- [Dişli modülü nasıl seçilir?](/tr/blog/disli-modulu-nedir-nasil-secilir)

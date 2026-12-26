@@ -10,8 +10,8 @@ import { withLocalePrefix } from "@/utils/locale-path";
 import AdvisorPanel from "@/src/components/tools/AdvisorPanel";
 import { getAdvisorInsights } from "@/src/lib/advisor/engine";
 import type { Locale } from "@/utils/locale";
+import { estimateBacklash } from "@/lib/gears/forces";
 
-const STEEL_ALPHA = 12e-6; // 1/°C
 
 type BacklashCalculatorClientProps = {
   initialDocs?: ToolDocsResponse | null;
@@ -24,15 +24,15 @@ const COPY = {
       badge: "Backlash",
       title: "Backlash Hesaplayıcı",
       description:
-        "Modül, yüz genişliği, merkez mesafesi ve sıcaklık farkı ile min/nom/max backlash tahmini yapar (basit rehber).",
+        "Modül, diş genişliği, eksen mesafesi ve sıcaklık farkı ile min/nom/max backlash tahmini yapar (basit rehber).",
     },
     status: "Aktif",
     fields: {
       module: "Modül m [mm]",
-      faceWidth: "Yüz genişliği b [mm]",
-      centerDistance: "Merkez mesafesi a [mm]",
-      deltaT: "Sıcaklık farkı ΔT [°C]",
-      alphaTh: "Isıl genleşme α_th [µm/m·°C]",
+      faceWidth: "Diş genişliği b [mm]",
+      centerDistance: "Eksen mesafesi a [mm]",
+      deltaT: "Isınma ΔT [°C]",
+      alphaTh: "Gövde ile dişlinin genleşme farkı Δα [µm/m·°C]",
     },
     actions: {
       sample: "Örnek değerlerle doldur",
@@ -41,15 +41,15 @@ const COPY = {
       min: "Min backlash j_min [mm]",
       nominal: "Nominal backlash j_nom [mm]",
       max: "Maksimum backlash j_max [mm]",
-      thermal: "Termal düzeltme Δa [mm]",
-      nominalAdj: "Nominal (ΔT sonrası)",
-      minMaxAdj: "Min/Max (ΔT sonrası)",
+      thermal: "Isınmanın boşluğa etkisi Δj [mm]",
+      nominalAdj: "Nominal, ısınmış",
+      minMaxAdj: "En az / en çok, ısınmış",
     },
     errors: {
       invalid: "Pozitif değerler giriniz.",
     },
     note:
-      "Bu tahmin ISO/DIN rehber mantığına uygun basit bir ön hesap yaklaşımıdır; gerçek tolerans sınıfı ve çizim gereksinimleri için standart tablolara bakınız.",
+      "Ön hesap içindir: j = 0,04·m + 0,001·b, sınırlar ±%20, Δj = 2·a·Δα·ΔT·tan 20°. Alüminyum gövde ve çelik dişlide Δα ≈ 11,6; ikisi de çelikse 0 girin. Kesin değer DIN 3967 tolerans sınıfından alınır.",
   },
   en: {
     header: {
@@ -64,8 +64,8 @@ const COPY = {
       module: "Module m [mm]",
       faceWidth: "Face width b [mm]",
       centerDistance: "Center distance a [mm]",
-      deltaT: "Temperature delta ΔT [°C]",
-      alphaTh: "Thermal expansion α_th [µm/m·°C]",
+      deltaT: "Temperature rise ΔT [°C]",
+      alphaTh: "Housing minus gear expansion Δα [µm/m·°C]",
     },
     actions: {
       sample: "Fill with sample values",
@@ -74,15 +74,15 @@ const COPY = {
       min: "Min backlash j_min [mm]",
       nominal: "Nominal backlash j_nom [mm]",
       max: "Max backlash j_max [mm]",
-      thermal: "Thermal correction Δa [mm]",
-      nominalAdj: "Nominal (after ΔT)",
-      minMaxAdj: "Min/Max (after ΔT)",
+      thermal: "Backlash change from heating Δj [mm]",
+      nominalAdj: "Nominal, warm",
+      minMaxAdj: "Min / max, warm",
     },
     errors: {
       invalid: "Please enter positive values.",
     },
     note:
-      "This is a simplified estimate aligned with ISO/DIN guidance. Check tolerance class tables and drawings for final design.",
+      "For preliminary sizing: j = 0.04·m + 0.001·b, limits ±20%, Δj = 2·a·Δα·ΔT·tan 20°. For an aluminium housing with steel gears Δα ≈ 11.6; enter 0 if both are steel. Take the final value from the DIN 3967 tolerance class.",
   },
 } as const;
 
@@ -107,8 +107,8 @@ function BacklashCalculator({ copy, locale }: { copy: BacklashCopy; locale: Loca
     module: "2",
     faceWidth: "30",
     centerDistance: "150",
-    deltaT: "10",
-    alphaTh: "12",
+    deltaT: "40",
+    alphaTh: "11.6",
   });
 
   const res = useMemo(() => {
@@ -116,17 +116,15 @@ function BacklashCalculator({ copy, locale }: { copy: BacklashCopy; locale: Loca
     const b = Number(inp.faceWidth);
     const a = Number(inp.centerDistance);
     const dT = Number(inp.deltaT);
-    const alphaTh = Number(inp.alphaTh) * 1e-6 || STEEL_ALPHA;
-    const ok = m > 0 && b > 0 && a > 0;
+    const ok = m > 0 && b > 0 && a > 0 && Number.isFinite(dT) && Number.isFinite(Number(inp.alphaTh));
     if (!ok) return null;
-    const jNom = 0.04 * m + 0.001 * b; // simple nominal backlash estimate
-    const jMin = 0.8 * jNom;
-    const jMax = 1.2 * jNom;
-    const thermal = a * alphaTh * dT; // center distance thermal expansion
-    const jNomAdj = jNom + thermal;
-    const jMinAdj = jMin + thermal;
-    const jMaxAdj = jMax + thermal;
-    return { jNom, jMin, jMax, thermal, jNomAdj, jMinAdj, jMaxAdj };
+    return estimateBacklash({
+      module: m,
+      faceWidth: b,
+      centerDistance: a,
+      deltaT: dT,
+      expansionDifference: Number(inp.alphaTh) * 1e-6,
+    });
   }, [inp]);
 
   const advisorInsights = useMemo(
@@ -164,7 +162,7 @@ function BacklashCalculator({ copy, locale }: { copy: BacklashCopy; locale: Loca
           <button
             type="button"
             onClick={() =>
-              setInp({ module: "2", faceWidth: "30", centerDistance: "150", deltaT: "10", alphaTh: "12" })
+              setInp({ module: "2", faceWidth: "30", centerDistance: "150", deltaT: "40", alphaTh: "11.6" })
             }
             className="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 transition hover:border-slate-400 hover:bg-slate-100"
           >
@@ -175,14 +173,14 @@ function BacklashCalculator({ copy, locale }: { copy: BacklashCopy; locale: Loca
 
       {res ? (
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          <Result label={copy.results.min} value={`${res.jMin.toFixed(3)} mm`} />
-          <Result label={copy.results.nominal} value={`${res.jNom.toFixed(3)} mm`} />
-          <Result label={copy.results.max} value={`${res.jMax.toFixed(3)} mm`} />
-          <Result label={copy.results.thermal} value={`${res.thermal.toFixed(4)} mm`} />
-          <Result label={copy.results.nominalAdj} value={`${res.jNomAdj.toFixed(3)} mm`} />
+          <Result label={copy.results.min} value={`${res.min.toFixed(3)} mm`} />
+          <Result label={copy.results.nominal} value={`${res.nominal.toFixed(3)} mm`} />
+          <Result label={copy.results.max} value={`${res.max.toFixed(3)} mm`} />
+          <Result label={copy.results.thermal} value={`${res.thermalChange.toFixed(3)} mm`} />
+          <Result label={copy.results.nominalAdj} value={`${res.nominalWarm.toFixed(3)} mm`} />
           <Result
             label={copy.results.minMaxAdj}
-            value={`${res.jMinAdj.toFixed(3)} / ${res.jMaxAdj.toFixed(3)} mm`}
+            value={`${res.minWarm.toFixed(3)} / ${res.maxWarm.toFixed(3)} mm`}
           />
         </div>
       ) : (
@@ -200,7 +198,7 @@ function BacklashCalculator({ copy, locale }: { copy: BacklashCopy; locale: Loca
 
 function Header({ copy }: { copy: BacklashCopy["header"] }) {
   const { locale } = useLocale();
-  const calculatorsHref = withLocalePrefix("/tools/gear-design/calculators", locale);
+  const calculatorsHref = withLocalePrefix("/tools/gear-design#disli-hesaplayicilari", locale);
   return (
     <section className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(56,189,248,0.08),transparent_28%),radial-gradient(circle_at_80%_0%,rgba(59,130,246,0.08),transparent_24%)]" />
@@ -241,7 +239,7 @@ function Field({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-slate-900 focus:ring-1 focus:ring-slate-900/30"
-       aria-label="Number input"/>
+      />
     </label>
   );
 }

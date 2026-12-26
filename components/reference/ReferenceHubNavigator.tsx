@@ -37,10 +37,10 @@ const referenceLinks: HubLink[] = [
   },
   {
     href: "/reference/metrik-dis-olculeri-tablosu",
-    title: { tr: "ISO metrik diş ölçüleri tablosu", en: "ISO metric thread dimensions table" },
+    title: { tr: "Metrik diş tablosu", en: "Metric thread table" },
     description: {
-      tr: "ISO 261/724 M3–M24 hatve, gerilme alanı (As), kılavuz matkap ve ISO 273 boşluk deliği çapları.",
-      en: "ISO 261/724 M3–M24 pitch, stress area (As), tap drill, and ISO 273 clearance hole diameters.",
+      tr: "M3–M36 kaba ve ince diş: hatve, diş dibi, gerilme alanı, kılavuz matkabı ve geçiş deliği.",
+      en: "M3–M36 coarse and fine threads: pitch, minor diameter, stress area, tap drill, and clearance hole.",
     },
   },
   {
@@ -89,14 +89,6 @@ const referenceLinks: HubLink[] = [
     description: {
       tr: "Ra ve yüzey işleme notları için pratik referans.",
       en: "Practical reference for Ra and surface-finishing notes.",
-    },
-  },
-  {
-    href: "/standards/threads",
-    title: { tr: "Vida ve diş standartları", en: "Thread standards" },
-    description: {
-      tr: "Metrik diş serileri, delik çapları ve cıvata sınıfları için standart özeti.",
-      en: "Standards summary for metric thread series, hole diameters, and bolt classes.",
     },
   },
 ];

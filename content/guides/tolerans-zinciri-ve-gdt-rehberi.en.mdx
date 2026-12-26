@@ -2,6 +2,7 @@
 title: "Geometric Dimensioning and Tolerancing (GD&T) Guide: ASME Y14.5 and ISO 1101"
 description: "Engineering guide on GD&T symbols, Datum Reference Frames (3-2-1 rule), Circular and Total Runout, Concentricity vs Position, and MMC bonus tolerances."
 date: "2026-05-24"
+dateModified: "2026-12-26"
 tags: ["GD&T", "ASME Y14.5", "ISO 1101", "runout tolerance", "concentricity", "parallelism", "datum", "quality control"]
 category: "Tolerances"
 draft: false
@@ -43,10 +44,10 @@ Geometric Dimensioning and Tolerancing (GD&T) bridges this gap by establishing a
    When the MMC modifier `(M)` is applied to a hole feature position, bonus tolerance accumulates as the actual hole size grows beyond minimum:
    `Total_Tolerance = Specified_Tolerance + (Actual_Hole - Minimum_Hole)`
 
-4. **Real-World Case Study: CNC Machine Tool Spindle Sleeve:**
-   - An 18,000 rpm spindle sleeve specified with `0.008 mm Concentricity` sent 38 of 50 sleeves to scrap and caused bearing seizure.
-   - GD&T redesign: Concentricity replaced with `Total Runout of 0.005 mm relative to Datum A-B` and `Position of 0.006 mm at RFS`.
-   - Result: Scrap rate dropped from 76 percent to below 2 percent; CMM cycle time reduced from 45 minutes to 6 minutes per part.
+4. **Example scenario (made up): runout instead of concentricity on a spindle sleeve:**
+   - The drawing of a sleeve running at 18,000 rpm calls for `0.008 mm concentricity`. That tolerance controls an axis built from median points, not the surface itself. Checking it means collecting opposed points in every section on a coordinate measuring machine (CMM).
+   - What matters for the part is how far the surface moves while the bearing seat turns. The tolerance that states this directly is `0.005 mm total runout to datum A-B`.
+   - Total runout is measured at the machine with a dial indicator while the part turns in two supports. ASME Y14.5-2018 dropped the concentricity and symmetry symbols for this reason and points to runout, position, and profile instead.
 
 ## Common mistakes
 
@@ -140,5 +141,3 @@ Circular runout is measured at each individual cross-section as the part rotates
 
 **Why is concentricity specified so rarely in modern drawings?**
 Concentricity is a median-point control - it requires establishing the median of all diametrically opposite surface points and checking that the median lies within a cylindrical tolerance zone. This is extremely difficult and expensive to measure on a CMM. In practice, runout or position tolerances (which control the axis, not the median) achieve the functional intent of concentricity more reliably and measurably. Concentricity is now rarely specified outside legacy aerospace drawings.
-
-*This guide was prepared by the TORQYX Engineering Team in accordance with ASME Y14.5 and ISO 1101 standards.*

@@ -56,8 +56,8 @@ describe("IP-3 policy cleanup & consistency", () => {
     expect(formatToolVersionBadge("tr", undefined, undefined, false)).toBe("v1.0 · Son güncelleme: 6 Aralık 2026");
     expect(formatToolVersionBadge("en", undefined, undefined, false)).toBe("v1.0 · Last updated: 6 Dec 2026");
 
-    expect(toolCatalog).toHaveLength(39);
-    expect(FORMULA_DISPLAY_TOOL_COUNT).toBe(34);
+    expect(toolCatalog).toHaveLength(38);
+    expect(FORMULA_DISPLAY_TOOL_COUNT).toBe(33);
     expect(DETAILED_TOOL_DOCUMENTATION_COUNT).toBe(6);
 
     const testedCount = toolCatalog.filter((tool) => tool.hasAutomatedTests).length;
@@ -114,16 +114,18 @@ describe("IP-3 policy cleanup & consistency", () => {
     expect(en.components.pdfReport.footerNotice).not.toMatch(/[çğıöşüÇĞİÖŞÜ]/);
   });
 
-  it("publishes the v1.0 changelog entry at the top for both locales", async () => {
+  it("keeps the v1.0 changelog entry and lists newer entries above it in both locales", async () => {
     const { getChangelogEntries } = await import("@/utils/changelog");
     const [trEntries, enEntries] = await Promise.all([
       getChangelogEntries("tr"),
       getChangelogEntries("en"),
     ]);
 
-    expect(trEntries[0]?.date).toBe("2026-12-06");
-    expect(trEntries[0]?.version).toBe("1.0");
-    expect(enEntries[0]?.date).toBe("2026-12-06");
-    expect(enEntries[0]?.version).toBe("1.0");
+    for (const entries of [trEntries, enEntries]) {
+      expect(entries.find((entry) => entry.version === "1.0")?.date).toBe("2026-12-06");
+      const dates = entries.map((entry) => entry.date);
+      expect(dates).toEqual([...dates].sort().reverse());
+    }
+    expect(trEntries.map((entry) => entry.version)).toEqual(enEntries.map((entry) => entry.version));
   });
 });

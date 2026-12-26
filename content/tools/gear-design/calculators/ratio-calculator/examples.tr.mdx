@@ -1,36 +1,24 @@
-## Örnek 1: 3:1 oran
+## Örnek 1: Devir düşürme
 
-Dişli oranı ve Çıkış hızını hesaplama.
+z₁ = 20, z₂ = 60, giriş 1.500 d/dak ve 50 N·m, verim 0,97.
 
-**Girdiler**
-- Z1=20
-- Z2=60
-- Giriş hızı 1500 rpm
+- Oran: 60 / 20 = 3
+- Çıkış devri: 1.500 / 3 = **500 d/dak**
+- Çıkış torku: 50 · 3 · 0,97 = **145,5 N·m**
 
-**Çıktılar**
-- Oran 3.0
-- Çıkış hızı 500 rpm
+Güç 7,85 kW'tan 7,62 kW'a iner; aradaki %3 ısıya dönüşür.
 
-**Notlar**
-- Verim kayıpları hariç.
+## Örnek 2: Devir artırma
 
-## Örnek 2: Farklı hız
+Aynı çift ters kullanılır: z₁ = 60, z₂ = 20.
 
-Aynı oran farklı devir.
+- Oran: 0,333
+- Çıkış devri: 1.500 / 0,333 = 4.500 d/dak
+- Çıkış torku: 50 · 0,333 · 0,97 = 16,2 N·m
 
-**Girdiler**
-- Z1=18
-- Z2=54
-- Giriş hızı 1800 rpm
+Devir artırırken titreşim ve ısınma hızla büyür. 1'den küçük oranlarda çoğunlukla 1/3'ün altına inilmez.
 
-**Çıktılar**
-- Oran 3.0
-- Çıkış hızı 600 rpm
+## İlgili sayfalar
 
-**Notlar**
-- Çıkış torku oranla artar.
-
-
-## İlgili içerikler
-- <a href="/tr/guides/rulman-secimi-icin-hizli-rehber">Rulman seçimi için hızlı rehber</a>
-- <a href="/tr/glossary/backlash">Backlash terimi</a>
+- [Dişli oranı hesabı: çok kademe ve planet](/tr/blog/disli-orani-hesabi)
+- [Tork ve güç arasındaki fark](/tr/blog/tork-ve-guc-arasindaki-fark)

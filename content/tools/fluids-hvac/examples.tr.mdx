@@ -1,36 +1,27 @@
-## Örnek 1: Reynolds sayısı
+## Örnek 1: Aynı debide DN40 ve DN50
 
-Reynolds sayısı ile akim rejimi.
+20 °C su, 12 m³/h debi, 50 m boru, pürüzlülük 0,05 mm:
 
-**Girdiler**
-- D=0.05 m
-- Hız 2 m/s
-- Nu=1e-6 m2/s
+| | D = 40 mm | D = 50 mm |
+|---|---|---|
+| Hız | 2,65 m/s | 1,70 m/s |
+| Reynolds sayısı | 106.100 | 84.900 |
+| Sürtünme katsayısı f | 0,0227 | 0,0223 |
+| Basınç kaybı | 99,8 kPa | 32,1 kPa |
 
-**Çıktılar**
-- Re ~100000 (turbulans siniri üstü)
+Çapı 10 mm büyütmek kaybı üçte birine indirir. Dirsek ve vana kayıpları bu sonuca eklenir.
 
-**Notlar**
-- Viskoziteye göre değişir.
+## Örnek 2: Ofis için kanal çapı
 
-## Örnek 2: Basınç kaybı
+450 m³ hacimli ofis saatte 4 kez havalandırılacak.
 
-Duct basınç kaybı.
+1. Debi: 450 · 4 = 1.800 m³/h
+2. 6 m/s hızla kesit 833 cm², çap **326 mm**. Ses ofis için sınırdadır.
+3. 4 m/s hızla kesit 1.250 cm², çap **399 mm**. Daha sessizdir ve fan daha az basınç üretir.
 
-**Girdiler**
-- L=20 m
-- D=0.1 m
-- f=0.02
-- Hız 3 m/s
-- Rho 1.2 kg/m3
+Asma tavanda yer varsa 400 mm'lik kanal seçilir.
 
-**Çıktılar**
-- Basınç kaybı ~22 Pa
+## İlgili sayfalar
 
-**Notlar**
-- Kayip katsayilarini ekle.
-
-
-## İlgili içerikler
-- <a href="/tr/guides/rulman-secimi-icin-hizli-rehber">Rulman seçimi için hızlı rehber</a>
-- <a href="/tr/glossary/backlash">Backlash terimi</a>
+- [Boru çapı nasıl seçilir?](/tr/blog/boru-capi-seciminde-hiz-ve-basinc-dengesi)
+- [Reynolds sayısı](/tr/blog/reynolds-sayisi-laminar-turbulansli-akis)

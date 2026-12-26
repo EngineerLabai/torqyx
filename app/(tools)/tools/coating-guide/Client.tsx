@@ -156,7 +156,7 @@ const COATINGS: Coating[] = [
     nameEn: "PVD Thin-Film Coatings (TiN, CrN, Diamond-Like Carbon)",
     bases: ["steel", "stainless", "titanium"],
     needs: ["wear", "lowfriction", "appearance"],
-    descTr: "Vakum altında fiziksel buhar biriktirme ile 2000–3500 HV aşırı sertlik ve 0.1 sürtünme katsayısı.",
+    descTr: "Vakum altında fiziksel buhar biriktirme ile 2000–3500 HV aşırı sertlik ve 0,1 sürtünme katsayısı.",
     descEn:
       "Physical vapor deposition in high vacuum producing ultra-hard ceramic films (2000–3500 HV) with near-zero friction coefficient.",
     thicknessTr: "2–4 µm",
@@ -220,7 +220,7 @@ const COATINGS: Coating[] = [
     descTr: "Asla oksitlenmeyen mutlak korozyon koruması ve kararlı mikrovolt seviyesinde temas iletkenliği.",
     descEn:
       "Zero surface oxide formation, impervious corrosion immunity, and stable milliohm contact resistance for mission-critical pins.",
-    notesTr: "Maliyeti düşürmek için nikel alt katman üzerine 0.5–2 µm hassas kalınlıkta kaplanır.",
+    notesTr: "Maliyeti düşürmek için nikel alt katman üzerine 0,5–2 µm hassas kalınlıkta kaplanır.",
     notesEn: "Deposited over ductile nickel barrier layer; thicknesses kept at 0.5–2 µm for economic efficiency.",
   },
   {
@@ -325,7 +325,7 @@ const COPY = {
     badge: "Kaplama",
     subBadge: "Hızlı Rehber",
     title: "Kaplama Rehberi",
-    desc: "Alt malzeme ve öncelikli ihtiyacı seç; uygun kaplamaları ve kısa notları gör. Tolerans, sıcaklık ve kimyasal uygunluk için tedarikçi teknik föyünü mutlaka kontrol edin. Kalın/ince kaplama uyarıları ve iletkenlik/ısı etkileri burada özetlenmiştir.",
+    desc: "Alt malzeme ve öncelikli ihtiyacı seçin; uygun kaplamaları ve kısa notları görün. Tolerans, sıcaklık ve kimyasal uygunluk için tedarikçi teknik föyünü mutlaka kontrol edin. Kalın/ince kaplama uyarıları ve iletkenlik/ısı etkileri burada özetlenmiştir.",
     selectionsTitle: "Seçim Kriterleri",
     baseLabel: "Alt malzeme",
     needLabel: "Öncelik / İhtiyaç",

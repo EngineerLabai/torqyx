@@ -56,7 +56,7 @@ export function SiUsConversionBridgeDiagram({ locale }: DiagramProps) {
       }
       caption={
         isTr
-          ? "Birim sistemleri arası geçişte en sık hata inç-mm (25.4) ile ksi-MPa (6.895) ve tork katsayılarında yaşanır."
+          ? "Birim sistemleri arası geçişte en sık hata inç-mm (25,4) ile ksi-MPa (6.895) ve tork katsayılarında yaşanır."
           : "Most engineering unit errors stem from mixing inches (25.4 mm), ksi (6.895 MPa), and torque (1.356 N·m/lbf·ft)."
       }
     >
@@ -167,14 +167,14 @@ export function GdtMmcBonusDiagram({ locale }: DiagramProps) {
         {isTr ? "MMC Bonus Toleransı (Delik)" : "MMC Bonus Tolerance (Hole)"}
       </text>
       <text x="325" y="96" fontSize="11" fill="#334155">
-        {isTr ? "Delik Çapı = ⌀10.0 mm (MMC) → Konum: ⌀0.20" : "Actual Bore = ⌀10.0 mm (MMC) → Pos: ⌀0.20"}
+        {isTr ? "Delik Çapı = ⌀10,0 mm (MMC) → Konum: ⌀0,20" : "Actual Bore = ⌀10.0 mm (MMC) → Pos: ⌀0.20"}
       </text>
       <text x="325" y="122" fontSize="11" fill="#334155">
-        {isTr ? "Delik Çapı = ⌀10.2 mm → Bonus: +0.20 mm" : "Actual Bore = ⌀10.2 mm → Bonus: +0.20 mm"}
+        {isTr ? "Delik Çapı = ⌀10,2 mm → Bonus: +0,20 mm" : "Actual Bore = ⌀10.2 mm → Bonus: +0.20 mm"}
       </text>
       <rect x="325" y="142" width="265" height="62" rx="8" fill="#ecfdf5" stroke="#10b981" />
       <text x="457" y="168" textAnchor="middle" fontSize="12" fontWeight="700" fill="#047857">
-        {isTr ? "Toplam İzin Verilen Konum = ⌀0.40 mm" : "Total Allowed Position = ⌀0.40 mm"}
+        {isTr ? "Toplam İzin Verilen Konum = ⌀0,40 mm" : "Total Allowed Position = ⌀0.40 mm"}
       </text>
       <text x="457" y="190" textAnchor="middle" fontSize="10" fill="#065f46">
         {isTr ? "Montaj fonksiyonu korunur, hurda azalır" : "Assembly fit preserved, scrap reduced"}

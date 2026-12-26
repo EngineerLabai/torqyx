@@ -105,7 +105,7 @@ export default function SweepPanel({ session, onSessionChange, copy }: SweepPane
               })
             }
             className="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs"
-            aria-label="Number input"
+            aria-label={copy.pointsLabel}
           />
         </div>
       </div>

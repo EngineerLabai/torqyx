@@ -2,9 +2,9 @@
   "version": "1.0",
   "lastUpdated": "2026-02-07",
   "howTo": [
-    "Basınç, silindir çapı, mil çapı ve debiyi gir.",
-    "İleri/geri alanları üzerinden kuvvetleri kontrol et.",
-    "Hız ve hidrolik güç sonuçlarını incele."
+    "Basınç, silindir çapı, mil çapı ve debiyi girin.",
+    "İleri/geri alanları üzerinden kuvvetleri kontrol edin.",
+    "Hız ve hidrolik güç sonuçlarını inceleyin."
   ],
   "formula": "F_ext = P·A_bore | F_ret = P·(A_bore - A_rod) | v = Q/A | P_h = P·Q",
   "examples": [

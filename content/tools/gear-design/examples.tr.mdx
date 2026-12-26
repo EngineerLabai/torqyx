@@ -1,35 +1,25 @@
-## Örnek 1: Oran ve merkez mesafe
+## Örnek 1: Oran ve eksen mesafesinden dişli çifti
 
-Oran ve merkez mesafesine göre diş seçimi.
+Oran 3, eksen mesafesi 120 mm, modül 3 mm.
 
-**Girdiler**
-- Oran 3:1
-- Merkez mesafe 120 mm
-- Modül 3
+1. Diş sayıları toplamı: z₁ + z₂ = 2 · 120 / 3 = 80
+2. Orana bölünce: z₁ = 20, z₂ = 60
+3. Bölüm dairesi çapları: 60 mm ve 180 mm
+4. Diş üstü çapları: 66 mm ve 186 mm (d + 2m)
 
-**Çıktılar**
-- Z1=20, Z2=60 (örnek)
-- Dış çapları ~60/180 mm
+Pinyonun 20 dişi, alttan kesilme sınırı olan 17'nin üstündedir.
 
-**Notlar**
-- Standart modül tablosu ile uyumla.
+## Örnek 2: Bu çift 80 N·m taşır mı?
 
-## Örnek 2: Tork aktarımı
+Pinyon torku 80 N·m, diş genişliği 30 mm, yük katsayısı 1,5, Lewis katsayısı Y = 0,32.
 
-Tork aktarımında genel boyut kontrolü.
+- Teğetsel kuvvet: F_t = 2000 · 80 / 60 = 2.667 N
+- Diş dibi gerilmesi: 2.667 · 1,5 / (30 · 3 · 0,32) = **139 MPa**
 
-**Girdiler**
-- Tork 80 Nm
-- Genişlik 20 mm
-- Malzeme C45
+Islah edilmiş C45 için 180 MPa kabul edilirse pay vardır. Son karar için ISO 6336'ya göre yüzey gerilmesi de kontrol edilir.
 
-**Çıktılar**
-- Hızlı boyut kontrolü (yaklaşık)
+## İlgili sayfalar
 
-**Notlar**
-- Detaylı hesap için alt hesaplayıcıları kullan.
-
-
-## İlgili içerikler
-- <a href="/tr/guides/rulman-secimi-icin-hizli-rehber">Rulman seçimi için hızlı rehber</a>
-- <a href="/tr/glossary/backlash">Backlash terimi</a>
+- [Dişli modülü nasıl seçilir?](/tr/blog/disli-modulu-nedir-nasil-secilir)
+- [Dişli oranı hesabı](/tr/blog/disli-orani-hesabi)
+- [Düz ve helisel dişli farkı](/tr/blog/duz-disli-mi-helisel-disli-mi)

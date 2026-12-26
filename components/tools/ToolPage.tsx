@@ -285,7 +285,7 @@ export default function ToolPage<TInput extends ToolInputRecord, TResult extends
       : "Show reports, charts, and comparison tools";
   const advancedCtaDescription =
     locale === "tr"
-      ? "Temel sonucu kontrol ettikten sonra paylaşım, PDF, yöntem notları ve karşılaştırma panellerini aç."
+      ? "Temel sonucu kontrol ettikten sonra paylaşım, PDF, yöntem notları ve karşılaştırma panellerini açın."
       : "After checking the basic result, open sharing, PDF, method notes, and comparison panels.";
 
   if (!toolAccessGate.isLoading && !toolAccessGate.hasAccess) {

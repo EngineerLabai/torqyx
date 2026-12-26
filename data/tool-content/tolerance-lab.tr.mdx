@@ -31,14 +31,14 @@ X_nominal = toplam[ s_i * L_i ]
 ```
 
 Çıkaran yöndeki (s_i = -1) boyutlarda fiziksel kural gereği maksimum parça boyutu montaj açıklığını küçültürken, minimum parça boyutu montaj açıklığını büyütür. Bu sebeple efektif sapmalar yön işaretine göre ters çevrilir:
-- Eğer s_i = +1 ise: delta_alt_efektif = D_i, delta_ust_efektif = U_i
-- Eğer s_i = -1 ise: delta_alt_efektif = -U_i, delta_ust_efektif = -D_i
+- Eğer s_i = +1 ise: delta_alt_efektif = D_i, delta_üst_efektif = U_i
+- Eğer s_i = -1 ise: delta_alt_efektif = -U_i, delta_üst_efektif = -D_i
 
 Her elemanın tolerans yarı aralığı (t_i) ve merkez kayması (c_i):
 
 ```
-t_i = (delta_ust_efektif - delta_alt_efektif) / 2
-c_i = (delta_ust_efektif + delta_alt_efektif) / 2
+t_i = (delta_üst_efektif - delta_alt_efektif) / 2
+c_i = (delta_üst_efektif + delta_alt_efektif) / 2
 ```
 
 ### 2. Worst-Case (En Kötü Durum) Yöntemi
@@ -50,13 +50,13 @@ X_wc_min = X_nominal + toplam[ delta_alt_efektif ]
 </Formula>
 
 <Formula label="Worst-Case Maksimum Boyut">
-X_wc_max = X_nominal + toplam[ delta_ust_efektif ]
+X_wc_max = X_nominal + toplam[ delta_üst_efektif ]
 </Formula>
 
 Toplam worst-case tolerans aralığı:
 
 ```
-T_wc = X_wc_max - X_wc_min = toplam[ (delta_ust_efektif - delta_alt_efektif) ] = 2 * toplam[ t_i ]
+T_wc = X_wc_max - X_wc_min = toplam[ (delta_üst_efektif - delta_alt_efektif) ] = 2 * toplam[ t_i ]
 ```
 
 Bu yöntem hiçbir istatistiksel dağılım varsayımı yapmaz ve yüzde 100 kesin montaj güvencesi sunar.
@@ -115,16 +115,16 @@ Nominal sonuç **25 mm** olarak belirlenir.
 ### Adım 2 — Efektif Sapmalar ve Yarı Aralıklar:
 
 - **Eleman A (yön +1):**
-  - delta_alt = -0,10 mm, delta_ust = +0,10 mm
+  - delta_alt = -0,10 mm, delta_üst = +0,10 mm
   - t_A = (0,10 - (-0,10)) / 2 = 0,10 mm
   - c_A = 0,00 mm
 - **Eleman B (yön +1):**
-  - delta_alt = -0,05 mm, delta_ust = +0,05 mm
+  - delta_alt = -0,05 mm, delta_üst = +0,05 mm
   - t_B = (0,05 - (-0,05)) / 2 = 0,05 mm
   - c_B = 0,00 mm
 - **Eleman C (yön -1):**
   - delta_alt = - (+0,02) = -0,02 mm
-  - delta_ust = - (-0,02) = +0,02 mm
+  - delta_üst = - (-0,02) = +0,02 mm
   - t_C = (0,02 - (-0,02)) / 2 = 0,02 mm
   - c_C = 0,00 mm
 
@@ -139,7 +139,7 @@ Toplam_alt = (-0,10) + (-0,05) + (-0,02) = -0,17 mm
 Toplam efektif üst sapma:
 
 ```
-Toplam_ust = (+0,10) + (+0,05) + (+0,02) = +0,17 mm
+Toplam_üst = (+0,10) + (+0,05) + (+0,02) = +0,17 mm
 ```
 
 Worst-case montaj sınırları:

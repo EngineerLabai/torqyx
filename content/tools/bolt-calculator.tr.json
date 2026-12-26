@@ -2,11 +2,11 @@
   "version": "1.0",
   "lastUpdated": "2026-02-07",
   "howTo": [
-    "Cıvata ölçüsünü (d, P) ve ISO 898-1 kalite sınıfını seç.",
-    "Bağlantı tipi için ön yük oranı c (0,75 veya 0,90) ve yüzey durumuna göre tork faktörü K ön ayarını belirle.",
-    "Gerilme alanı A_s, proof gerilmesi S_p, ön yük F_i ve sıkma torku T değerlerini kontrol et."
+    "Cıvata ölçüsünü (d, P) ve ISO 898-1 kalite sınıfını seçin.",
+    "Bağlantı tipi için ön yük oranı c (0,75 veya 0,90) ve yüzey durumuna göre tork faktörü K ön ayarını belirleyin.",
+    "Gerilme alanı A_s, proof gerilmesi S_p, ön yük F_i ve sıkma torku T değerlerini kontrol edin."
   ],
-  "formula": "As = (π/4)·(d - 0.9382·P)^2 | Fi = c·As·Sp | T = K·Fi·d",
+  "formula": "As = (π/4)·(d - 0,9382·P)^2 | Fi = c·As·Sp | T = K·Fi·d",
   "examples": [
     {
       "title": "M8 kaplamasız bağlantı",

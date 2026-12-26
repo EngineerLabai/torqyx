@@ -50,7 +50,6 @@ export const TOOL_CATEGORIES: CategoryDefinition[] = [
       "bearing-life",
       "shaft-torsion",
       "gear-design",
-      "gear-calculators",
       "gear-ratio",
       "gear-module",
       "gear-backlash",
@@ -59,7 +58,6 @@ export const TOOL_CATEGORIES: CategoryDefinition[] = [
       "gear-helix-axial",
       "gear-viscosity",
       "gear-weight",
-      "gear-simulations",
     ],
     introHtml: {
       tr: {
@@ -71,14 +69,14 @@ export const TOOL_CATEGORIES: CategoryDefinition[] = [
             title: "Dönel Güç ve Tork Dinamiği",
             content: [
               "Mekanik aktarma organlarının boyutlandırılmasında ilk adım, iletilecek gücün (kW veya HP) dönel devir sayısı (rpm) ile olan ilişkisini tork cinsinden belirlemektir. Tork (T) ve açısal hız (ω) arasındaki temel fizik bağıntısı T = P / ω formülüyle ifade edilir. Metrik birimlerde pratik hesaplama için T = (9550 · P) / n formülü kullanılır. Motor seçimi ve redüktör tahvil oranı belirlenirken anma torkunun yanı sıra kalkış anındaki dinamik yük katsayıları (KA) ve servis faktörleri hesaba katılmalıdır.",
-              "Dönel millerde tork aktarımı, milde kayma gerilmesi (torsional shear stress) ve burulma açısı meydana getirir. Dairesel kesitli dolu veya içi boş millerde burulma gerilmesi τ = (T · r) / Jp formülüyle hesaplanır. İzin verilen maksimum kayma gerilmesi, malzeme akma sınırının Tresca veya von Mises kriterine göre belirli bir emniyet katsayısına bölünmesiyle elde edilir. Millerde ayrıca açısal burulmanın (twist angle) metre başına 0.25° ila 0.5° sınırını aşmaması, hassas dişli kavramasının korunması açısından kritiktir.",
+              "Dönel millerde tork aktarımı, milde kayma gerilmesi (torsional shear stress) ve burulma açısı meydana getirir. Dairesel kesitli dolu veya içi boş millerde burulma gerilmesi τ = (T · r) / Jp formülüyle hesaplanır. İzin verilen maksimum kayma gerilmesi, malzeme akma sınırının Tresca veya von Mises kriterine göre belirli bir emniyet katsayısına bölünmesiyle elde edilir. Millerde ayrıca açısal burulmanın (twist angle) metre başına 0,25° ila 0,5° sınırını aşmaması, hassas dişli kavramasının korunması açısından kritiktir.",
             ],
           },
           {
             title: "Rulman Yorulma Ömrü ve Yataklama Standartları",
             content: [
               "Dönel milleri yataklayan bilyalı ve makaralı rulmanlar, periyodik değişken temas gerilmeleri nedeniyle yorulma hasarına maruz kalır. ISO 281 standardı, rulmanların dinamik yük sayısı (C) ve eşdeğer dinamik radyal/eksenel yükü (P) temelinde L10 temel anma ömrünü tanımlar. L10 ömrü, bir grup özdeş rulmanın %90'ının malzeme yorulması belirtisi göstermeksizin tamamlayacağı milyon devir sayısını ifade eder.",
-              "Bilyalı rulmanlar için ömür üssü p = 3, makaralı rulmanlar için ise p = 10/3 (3.33) olarak alınır. Çalışma devri n bilindiğinde saat cinsinden anma ömrü L10h = (10^6 / 60n) · (C / P)^p formülüyle hesaplanır. Endüstriyel redüktörlerde 20.000 ila 40.000 saat, sürekli çalışan ağır sanayi tesislerinde ise 50.000 saat üzeri L10h hedeflenir. Yağlama filmi kalınlığı, ortam sıcaklığı ve kirlilik faktörleri de aISO düzeltme katsayılarıyla modern ISO 281 analizine dahil edilir.",
+              "Bilyalı rulmanlar için ömür üssü p = 3, makaralı rulmanlar için ise p = 10/3 (3,33) olarak alınır. Çalışma devri n bilindiğinde saat cinsinden anma ömrü L10h = (10^6 / 60n) · (C / P)^p formülüyle hesaplanır. Endüstriyel redüktörlerde 20.000 ila 40.000 saat, sürekli çalışan ağır sanayi tesislerinde ise 50.000 saat üzeri L10h hedeflenir. Yağlama filmi kalınlığı, ortam sıcaklığı ve kirlilik faktörleri de aISO düzeltme katsayılarıyla modern ISO 281 analizine dahil edilir.",
             ],
           },
           {
@@ -91,7 +89,7 @@ export const TOOL_CATEGORIES: CategoryDefinition[] = [
           {
             title: "Dişli Geometrisi, Mukavemet ve Yağlama Kriterleri",
             content: [
-              "Dişli çark mekanizmaları; silindirik düz dişliler, helis dişliler, konik dişliler ve sonsuz vida mekanizmaları olmak üzere yüksek verimli pozitif iletim elemanlarıdır. Dişli tasarımının omurgasını oluşturan modül (m), hatve dairesi çapının (d) diş sayısına (z) bölünmesiyle belirlenir (d = m · z). Düz ve helis dişlilerde temas oranı (contact ratio, ε), dişlerin süreklilik içinde birbirine yük aktarmasını sağlar ve gürültü ile dinamik yükleri minimize etmek için ε ≥ 1.2 olması şarttır.",
+              "Dişli çark mekanizmaları; silindirik düz dişliler, helis dişliler, konik dişliler ve sonsuz vida mekanizmaları olmak üzere yüksek verimli pozitif iletim elemanlarıdır. Dişli tasarımının omurgasını oluşturan modül (m), hatve dairesi çapının (d) diş sayısına (z) bölünmesiyle belirlenir (d = m · z). Düz ve helis dişlilerde temas oranı (contact ratio, ε), dişlerin süreklilik içinde birbirine yük aktarmasını sağlar ve gürültü ile dinamik yükleri minimize etmek için ε ≥ 1,2 olması şarttır.",
               "Helis dişlilerde helis açısı (β) nedeniyle radyal ve teğetsel kuvvetlerin yanı sıra eksenel kuvvet (Fa = Ft · tan β) oluşur. Bu eksenel kuvvet yataklama rulmanları üzerinde ek yük yaratır. Diş dibi kırılmasına karşı Lewis ve DIN 3990 eğilme mukavemeti, diş yüzeyi çukurlaşmasına (pitting) karşı ise Hertz basma gerilmesi kriterleri uygulanır. Dişli kutusu çalışma sıcaklığı ve çevre hızı dikkate alınarak doğru ISO VG viskozite sınıfı madeni veya sentetik yağ seçimi yapılmalıdır.",
             ],
           },
@@ -100,7 +98,7 @@ export const TOOL_CATEGORIES: CategoryDefinition[] = [
       en: {
         eyebrow: "Power Transmission and Mechanical Drive Systems",
         heading: "Engineering Guide to Mechanical Power, Drivetrains, and Gear Design",
-        lead: "In industrial mechanical engineering, power transmission covers the unbroken transfer of rotational kinetic energy from prime movers to work machines. This suite of engineering calculators provides certified computational methods for speed-torque-power equations, ISO 281 rolling element bearing fatigue lives, shaft torsional stress verification, and complete DIN 3990 / AGMA compliant involute gear geometry and contact evaluations.",
+        lead: "In industrial mechanical engineering, power transmission covers the unbroken transfer of rotational kinetic energy from prime movers to work machines. This suite of engineering calculators covers speed-torque-power equations, ISO 281 rolling element bearing fatigue lives, shaft torsional stress verification, and complete DIN 3990 / AGMA compliant involute gear geometry and contact evaluations.",
         sections: [
           {
             title: "Rotational Dynamics, Torque, and Mechanical Power",
@@ -170,15 +168,15 @@ export const TOOL_CATEGORIES: CategoryDefinition[] = [
           {
             title: "Cıvata Boyutlandırma, Ön Yük ve Tork Bağıntıları (ISO 898-1 & Nut-Factor K)",
             content: [
-              "Metrik cıvatalı bağlantılarda yük taşıma kapasitesi, diş açılmış bölümün çekme gerilme alanına (tensile stress area, As) dayanır. ISO 965 uyarınca nominal çap (d) ve diş adımı (P) kullanılarak gerilme alanı As = (π / 4) · [d - 0.9382 · P]^2 formülüyle hesaplanır. Cıvata kaliteleri (örneğin 8.8, 10.9, 12.9), ISO 898-1 kapsamında çekme dayanımını (Rm) ve kalıcı şekil değişimi olmadan taşınabilen proof gerilmesini (Sp) tanımlar.",
-              "Ön boyutlandırmada montaj ön yükü F_i = c · A_s · S_p (sökülüp tekrar takılan bağlantılarda c = 0.75, kalıcı bağlantılarda c = 0.90) ve sıkma torku T = K · F_i · d (Shigley / Machinery's Handbook nut-factor yöntemi) ile hesaplanır. K faktörü sahada ±%25 ve üzeri dağılım gösterebilir; kritik bağlantılarda tam VDI 2230 hesabı (%90 eşdeğer akma oranı bu araçtaki proof yük oranıyla doğrudan aynı değildir) veya üretici verisi kullanılmalıdır.",
+              "Metrik cıvatalı bağlantılarda yük taşıma kapasitesi, diş açılmış bölümün çekme gerilme alanına (tensile stress area, As) dayanır. ISO 965 uyarınca nominal çap (d) ve diş adımı (P) kullanılarak gerilme alanı As = (π / 4) · [d - 0,9382 · P]^2 formülüyle hesaplanır. Cıvata kaliteleri (örneğin 8.8, 10.9, 12.9), ISO 898-1 kapsamında çekme dayanımını (Rm) ve kalıcı şekil değişimi olmadan taşınabilen proof gerilmesini (Sp) tanımlar.",
+              "Ön boyutlandırmada montaj ön yükü F_i = c · A_s · S_p (sökülüp tekrar takılan bağlantılarda c = 0,75, kalıcı bağlantılarda c = 0,90) ve sıkma torku T = K · F_i · d (Shigley / Machinery's Handbook nut-factor yöntemi) ile hesaplanır. K faktörü sahada ±%25 ve üzeri dağılım gösterebilir; kritik bağlantılarda tam VDI 2230 hesabı (%90 eşdeğer akma oranı bu araçtaki proof yük oranıyla doğrudan aynı değildir) veya üretici verisi kullanılmalıdır.",
             ],
           },
           {
             title: "Kaynaklı Bağlantıların Boyutlandırılması ve Eurocode 3 İlkeleri",
             content: [
               "Çelik konstrüksiyon ve makine şaselerinde köşe kaynak dikişleri (fillet welds), birleşim noktalarındaki kesme ve çekme kuvvetlerini aktarır. Kaynak dikişinin mukavemeti, kaynak boğaz kalınlığı (throat thickness, a) ve dikiş uzunluğu (L) üzerinden hesaplanan etkili kesit alanına dayanır. Eurocode 3 (EN 1993-1-8) uyarınca kaynak gerilmeleri dikiş eksenine dik normal gerilme (σ⊥), dik kayma gerilmesi (τ⊥) ve paralel kayma gerilmesi (τ∥) olarak ayrıştırılır.",
-              "Birleşik gerilme kontrolü [σ⊥^2 + 3 · (τ⊥^2 + τ∥^2)]^0.5 ≤ fu / (βw · γM2) formülüyle yapılır. Burada fu ana malzemenin çekme dayanımı, βw malzeme korelasyon katsayısı (S235 için 0.8, S355 için 0.9) ve γM2 kaynak kısmi emniyet katsayısıdır (1.25). Doğru kaynak boğazı seçimi, aşırı kaynak dolgusundan kaynaklanan distorsiyonu ve gereksiz maliyeti önler.",
+              "Birleşik gerilme kontrolü [σ⊥^2 + 3 · (τ⊥^2 + τ∥^2)]^0,5 ≤ fu / (βw · γM2) formülüyle yapılır. Burada fu ana malzemenin çekme dayanımı, βw malzeme korelasyon katsayısı (S235 için 0,8, S355 için 0,9) ve γM2 kaynak kısmi emniyet katsayısıdır (1,25). Doğru kaynak boğazı seçimi, aşırı kaynak dolgusundan kaynaklanan distorsiyonu ve gereksiz maliyeti önler.",
             ],
           },
           {
@@ -191,8 +189,8 @@ export const TOOL_CATEGORIES: CategoryDefinition[] = [
           {
             title: "Birleşik Statik Gerilme Durumları ve Emniyet Faktörleri",
             content: [
-              "Gerçek mühendislik parçaları nadiren saf çekme veya saf burulmaya maruz kalır; çoğunlukla eksenel yük, eğilme ve burulmanın birleşimi olan çok eksenli gerilme halleri mevcuttur. Sünek metallerde (çelikler, alüminyum alaşımları) eşdeğer gerilme von Mises kriteriyle σv = [σ^2 + 3 · τ^2]^0.5 formülüyle hesaplanır.",
-              "Hesaplanan eşdeğer gerilme malzemenin akma dayanımına bölünerek tasarım emniyet katsayısı (Safety Factor, S = Sy / σv) tespit edilir. Statik yüklerde minimum emniyet katsayısı 1.5–2.0 arasında seçilirken, darbe veya dinamik titreşim bulunan sistemlerde bu değer 3.0 veya üzerine çıkarılmalıdır.",
+              "Gerçek mühendislik parçaları nadiren saf çekme veya saf burulmaya maruz kalır; çoğunlukla eksenel yük, eğilme ve burulmanın birleşimi olan çok eksenli gerilme halleri mevcuttur. Sünek metallerde (çelikler, alüminyum alaşımları) eşdeğer gerilme von Mises kriteriyle σv = [σ^2 + 3 · τ^2]^0,5 formülüyle hesaplanır.",
+              "Hesaplanan eşdeğer gerilme malzemenin akma dayanımına bölünerek tasarım emniyet katsayısı (Safety Factor, S = Sy / σv) tespit edilir. Statik yüklerde minimum emniyet katsayısı 1,5–2,0 arasında seçilirken, darbe veya dinamik titreşim bulunan sistemlerde bu değer 3,0 veya üzerine çıkarılmalıdır.",
             ],
           },
         ],
@@ -276,7 +274,7 @@ export const TOOL_CATEGORIES: CategoryDefinition[] = [
           {
             title: "Hidrolik Silindir Kuvvet, Hız ve Debi Boyutlandırması",
             content: [
-              "Akışkan gücü sistemlerinde doğrusal hareket üreten hidrolik silindirler, piston çapı (D) ve piston mili çapı (d) geometrisine göre boyutlandırılır. İleri strokta basınç tüm piston alanına (A1 = π · D^2 / 4) etki ederek maksimum itme kuvveti üretir: F_ileri = p · A1 · η_m (burada η_m mekanik verimdir, tipik olarak 0.90–0.95).",
+              "Akışkan gücü sistemlerinde doğrusal hareket üreten hidrolik silindirler, piston çapı (D) ve piston mili çapı (d) geometrisine göre boyutlandırılır. İleri strokta basınç tüm piston alanına (A1 = π · D^2 / 4) etki ederek maksimum itme kuvveti üretir: F_ileri = p · A1 · η_m (burada η_m mekanik verimdir, tipik olarak 0,90–0,95).",
               "Geri çekme strokunda ise basınç yalnızca halka alana (annulus area, A2 = π · (D^2 - d^2) / 4) etki ettiğinden geri çekme kuvveti daha düşüktür. Silindir hızı sisteme beslenen hacimsel debi (Q) ile orantılıdır (v = Q / A). Doğru pompa debisi ve boru kesitinin seçilmesi, aşırı akışkan hızından kaynaklanan türbülansı ve kavitasyon riskini ortadan kaldırır.",
             ],
           },
@@ -370,7 +368,7 @@ export const TOOL_CATEGORIES: CategoryDefinition[] = [
             title: "1D Doğrusal Tolerans Yığını Analizi (Worst-Case ve RSS Yöntemleri)",
             content: [
               "Montaj zincirlerinde münferit parça toleranslarının toplam montaj boşluğu üzerindeki kümülatif etkisi, tolerans yığını analiziyle (tolerance stackup) değerlendirilir. En Kötü Durum (Worst-Case / WC) yaklaşımı, tüm parçaların aynı anda üst veya alt tolerans sınırında üretildiğini varsayar (T_WC = Σ |t_i|). Bu yöntem nükleer ve havacılık gibi sıfır hata toleranslı alanlarda zorunludur ancak üretim maliyetlerini artırır.",
-              "İstatistiksel Tolerans Analizi (Root-Sum-Square / RSS) ise parçaların normal dağılım (Gauss) gösterdiğini ve eşzamanlı ekstrem sınırlarda bulunma olasılığının düşük olduğunu kabul eder (T_RSS = [Σ t_i^2]^0.5). RSS yöntemi, seri imalatta gereksiz dar toleranslardan kaçınarak işleme maliyetlerini %30–%50 oranında düşürür. Tolerans Lab aracımız her iki yöntemi ve parçaların toleransa katkı hassasiyetini (sensitivity index) anlık olarak grafiklendirir.",
+              "İstatistiksel Tolerans Analizi (Root-Sum-Square / RSS) ise parçaların normal dağılım (Gauss) gösterdiğini ve eşzamanlı ekstrem sınırlarda bulunma olasılığının düşük olduğunu kabul eder (T_RSS = [Σ t_i^2]^0,5). RSS yöntemi, seri imalatta gereksiz dar toleranslardan kaçınarak işleme maliyetlerini %30–%50 oranında düşürür. Tolerans Lab aracımız her iki yöntemi ve parçaların toleransa katkı hassasiyetini (sensitivity index) anlık olarak grafiklendirir.",
             ],
           },
           {

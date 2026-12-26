@@ -46,7 +46,7 @@ export default function BoltTorqueContent({ locale }: BoltTorqueContentProps) {
           <div className="grid gap-4 sm:grid-cols-3">
             <div className="rounded-2xl border border-amber-200 bg-amber-50/40 p-4">
               <span className="inline-block rounded-md bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-800">
-                K = 0.30 (Kaplamasız / Siyah Yüzey)
+                K = 0,30 (Kaplamasız / Siyah Yüzey)
               </span>
               <p className="mt-2 text-xs text-slate-600 leading-relaxed">
                 Temizlenmiş, kaplamasız siyah oksit veya yüksek sürtünmeli çelik yüzeyler. Aynı ön yükü oluşturmak için daha yüksek sıkma torku gerektirir.
@@ -54,7 +54,7 @@ export default function BoltTorqueContent({ locale }: BoltTorqueContentProps) {
             </div>
             <div className="rounded-2xl border border-blue-200 bg-blue-50/40 p-4">
               <span className="inline-block rounded-md bg-blue-100 px-2 py-0.5 text-xs font-bold text-blue-800">
-                K = 0.20 (Çinko Kaplı / Bilinmiyor — Varsayılan)
+                K = 0,20 (Çinko Kaplı / Bilinmiyor — Varsayılan)
               </span>
               <p className="mt-2 text-xs text-slate-600 leading-relaxed">
                 Elektrolitik çinko kaplı veya yüzey durumu saha ölçümüyle doğrulanmamış standart montajlar için referans başlangıç katsayısı.
@@ -62,17 +62,17 @@ export default function BoltTorqueContent({ locale }: BoltTorqueContentProps) {
             </div>
             <div className="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-4">
               <span className="inline-block rounded-md bg-emerald-100 px-2 py-0.5 text-xs font-bold text-emerald-800">
-                K = 0.18 (Yağlanmış)
+                K = 0,18 (Yağlanmış)
               </span>
               <p className="mt-2 text-xs text-slate-600 leading-relaxed">
-                Makine yağı, gres veya montaj yağlayıcısı ile yağlanmış diş ve somun altı temas yüzeyleri. Kadmiyum kaplamalı yüzeylerde K &approx; 0.16 alınır.
+                Makine yağı, gres veya montaj yağlayıcısı ile yağlanmış diş ve somun altı temas yüzeyleri. Kadmiyum kaplamalı yüzeylerde K &approx; 0,16 alınır.
               </p>
             </div>
           </div>
           <div className="rounded-xl border-l-4 border-rose-500 bg-rose-50/60 p-4 text-xs sm:text-sm text-slate-800">
             <p className="font-bold text-rose-950">Kritik Mühendislik Uyarısı: Tork Katsayısı Dağılımı ve Aşırı Gerilme Riski</p>
             <p className="mt-1 leading-relaxed">
-              Kaplamasız yüzey için belirlenmiş tork değerini (K = 0.30) yanlışlıkla çinko kaplı veya standart varsayılan (K = 0.20) bir cıvataya uygularsanız, cıvatada <strong>%50 daha yüksek ön yük kuvveti</strong> meydana gelir (yağlanmış K = 0.18 bağlantıda %67 artış). Ayrıca K faktörü sahada <strong>&plusmn;%25 ve üzeri</strong> belirsizlik taşıdığından kritik bağlantılarda tam VDI 2230 hesabı veya üretici verisi kullanılmalıdır.
+              Kaplamasız yüzey için belirlenmiş tork değerini (K = 0,30) yanlışlıkla çinko kaplı veya standart varsayılan (K = 0,20) bir cıvataya uygularsanız, cıvatada <strong>%50 daha yüksek ön yük kuvveti</strong> meydana gelir (yağlanmış K = 0,18 bağlantıda %67 artış). Ayrıca K faktörü sahada <strong>&plusmn;%25 ve üzeri</strong> belirsizlik taşıdığından kritik bağlantılarda tam VDI 2230 hesabı veya üretici verisi kullanılmalıdır.
             </p>
           </div>
         </section>
@@ -92,7 +92,7 @@ export default function BoltTorqueContent({ locale }: BoltTorqueContentProps) {
                   <th className="px-4 py-2.5">Kalite Sınıfı</th>
                   <th className="px-4 py-2.5">Çekme Dayanımı R<sub>m</sub> [MPa]</th>
                   <th className="px-4 py-2.5">Proof Gerilmesi S<sub>p</sub> [MPa]</th>
-                  <th className="px-4 py-2.5">%75 Ön Yük Gerilmesi (c = 0.75) [MPa]</th>
+                  <th className="px-4 py-2.5">%75 Ön Yük Gerilmesi (c = 0,75) [MPa]</th>
                   <th className="px-4 py-2.5">Tipik Kullanım Alanı</th>
                 </tr>
               </thead>
@@ -108,21 +108,21 @@ export default function BoltTorqueContent({ locale }: BoltTorqueContentProps) {
                   <td className="px-4 py-2.5 font-bold text-purple-700">10.9</td>
                   <td className="px-4 py-2.5 font-mono">1000</td>
                   <td className="px-4 py-2.5 font-mono">830</td>
-                  <td className="px-4 py-2.5 font-mono font-semibold">622.5</td>
+                  <td className="px-4 py-2.5 font-mono font-semibold">622,5</td>
                   <td className="px-4 py-2.5 text-slate-600">Otomotiv yürüyen aksam, motor blokları, ağır makineler</td>
                 </tr>
                 <tr>
                   <td className="px-4 py-2.5 font-bold text-rose-700">12.9</td>
                   <td className="px-4 py-2.5 font-mono">1200</td>
                   <td className="px-4 py-2.5 font-mono">970</td>
-                  <td className="px-4 py-2.5 font-mono font-semibold">727.5</td>
+                  <td className="px-4 py-2.5 font-mono font-semibold">727,5</td>
                   <td className="px-4 py-2.5 text-slate-600">Yüksek dinamik ve darbe yükleri, presler, hidrolik kafalar</td>
                 </tr>
               </tbody>
             </table>
           </div>
           <p className="text-xs text-slate-500 leading-relaxed">
-            * Sökülüp tekrar takılan bağlantılarda varsayılan ön yük oranı c = 0.75, kalıcı (yeniden kullanılmayan) bağlantılarda c = 0.90 alınır (F<sub>i</sub> = c &middot; A<sub>s</sub> &middot; S<sub>p</sub>). VDI 2230 tablolarındaki %90 oranı, çekme ile diş sürtünmesinden doğan burulmayı birleştiren eşdeğer akma gerilmesi sınırı olduğundan buradaki tek eksenli ISO 898-1 proof yük oranıyla doğrudan karşılaştırılamaz.
+            * Sökülüp tekrar takılan bağlantılarda varsayılan ön yük oranı c = 0,75, kalıcı (yeniden kullanılmayan) bağlantılarda c = 0,90 alınır (F<sub>i</sub> = c &middot; A<sub>s</sub> &middot; S<sub>p</sub>). VDI 2230 tablolarındaki %90 oranı, çekme ile diş sürtünmesinden doğan burulmayı birleştiren eşdeğer akma gerilmesi sınırı olduğundan buradaki tek eksenli ISO 898-1 proof yük oranıyla doğrudan karşılaştırılamaz.
           </p>
         </section>
 
@@ -133,27 +133,27 @@ export default function BoltTorqueContent({ locale }: BoltTorqueContentProps) {
           </h2>
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-4">
             <p className="text-sm font-semibold text-slate-900">
-              Soru: Nominal çapı d = 12 mm, hatvesi P = 1.75 mm olan 8.8 kalite bir metrik kaba adımlı cıvatanın sökülüp tekrar takılan bağlantı için proof yükünün %75&apos;i (c = 0.75) ile sıkılması hedeflenmektedir. Etkin gerilme alanını (A<sub>s</sub>), hedeflenen eksenel ön yükü (F<sub>i</sub>) ve kaplamasız (K=0.30), çinko/bilinmiyor (K=0.20) ve yağlanmış (K=0.18) durumlar için gereken sıkma torklarını hesaplayınız.
+              Soru: Nominal çapı d = 12 mm, hatvesi P = 1,75 mm olan 8.8 kalite bir metrik kaba adımlı cıvatanın sökülüp tekrar takılan bağlantı için proof yükünün %75&apos;i (c = 0,75) ile sıkılması hedeflenmektedir. Etkin gerilme alanını (A<sub>s</sub>), hedeflenen eksenel ön yükü (F<sub>i</sub>) ve kaplamasız (K=0,30), çinko/bilinmiyor (K=0,20) ve yağlanmış (K=0,18) durumlar için gereken sıkma torklarını hesaplayınız.
             </p>
 
             <div className="space-y-3 text-xs sm:text-sm">
               <div className="rounded-xl bg-slate-50 p-3">
                 <p className="font-semibold text-slate-900">1. Adım: ISO 898-1 Etkin Gerilme Alanı (A<sub>s</sub>) Hesabı</p>
                 <p className="mt-1 font-mono text-slate-700">
-                  A<sub>s</sub> = (&pi; / 4) · (d - 0.9382 · P)<sup>2</sup>
+                  A<sub>s</sub> = (&pi; / 4) · (d - 0,9382 · P)<sup>2</sup>
                 </p>
                 <p className="mt-1 font-mono text-slate-700">
-                  A<sub>s</sub> = (&pi; / 4) · (12 - 0.9382 · 1.75)<sup>2</sup> = (&pi; / 4) · (10.358)<sup>2</sup> = <strong>84.27 mm²</strong>
+                  A<sub>s</sub> = (&pi; / 4) · (12 - 0,9382 · 1,75)<sup>2</sup> = (&pi; / 4) · (10,358)<sup>2</sup> = <strong>84,27 mm²</strong>
                 </p>
               </div>
 
               <div className="rounded-xl bg-slate-50 p-3">
                 <p className="font-semibold text-slate-900">2. Adım: Eksenel Ön Yük Kuvveti (F<sub>i</sub>) Hesabı</p>
                 <p className="mt-1 text-slate-600">
-                  8.8 kalite cıvata (d &le; 16 mm) için ISO 898-1 proof gerilmesi S<sub>p</sub> = 580 MPa. c = 0.75 hedefiyle:
+                  8.8 kalite cıvata (d &le; 16 mm) için ISO 898-1 proof gerilmesi S<sub>p</sub> = 580 MPa. c = 0,75 hedefiyle:
                 </p>
                 <p className="mt-1 font-mono text-slate-700">
-                  F<sub>i</sub> = 0.75 · S<sub>p</sub> · A<sub>s</sub> = 0.75 · 580 N/mm² · 84.27 mm² = 36,656.3 N = <strong>36.66 kN</strong>
+                  F<sub>i</sub> = 0,75 · S<sub>p</sub> · A<sub>s</sub> = 0,75 · 580 N/mm² · 84,27 mm² = 36.656,3 N = <strong>36,66 kN</strong>
                 </p>
               </div>
 
@@ -162,20 +162,20 @@ export default function BoltTorqueContent({ locale }: BoltTorqueContentProps) {
                 <p className="mt-1 text-slate-600">Formül: T = K · F<sub>i</sub> · (d / 1000)</p>
                 <ul className="mt-2 space-y-1 font-mono text-slate-700 list-disc list-inside">
                   <li>
-                    <strong>Kaplamasız / Siyah (K = 0.30):</strong> T = 0.30 · 36,656.3 N · 0.012 m = <strong>131.96 N·m</strong>
+                    <strong>Kaplamasız / Siyah (K = 0,30):</strong> T = 0,30 · 36.656,3 N · 0,012 m = <strong>131,96 N·m</strong>
                   </li>
                   <li>
-                    <strong>Çinko Kaplı / Bilinmiyor (K = 0.20):</strong> T = 0.20 · 36,656.3 N · 0.012 m = <strong>87.98 N·m</strong>
+                    <strong>Çinko Kaplı / Bilinmiyor (K = 0,20):</strong> T = 0,20 · 36.656,3 N · 0,012 m = <strong>87,98 N·m</strong>
                   </li>
                   <li>
-                    <strong>Yağlanmış (K = 0.18):</strong> T = 0.18 · 36,656.3 N · 0.012 m = <strong>79.18 N·m</strong>
+                    <strong>Yağlanmış (K = 0,18):</strong> T = 0,18 · 36.656,3 N · 0,012 m = <strong>79,18 N·m</strong>
                   </li>
                 </ul>
               </div>
             </div>
 
             <div className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-3 text-xs text-slate-700">
-              <strong>Mühendislik Yorumu:</strong> Yağlama sürtünmeyi düşürdüğü için, aynı 36.66 kN ön yükü elde etmek adına gereken sıkma torku kaplamasız duruma kıyasla 131.96 N·m&apos;den 79.18 N·m&apos;ye (%40 oranında) azalmıştır. Bu değerler tablomuzdaki M12 satırıyla ve TORQYX Cıvata Hesaplayıcı çıktısıyla birebir örtüşmektedir.
+              <strong>Mühendislik Yorumu:</strong> Yağlama sürtünmeyi düşürdüğü için, aynı 36,66 kN ön yükü elde etmek adına gereken sıkma torku kaplamasız duruma kıyasla 131,96 N·m&apos;den 79,18 N·m&apos;ye (%40 oranında) azalmıştır. Bu değerler tablomuzdaki M12 satırıyla ve TORQYX Cıvata Hesaplayıcı çıktısıyla birebir örtüşmektedir.
             </div>
           </div>
         </section>
@@ -189,7 +189,7 @@ export default function BoltTorqueContent({ locale }: BoltTorqueContentProps) {
             <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
               <span className="text-xs font-bold text-rose-600">1. Hata: Yüzey Durumunu ve K Faktörünü Görmezden Gelmek</span>
               <p className="mt-1 text-xs text-slate-600 leading-relaxed">
-                Kaplamasız (K = 0.30) tork değerini yağlanmış cıvataya (K = 0.18) veya yağlanmış tork değerini kaplamasız cıvataya uygulamak. Kaplamasız cıvataya yağlı tork verilirse ön yük yetersiz kalır ve cıvata yorulma kırılmasına uğrar; tersi durumda cıvata akar veya kopar.
+                Kaplamasız (K = 0,30) tork değerini yağlanmış cıvataya (K = 0,18) veya yağlanmış tork değerini kaplamasız cıvataya uygulamak. Kaplamasız cıvataya yağlı tork verilirse ön yük yetersiz kalır ve cıvata yorulma kırılmasına uğrar; tersi durumda cıvata akar veya kopar.
               </p>
             </div>
             <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
@@ -213,7 +213,7 @@ export default function BoltTorqueContent({ locale }: BoltTorqueContentProps) {
             <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:col-span-2">
               <span className="text-xs font-bold text-rose-600">5. Hata: Sıvı Diş Tutucuların (Loctite vb.) Yağlayıcı Etkisini Unutmak</span>
               <p className="mt-1 text-xs text-slate-600 leading-relaxed">
-                Anaerobik vida sabitleyiciler (Loctite vb.) sıvı haldeyken yağlayıcı gibi davranır ve tork katsayısını K &approx; 0.16 - 0.18 bandına düşürür. Diş tutucu sürülen cıvatalarda kaplamasız (K = 0.30) tork tablosu kullanılırsa bağlantı aşırı gerilir.
+                Anaerobik vida sabitleyiciler (Loctite vb.) sıvı haldeyken yağlayıcı gibi davranır ve tork katsayısını K &approx; 0,16 - 0,18 bandına düşürür. Diş tutucu sürülen cıvatalarda kaplamasız (K = 0,30) tork tablosu kullanılırsa bağlantı aşırı gerilir.
               </p>
             </div>
           </div>

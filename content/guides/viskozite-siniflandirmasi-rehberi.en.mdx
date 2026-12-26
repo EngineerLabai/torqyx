@@ -2,6 +2,7 @@
 title: "Viscosity classification and lubricant selection guide"
 description: "Engineering notes for selecting ISO VG, SAE, and AGMA viscosity grades correctly based on operating temperature, speed, and application. ISO 3448 and DIN 51519 referenced."
 date: "2026-05-09"
+dateModified: "2026-12-26"
 tags: ["viscosity", "lubrication", "ISO VG", "SAE", "AGMA", "oil selection"]
 category: "Fluids"
 draft: false
@@ -10,7 +11,7 @@ seoDescription: "Select ISO VG, SAE, and AGMA lubricant viscosity grades by oper
 ---
 
 <Callout type="info" title="Usage note">
-This guide is prepared for quick engineering review. Final lubricant selection must be verified against the oil manufacturer's technical data sheet and application specification.
+Final lubricant selection must be verified against the oil manufacturer's technical data sheet and application specification.
 </Callout>
 
 ## Problem / Objective
@@ -129,11 +130,20 @@ Even when two brands share the same VG grade and API category, their additive pa
 
 High operating temperature accelerates oil oxidation and thermal degradation. Each 10°C increase approximately doubles the oxidative degradation rate (Arrhenius approximation). In overheating systems, the catalog oil change interval should be halved.
 
-## Case summary — TORQYX Engineering Team
+## Example scenario: a gearbox that will not start in the cold
 
-An industrial reducer was running on ISO VG 220 mineral oil. During winter months (ambient –5°C), oil pumping difficulty occurred, motor ramp-up time extended, and high-current alarms triggered.
+*This scenario was made up to show how the method works. It does not describe a specific site.*
 
-Investigation: kinematic viscosity of the oil at –5°C reached approximately 2,200 cSt; pump design limit was 400 cSt. Solution: switched to ISO VG 68 PAO (polyalphaolefin) synthetic oil for winter operation. With PAO's VI approximately 145, approximately 280 cSt at –5°C and 18 cSt at 80°C were achieved; both extremes were satisfied. Start-up alarms ceased; annual energy consumption decreased by 4%.
+An outdoor gearbox runs on ISO VG 220 mineral oil. Assume the oil pump is limited to 2000 cSt and the gear maker asks for at least 30 cSt at 80 °C. In winter the sump falls to –5 °C. Approximate viscosities from the ASTM D341 relation (cSt):
+
+| Oil | –5 °C | 0 °C | 40 °C | 80 °C | Result |
+|---|---|---|---|---|---|
+| Mineral VG 220 (VI 95) | 9,600 | 5,500 | 220 | 35 | Cannot be pumped cold |
+| PAO VG 220 | 4,200 | 2,700 | 220 | 47 | Cannot be pumped cold |
+| PAO VG 150 | 2,600 | 1,700 | 150 | 34 | Works from 0 °C |
+| PAO VG 68 | 970 | 660 | 68 | 18 | Film too thin when hot |
+
+No single oil meets both limits at –5 °C. VG 68 solves the cold start but does not protect the gears when hot. The right choice is PAO VG 150 plus a heater that keeps the sump above 0 °C. This is why an oil is chosen for the operating temperature as well as the start.
 
 ## Related calculators
 
@@ -143,8 +153,8 @@ Investigation: kinematic viscosity of the oil at –5°C reached approximately 2
 
 ## Related glossary terms
 
-- [Viscosity](/en/glossary/viscosity)
-- [Reynolds number](/en/glossary/reynolds-number)
+- [Viscosity](/en/glossary#viscosity)
+- [Reynolds number](/en/glossary#reynolds-number)
 - [Head Loss](/en/glossary/head-loss)
 
 ## Frequently asked questions
@@ -167,4 +177,4 @@ When a single viscosity grade cannot satisfy both the cold-start extreme and the
 
 ---
 
-*This guide was prepared by the TORQYX Engineering Team. References: ISO 3448, DIN 51519, SAE J300, AGMA 9005, ISO 15380.*
+*References: ISO 3448, DIN 51519, SAE J300, AGMA 9005, ISO 15380.*

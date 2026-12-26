@@ -7,7 +7,7 @@ import type { PipePressureLossInput } from "./types";
 const COPY = {
   tr: {
     title: "Darcy–Weisbach hesaplaması",
-    description: "Akışkan özellikleri, debi ve boru verilerini girerek basınç kaybını gör.",
+    description: "Akışkan özellikleri, debi ve boru verilerini girerek basınç kaybını görün.",
     rhoLabel: "Yoğunluk ρ (kg/m³)",
     muLabel: "Viskozite μ (Pa·s)",
     flowLabel: "Debi Q (m³/s)",

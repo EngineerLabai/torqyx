@@ -22,12 +22,12 @@
         "Akma mukavemeti, Re": "355 MPa"
       },
       "outputs": {
-        "Maksimum eğilme momenti, M_max": "0.250 kN·m",
-        "Atalet momenti, I": "1.707 × 10³ mm⁴",
-        "Mukavemet momenti, W": "426.7 mm³",
+        "Maksimum eğilme momenti, M_max": "0,250 kN·m",
+        "Atalet momenti, I": "1,707 × 10³ mm⁴",
+        "Mukavemet momenti, W": "426,7 mm³",
         "Eğilme gerilmesi, σ": "586 MPa",
-        "Orta nokta sehmi, δ": "0.93 mm",
-        "Güvenlik katsayısı, n": "0.61"
+        "Orta nokta sehmi, δ": "0,93 mm",
+        "Güvenlik katsayısı, n": "0,61"
       },
       "inputValues": {
         "beamLengthMm": "500",
@@ -47,28 +47,28 @@
         "safety": 0.6059
       },
       "notes": [
-        "σ > Re durumu güvenlik katsayısının < 1.0 olmasına neden olur; kesit uygulanan yük altında yetersizdir ve plastik deformasyona uğrar.",
+        "σ > Re durumu güvenlik katsayısının < 1,0 olmasına neden olur; kesit uygulanan yük altında yetersizdir ve plastik deformasyona uğrar.",
         "Kiriş yüksekliğinin (h) artırılması atalet momentini kübik, mukavemet momentini ise karesel oranda büyütür."
       ]
     },
     {
       "title": "Basit mesnetli dolu dairesel çelik mil",
-      "description": "30 mm çapa ve 300 mm mesnet aralığına sahip çelik mil açıklık ortasında 0.5 kN yük taşımaktadır. Malzeme: C45 ıslah çeliği (Re = 600 MPa, E = 210.000 MPa).",
+      "description": "30 mm çapa ve 300 mm mesnet aralığına sahip çelik mil açıklık ortasında 0,5 kN yük taşımaktadır. Malzeme: ıslah edilmiş C45 (16–40 mm kesitte Re = 430 MPa, E = 210.000 MPa).",
       "inputs": {
         "Kiriş boyu, L": "300 mm",
-        "Kuvvet, F": "0.5 kN",
+        "Kuvvet, F": "0,5 kN",
         "Kesit tipi": "Dairesel",
         "Çap, d": "30 mm",
         "Elastisite modülü, E": "210.000 MPa",
-        "Akma mukavemeti, Re": "600 MPa"
+        "Akma mukavemeti, Re": "430 MPa"
       },
       "outputs": {
-        "Maksimum eğilme momenti, M_max": "0.038 kN·m",
-        "Atalet momenti, I": "3.976 × 10⁴ mm⁴",
+        "Maksimum eğilme momenti, M_max": "0,038 kN·m",
+        "Atalet momenti, I": "3,976 × 10⁴ mm⁴",
         "Mukavemet momenti, W": "2.651 mm³",
-        "Eğilme gerilmesi, σ": "14.1 MPa",
-        "Orta nokta sehmi, δ": "0.0054 mm",
-        "Güvenlik katsayısı, n": "42.4"
+        "Eğilme gerilmesi, σ": "14,1 MPa",
+        "Orta nokta sehmi, δ": "0,0054 mm",
+        "Güvenlik katsayısı, n": "30,4"
       },
       "inputValues": {
         "beamLengthMm": "300",
@@ -77,7 +77,7 @@
         "widthMm": "30",
         "heightMm": "30",
         "youngModulus": "210000",
-        "yieldStrength": "600"
+        "yieldStrength": "430"
       },
       "expected": {
         "maxMoment": 37500,
@@ -85,7 +85,7 @@
         "sectionModulus": 2650.7188,
         "sigma": 14.147,
         "deflection": 0.00536,
-        "safety": 42.41
+        "safety": 30.395
       },
       "notes": [
         "Yüksek statik güvenlik katsayısı yeterli statik eğilme kapasitesini gösterir; dinamik çalışma koşullarında yorulma ömrü ayrıca kontrol edilmelidir.",

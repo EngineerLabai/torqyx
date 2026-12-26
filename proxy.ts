@@ -2,6 +2,7 @@ import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import { DEFAULT_LOCALE, LOCALE_COOKIE, isLocale } from "@/utils/locale";
 import { INDEXNOW_KEY_PATH } from "@/config/indexnow";
+import { MOVED_PATHS } from "@/config/moved-paths";
 import { resolveInternalPath, resolveLocalePublicPath, stripLocaleFromPath } from "@/utils/locale-path";
 import { consumeFixedWindowRateLimit } from "@/utils/rate-limit";
 import { resolveApiRateLimitRule } from "@/utils/api-rate-limit-policy";
@@ -17,7 +18,7 @@ const GONE_BLOG_SLUGS = new Set([
 ]);
 const REDIRECT_TAG_DESTINATIONS: Record<string, string> = {
   paslanmaz: "/guides/korozyon-direnci-paslanmaz-celik-secimi",
-  "sekil-degistirme": "/glossary/strain",
+  "sekil-degistirme": "/tools/simple-stress",
 };
 
 const createGoneResponse = () =>
@@ -47,14 +48,10 @@ const REDIRECT_GUIDE_TO_BLOG_SLUGS: Record<string, string> = {
   "darcy-weisbach-ve-surtunme-faktoru-rehberi": "darcy-weisbach-boru-basinc-kaybi",
   "boru-capi-seciminde-hiz-ve-basinc-dengesi": "boru-capi-seciminde-hiz-ve-basinc-dengesi",
 };
-const LOCALE_PREFIXED_PATHS = ["/tools", "/project-hub", "/quality-tools", "/standards", "/materials", "/projects"];
+const LOCALE_PREFIXED_PATHS = ["/tools", "/project-hub", "/quality-tools", "/materials", "/projects"];
 const LOCALE_PRESERVE_PATHS = new Set([
   "/tools/gear-design",
   "/kullanim-sartlari",
-  "/standards/threads",
-  "/standards/materials",
-  "/standards/fits",
-  "/standards/fluids",
 ]);
 const LOCALE_PRESERVE_PREFIXES = ["/project-hub", "/materials", "/projects"];
 
@@ -173,6 +170,17 @@ export default function proxy(request: NextRequest) {
     const targetPublicPath = resolveLocalePublicPath(targetLocale, "/faq");
     targetUrl.pathname = toLocalePath(targetLocale, targetPublicPath);
     return NextResponse.redirect(targetUrl, 308);
+  }
+  const movedTo = MOVED_PATHS[resolveInternalPath(normalizedPathname)];
+  if (movedTo) {
+    const segmentCandidate = normalizedPathname.split("/")[1];
+    const targetLocale = isLocale(segmentCandidate) ? segmentCandidate : DEFAULT_LOCALE;
+    const [targetPath, fragment] = movedTo.split("#");
+    const targetUrl = request.nextUrl.clone();
+    targetUrl.pathname = toLocalePath(targetLocale, resolveLocalePublicPath(targetLocale, targetPath));
+    targetUrl.search = "";
+    targetUrl.hash = fragment ?? "";
+    return NextResponse.redirect(targetUrl, 301);
   }
   if (GONE_EXACT_PATHS.has(normalizedPathname) || GONE_EXACT_PATHS.has(baseForGone)) {
     return createGoneResponse();

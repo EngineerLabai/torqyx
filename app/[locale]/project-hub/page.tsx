@@ -62,25 +62,25 @@ const COPY: Record<Locale, {
     modules: [
       {
         title: "Devreye Alma Paneli",
-        description: "Komisyoning akışını adım adım kontrol et, checklist kaydet ve el teslim paketi oluştur.",
+        description: "Komisyoning akışını adım adım kontrol edin, checklist kaydedin ve el teslim paketi oluşturun.",
         href: "/project-hub/devreye-alma",
         badge: LABELS_BY_LOCALE.tr.workflow,
       },
       {
         title: "Proje & İyileştirme Takip Paneli",
-        description: "Proje ve Kaizen çalışmalarını sahip, tarih, öncelik ve durum bazlı yönet.",
+        description: "Proje ve Kaizen çalışmalarını sahip, tarih, öncelik ve durum bazlı yönetin.",
         href: "/project-hub/project-tools",
         badge: LABELS_BY_LOCALE.tr.tracker,
       },
       {
         title: "Teklif İsteği / Teknik Şartname Özeti",
-        description: "Teknik şartname ve teklif isteklerini ekiplerle takip et, teslim tarihlerini gör.",
+        description: "Teknik şartname ve teklif isteklerini ekiplerle takip edin, teslim tarihlerini görün.",
         href: "/project-hub/rfq",
         badge: LABELS_BY_LOCALE.tr.rfq,
       },
       {
         title: "Parça / Revizyon Takip Panosu",
-        description: "Parça revizyonlarını, sorumluları ve onay durumlarını tek tabloda gör.",
+        description: "Parça revizyonlarını, sorumluları ve onay durumlarını tek tabloda görün.",
         href: "/project-hub/part-tracking",
         badge: LABELS_BY_LOCALE.tr.revision,
       },

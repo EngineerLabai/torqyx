@@ -2,6 +2,7 @@
 title: "Beam Bending Stress and Deflection Guide: Euler-Bernoulli Theory and Standards"
 description: "Engineering guide on beam bending stress, moment of inertia, deflection equations, and L/300, L/500 serviceability limits under Eurocode 3 and DIN 1052."
 date: "2026-05-21"
+dateModified: "2026-12-26"
 tags: ["beam deflection", "bending stress", "Euler-Bernoulli", "moment of inertia", "Eurocode 3", "structural analysis"]
 category: "Structural Analysis"
 draft: false
@@ -51,10 +52,11 @@ For example, excessive deflection across an overhead crane runway girder forces 
    - Overhead crane bridge girders (EN 13001): `f_perm = L / 500` to `L / 1000`
    - Machine tool spindle beds: `f_perm = L / 1000` to `L / 3000`
 
-4. **Real-World Case Study: 10-Ton Overhead Crane Girder:**
-   - Span `L = 12000 mm`, wheel point load `F = 50 kN`.
-   - Initial IPE 360 profile satisfied stress (`177.1 MPa < 235 MPa`), but sag reached `57.09 mm` (nearly triple the `L / 600 = 20 mm` legal limit).
-   - Solution: Upgraded to an HEB 450 beam profile, reducing sag to `12.88 mm <= 20 mm` and eliminating motor overload stalls.
+4. **Example scenario (made up): a crane girder that is strong enough but sags too much:**
+   - Span `L = 12000 mm`, `F = 50 kN` at midspan, S235 steel. The girder's own weight is included.
+   - IPE 360: the stress is `177 MPa < 235 MPa`, so strength is fine. The deflection is `57 mm`, almost three times the `L / 600 = 20 mm` limit.
+   - HEB 400: the stress is `62 MPa` and the deflection `18.2 mm`. The limit is met, but the weight rises from 57 to 155 kg per metre.
+   - On long spans deflection, not strength, decides the section. A stronger steel (S355) does not change the deflection at all.
 
 ## Common mistakes
 
@@ -147,5 +149,3 @@ Always check deflection (serviceability limit state, SLS) first for beams in bui
 
 **What is the most material-efficient method for a heavily loaded simply supported beam?**
 Use a haunch (tapered section deeper at midspan) or a plate girder with variable flange thickness. Both methods concentrate material where the bending moment is highest. For spans above 12 m in industrial buildings, a welded plate girder with a depth-to-span ratio of L/12 to L/15 is typically the most economical solution.
-
-*This guide was prepared by the TORQYX Engineering Team in compliance with Eurocode 3 and DIN standards.*

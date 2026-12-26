@@ -11,7 +11,7 @@ export async function generateMetadata() {
   const brandContent = getBrandCopy(locale);
   const copy =
     locale === "tr"
-      ? { title: "Giriş", description: "Google ile giriş yap ve kayıtlı alanları aç." }
+      ? { title: "Giriş", description: "Google ile giriş yapın ve kayıtlı alanları açın." }
       : { title: "Sign in", description: "Sign in with Google to access saved areas." };
 
   return buildPageMetadata({

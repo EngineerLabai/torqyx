@@ -2,6 +2,7 @@
 title: "Tolerance Stack-up Analysis Guide: Worst-Case and Statistical RSS Methods"
 description: "Engineering guide on 1D/2D tolerance stack-up analysis: Worst-Case, Root Sum of Squares (RSS), Six Sigma limits, and process capability (Cp, Cpk) under ASME Y14.5."
 date: "2026-05-22"
+dateModified: "2026-12-26"
 tags: ["tolerance stack-up", "worst-case", "RSS", "tolerance analysis", "ASME Y14.5", "ISO 286", "quality control"]
 category: "Tolerances"
 draft: false
@@ -49,10 +50,11 @@ Design engineers routinely fall into two counterproductive traps:
    `T_rss = sqrt( sum(T_i^2) )`
    This predicts 50 to 60 percent tighter stack variation than Worst-Case, unlocking wider machining tolerances and cutting production cost.
 
-4. **Real-World Case Study: Automotive Planetary Carrier End-Play:**
-   - Gearbox axial end-play required: `0.15 mm <= Gap <= 0.65 mm`. Nominal gap: `0.40 mm`.
-   - Worst-Case analysis yielded a minimum gap of `0.09 mm`, violating the 0.15 mm floor (binding risk).
-   - RSS analysis across 250,000 units/year showed variation of only `+/- 0.082 mm`, keeping all assemblies between `0.318 mm` and `0.482 mm`. Firm avoided expensive precision grinding, saving over 450,000 Euros annually.
+4. **Example scenario (made up): axial play in a planetary gearbox:**
+   - Required gap `0.15–0.65 mm`, nominal `0.40 mm`. The chain has 6 parts: five at `±0.05 mm` and one at `±0.06 mm`.
+   - Worst case: `5 · 0.05 + 0.06 = ±0.31 mm`. The smallest gap is `0.09 mm`, below the 0.15 mm limit.
+   - RSS: `sqrt(5 · 0.05² + 0.06²) = ±0.127 mm`. The gap stays between `0.27 mm` and `0.53 mm` and meets the requirement.
+   - RSS is acceptable for series production with a measured process. For one-offs and small batches the worst case applies, so one of the tolerances has to be tightened.
 
 ## Common mistakes
 
@@ -138,5 +140,3 @@ RSS is unsafe when: (1) individual component Cpk values are below 1.0; (2) the a
 
 **How does GD&T integration affect tolerance stack analysis?**
 GD&T controls introduce non-linear contributions that standard algebraic stacks cannot handle. For example, a position tolerance of 0.5 mm diameter creates an allowable deviation of 0.25 mm in any direction - not a simple plus/minus value. Use vector loop methods (not scalar) and dedicated software to properly handle circularity of position zones, bonus tolerance from MMC modifiers, and datum shift. Scalar methods underestimate the available tolerance when MMC conditions apply.
-
-*This guide was prepared by the TORQYX Engineering Team in compliance with ASME Y14.5 and ISO 286 standards.*

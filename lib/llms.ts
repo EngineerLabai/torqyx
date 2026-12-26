@@ -2,7 +2,7 @@ import { ORGANIZATION_DESCRIPTION } from "@/config/brand";
 import { VERIFIED_TEST_COUNT } from "@/config/metrics";
 import { REFERENCE_TABLE_METADATA } from "@/data/reference-tables-meta";
 import { buildSitemapEntries } from "@/lib/sitemap-entries";
-import { getToolCopy, toolCatalog } from "@/tools/_shared/catalog";
+import { getToolCopy, listedTools } from "@/tools/_shared/catalog";
 import { getIndexableContentList } from "@/utils/content";
 import type { Locale } from "@/utils/locale";
 import { withLocalePrefix } from "@/utils/locale-path";
@@ -61,7 +61,7 @@ export async function buildLlmsTxt(): Promise<string> {
   ]);
   const sitemapUrls = new Set(sitemapEntries.map((entry) => entry.url));
 
-  const orderedCalculators = [...toolCatalog]
+  const orderedCalculators = [...listedTools]
     .filter((tool) => tool.type === "calculator" && tool.href.startsWith("/tools/"))
     .sort((a, b) => Number(Boolean(b.hasAutomatedTests)) - Number(Boolean(a.hasAutomatedTests)));
 

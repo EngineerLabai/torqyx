@@ -8,7 +8,7 @@ import CompareVisualizationSection from "./CompareVisualizationSection";
 
 export const paramChartTool: ToolDefinition<ChartInput, ChartResult> = {
   id: "param-chart",
-  title: "Yay Kuvvet Grafigi",
+  title: "Yay Kuvvet Grafiği",
   description: "Girilen yay sabiti ve yer değiştirme ile F-x grafiği üretir.",
   initialInput: DEFAULT_INPUT,
   calculate: calculateChart,
@@ -29,7 +29,7 @@ export const paramChartTool: ToolDefinition<ChartInput, ChartResult> = {
     },
     {
       key: "stepSize",
-      label: "Adim boyu (mm)",
+      label: "Adım boyu (mm)",
       getValue: (result) => (result.stepSize === null ? null : Number(result.stepSize.toFixed(3))),
     },
     {

@@ -2,7 +2,7 @@
 title: "Bükme Gerilmesi Hesabı: Konsol Kirişte Maksimum Moment ve Sehim"
 description: "Konsol kiriş tasarımında kesit mukavemet momenti Wb, atalet momenti I, maksimum eğilme gerilmesi σb ve uç sehimi hesabı ile yük-uzunluk hassasiyet tablosu."
 date: "2026-12-01"
-dateModified: "2026-12-03"
+dateModified: "2026-12-26"
 tags: ["bükme gerilmesi", "konsol kiriş", "eğilme momenti", "sehim", "mukavemet"]
 category: "Bağlantı Elemanları ve Mukavemet"
 draft: false
@@ -25,7 +25,7 @@ f_max = (F × L³) / (3 × E × I)    (uç sehimi [mm])
 
 ## Çözümlü Örnek: Dikdörtgen Kesit Çelik Konsol Kol
 
-**Senaryo:** Genişlik `b = 30 mm`, yükseklik `h = 50 mm`, konsol açıklığı `L = 400 mm`, uç yükü `F = 5 kN = 5.000 N`, malzeme C45 ıslah çeliği (`R_e = 490 MPa`, `E = 210.000 MPa`).
+**Senaryo:** Genişlik `b = 30 mm`, yükseklik `h = 50 mm`, konsol açıklığı `L = 400 mm`, uç yükü `F = 5 kN = 5.000 N`, malzeme ıslah edilmiş C45 (30 mm kalınlıkta `R_e = 370 MPa`, `E = 210.000 MPa`).
 
 ### Adım 1 — Kesit Değerleri
 
@@ -40,7 +40,7 @@ I   = (30 × 50³) / 12 = 312.500 mm⁴
 M_max = 5.000 × 400 = 2.000.000 N·mm
 σ_b   = 2.000.000 / 12.500 = 160,0 MPa
 
-Güvenlik katsayısı: S = R_e / σ_b = 490 / 160 = 3,06
+Güvenlik katsayısı: S = R_e / σ_b = 370 / 160 = 2,31
 ```
 
 ### Adım 3 — Uç Noktası Sehimi (`f_max`)
@@ -58,7 +58,7 @@ f_max = 320.000.000.000 / 196.875.000.000 ≈ 1,63 mm
 | `5` | `400` | `160,0` | `1,63` |
 | `8` | `500` | `320,0` | `5,08` |
 
-*Tasarım notu:* `L = 500 mm`, `F = 8 kN` durumunda `320 MPa` gerilme C45 için emniyetli (`S = 1,53`) kalmaya devam etse bile **`5,08 mm` sehim** hassas bir fikstür veya makine kızak sistemi için kabul edilemez düzeydedir; çözümü yükseklik `h` ölçüsünü artırmak verir (`I ∝ h³`).
+*Tasarım notu:* `L = 500 mm`, `F = 8 kN` durumunda gerilme `320 MPa` olur ve akma payı neredeyse kalmaz (`S = 1,16`). **`5,08 mm` sehim** de hassas bir fikstür için fazladır. İkisini birden çözen yol yüksekliği artırmaktır: gerilme `h²`, sehim `h³` ile azalır.
 
 ## İlgili Araçlar ve Rehberler
 

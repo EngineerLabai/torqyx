@@ -8,7 +8,7 @@ import useToolRecents from "@/components/tools/useToolRecents";
 import { getMessages } from "@/utils/messages";
 import { withLocalePrefix } from "@/utils/locale-path";
 import { warnIfEnglishLabelsInTurkish } from "@/utils/ui-labels";
-import { getToolCopy, toolCatalog } from "@/tools/_shared/catalog";
+import { getToolCopy, listedTools, toolCatalog } from "@/tools/_shared/catalog";
 import { categoryLabels } from "@/src/lib/i18n/categoryLabels";
 
 const formatShortDate = (value: string, locale: "tr" | "en") => {
@@ -53,7 +53,7 @@ export default function DashboardClient() {
     });
 
     const recentIds = new Set(recentTools.map((item) => item.tool.id));
-    return toolCatalog
+    return listedTools
       .filter((tool) => !favoritesSet.has(tool.id) && !recentIds.has(tool.id))
       .filter(
         (tool) =>

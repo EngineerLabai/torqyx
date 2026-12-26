@@ -1,34 +1,22 @@
-## Örnek 1: Düz dişli
+## Örnek 1: Düz dişli çifti
 
-Düz dişli temas oranı.
+z₁ = 20, z₂ = 40, modül 2 mm, basınç açısı 20°.
 
-**Girdiler**
-- Z1=20, Z2=40
-- Modül 2
-- Basınç açısı 20
+- Profil kavrama oranı: **ε_α = 1,64**
 
-**Çıktılar**
-- Temas oranı ~1.6
+Dönüşün %64'ünde iki diş çifti, kalanında tek çift yük taşır. 1,2'nin altı titreşimli çalışır; 1,64 düz dişli için iyi bir değerdir.
 
-**Notlar**
-- 1.2 altina dusme.
+## Örnek 2: Aynı işi yapan helisel çift
 
-## Örnek 2: Helisel dişli
+z₁ = 24, z₂ = 48, normal modül 2,5 mm, helis açısı 15°, diş genişliği 30 mm.
 
-Helisel dislide temas oranı.
+- Profil kavrama oranı: ε_α = 1,60
+- Adım kavrama oranı: ε_β = 30 · sin 15° / (π · 2,5) = 0,99
+- Toplam: **ε_γ = 2,59**
 
-**Girdiler**
-- Helis açısı 15
-- Z1=24, Z2=48
-- Modül 2.5
+Her an en az iki diş çifti temastadır. ε_β değerinin 1'e yakın olması, helisel dişlinin sessiz çalışmasını sağlar. Genişlik 15 mm'ye inerse ε_β yarıya düşer ve bu üstünlük azalır.
 
-**Çıktılar**
-- Toplam temas oranı ~2.1
+## İlgili sayfalar
 
-**Notlar**
-- Helis etkisini dahil et.
-
-
-## İlgili içerikler
-- <a href="/tr/guides/rulman-secimi-icin-hizli-rehber">Rulman seçimi için hızlı rehber</a>
-- <a href="/tr/glossary/backlash">Backlash terimi</a>
+- [Düz ve helisel dişli farkı](/tr/blog/duz-disli-mi-helisel-disli-mi)
+- [Evolvent diş profili](/tr/blog/evolvent-dis-profili-nedir)

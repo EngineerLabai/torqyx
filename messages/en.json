@@ -3,18 +3,15 @@
     "labels": {
       "sectionCalculators": "Calculators",
       "sectionTools": "Tools",
-      "sectionStandards": "Standards",
       "sectionQuality": "Quality",
       "sectionContact": "Contact",
       "sectionGeneral": "General",
-      "linkGearCalculators": "Gear Calculators",
       "linkToolLibrary": "Calculator Library",
       "linkTorquePower": "Torque / Power",
       "linkProjectHub": "Project Hub",
       "linkQualityTools": "Quality Tools",
       "linkFixtureTools": "Fixture Tools",
-      "linkReference": "Quick Reference",
-      "linkStandards": "Standards",
+      "linkReference": "All tables",
       "linkSupport": "Get in Touch",
       "linkPrivacy": "Privacy Policy",
       "linkCookies": "Cookie Policy",
@@ -27,7 +24,7 @@
       "linkEditorialPolicy": "Editorial Policy",
       "sectionFaq": "FAQ",
       "linkFaq": "FAQ",
-      "sectionReference": "Reference",
+      "sectionReference": "Tables",
       "linkGuides": "Guides",
       "linkGlossary": "Glossary",
       "linkMethodology": "Methodology & Validation",
@@ -38,21 +35,28 @@
       "catFluidsHeat": "Fluids & Heat",
       "catManufacturingTolerance": "Manufacturing & Tolerance",
       "catUtilities": "Utilities",
-      "allCalculators": "All Calculators"
+      "allCalculators": "All Calculators",
+      "linkBoltTorqueTable": "Bolt tightening torques",
+      "linkThreadTable": "Metric threads and tap drills",
+      "linkKeyTable": "Key dimensions (DIN 6885)",
+      "linkSteelTable": "Steel mechanical properties",
+      "linkViscosityTable": "Oil viscosity grades (ISO VG)",
+      "sectionAbout": "About",
+      "linkAboutSite": "About TORQYX"
     },
     "descriptions": {
       "sectionCalculators": "Gear, torque, force, and mechanical calculators.",
       "sectionTools": "Templates, guides, and project tools.",
-      "sectionStandards": "Engineering standards and quick lookup references.",
       "sectionQuality": "Quality planning and problem-solving tools.",
       "sectionContact": "Feedback and support channels.",
       "sectionFaq": "Answers to common questions.",
-      "sectionReference": "Standards, glossary terms, quick reference, and quality tools.",
+      "sectionReference": "Dimension and value tables for bolts, threads, keys, steels and oils.",
       "descPowerDrives": "Motors, torque, belts, shafts, and gear calculations.",
       "descFastenersStrength": "Bolts, preloads, welds, beams, and stress analysis.",
       "descFluidsHeat": "Pipes, pressure loss, hydraulics, and heat conduction.",
       "descManufacturingTolerance": "Tolerance stackup, materials, and surface coatings.",
-      "descUtilities": "Unit converter, sanity check lab, and quick references."
+      "descUtilities": "Unit converter, sanity check lab, and quick references.",
+      "sectionAbout": "Who prepares the site, how results are checked, and how to reach us."
     },
     "badges": {
       "new": "New",
@@ -77,13 +81,11 @@
   },
   "home": {
     "hero": {
-      "seoH1": "Mechanical Engineering Calculators — Visible Formulas and References",
       "eyebrow": "Mechanical engineering calculators",
       "headline": "Leave Excel Behind. Traceable Mechanical Calculations.",
-      "subheadline": "Review formula breakdowns, unit checks, and report-ready outputs in one mechanical calculation flow.",
-      "subtitle": "Deterministic mechanical calculation flows with visible formulas, unit checks, explicit assumptions, and tool-specific references.",
+      "subheadline": "Free calculators for bolts, bearings, gears, shafts, welds, and pipes. See the formulas and assumptions, and check the result yourself.",
       "ctaPrimary": "Open Calculators",
-      "ctaSecondary": "Browse Calculators",
+      "ctaSecondary": "Browse Tables",
       "socialProof": "Standards-referenced mechanical calculation tools",
       "trustBadge": "Applicable references are listed in each tool's calculation notes",
       "supportNote": "All calculators are free to use without signing up.",
@@ -201,13 +203,6 @@
           "Open the next relevant guide"
         ]
       }
-    },
-    "showcase": {
-      "kicker": "Featured calculators",
-      "title": "Start with featured calculators",
-      "description": "Selected tools for common mechanical calculation types.",
-      "tryNow": "Try Now →",
-      "cta": "See all calculators"
     },
     "testimonials": {
       "kicker": "User feedback",
@@ -327,6 +322,37 @@
           "description": "Automatic unit consistency and engineering range validation for entered values."
         }
       ]
+    },
+    "lookupTables": {
+      "kicker": "Quick lookup",
+      "title": "Tables and glossary",
+      "description": "The dimensions and values people look up most at the bench and the drawing board.",
+      "items": {
+        "boltTorque": {
+          "title": "Bolt tightening torques",
+          "description": "M3–M36 in classes 8.8, 10.9, and 12.9, dry and oiled."
+        },
+        "threads": {
+          "title": "Metric threads and tap drills",
+          "description": "Pitch, minor diameter, tap drill, and blind hole depth."
+        },
+        "keys": {
+          "title": "Key dimensions (DIN 6885)",
+          "description": "Key section, keyway depth, and tolerance by shaft diameter."
+        },
+        "steels": {
+          "title": "Steel mechanical properties",
+          "description": "Yield strength by section size and equivalent grades."
+        },
+        "viscosity": {
+          "title": "Oil viscosity grades",
+          "description": "Viscosity limits at 40 °C for ISO VG 2–1500."
+        },
+        "glossary": {
+          "title": "Engineering glossary",
+          "description": "Short definitions, formulas, and typical values for 51 terms."
+        }
+      }
     }
   },
   "pages": {
@@ -1073,7 +1099,7 @@
             },
             {
               "label": "Gear Calculators",
-              "href": "/tools/gear-design/calculators"
+              "href": "/tools/gear-design"
             }
           ]
         }
@@ -1248,7 +1274,7 @@
       "similar": {
         "eyebrow": "Similar calculators",
         "title": "Related calculators",
-        "description": "Explore calculators with similar categories or tags.",
+        "description": "Other calculators in the same category.",
         "cta": "Open calculator"
       },
       "helpful": {
@@ -1286,7 +1312,7 @@
       "note": "Note",
       "guidesTitle": "Guides",
       "guidesHeading": "Related guides",
-      "guidesDesc": "Browse guides with similar tags.",
+      "guidesDesc": "Guides on the subject of this calculation.",
       "glossaryTitle": "Glossary",
       "glossaryHeading": "Related terms",
       "glossaryDesc": "Terms that share the same concepts as this calculator.",

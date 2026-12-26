@@ -15,7 +15,7 @@ const INPUT_META: ToolInputMeta[] = [
 export const hydraulicCylinderTool: ToolDefinition<HydraulicCylinderInput, HydraulicCylinderResult> = {
   id: "hydraulic-cylinder",
   title: "Hidrolik Silindir Kuvvet & Hız",
-  description: "Basınç, çap ve debi ile silindir kuvvetleri ve hızlarını hesapla.",
+  description: "Basınç, çap ve debi ile silindir kuvvetleri ve hızlarını hesaplayın.",
   initialInput: DEFAULT_INPUT,
   calculate: calculateHydraulicCylinder,
   InputSection,

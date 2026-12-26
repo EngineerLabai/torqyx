@@ -22,7 +22,7 @@ const createAnchor =
     return (
       <a
         href={resolvedHref}
-        className={mergeClassName("text-emerald-700 underline-offset-4 hover:underline", className)}
+        className={mergeClassName("text-emerald-700 underline decoration-emerald-300 underline-offset-4 hover:decoration-emerald-700", className)}
         target={isExternal ? "_blank" : undefined}
         rel={isExternal ? "noreferrer" : undefined}
         {...props}

@@ -1,0 +1,29 @@
+Three calculations from the workshop: speed and feed for milling, a quick look at ISO fits, and stress in a fillet weld.
+
+## Formulas
+
+<Formula label="Milling">
+n = 1000 · V_c / (π · d)   |   v_f = n · z · f_z   |   Q = a_p · a_e · v_f / 1000
+</Formula>
+
+<Formula label="Fillet weld">
+A_w = a · L   |   τ = F / A_w
+</Formula>
+
+V_c is in m/min, d in mm, v_f in mm/min and Q in cm³/min. For the weld, a is the throat thickness, not the leg length: a = 0.707 · leg.
+
+## Starting values for carbide end mills
+
+| Material | V_c [m/min] |
+|---|---|
+| Structural steel | 150–220 |
+| 42CrMo4 +QT | 100–150 |
+| Stainless 304 | 80–130 |
+| Aluminium 6061 | 300–600 |
+| Titanium Ti-6Al-4V | 40–60 |
+
+The tool maker's catalogue comes first; these are values to begin with. Reduce the feed for long tools and thin walls.
+
+## Limits
+
+The weld check assumes an evenly loaded seam. A weld that is bent, or that sees changing load, has to be checked to EN 1993-1-8 or 1-9.

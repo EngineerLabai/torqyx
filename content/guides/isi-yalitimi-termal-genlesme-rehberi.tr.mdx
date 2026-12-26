@@ -2,6 +2,7 @@
 title: "Termal ve Elektrik Sistemler Rehberi: Isıl Genleşme, Joule Isınması ve Termal Gerilmeler"
 description: "Doğrusal ısıl genleşme, kısıtlanmış sistemlerde termal gerilme, Euler boru burkulması, elektrik baralarında Joule ısınması ve IEC 60947 mühendislik kılavuzu."
 date: "2026-05-27"
+dateModified: "2026-12-26"
 tags: ["ısıl genleşme", "termal gerilme", "Joule ısınması", "elektrik barası", "EN 13480", "IEC 60947", "ısı transferi"]
 category: "Termal"
 draft: false
@@ -34,7 +35,7 @@ Mühendislerin tasarımda yaptığı en ölümcül ihmal, serbest genleşmeye iz
 1. **Serbest Doğrusal Isıl Genleşmeyi Hesaplayın:**
    `Delta L = alpha * L_0 * Delta T`
    - Karbon çeliği: `alpha = 12 * 10^-6 1/K`
-   - Östenitik paslanmaz çelik (AISI 304/316): `alpha = 16.5 * 10^-6 1/K` (yüzde 37 daha fazla!)
+   - Östenitik paslanmaz çelik (AISI 304/316): `alpha = 16,5 * 10^-6 1/K` (yüzde 37 daha fazla!)
    - Alüminyum alaşımları: `alpha = 23 * 10^-6 1/K` (çeliğin 2 katı)
 
 2. **Tam Kısıtlanmış Sistemlerde Termal Gerilmeyi Hesaplayın:**
@@ -50,11 +51,11 @@ Mühendislerin tasarımda yaptığı en ölümcül ihmal, serbest genleşmeye iz
    Sıcaklığa bağlı direnç değişimi: `R(T) = R_0 * [1 + alpha_e * (T - T_0)]`
    Bu durum termal kaçak (thermal runaway) riskini doğurur; IEC 60947 uyarınca uygun kesit ve havalandırma zorunludur.
 
-5. **Gerçek Dünya Vaka Analizi: Kağıt Fabrikası Buhar Hattı Burkulması:**
-   - 80 metre karbon çelik boru (`Delta T = 170 °C`): Serbest uzama potansiyeli `Delta L = 163.2 mm` (16.3 cm!).
-   - İki ucu rijit sabitlendiğinde `sigma_th = 418.2 MPa` (S235 akma sınırının 2 katı!).
-   - Oluşan eksenel itme kuvveti: `F_th = 1761 kN` (176 ton!). Euler kritik burkulma yükünün 5 katı olan bu kuvvetle boru hattı 40. dakikada patlayarak 4 gün üretime mal oldu.
-   - Çözüm: Omega genleşme lupu + kayar mesnetler ile gerilme 418 MPa'dan 68 MPa'ya, duvar reaksiyon kuvveti 176 tondan 4.2 tona düşürüldü.
+5. **Örnek senaryo (kurgusal): iki ucu sabit buhar hattı:**
+   - 80 m karbon çelik boru (DN200, 219,1 × 6,3 mm), `Delta T = 170 °C`. Serbest kalsa `Delta L = 163 mm` uzar.
+   - İki ucu rijit sabitlenirse `sigma_th = 418 MPa` olur; bu, S235'in akma sınırının 1,8 katıdır.
+   - Duvarlara gelen itme `F_th = 1761 kN`, yani yaklaşık 180 ton-kuvvettir. Boru akar veya yana burkulur, mesnetler yerinden sökülür.
+   - Çözüm hattı ortadan sabitlemek ve uzamayı iki yana bölmektir: her yarı 82 mm uzar ve bir omega ya da kompansatör bu hareketi karşılar. Aradaki mesnetler kayar tip olur.
 
 ## Sık hatalar
 
@@ -76,13 +77,13 @@ Boru hattı ve ekipman yalıtımında malzeme seçimi termal performans, sıcakl
 
 | Malzeme | Lambda (W/m·K) | Maks. Sıcaklık | Yoğunluk (kg/m³) | Uygulama |
 |---|---|---|---|---|
-| Taşyünü (mineral wool) | 0.034–0.045 | 700°C | 30–200 | Sıcak boru, fırın |
-| Cam yünü | 0.032–0.040 | 250°C | 10–80 | Bina, HVAC |
-| Poliüretan köpük (PUR) | 0.022–0.028 | 110°C | 30–60 | Soğuk boru, çatı |
-| EPS (genleştirilmiş polistiren) | 0.033–0.040 | 80°C | 15–30 | İnşaat yalıtımı |
-| Aerogel battaniye | 0.014–0.020 | 300°C | 150–200 | Uzay kısıtlı uygulamalar |
-| Seramik elyaf | 0.10–0.15 | 1.400°C | 96–256 | Fırın, döküm |
-| Köpük cam | 0.038–0.052 | 480°C | 100–150 | Kimyasal dirençli |
+| Taşyünü (mineral wool) | 0,034–0,045 | 700°C | 30–200 | Sıcak boru, fırın |
+| Cam yünü | 0,032–0,040 | 250°C | 10–80 | Bina, HVAC |
+| Poliüretan köpük (PUR) | 0,022–0,028 | 110°C | 30–60 | Soğuk boru, çatı |
+| EPS (genleştirilmiş polistiren) | 0,033–0,040 | 80°C | 15–30 | İnşaat yalıtımı |
+| Aerogel battaniye | 0,014–0,020 | 300°C | 150–200 | Uzay kısıtlı uygulamalar |
+| Seramik elyaf | 0,10–0,15 | 1.400°C | 96–256 | Fırın, döküm |
+| Köpük cam | 0,038–0,052 | 480°C | 100–150 | Kimyasal dirençli |
 
 Lambda değerleri 50°C ortalama sıcaklıkta verilmiştir; sıcaklıkla önemli ölçüde değişir.
 
@@ -108,7 +109,7 @@ Boru hattında termal uzamayı absorbe eden başlıca kompansatör türleri:
 | Yaylı askı | Dikey + Yanal | Ağırlığı taşır | Yay periyodik ayarı |
 | Burulma | Uzun boru sistemleri | Düşük eksenel kuvvet | Yüksek maliyet |
 
-Körüklü kompansatör seçildiğinde boru hattına tutma kuvveti (anchor force) hesabı zorunludur: eksenel kuvvet `F_anchor = p * A + F_yay_rijitligi`, burada p basınç ve A et kesit alanıdır. Bu kuvvet boru desteğine ve yapıya iletildiğinde yapısal hesaba dahil edilmelidir.
+Körüklü kompansatör seçildiğinde boru hattına tutma kuvveti (anchor force) hesabı zorunludur: eksenel kuvvet `F_anchor = p * A + F_yay_rijitliği`, burada p basınç ve A et kesit alanıdır. Bu kuvvet boru desteğine ve yapıya iletildiğinde yapısal hesaba dahil edilmelidir.
 
 ## Sık sorulan sorular
 
@@ -118,7 +119,7 @@ Tasarım Delta T, soğuk montaj (en düşük ortam sıcaklığı) ile en yüksek
 
 ### Soru: Alüminyum boru hatlarında termal genleşme çeliğe göre nasıldır?
 
-Alüminyumun termal genleşme katsayısı yaklaşık 23.5 × 10⁻⁶ 1/°C, çeliğin 12 × 10⁻⁶ 1/°C'dir. Aynı Delta T için alüminyum yaklaşık 2 kat daha fazla uzar; kompansasyon tasarımı buna göre yapılmalıdır.
+Alüminyumun termal genleşme katsayısı yaklaşık 23,5 × 10⁻⁶ 1/°C, çeliğin 12 × 10⁻⁶ 1/°C'dir. Aynı Delta T için alüminyum yaklaşık 2 kat daha fazla uzar; kompansasyon tasarımı buna göre yapılmalıdır.
 
 ### Soru: Sabit mesnet ve kayar mesnet arasındaki fark nedir?
 
@@ -131,6 +132,3 @@ Sabit mesnet (anchor) boru hattının bir noktasını tüm yönde tutuklar ve te
 - **IEC 60947-1:** Alçak gerilim anahtarlama ve kontrol düzenleri - Bara sıcaklık artış sınırları.
 - **ISO 12241:** Bina tesisatı ve endüstriyel tesisler için ısı yalıtımı hesaplama kuralları.
 
----
-
-*Bu rehber, TORQYX Mühendislik Ekibi tarafından EN 13480 ve IEC 60947 normları doğrultusunda hazırlanmıştır.*

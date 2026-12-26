@@ -16,7 +16,7 @@ const INPUT_META: ToolInputMeta[] = [
 export const shaftTorsionTool: ToolDefinition<ShaftTorsionInput, ShaftTorsionResult> = {
   id: "shaft-torsion",
   title: "Mil Burulma",
-  description: "Tork, mil çapı ve uzunluğundan kayma gerilmesi ve dönme açısını hesapla.",
+  description: "Tork, mil çapı ve uzunluğundan kayma gerilmesi ve dönme açısını hesaplayın.",
   initialInput: DEFAULT_INPUT,
   calculate: calculateShaftTorsion,
   InputSection,

@@ -2,6 +2,7 @@
 title: "Manufacturing Technologies and CNC Machining Guide: Speeds, Feeds, and Taylor Tool Life"
 description: "Engineering guide on CNC turning and milling cutting speed Vc, feed per tooth fz, MRR chip volume, Taylor tool life equations, and precision grinding under ISO 3685."
 date: "2026-05-26"
+dateModified: "2026-12-26"
 tags: ["CNC machining", "cutting speed", "Taylor tool life", "machining", "grinding", "ISO 3685", "titanium machining"]
 category: "Manufacturing"
 draft: false
@@ -47,9 +48,10 @@ Engineering optimization mathematically balances Material Removal Rate (MRR) aga
    `V_c * T^m = C`
    For coated carbide, `m = 0.25 - 0.40`. Increasing cutting speed by 20 percent cuts tool life by approximately 60 percent! Maximum efficiency in roughing uses **moderate surface speed combined with high feeds and aggressive depth**.
 
-5. **Real-World Case Study: Ti-6Al-4V Titanium Aerospace Milling:**
-   - Standard steel parameters applied at `V_c = 140 m/min`. Titanium's low thermal conductivity trapped 75 percent of cutting heat at the tool tip; the tool chipped within 4 minutes.
-   - Solution: `V_c = 55 m/min` + 5-flute variable-helix AlTiSiN coated end mill + 70-bar through-spindle HPC. Tool life extended from 4 to 85 minutes; piece machining cost dropped 65 percent.
+5. **Example scenario (made up): milling Ti-6Al-4V with steel settings:**
+   - `V_c = 140 m/min`, set up for steel, is used on titanium. Titanium conducts heat poorly, so most of the heat stays at the cutting edge instead of leaving with the chip, and the edge fails within minutes.
+   - By the Taylor relation (`m = 0.3`), dropping from 140 to 55 m/min multiplies tool life by `(140/55)^(1/0.3)` ≈ 22: a 4 minute life becomes about 90 minutes.
+   - The lost output is recovered with a multi-flute variable-helix cutter, a small radial depth of cut, and high-pressure through-tool coolant.
 
 ## Common mistakes
 
@@ -137,6 +139,3 @@ HSS inserts are 5–20× cheaper than carbide. For small-batch production of low
 - **DIN 6580:** Terms and definitions for metal cutting operations and movements.
 - **ISO 513:** Application of cutting materials for the machining by chip removal.
 
----
-
-*This guide was prepared by the TORQYX Engineering Team in accordance with ISO 3685 and DIN 6580 standards.*

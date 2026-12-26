@@ -5,7 +5,7 @@ import { getLocaleFromCookies } from "@/utils/locale-server";
 const copy = {
   tr: {
     title: "RFQ / Teknik Şartname Özeti",
-    description: "RFQ ve teknik şartname maddelerini net bir özetle takip et.",
+    description: "RFQ ve teknik şartname maddelerini net bir özetle takip edin.",
   },
   en: {
     title: "RFQ / Technical Specification",

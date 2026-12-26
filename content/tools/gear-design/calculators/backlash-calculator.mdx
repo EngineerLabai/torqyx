@@ -8,17 +8,18 @@
 j_nom = 0.04 · m + 0.001 · b
 j_min = 0.8 · j_nom
 j_max = 1.2 · j_nom
-Δa = a · α_th · ΔT
-j_adj = j + Δa
+Δa = a · Δα · ΔT
+Δj = 2 · Δa · tan(20°)
+j_warm = j + Δj
 </Formula>
 
 **Assumptions**
 - Simple ISO/DIN-inspired heuristic for initial sizing.
-- Thermal expansion is applied to center distance only.
+- Δα is the difference between the expansion coefficients of housing and gears.
 
 **Units**
 - m, b, a: mm
-- α_th: µm/m·°C
+- Δα: µm/m·°C
 - j: mm
 
 **References**
@@ -43,26 +44,26 @@ Not a substitute for tolerance class selection or assembly analysis. Confirm bac
 
 **Inputs**
 - m = 2, b = 30 mm
-- a = 150 mm, ΔT = 10 °C
-- α_th = 12 µm/m·°C
+- a = 150 mm, ΔT = 40 °C
+- Δα = 11.6 µm/m·°C (aluminium housing, steel gears)
 
 **Outputs**
 - j_nom = 0.110 mm
 - j_min = 0.088 mm
 - j_max = 0.132 mm
-- Δa = 0.018 mm
-- j_nom_adj = 0.128 mm
+- Δj = 0.051 mm
+- j_nom, warm = 0.161 mm
 
 ### Example 2: Larger gear, higher ΔT
 
 **Inputs**
 - m = 3, b = 40 mm
 - a = 200 mm, ΔT = 20 °C
-- α_th = 12 µm/m·°C
+- Δα = 11.6 µm/m·°C
 
 **Outputs**
 - j_nom = 0.160 mm
 - j_min = 0.128 mm
 - j_max = 0.192 mm
-- Δa = 0.048 mm
-- j_nom_adj = 0.208 mm
+- Δj = 0.034 mm
+- j_nom, warm = 0.194 mm

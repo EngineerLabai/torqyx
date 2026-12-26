@@ -72,7 +72,7 @@ const COPY = {
     subBadge: "Çoklu Hesap",
     title: "Malzeme & İmalat Hızlı Paket",
     desc: "Öğrencilerin ve mühendislerin sık aradığı üç kısa kontrol: (1) talaşlı imalatta temel Vc/fz hesap ve rpm/f ilerleme tahmini, (2) ISO tolerans/fit seçimi için özet, (3) kaynak boğazı taşıma kapasitesi (basit). Katalog ve standartlara göre doğrulayın.",
-    positivePrompt: "Pozitif değerler gir.",
+    positivePrompt: "Pozitif değerler girin.",
     machiningTitle: "1) Talaşlı İmalat: Temel Kesme Parametresi Tahmini",
     materialLabel: "Malzeme (referans)",
     toolLabel: "Takım cinsi",

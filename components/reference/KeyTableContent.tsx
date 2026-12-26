@@ -24,7 +24,7 @@ export default function KeyTableContent({ locale }: KeyTableContentProps) {
           <div className="rounded-xl border-l-4 border-emerald-500 bg-emerald-50/50 p-4 text-xs sm:text-sm text-slate-700">
             <p className="font-semibold text-emerald-950">Temel Boyutsal Kural: Kanal Derinlikleri Dengesi</p>
             <p className="mt-1 leading-relaxed">
-              Standart kama yuvalarında mil kanalı derinliği <strong>t₁</strong> ile göbek kanalı derinliği <strong>t₂</strong> toplamı, kamanın nominal yüksekliği <strong>h</strong>&apos;den biraz büyüktür (<strong>t₁ + t₂ &gt; h</strong>). Bu radyal boşluk (genellikle 0.1–0.3 mm), kamanın üst yüzeyinin göbek tabanına temas ederek sistemi radyal olarak kasmaması, montajda eksenel kaçıklık yaratmaması ve tüm yükün sadece yan yüzeylerden taşınması için hayati öneme sahiptir.
+              Standart kama yuvalarında mil kanalı derinliği <strong>t₁</strong> ile göbek kanalı derinliği <strong>t₂</strong> toplamı, kamanın nominal yüksekliği <strong>h</strong>&apos;den biraz büyüktür (<strong>t₁ + t₂ &gt; h</strong>). Bu radyal boşluk (genellikle 0,1–0,3 mm), kamanın üst yüzeyinin göbek tabanına temas ederek sistemi radyal olarak kasmaması, montajda eksenel kaçıklık yaratmaması ve tüm yükün sadece yan yüzeylerden taşınması için hayati öneme sahiptir.
             </p>
           </div>
         </section>
@@ -142,7 +142,7 @@ export default function KeyTableContent({ locale }: KeyTableContentProps) {
             </p>
             <ol className="list-decimal list-inside space-y-1 text-xs sm:text-sm text-slate-800">
               <li>
-                <strong>Standart Geometri Tespiti:</strong> Tablodan d = 38–44 mm kademesi için <strong>b = 12 mm</strong>, <strong>h = 8 mm</strong>, <strong>t₁ = 5.0 mm</strong>, <strong>t₂ = 3.3 mm</strong>.
+                <strong>Standart Geometri Tespiti:</strong> Tablodan d = 38–44 mm kademesi için <strong>b = 12 mm</strong>, <strong>h = 8 mm</strong>, <strong>t₁ = 5,0 mm</strong>, <strong>t₂ = 3,3 mm</strong>.
               </li>
               <li>
                 <strong>Etkin Boy Hesabı (Form A):</strong> l<sub>eff</sub> = L - b = 56 - 12 = <strong>44 mm</strong>.
@@ -150,16 +150,16 @@ export default function KeyTableContent({ locale }: KeyTableContentProps) {
               <li>
                 <strong>Maksimum İzin Verilen Tork:</strong>
                 <br />
-                T<sub>max</sub> = (p<sub>em</sub> · t₂ · l<sub>eff</sub> · d) / 2000 = (100 · 3.3 · 44 · 40) / 2000 = <strong>290.4 N·m</strong>.
+                T<sub>max</sub> = (p<sub>em</sub> · t₂ · l<sub>eff</sub> · d) / 2000 = (100 · 3,3 · 44 · 40) / 2000 = <strong>290,4 N·m</strong>.
               </li>
               <li>
                 <strong>Kama Kesme Emniyeti Kontrolü:</strong>
                 <br />
-                T<sub>kesme</sub> = (148 · 12 · 44 · 40) / 2000 = <strong>1562.88 N·m</strong>. (Ezilme emniyeti 290.4 N·m ile kesin belirleyicidir.)
+                T<sub>kesme</sub> = (148 · 12 · 44 · 40) / 2000 = <strong>1.562,88 N·m</strong>. (Ezilme emniyeti 290,4 N·m ile kesin belirleyicidir.)
               </li>
             </ol>
             <p className="text-xs text-emerald-900 font-semibold">
-              Sonuç: Bu mil-göbek bağlantısı kalıcı plastik deformasyona uğramadan güvenle en fazla <strong>290.4 N·m</strong> tork taşıyabilir.
+              Sonuç: Bu mil-göbek bağlantısı kalıcı plastik deformasyona uğramadan güvenle en fazla <strong>290,4 N·m</strong> tork taşıyabilir.
             </p>
           </div>
         </section>
@@ -183,7 +183,7 @@ export default function KeyTableContent({ locale }: KeyTableContentProps) {
               </p>
             </div>
             <div className="rounded-xl border-l-4 border-amber-500 bg-amber-50/40 p-4 text-xs sm:text-sm">
-              <p className="font-bold text-amber-950">3. Hata: Mildeki Çentik Etkisini (Kt ≈ 2.5–3.2) İhmal Etmek</p>
+              <p className="font-bold text-amber-950">3. Hata: Mildeki Çentik Etkisini (Kt ≈ 2,5–3,2) İhmal Etmek</p>
               <p className="mt-1 text-slate-700 leading-relaxed">
                 Milde frezelenen kama yuvası, özellikle eğilme ve değişken burulma yükleri altında çok şiddetli gerilme yığılması oluşturur. Keskin köşe yarıçapı olan kanallar milin yorulma ömrünü %50&apos;den fazla azaltabilir. Köşe kavis yarıçapı mutlaka standart pah değerine uygun olmalıdır.
               </p>

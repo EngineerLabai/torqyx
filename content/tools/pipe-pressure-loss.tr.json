@@ -2,11 +2,11 @@
   "version": "1.0",
   "lastUpdated": "2026-02-07",
   "howTo": [
-    "Akışkan özelliklerini (ρ, μ) ve debiyi gir.",
-    "Boru çapı, boyu ve pürüzlülük değerini ekle.",
-    "Re, sürtünme katsayısı ve basınç kaybını kontrol et."
+    "Akışkan özelliklerini (ρ, μ) ve debiyi girin.",
+    "Boru çapı, boyu ve pürüzlülük değerini ekleyin.",
+    "Re, sürtünme katsayısı ve basınç kaybını kontrol edin."
   ],
-  "formula": "Re = ρ·v·D/μ | f = 0.25/[log10(ε/(3.7D)+5.74/Re^0.9)]^2 | ΔP = f·(L/D)·ρ·v^2/2",
+  "formula": "Re = ρ·v·D/μ | f = 0,25/[log10(ε/(3,7D)+5,74/Re^0,9)]^2 | ΔP = f·(L/D)·ρ·v^2/2",
   "examples": [
     {
       "title": "DN50 örnek",

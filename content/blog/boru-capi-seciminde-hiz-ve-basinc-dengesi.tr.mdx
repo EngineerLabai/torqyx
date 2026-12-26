@@ -1,64 +1,85 @@
-﻿---
-title: "Boru Çapı Seçiminde Hız ve Basınç Dengesi"
-description: "Boru çapını debi, hedef hız, basınç kaybı, yatırım maliyeti ve akışkan özellikleriyle dengeli şekilde seçmek için pratik rehber."
+---
+title: "Boru Çapı Nasıl Seçilir? Hız ve Basınç Kaybı Dengesi"
+description: "Debi ve hızdan boru çapı hesabı, su, yağ, hava ve buhar için hız tablosu, dört çapın basınç kaybı ve yıllık enerji karşılaştırması."
 date: "2026-06-03"
-tags: ["boru çapı seçimi", "akışkanlar", "mühendislik hesabı"]
+dateModified: "2026-12-25"
+tags: ["boru çapı hesabı", "akış hızı", "basınç kaybı", "Darcy-Weisbach"]
 category: "Akışkanlar ve Isı"
 draft: false
-readingTime: 4
-canonical: "https://torqyx.com/blog/boru-capi-seciminde-hiz-ve-basinc-dengesi"
+readingTime: 6
+canonical: "https://torqyx.com/tr/blog/boru-capi-seciminde-hiz-ve-basinc-dengesi"
 ---
 
-<Image src="/images/blog/boru-capi-seciminde-hiz-ve-basinc-dengesi.webp" alt="Boru çapı, hız ve basınç dengesini gösteren teknik blog görseli" width={1200} height={900} />
+<Image src="/images/blog/boru-capi-seciminde-hiz-ve-basinc-dengesi.webp" alt="Boru çapı, akış hızı ve basınç kaybı arasındaki denge" width={1200} height={900} priority />
 
-## Boru çapı, yalnız debiyi taşımak için seçilmez
+Boru çapı debi ve hedef hızdan bulunur: D = 18,8 · √(Q/v). Burada D iç çap (mm), Q debi (m³/h), v hızdır (m/s). Küçük çap ucuzdur ama pompayı zorlar; büyük çap pahalıdır ama az enerji harcar. Doğru çap, ikisinin toplam maliyetinin en düşük olduğu yerdir.
 
-Aynı debiyi küçük çaplı bir borudan geçirmek mümkündür; ancak hız yükseldikçe sürtünme kaybı, gürültü, erozyon ve pompa gücü ihtiyacı artar. Çok büyük çap seçildiğinde ise ilk yatırım maliyeti, yer ihtiyacı ve bazı akışkanlarda düşük hız nedeniyle işletme sorunları büyüyebilir. Bu nedenle boru çapı seçimi, hız ile basınç kaybı arasındaki dengedir. İlk ilişki v = 4Q / (pi D^2) formülüdür. Debi Q sabitken çap D büyüdükçe hız hızla azalır. Ardından Darcy-Weisbach yaklaşımıyla basınç kaybı değerlendirilir.
+## Hangi hatta hangi hız?
 
-## Hız hedefi nasıl belirlenir?
+| Hat | Yaygın hız (m/s) |
+|---|---|
+| Su, pompa emişi | 0,6–1,5 |
+| Su, pompa basması | 1,5–3 |
+| Bina içi su tesisatı | 0,5–2 |
+| Hidrolik yağ, emiş | 0,5–1,2 |
+| Hidrolik yağ, dönüş | 1,5–3 |
+| Hidrolik yağ, basınç hattı | 4–6 |
+| Basınçlı hava (7 bar), ana hat | 6–10 |
+| Doymuş buhar | 25–40 |
 
-Tek bir evrensel hız değeri yoktur. Su, yağ, basınçlı hava, proses kimyasalı ve HVAC havası için kabul edilebilir hızlar; gürültü, erozyon, sıcaklık, partikül, kontrol hassasiyeti ve yerel standartlara göre değişir. Hidrolik emiş hattında düşük hız kavitasyon riskini azaltmak için önemlidir; basınç hattında daha yüksek hız kabul edilebilir ama basınç kaybı ve ısı üretimi kontrol edilmelidir. Basınçlı hava hatlarında çok yüksek hız, ses ve kaybı artırabilir. Bu nedenle hız hedefi uygulama türüne göre seçilmeli, sonra çap hesaplanmalıdır.
+Emiş hattında hız bilerek düşük tutulur. Hız arttıkça pompa girişindeki basınç düşer ve kavitasyon başlar.
 
-## Basınç kaybının enerji maliyeti
+## Çözümlü örnek: 40 m³/h su, 200 m hat
 
-Boru çapı küçüldükçe basınç kaybı artar ve pompanın aynı debiyi sağlamak için daha fazla güç harcaması gerekir. İlk yatırımda daha ucuz görünen küçük boru, uzun çalışma saatlerinde enerji maliyetiyle daha pahalı hale gelebilir. Bunun tersi de doğrudur: aşırı büyük boru maliyeti ve montaj zorluğunu artırır, enerji kazancı sınırlı kalabilir. Özellikle uzun hatlarda ve sürekli çalışan sistemlerde yaşam döngüsü maliyeti yaklaşımı kullanılmalıdır. Hız, basınç kaybı ve ekipman maliyeti aynı tabloda karşılaştırıldığında dengeli çap daha net görünür.
+**Veriler:** 20 °C su, çelik boru (pürüzlülük 0,045 mm), pompa ve motorun toplam verimi %65, yılda 6.000 saat çalışma.
 
-## Yerel kayıplar ve gerçek iç çap
+1,5–3 m/s hız aralığı için formül 68–97 mm iç çap verir. Aralığın iki yanındaki standart borularla karşılaştıralım:
 
-Çap seçimi yapılırken nominal boru adı yerine gerçek iç çap kullanılmalıdır. Boru serisi, et kalınlığı, bağlantı tipi ve kaplama gerçek iç çapı değiştirir. Dirsek, vana, filtre, çekvalf ve daralmalar yerel kayıp oluşturur. Kısa bir boru hattında bu elemanların kaybı, düz borudan daha yüksek olabilir. Bu nedenle yalnız metre başına kaybı hesaplayıp armatürleri unutmak yanlış sonuç verir. Kirlenme, filtre dolması ve gelecekteki kapasite artışı da tasarım marjı içinde düşünülmelidir.
+| Boru | İç çap (mm) | Hız (m/s) | Basınç kaybı (bar) | Kayıp gücü (kW) | Yıllık enerji (kWh) |
+|---|---|---|---|---|---|
+| DN65 | 70,3 | 2,86 | 2,25 | 3,85 | 23.100 |
+| DN80 | 82,5 | 2,08 | 1,00 | 1,71 | 10.300 |
+| DN100 | 107,1 | 1,23 | 0,27 | 0,46 | 2.800 |
+| DN125 | 131,7 | 0,82 | 0,10 | 0,17 | 1.000 |
 
-## Pratik seçim sırası
+Kayıplar Darcy-Weisbach denklemi ve Haaland sürtünme katsayısıyla hesaplandı.
 
-Önce maksimum ve normal debiyi belirleyin. İkinci adımda akışkanın sıcaklıktaki yoğunluk ve viskozite değerlerini bulun. Üçüncü adımda uygulamaya uygun hedef hız aralığı ile birkaç çap alternatifi oluşturun. Dördüncü adımda her alternatif için basınç kaybı, yerel kayıplar ve pompa gücü hesabı yapın. Son olarak maliyet, montaj alanı, bakım ve genişleme planıyla karar verin. Bu sıra, sadece tablo ezberleyerek çap seçmekten daha güvenilir sonuç verir.
+DN80 yerine DN100 almak yılda 7.500 kWh kazandırır. DN100'den DN125'e geçmek yalnız 1.800 kWh daha kazandırır. Kendi elektrik fiyatınızla çarpıp boru ve vana farkıyla karşılaştırın; bu örnekte denge çoğunlukla DN100'de kurulur. Hat yılda 300 saat çalışsaydı DN80 yeterli olurdu.
 
-## Saha senaryosu ve karar mantığı
+## Çapın etkisi neden bu kadar büyük?
 
-Bir tesisatta birkaç çap alternatifi aynı debiyi taşıyabilir. En küçük çap ilk yatırımda ucuz, en büyük çap ise düşük enerji kaybı sunabilir. En dengeli seçim, yıllık çalışma saati ve enerji bedeli de kullanılarak toplam maliyet karşılaştırmasıyla yapılır. Bu yaklaşım, okuyucunun tek bir tablo değerini doğrudan tasarım kararı olarak kullanmasını engeller. Hesap sonucu ilk filtreleme için güçlü bir araçtır; ancak nihai seçimde uygulamanın kendi yükleri, malzemeleri, çevresi ve bakım şekli mutlaka dikkate alınmalıdır.
+Türbülanslı akışta basınç kaybı, çapın beşinci kuvvetiyle ters orantılıdır. İç çap %10 küçülürse kayıp yaklaşık %69 artar. Kireç ve pas borunun iç çapını zamanla daralttığı için eski tesisatlarda pompa yetmez hale gelir.
 
-## Çap seçimi maliyet ve performans dengesi kurar
+Bu yüzden hesapta boru adını değil gerçek iç çapı kullanın. DN80 bir isimdir; iç çapı et kalınlığına göre 78 ile 85 mm arasında değişir.
 
-Boru çapını küçültmek ilk yatırım maliyetini azaltabilir, fakat akış hızını ve basınç kaybını artırarak daha büyük pompa ihtiyacına yol açabilir. Çapı gereğinden büyük seçmek ise düşük hız ve kayıp sağlasa da boru, vana ve montaj maliyetini artırır. Özellikle viskoz akışkanlarda veya uzun hatlarda bu denge daha hassastır. Tasarım sırasında normal debi ile pik debi için ayrı hız kontrolü yapılmalıdır. Pompa eğrisi, kabul edilen enerji tüketimi, gürültü seviyesi ve gelecekteki kapasite artışı da kararın parçasıdır. Birimlerin tutarlı kullanılması önemlidir; litre/dakika, m³/h, mm ve metre dönüşümlerindeki küçük hata sonuçta büyük fark yaratabilir.
+## Dirsek ve vanaları unutmayın
 
-## Uygulama kontrolü
+Yerel kayıp ΔP = K · ρv²/2 ile bulunur. Aynı hatta DN100 boruda 10 dirsek (K = 0,3), 1 glob vana (K = 10) ve 1 çekvalf (K = 2) olsun:
 
-Uygulama kontrolünde normal-maksimum debi, gerçek iç çap, hedef hız, hat uzunluğu, armatür kayıpları ve akışkan sıcaklığı birlikte değerlendirilmelidir. Torqyx Boru Basınç Kaybı Hesaplayıcı, farklı çap alternatiflerinin hız ve basınç kaybı etkisini karşılaştırmak için kullanılabilir.
+- Toplam K = 3 + 10 + 2 = 15
+- ΔP = 15 · 998 · 1,23² / 2 ≈ 11.300 Pa = 0,11 bar
 
-## İlgili Torqyx hesaplayıcısı
+Düz borudaki 0,27 bar kaybın üstüne %40 daha eklenir. Glob vana yerine küresel vana (K ≈ 0,1) kullanmak bu ek kaybı üçte birine indirir.
 
-Bu konudaki temel girdileri hızlıca kontrol etmek için Boru Basınç Kaybı Hesaplayıcı aracını kullanın.
+## Seçim sırası
 
-<ToolLink href="/tr/tools/pipe-pressure-loss" title="Boru Basınç Kaybı Hesaplayıcı" description="Debi, çap ve pürüzlülükle Darcy-Weisbach basınç kaybını hesaplayın." />
+1. En yüksek ve normal debiyi ayrı yazın. Çapı en yüksek debiye göre kontrol edin, enerjiyi normal debiyle hesaplayın.
+2. Tablodan hız aralığı seçin ve formülden iç çapı bulun.
+3. Bir alt ve bir üst standart çapı da hesaba katın.
+4. Düz boru ve yerel kaybı toplayın, pompa eğrisiyle karşılaştırın.
+5. Katı parçacıklı akışkanda en düşük hızı da kontrol edin; çok geniş boruda parçacık çöker.
 
+## İlgili sayfalar
 
-## İlgili mühendislik rehberleri
+<ToolLink href="/tr/tools/pipe-pressure-loss" title="Boru Basınç Kaybı Hesaplayıcı" description="Debi, iç çap ve pürüzlülükten hız, Reynolds sayısı ve basınç kaybını hesaplayın." />
 
-- [Akışkan Dinamiği Temelleri: Boru ve Kanal Akışı](/tr/guides/akiskan-dinamigi-temelleri-boru-kanal-akisi)
-- [Pompa Türleri ve Seçim Rehberi](/tr/guides/pompa-turleri-secim-rehberi)
+- [DN50 boruda basınç kaybı örneği](/tr/blog/dn50-boru-basinc-kaybi-ornegi)
+- [Darcy-Weisbach denklemi](/tr/blog/darcy-weisbach-boru-basinc-kaybi)
+- [Reynolds sayısı: laminar ve türbülanslı akış](/tr/blog/reynolds-sayisi-laminar-turbulansli-akis)
+- [Pompa türleri ve seçimi](/tr/guides/pompa-turleri-secim-rehberi)
 
-## Teknik kaynaklar
+## Kaynaklar
 
-- Crane TP-410 - Flow of Fluids Through Valves, Fittings and Pipe.
-
-- ISO 4413 - Hydraulic fluid power - General rules and safety requirements.
-
-- EN ISO 5167 - Fluid flow measurement references.
+- Crane TP-410: Vana, bağlantı ve borularda akış
+- EN 10220: Dikişli ve dikişsiz çelik boru ölçüleri
+- ISO 4413: Hidrolik sistemler için genel kurallar

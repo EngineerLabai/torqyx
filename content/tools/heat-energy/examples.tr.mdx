@@ -1,36 +1,25 @@
-## Örnek 1: LMTD
+## Örnek 1: Eşanjörde ters akış neden daha küçük?
 
-LMTD hesaplama.
+Sıcak akışkan 120 °C'den 80 °C'ye iniyor, soğuk akışkan 20 °C'den 50 °C'ye çıkıyor. Aktarılan ısı 100 kW, U = 800 W/m²K.
 
-**Girdiler**
-- Th_in 120 C
-- Th_out 80 C
-- Tc_in 20 C
-- Tc_out 50 C
+| | Ters akış | Paralel akış |
+|---|---|---|
+| Uçlardaki farklar | 70 °C ve 60 °C | 100 °C ve 30 °C |
+| LMTD | 64,9 °C | 58,1 °C |
+| Gereken yüzey | 1,93 m² | 2,15 m² |
 
-**Çıktılar**
-- LMTD ~65 C
+Aynı iş ters akışta %10 daha küçük yüzeyle yapılır. Hesaplayıcı ters akışa göre çalışır.
 
-**Notlar**
-- Çok geçişli ise düzelt.
+## Örnek 2: Yalıtımlı ve yalıtımsız duvar
 
-## Örnek 2: İletim
+10 m² duvar, içerisi 20 °C, dışarısı –5 °C, iç ve dış taşınım katsayıları 8 ve 25 W/m²K.
 
-İletimle ısı transferi.
+- 100 mm taş yünü (k = 0,04): toplam direnç 0,267 K/W, ısı kaybı **94 W**
+- 200 mm beton (k = 1,7): ısı kaybı yaklaşık **885 W**
 
-**Girdiler**
-- k=45 W/mK
-- Alan 0.2 m2
-- Kalınlık 0.01 m
-- DeltaT 40 C
+Yarı kalınlıktaki yalıtım, betonun dokuzda biri kadar ısı geçirir.
 
-**Çıktılar**
-- Isı transferi ~36 kW
+## İlgili sayfalar
 
-**Notlar**
-- Isıl temas direncini unutma.
-
-
-## İlgili içerikler
-- <a href="/tr/guides/rulman-secimi-icin-hizli-rehber">Rulman seçimi için hızlı rehber</a>
-- <a href="/tr/glossary/backlash">Backlash terimi</a>
+- [Isı yalıtımı ve termal genleşme rehberi](/tr/guides/isi-yalitimi-termal-genlesme-rehberi)
+- [Isı iletimi hesabı](/tr/tools/basic-engineering)

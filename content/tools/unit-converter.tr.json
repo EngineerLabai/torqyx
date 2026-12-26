@@ -2,9 +2,9 @@
   "version": "1.0",
   "lastUpdated": "2026-02-07",
   "howTo": [
-    "Dönüştürülecek büyüklüğü ve değeri seç.",
-    "Kaynak birimi ve hedef birimi belirle.",
-    "Çıktı kutusundan dönüşüm sonucunu kontrol et."
+    "Dönüştürülecek büyüklüğü ve değeri seçin.",
+    "Kaynak birimi ve hedef birimi belirleyin.",
+    "Çıktı kutusundan dönüşüm sonucunu kontrol edin."
   ],
   "formula": "Çıktı = Girdi × dönüşüm katsayısı",
   "examples": [

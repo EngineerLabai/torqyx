@@ -1,33 +1,22 @@
-## Örnek 1: Takt time
+## Örnek 1: Takt süresi ve OEE birlikte
 
-Takt time hesaplama.
+Vardiyada net 420 dakika var, talep 210 adet.
 
-**Girdiler**
-- Çalışma 420 dk
-- Talep 210 adet
+- Takt süresi: 420 / 210 = **2,0 dk/adet**
+- Kullanılabilirlik %90, performans %95, kalite %98 ise OEE = 0,90 · 0,95 · 0,98 = **%83,8**
 
-**Çıktılar**
-- Takt ~2.0 dk/adet
+Makinenin ideal çevrimi 2,0 dakika olsaydı gerçekte yalnız 176 sağlam parça çıkardı. Talebi karşılamak için ideal çevrim en çok 2,0 · 0,838 = 1,68 dakika olmalıdır.
 
-**Notlar**
-- Durusleri dus.
+## Örnek 2: Delik zımbası için pres seçimi
 
-## Örnek 2: OEE
+3 mm S235 saca Ø50 mm delik. Kesme dayanımı 0,8 · 360 = 288 MPa, emniyet payı 1,2.
 
-OEE hesaplama.
+- Kesilen çevre: π · 50 = 157 mm
+- Kuvvet: 157 · 3 · 288 · 1,2 = **163 kN**, yaklaşık 17 ton
 
-**Girdiler**
-- Availability 0.90
-- Performance 0.95
-- Quality 0.98
+Presin anma yükünün %80'ini aşmamak için 25 tonluk pres seçilir. Zımba ucunu eğik taşlamak kuvveti yaklaşık yarıya indirir.
 
-**Çıktılar**
-- OEE ~0.84 (%84)
+## İlgili sayfalar
 
-**Notlar**
-- Gerçek veri ile güncelle.
-
-
-## İlgili içerikler
-- <a href="/tr/guides/rulman-secimi-icin-hizli-rehber">Rulman seçimi için hızlı rehber</a>
-- <a href="/tr/glossary/backlash">Backlash terimi</a>
+- [Akma ve çekme dayanımı tablosu](/tr/referans/celik-mekanik-ozellikleri-tablosu)
+- [Excel ile mühendislik hesabının riskleri](/tr/blog/excel-ile-muhendislik-hesabi-yapmanin-7-riski)

@@ -2,6 +2,7 @@
 title: "Engineering Materials Selection and Mechanical Properties Guide: ISO 6892-1 and ASTM E8"
 description: "Comprehensive guide on tensile strength, yield strength, Young's modulus, ductility, Hooke's Law, and materials selection matrices under ISO 6892-1 and EN 10083."
 date: "2026-05-25"
+dateModified: "2026-12-26"
 tags: ["materials selection", "tensile strength", "yield strength", "Young's modulus", "ductility", "ISO 6892-1", "steel grades"]
 category: "Materials"
 draft: false
@@ -48,10 +49,10 @@ The most frequent design pitfall is assuming that specifying the alloy with the 
    - `A > 12%`: Ductile material (structural steels, austenitic stainless steels)
    For low-temperature service, verify Charpy impact energy `KV` at the minimum operating temperature.
 
-4. **Real-World Case Study: Hydraulic Excavator Boom Pivot Pin:**
-   - C45 steel through-hardened to 58 HRC: `R_m = 1150 MPa`, `A = 3%`, `KV (-10 °C) = 6 Joules`.
-   - Pin shattered in a sub-zero mining application, causing 850,000 TL in damage.
-   - Solution: 42CrMo4 alloy steel quenched and tempered to 28-32 HRC core (`A = 14%`, `KV = 35 Joules`) plus induction surface hardening to 56-60 HRC. Redesigned pins ran 8,000 hours without failure.
+4. **Example scenario (made up): a pivot pin that sees impact in the cold:**
+   - A C45 pin is through-hardened above 55 HRC to stop wear. The surface is hard, but the core turns brittle too: elongation drops to about 3% and impact energy to a few joules.
+   - Under a sudden blow at –10 °C the pin breaks without bending and without warning.
+   - Separate the two needs: a tough core from quenched and tempered 42CrMo4 (28–32 HRC, `A ≥ 12%`, `KV ≥ 35 J` at room temperature) and a wear surface from induction hardening (54–58 HRC). For cold service, specify impact energy at the service temperature.
 
 ## Common mistakes
 
@@ -123,5 +124,3 @@ When weight reduction is the goal (thinner plates for same load), when deflectio
 
 **When does titanium become economically justified despite its high raw material cost?**
 Titanium becomes cost-competitive when: (1) corrosion in aggressive media eliminates the need for coating and maintenance; (2) weight savings translate to operating cost savings (aerospace, motorsport, offshore lifting); (3) titanium's specific strength (Rm/rho) eliminates the need for secondary heat treatment of steel, reducing total process cost. For components below 5 kg in high-volume production, titanium is almost never economic vs. high-strength aluminum.
-
-*This guide was prepared by the TORQYX Engineering Team in accordance with ISO 6892-1 and ASTM E8 standards.*
