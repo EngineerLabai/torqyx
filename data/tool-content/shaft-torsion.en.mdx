@@ -13,7 +13,7 @@
 - **Combined Loading (Bending + Torsion):** When the shaft simultaneously carries bending moments, axial forces, and torsion, the full combined-stress procedure from Shigley Chapter 7 or ASME B106.1M must be applied, using the von Mises or Tresca yield criteria.
 - **Critical Speed (Resonance) Analysis:** Slender shafts running at high speed may reach torsional or lateral critical speeds. This requires a Rayleigh-Ritz or finite-element vibration analysis and cannot be inferred from static shear stress alone.
 - **Stepped or Variable-Section Shafts:** For shafts with diameter changes, Castigliano's theorem or numerical integration must be used to compute the total angular deflection. This calculator assumes a uniform circular cross-section throughout the full length L.
-- **Elastic-Plastic (Post-Yield) Analysis:** Once the outer fibre shear stress exceeds the material shear yield strength, plastic torsion theory governs. This tool is valid only in the fully elastic regime.
+- **Elastic-Plastic (Post-Yield) Analysis:** Once the outer fiber shear stress exceeds the material shear yield strength, plastic torsion theory governs. This tool is valid only in the fully elastic regime.
 
 ---
 
@@ -49,7 +49,7 @@ J = pi * d^4 / 32   [mm^4]
 
 ### 2. Maximum Shear Stress
 
-Shear stress reaches its maximum at the outermost fibre (r = d/2):
+Shear stress reaches its maximum at the outermost fiber (r = d/2):
 
 <Formula label="Maximum Shear Stress">
 tau_max = T * c / J = 16 * T / (pi * d^3)   [MPa]
@@ -141,7 +141,7 @@ Safety ratio **n = 1.70** — the shaft is adequate for static shear loading (n 
 
 ## Common Engineering Mistakes
 
-1. **Unit Mixing (N·m vs. N·mm):** Entering T in Newton-metres while d is in millimetres gives a result that is 1000 times too low. Keep all lengths in mm, forces in N, and stress in MPa (N/mm²) throughout the calculation.
+1. **Unit Mixing (N·m vs. N·mm):** Entering T in Newton-meters while d is in millimeters gives a result that is 1000 times too low. Keep all lengths in mm, forces in N, and stress in MPa (N/mm²) throughout the calculation.
 2. **Applying the Solid Shaft Formula to a Hollow Shaft:** For a hollow shaft, J = pi*(D_outer^4 - D_inner^4)/32. Using the solid formula ignores the contribution of the removed core and overestimates J, thereby under-predicting the shear stress.
 3. **Entering Elastic Modulus E Instead of Shear Modulus G:** For steel, E = 210,000 MPa but G = 80,000 MPa. Substituting E into the angle-of-twist formula produces an angle that is 2.6 times smaller than the actual twist, giving a dangerously optimistic stiffness estimate.
 4. **Assuming Shaft Length Has No Effect on Shear Stress:** The formula tau_max = 16T/(pi*d³) is independent of length, which is correct. However, length directly affects the angle of twist and the torsional critical speed — longer shafts resonate at lower speeds, making vibration analysis mandatory for high-speed drives.
@@ -153,7 +153,7 @@ Safety ratio **n = 1.70** — the shaft is adequate for static shear loading (n 
 
 ### 1. Is there a recommended limit for the angle of twist per unit length?
 
-A commonly cited rule of thumb for general-purpose transmission shafts is 0.5 to 1.5 degrees per metre of shaft length, with up to 3 degrees per metre tolerated in some automotive driveshaft applications. In this example the twist rate is 1.801° over 0.8 m, equivalent to 2.25°/m, which approaches the upper end of the typical range and may warrant review if precise angular positioning is required.
+A commonly cited rule of thumb for general-purpose transmission shafts is 0.5 to 1.5 degrees per meter of shaft length, with up to 3 degrees per meter tolerated in some automotive driveshaft applications. In this example the twist rate is 1.801° over 0.8 m, equivalent to 2.25°/m, which approaches the upper end of the typical range and may warrant review if precise angular positioning is required.
 
 ### 2. How is the allowable shear stress (tau_allow) determined?
 
@@ -161,7 +161,7 @@ For static loading, ASME B106.1M recommends tau_allow = 0.3 × yield strength in
 
 ### 3. What is the advantage of a hollow shaft over a solid one?
 
-A hollow shaft delivers a significantly higher specific torsional stiffness (torque capacity per unit mass) than a solid shaft of the same outer diameter. The polar moment of area falls only slightly as the core is removed, while the mass reduction is proportional to the square of the bore-to-outer diameter ratio. This is why aerospace, motorsport, and marine driveshafts routinely use hollow titanium or aluminium sections.
+A hollow shaft delivers a significantly higher specific torsional stiffness (torque capacity per unit mass) than a solid shaft of the same outer diameter. The polar moment of area falls only slightly as the core is removed, while the mass reduction is proportional to the square of the bore-to-outer diameter ratio. This is why aerospace, motorsport, and marine driveshafts routinely use hollow titanium or aluminum sections.
 
 ### 4. Why might measured twist angle differ from the calculated value?
 

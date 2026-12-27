@@ -1,75 +1,101 @@
-﻿---
-title: 'Metric vs Imperial Thread Pitch: How to Identify and Select Fasteners'
-description: >-
-  Understand the mathematical differences between ISO metric pitch (mm) and
-  Unified inch TPI, compare UNC vs UNF, and avoid catastrophic cross-threading.
-date: '2026-06-27'
-tags:
-  - metric vs inch thread
-  - threads per inch
-  - UNC
-  - UNF
-  - fasteners
-  - pitch conversion
+---
+title: "Metric vs Inch Threads: Pitch, TPI and How to Tell Them Apart"
+description: "Converting pitch and TPI, a UNC size table, why M8 and 5/16 get mixed up, G and NPT pipe threads, and how to measure a thread correctly."
+date: "2026-06-27"
+dateModified: "2026-12-27"
+tags: ["metric thread", "inch thread", "UNC", "TPI", "NPT"]
 category: "Fasteners & Strength"
 draft: false
-readingTime: 6
-canonical: 'https://torqyx.com/en/blog/metric-vs-inch-thread-pitch-differences'
-seoTitle: "Metric vs Imperial Thread Pitch (UNC/UNF)"
+readingTime: 5
+canonical: "https://torqyx.com/en/blog/metric-vs-inch-thread-pitch-differences"
+seoTitle: "Metric vs Inch Threads: Pitch and TPI"
 ---
 
-<Image src="/images/blog/metrik-ve-inc-vida-adimi-farklari.webp" alt="Technical diagram illustrating metric thread pitch in millimeters versus Unified imperial threads per inch" width={1200} height={900} caption="Engineering diagram illustrating thread flank geometry, pitch measurement, and TPI conversion." priority />
+<Image src="/images/blog/metrik-ve-inc-vida-adimi-farklari.webp" alt="Pitch and TPI compared on metric and inch threads" width={1200} height={900} priority />
 
-## Fastener threads that appear identical are often dangerously incompatible
+On a metric screw the pitch is the distance between two thread crests in millimeters: M8 × 1.25. On an inch screw it is the number of threads in one inch (25.4 mm): 5/16-18. One is a distance, the other a count. That is why a larger number means a coarser thread in metric and a finer one in inch.
 
-In mechanical maintenance and international machinery procurement, the discrepancy between ISO metric and Unified imperial threaded fasteners extends far beyond unit conversion. The fundamental distinction lies in how thread spacing is mathematically defined:
-- **ISO Metric Threads (e.g., M10 x 1.5):** The first number denotes nominal major diameter in millimeters ($10\text{ mm}$); the second specifies linear axial lead/pitch ($P$)—the exact distance in millimeters between adjacent crests ($1.5\text{ mm}$).
-- **Unified Inch Threads (e.g., 3/8"-16 UNC):** The first fraction denotes nominal major diameter ($3/8" \approx 9.525\text{ mm}$); the second number defines **Threads Per Inch (TPI)**—the number of complete thread turns per one linear inch ($25.4\text{ mm}$).
+## Converting pitch and TPI
 
-This inverse definition (linear distance per turn vs turns per linear distance) is the number one cause of cross-threading damage and false torque readings during assembly.
+$$P\,[\text{mm}] = \frac{25.4}{TPI} \qquad TPI = \frac{25.4}{P}$$
 
-## The mathematical relationship between pitch and TPI
+For example, 18 TPI is a pitch of 1.411 mm. The 1.25 mm pitch of M8 corresponds to 20.3 TPI.
 
-Converting an inch thread pitch to its metric equivalent is calculated via:
+## Inch sizes and the nearest metric size
 
-$$P_{metric} = \frac{25.4}{\text{TPI}} \quad [\text{mm}]$$
+Common sizes of the UNC (coarse) series. The tap drill follows the rule diameter minus pitch.
 
-For example, a 16 TPI fastener features a theoretical axial pitch of:
+| Inch thread | Diameter (mm) | Pitch (mm) | Tap drill (mm) | Mistaken for |
+|---|---|---|---|---|
+| 1/4-20 | 6.35 | 1.270 | 5.1 | M6 × 1 |
+| 5/16-18 | 7.94 | 1.411 | 6.5 | M8 × 1.25 |
+| 3/8-16 | 9.53 | 1.588 | 7.9 | M10 × 1.5 |
+| 1/2-13 | 12.70 | 1.954 | 10.7 | M12 × 1.75 |
+| 5/8-11 | 15.88 | 2.309 | 13.6 | M16 × 2 |
+| 3/4-10 | 19.05 | 2.540 | 16.5 | M20 × 2.5 |
+| 1-8 | 25.40 | 3.175 | 22.2 | M24 × 3 |
 
-`P = 25.4 / 16 = 1.5875 mm`
+The UNF (fine) series has more threads on the same diameter: 1/4-28, 5/16-24, 3/8-24, 1/2-20.
 
+## Why do M8 and 5/16 seem to fit each other?
 
-While $1.5875\text{ mm}$ appears deceptively close to standard coarse metric $M10 \times 1.5\text{ mm}$, forcing a 3/8"-16 bolt into an M10 tapped hole will turn 1 to 2 revolutions by hand before abruptly binding. Forcing it with an impact wrench shreds the internal tapped aluminum or cast iron thread flanks, causing catastrophic joint failure under operating pressure.
+Their diameters differ by only 0.06 mm, so the nut turns for the first few threads. The pitch, however, is 0.16 mm off on every turn. After about four turns the threads are half a pitch apart and the joint jams. Force it with a wrench and the thread strips. The torque looks high, but there is no preload.
 
-## Unified Coarse (UNC) vs Unified Fine (UNF) vs Metric equivalents
+Rule: if a screw does not turn freely by hand for the first 5 or 6 turns, stop and do not force it.
 
-| Nominal Size | Metric Coarse (ISO 68-1) | Metric Fine (ISO 261) | Unified Coarse (UNC) | Unified Fine (UNF) |
-| :---: | :---: | :---: | :---: | :---: |
-| **~6 mm (1/4")** | $M6 \times 1.0\text{ mm}$ | $M6 \times 0.75\text{ mm}$ | 1/4"-20 UNC ($P = 1.27\text{ mm}$) | 1/4"-28 UNF ($P = 0.907\text{ mm}$) |
-| **~8 mm (5/16")** | $M8 \times 1.25\text{ mm}$ | $M8 \times 1.0\text{ mm}$ | 5/16"-18 UNC ($P = 1.411\text{ mm}$) | 5/16"-24 UNF ($P = 1.058\text{ mm}$) |
-| **~10 mm (3/8")** | $M10 \times 1.5\text{ mm}$ | $M10 \times 1.25\text{ mm}$ | 3/8"-16 UNC ($P = 1.588\text{ mm}$) | 3/8"-24 UNF ($P = 1.058\text{ mm}$) |
-| **~12 mm (1/2")** | $M12 \times 1.75\text{ mm}$ | $M12 \times 1.5\text{ mm}$ | 1/2"-13 UNC ($P = 1.954\text{ mm}$) | 1/2"-20 UNF ($P = 1.270\text{ mm}$) |
+## Measuring a thread correctly
 
-### Engineering advantages of fine threads (UNF / Metric Fine)
-1. **Higher Tensile Load Capacity:** Fine pitch leaves a larger root minor diameter, increasing net tensile stress area ($A_s$) by 10% to 15%.
-2. **Superior Resistance to Vibration Loosening:** The smaller lead angle ($\beta$) generates lower rotational back-off torque components under cyclic dynamic loading.
-3. **Precision Axial Calibration:** Used in optical mounts, valve needle trims, and micrometer heads.
+1. **Measure the diameter.** Take the outside diameter with a caliper. On an external thread it is 0.1–0.2 mm below the nominal size, which is normal.
+2. **Measure the pitch.** Use a thread gauge. Without one, count 11 crests, measure the 10 pitches between them and divide by 10.
+3. **Compare.** A diameter of 7.9 mm with 12.5 mm over 10 pitches is M8 × 1.25; with 14.1 mm it is 5/16-18.
+4. **Look at the angle.** Metric and UN threads have 60°, Whitworth and G pipe threads 55°. If the gauge fits but light shows through, the angle is different.
+5. **Look at the head.** Metric bolts carry numbers such as 8.8. Inch bolts carry lines: 3 lines for Grade 5, 6 lines for Grade 8.
 
-### Engineering advantages of coarse threads (UNC / Metric Coarse)
-1. **Faster Assembly Speed:** Deep thread profile installs with fewer total revolutions.
-2. **Damage Tolerance:** Far more forgiving of paint overspray, rust, nicks, and dirty jobsite environments.
-3. **Superior Strength in Soft Alloys:** Stripping strength in aluminum, brass, and gray cast iron is substantially higher due to deeper shear engagement area.
+## On a pipe thread, "1/2 inch" is not 12.7 mm
 
-## Reliable shop-floor fastener identification procedure
+The name of a pipe thread once described the approximate bore of the pipe. The real thread diameter is much larger:
 
-Never identify threads relying solely on digital vernier calipers. Calipers measure only external major diameter, completely masking whether the thread is 60° ISO, 60° Unified, or 55° British Standard Whitworth (BSW).
+| Pipe thread (G, 55°) | Outside diameter (mm) | TPI | Pitch (mm) |
+|---|---|---|---|
+| G 1/8 | 9.73 | 28 | 0.907 |
+| G 1/4 | 13.16 | 19 | 1.337 |
+| G 3/8 | 16.66 | 19 | 1.337 |
+| G 1/2 | 20.96 | 14 | 1.814 |
+| G 3/4 | 26.44 | 14 | 1.814 |
+| G 1 | 33.25 | 11 | 2.309 |
 
-1. **Measure Crest-to-Crest Pitch with a Thread Pitch Gauge:** Use certified leaf gauges to verify whether teeth mate with 1.50 mm metric or 16 TPI imperial profiles without light gaps.
-2. **Verify Thread Flank Angle:** Both ISO metric and Unified threads share a 60° included flank angle, but British BSP/BSW profiles use 55°.
-3. **Test with Go / No-Go Thread Ring Gauges:** Class 6g (metric) or 2A (inch) certified gauges confirm pitch diameter and roundness before installing critical fasteners.
+G threads are parallel and seal with a gasket. NPT threads are tapered, have 60°, and seal on the thread itself with tape. In the 1/2 and 3/4 sizes both have the same TPI, so they engage for a few turns, but they leak.
 
-## Related Torqyx engineering tools and databases
+## Which one when?
 
-To check dimensional thread profiles, pitch diameter clearances, and torque requirements across metric and imperial fastener families, utilize the Bolt Sizing and Database tools.
+- **New design outside North America:** ISO metric coarse thread. Spares and tools are available everywhere.
+- **Thin wall, fine adjustment, vibration:** metric fine thread, for example M10 × 1.25.
+- **American machine or aerospace part:** keep whatever thread is there. Retapping the hole to metric thins the wall and breaks compatibility with the old part.
+- **Hydraulics and pneumatics:** look at the port of the maker. G is common in Europe, NPT and UNF-based SAE ports in America.
 
-<ToolLink href="/en/tools/bolt-database" title="Bolt Database and Geometry Reference" description="Search dimensions, thread pitches, and tensile areas across metric and unified fastener families." badge="Database" />
+If one machine uses both systems, keep the bolts in separate, labeled boxes. The pairs mixed up most often are M8 with 5/16 and M10 with 3/8.
+
+## Are the strength classes equal?
+
+| Inch grade | Tensile strength | Nearest metric class |
+|---|---|---|
+| SAE Grade 2 | 510 MPa | 4.8 – 5.8 |
+| SAE Grade 5 | 830 MPa | 8.8 |
+| SAE Grade 8 | 1030 MPa | 10.9 |
+
+They are close, but torque values cannot be carried over. Diameter and pitch differ, and so does the stress area.
+
+## Related pages
+
+<ToolLink href="/en/tools/bolt-database" title="Metric and Inch Bolt Database" description="Compare metric, UNC and UNF sizes, stress areas and classes." />
+
+- [Metric thread sizes and tap drills](/en/reference/metric-thread-dimensions-table)
+- [Unit converter](/en/tools/unit-converter)
+- [Bolt tightening torque table](/en/reference/bolt-tightening-torque-table)
+
+## Sources
+
+- ISO 261 and ISO 724: ISO metric screw threads, general plan and basic dimensions
+- ASME B1.1: Unified inch screw threads
+- ISO 228-1: Pipe threads (G) · ASME B1.20.1: NPT pipe threads
+- SAE J429: Mechanical properties of inch fasteners

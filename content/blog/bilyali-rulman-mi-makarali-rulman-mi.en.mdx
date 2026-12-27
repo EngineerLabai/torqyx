@@ -1,81 +1,88 @@
-﻿---
-title: "Ball Bearings vs. Roller Bearings: Sizing and Selection Criteria"
-description: "Compare ball and roller bearings across radial load, axial thrust, rotational speed, misalignment tolerance, boundary lubrication, and ISO 281 L10 life."
+---
+title: "Ball Bearing or Roller Bearing? How to Choose"
+description: "Load, speed and life of a 6210 and an NU 210 bearing of the same size, a comparison table for six bearing types and a worked selection example."
 date: "2026-06-10"
-tags: ["ball bearings", "roller bearings", "bearing selection", "machine elements", "ISO 281"]
+dateModified: "2026-12-27"
+tags: ["ball bearings", "roller bearings", "bearing selection", "6210", "NU 210"]
 category: "Power & Drivetrain"
 draft: false
 readingTime: 5
-canonical: "https://torqyx.com/blog/bilyali-rulman-mi-makarali-rulman-mi"
-seoTitle: "Ball vs Roller Bearings: Load & Selection Guide"
+canonical: "https://torqyx.com/en/blog/ball-bearing-vs-roller-bearing"
 ---
 
-<Image src="/images/blog/bilyali-rulman-mi-makarali-rulman-mi.webp" alt="Technical diagram comparing contact geometry between ball and roller bearings" width={1200} height={900} caption="Point contact in ball bearings versus line contact in roller bearings: kinematics and load capacity comparison." priority />
+<Image src="/images/blog/bilyali-rulman-mi-makarali-rulman-mi.webp" alt="Ball bearing and roller bearing side by side" width={1200} height={900} priority />
 
-## Point contact vs. line contact: fundamental kinematic distinction
+Ball bearings suit shafts that turn fast with light or medium loads. Roller bearings suit heavy radial loads. The difference comes from the contact: a ball touches the raceway at a point, a roller along a line. Line contact carries more load, but it tolerates less misalignment, and cylindrical types carry little or no axial load.
 
-The foundational mechanical distinction between ball bearings and roller bearings lies in their elastohydrodynamic contact geometry:
+## Two bearings of the same size: 6210 and NU 210
 
-1. **Ball Bearings (Point Contact)**:
-   Rolling elements are spherical balls conforming into circular raceway grooves. Under load, contact occurs over a small elliptical contact patch (approximated as point contact). Because contact area is small, rolling friction, torque resistance, and frictional heat generation are exceptionally low. This allows deep groove and angular contact ball bearings to achieve exceptionally high rotational speeds. However, concentrated Hertzian contact stresses limit dynamic load ratings.
+Both fit a 50 mm shaft and take up the same space in the housing.
 
-2. **Roller Bearings (Line Contact)**:
-   Rolling elements are cylindrical, tapered, spherical, or needle rollers running along flat or cylindrical raceways. Under load, contact forms an elongated rectangular contact strip (approximated as line contact). The larger contact area drastically reduces contact pressure at identical forces, enabling roller bearings to sustain substantially higher static and dynamic radial loads and shock impacts. Conversely, sliding friction at roller ends and higher churning losses impose lower maximum limiting speeds.
+| | 6210 (deep groove ball) | NU 210 (cylindrical roller) |
+|---|---|---|
+| Size (d × D × B) | 50 × 90 × 20 mm | 50 × 90 × 20 mm |
+| Dynamic load rating C | 37.1 kN | 73.5 kN |
+| Static load rating C₀ | 23.2 kN | 69.5 kN |
+| Limiting speed | 10,000 rpm | 9,000 rpm |
+| Axial load | Both directions, limited | None |
 
-## Key performance criteria and trade-off analysis
+The values come from the SKF catalog. Other makers differ slightly.
 
-When choosing between ball and roller configurations for a rotating shaft assembly, engineers must systematically evaluate seven coupled engineering parameters:
+## How different is the life?
 
-### 1. Magnitude and direction of applied loads
-- **Pure Radial Loads**: Deep groove ball bearings handle light to moderate loads. For heavy radial loads or severe shock impacts (e.g., crushers, gearboxes, heavy electric motors), **cylindrical roller bearings** (N, NU series) provide superior load capacity and high radial stiffness.
-- **Combined Radial and Axial Loads**: **Angular contact ball bearings** (7000, 7200 series) excel in high-speed combined load duties. For high axial thrust coupled with high radial forces (e.g., vehicle wheel hubs, bevel gear shafts, reduction pinions), **tapered roller bearings** (30000 series) are the industry standard.
-- **Pure Axial Loads**: Thrust ball bearings (51000 series) handle light thrust at moderate speeds, whereas spherical roller thrust bearings (29000 series) carry massive vertical thrust loads with self-aligning capability.
+**Given:** radial load 8 kN, no axial load, 1,450 rpm, target life 20,000 hours.
 
-### 2. Operating speed and limiting speed ratings
-Because point contact produces minimal rolling resistance, ball bearings achieve the highest limiting speeds (nd_m factors up to 1,000,000 mm·rpm or higher with ceramic hybrid balls). Cylindrical and tapered roller bearings typically operate at 50–70% of equivalent-size ball bearing speed limits due to sliding friction at roller guide flanges.
+$$L_{10h} = \frac{10^6}{60 \cdot n} \left(\frac{C}{P}\right)^p$$
 
-### 3. Structural rigidity and elastic deflection
-Spindle accuracy and gear meshing stability depend heavily on bearing deflection. Under load, elastic deformation in line contact scales with F^0.9, compared to F^0.67 in point contact. Roller bearings offer 2–3 times higher radial and tilting stiffness than ball bearings of identical bore diameter. High-precision machine tool spindles frequently combine double-row cylindrical roller bearings for radial rigidity with angular contact ball bearings for axial location.
+The exponent is p = 3 for ball bearings and p = 10/3 for roller bearings.
 
-### 4. Shaft deflection and angular misalignment
-- Deep groove ball bearings tolerate only 2 to 10 arcminutes of angular misalignment before raceway edge-loading drastically degrades fatigue life.
-- Cylindrical roller bearings tolerate only 2 to 4 arcminutes.
-- Where structural deflection or long bearing spans are present, **spherical roller bearings** (22200, 23200 series) accommodate up to **1.5° to 2.5° of angular misalignment** without loss of rated load capacity.
+| | 6210 | NU 210 |
+|---|---|---|
+| C/P | 4.64 | 9.19 |
+| L₁₀h | 1,150 hours | 18,700 hours |
+| C needed for 20,000 hours | 96.2 kN | 75.0 kN |
 
-### 5. Rating life calculation: exponent difference (p = 3 vs. p = 10/3)
-According to **ISO 281**, the basic dynamic rating life L10 (in millions of revolutions) is calculated as:
+Two bearings that fit the same housing differ in life by a factor of 16. The NU 210 lands just below the target, and the next heavier series, NU 2210, clears it easily. Staying with a ball bearing would take one rated at 96 kN, which means a much larger housing on a 50 mm shaft.
 
-**L10 = (C / P)^p**
+At a load of 2 kN the 6210 alone would last about 73,000 hours. A roller bearing would then be unnecessary and even harmful, because rollers skid instead of rolling when the load is very light.
 
-where:
-- **C** is the basic dynamic load rating from manufacturer catalogues
-- **P** is the equivalent dynamic bearing load
-- **p = 3** for ball bearings
-- **p = 10/3 (≈ 3.333)** for roller bearings
+## Bearing types compared
 
-Because the exponent is higher for roller bearings, any increase in load rating or reduction in equivalent load results in a significantly larger life extension compared to a ball bearing operating under comparable ratios.
+| Type | Radial load | Axial load | Speed | Allowed misalignment | Typical use |
+|---|---|---|---|---|---|
+| Deep groove ball (62, 63) | Medium | Medium, both ways | High | 2–10 arc minutes | Electric motor, fan |
+| Angular contact ball (72, 73) | Medium | High, one way | High | Very small | Pump, machine tool |
+| Cylindrical roller (NU, N) | High | None | High | 3–4 arc minutes | Belt-driven motor, gearbox |
+| Tapered roller (302, 303) | High | High, one way | Medium | 2–4 arc minutes | Wheel hub, bevel gear shaft |
+| Spherical roller (222, 223) | Very high | Medium, both ways | Medium | About 2° | Screen, crusher, conveyor pulley |
+| Needle roller (NA, HK) | High in a small space | None | Medium | Very small | Transmission, planetary gear |
 
-## Systematic bearing arrangement: locating vs. non-locating
+## Choosing in five steps
 
-A robust shaft layout requires a designated **locating (fixed) bearing** and a **non-locating (floating) bearing** to accommodate thermal axial expansion of the shaft without inducing parasitic thrust loads:
+1. **Write down the forces with their direction.** Helical gears, bevel gears and pump impellers push along the shaft. Belt tension alone is purely radial.
+2. **Calculate the C you need.** Solving the formula for C gives C = P · L^(1/3) for ball bearings and C = P · L^(3/10) for roller bearings, with L in millions of revolutions.
+3. **Separate the fixed end from the free end.** A 500 mm steel shaft grows by 0.23 mm when it warms up by 40 °C. Use a bearing that holds the shaft at one end (such as 6210) and one that lets it slide at the other (such as NU). If both ends are fixed, the bearings squeeze each other.
+4. **Check the minimum load.** As a rule of thumb, load a ball bearing to at least 1% of C and a roller bearing to at least 2%. For the NU 210 that is 1.5 kN.
+5. **Look at the alignment.** If the shaft bends, or the bearings sit in separate housings, avoid cylindrical rollers and consider a spherical roller bearing.
 
-- **Locating Position**: Restrains shaft axially in both directions. Suitable types: Deep groove ball bearing, paired angular contact ball bearings, double-row tapered roller bearings, or a spherical roller bearing.
-- **Non-Locating Position**: Permits frictionless axial displacement. An NU or N design cylindrical roller bearing is ideal because internal axial displacement occurs directly between rollers and raceway with zero sliding friction against the housing bore.
+## Common mistakes
 
-## Related Torqyx calculator
+- **Loading an NU bearing axially.** Its inner ring has no shoulder, so the shaft slides out sideways.
+- **Assuming that rollers are always stronger.** When misaligned, the roller edge digs into the raceway and life drops quickly.
+- **Using a single angular contact or tapered bearing.** Both take axial load in one direction only, so they are mounted in opposed pairs.
+- **Forgetting the clearance class.** A tight fit and heat use up the internal clearance. That is why C3 is common in electric motors.
 
-Use the Torqyx Bearing Life (L10) Calculator to evaluate basic rating life in hours (L10h), adjusted life factors, and compare ball versus roller bearing reliability under ISO 281 standards.
+## Related pages
 
-<ToolLink href="/en/tools/bearing-life" title="Bearing Life (L10) Calculator" description="Compute ISO 281 basic rating life (L10/L10h) from dynamic load capacity, equivalent load, and speed." />
+<ToolLink href="/en/tools/bearing-life" title="Bearing Life (L10) Calculator" description="Calculate L10 life in hours from C, P and speed." />
 
-## Related engineering guides
+- [L10 life example for a 6205 bearing](/en/blog/6205-bearing-l10-life-calculation-example)
+- [What do C and C₀ mean?](/en/blog/dynamic-static-load-rating-c-c0)
+- [Bearing fits and tolerances](/en/blog/bearing-tolerances-iso-286-system)
+- [Quick bearing selection guide](/en/guides/quick-bearing-selection-guide)
 
-- [Quick Reference Guide to Bearing Selection and Sizing](/en/guides/quick-bearing-selection-guide)
-- [Tolerance Stacks and GD&T Guide](/en/guides/tolerance-stack-and-gdt-guide)
+## Sources
 
-## Technical references
-
-- ISO 281 — Rolling bearings — Dynamic load ratings and rating life.
-- ISO 76 — Rolling bearings — Static load ratings.
-- ISO 15243 — Rolling bearings — Damage and failures — Terms, characteristics and causes.
-- SKF General Catalogue — Bearing selection principles and engineering calculation rules.
+- ISO 281: Rolling bearings, dynamic load ratings and rating life
+- ISO 76: Rolling bearings, static load ratings
+- SKF Rolling Bearings catalog: product pages for 6210 and NU 210 ECP

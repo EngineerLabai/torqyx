@@ -1,68 +1,54 @@
-﻿---
-title: What is Reynolds Number? Laminar vs. Turbulent Flow Regimes
-description: >-
-  Understand the dimensionless Reynolds number formula Re = rho v D / mu and the
-  physics distinguishing laminar, transitional, and turbulent pipe flow.
-date: '2026-06-04'
-dateModified: "2026-12-25"
-tags:
-  - Reynolds number explained
-  - fluid mechanics
-  - pipe flow
-  - mechanical calculation
+---
+title: "Reynolds Number: Laminar and Turbulent Flow Explained"
+description: "Reynolds number formula, limits of laminar and turbulent flow, and two worked pressure loss examples for hydraulic oil and water."
+date: "2026-06-04"
+dateModified: "2026-12-27"
+tags: ["Reynolds number", "laminar flow", "turbulent flow", "friction factor", "viscosity"]
 category: "Fluids & Thermal"
 draft: false
 readingTime: 5
-canonical: 'https://torqyx.com/en/blog/reynolds-number-laminar-turbulent-flow'
+canonical: "https://torqyx.com/en/blog/reynolds-number-laminar-turbulent-flow"
+seoTitle: "Reynolds Number: Laminar vs Turbulent Flow"
 ---
 
-<Image src="/images/blog/reynolds-sayisi-laminar-turbulansli-akis.webp" alt="Technical diagram illustrating laminar streamline vs turbulent eddy flow in pipes" width={1200} height={900} caption="Streamline parabolic velocity profile (laminar) versus turbulent boundary mixing." priority />
+<Image src="/images/blog/reynolds-sayisi-laminar-turbulansli-akis.webp" alt="Velocity profiles of laminar and turbulent flow in a pipe" width={1200} height={900} priority />
 
-## What Does the Reynolds Number Quantify?
+The Reynolds number is the ratio of inertial to viscous forces in a fluid. It has no unit and tells you whether the flow is orderly or full of eddies. In a pipe, flow below 2300 is taken as laminar and above 4000 as turbulent. The range between them is the transition zone, where the flow is unstable.
 
-The Reynolds number ($Re$) is a dimensionless ratio comparing inertial forces to viscous forces within a moving fluid:
+## Reynolds number formula
 
+$$Re = \frac{\rho \, v \, D}{\mu} = \frac{v \, D}{\nu}$$
 
-$$Re = \frac{\rho \cdot v \cdot D}{\mu} = \frac{v \cdot D}{\nu}$$
+| Symbol | Meaning | Unit |
+|---|---|---|
+| ρ | Density | kg/m³ |
+| v | Mean flow velocity | m/s |
+| D | Inside diameter of the pipe | m |
+| μ | Dynamic viscosity | Pa·s |
+| ν | Kinematic viscosity, μ/ρ | m²/s (1 cSt = 10⁻⁶ m²/s) |
 
+If you know the flow, there is no need to find the velocity first:
 
-Where:
-- $\rho$: Fluid density [$\text{kg/m}^3$]
-- $v$: Mean flow velocity [$\text{m/s}$]
-- $D$: Pipe inner diameter (characteristic length) [$\text{m}$]
-- $\mu$: Dynamic viscosity [$\text{Pa}\cdot\text{s}$ or $\text{kg/(m}\cdot\text{s)}$]
-- $\nu = \mu / \rho$: Kinematic viscosity [$\text{m}^2/\text{s}$]
+$$Re = 21\,220 \cdot \frac{Q\,[\text{L/min}]}{D\,[\text{mm}] \cdot \nu\,[\text{cSt}]}$$
 
-Because it encapsulates the fluid's propensity to either slide smoothly in layers or break up into chaotic eddies, $Re$ serves as the primary diagnostic tool in hydraulic and aerodynamic engineering.
+Example: 30 L/min of water (1 cSt) in a pipe with a 25 mm bore gives Re ≈ 25,460.
 
-## Laminar Flow Regime (Re < 2300)
+## Laminar and turbulent flow compared
 
-In laminar flow, fluid particles travel in parallel streamlines without macroscopic cross-mixing:
-- Viscous damping dominates inertial momentum.
-- The velocity profile across the pipe diameter is parabolic, with centerline velocity reaching twice the average velocity ($v_{max} = 2 v_{avg}$).
-- The Darcy friction factor is independent of pipe wall roughness and follows Hagen-Poiseuille law: $f = 64 / Re$.
-- Prevalent in heavy lubricants, hydraulic oils, microfluidics, and low-velocity viscous liquids.
+| | Laminar (Re &lt; 2300) | Turbulent (Re &gt; 4000) |
+|---|---|---|
+| Motion | Layers that do not mix | Eddies that mix all the time |
+| Velocity profile | Parabola, twice the mean at the center | Flattened, about 1.2 times the mean at the center |
+| Friction factor | f = 64/Re | Colebrook or Haaland equation |
+| Pipe roughness | No effect | Decisive |
+| Pressure loss | Proportional to velocity | Roughly with the square of velocity |
+| Heat transfer | Weak | Strong |
 
-## Turbulent Flow Regime (Re > 4000)
+What this means in practice: a smoother pipe gains nothing on a laminar oil line, while a larger bore and warmer oil do. On a turbulent water line, roughness and velocity both matter.
 
-In turbulent flow, inertial momentum overwhelms viscous shear, triggering chaotic velocity fluctuations, secondary recirculation, and vortex shedding:
-- The velocity profile flattens across the core, producing steep velocity gradients near the pipe wall.
-- Fluid mixing and convective heat transfer rates increase substantially, but at the expense of steep hydraulic friction and pressure drop.
-- The friction factor depends on both $Re$ and relative surface roughness ($\epsilon / D$), governed by the implicit Colebrook-White equation.
+## Which fluid flows in which regime?
 
-## The Critical Transition Zone (2300 ≤ Re ≤ 4000)
-
-The boundary between 2,300 and 4,000 is not a rigid barrier. Pipe vibrations, abrupt pump starts, fitting disturbances, and wall roughness can trigger premature turbulence. In hydraulic design, systems operating in the transitional zone exhibit unpredictable pressure fluctuations and noise; pipes are typically sized to keep flow stably laminar or firmly turbulent.
-
-## Temperature and Viscosity Sensitivity
-
-Fluid viscosity is intensely temperature-dependent. For ISO VG 46 mineral hydraulic oil:
-- At 20 °C ($\nu \approx 134\text{ cSt}$), flow through a return line is usually laminar.
-- At 60 °C ($\nu \approx 21\text{ cSt}$), the same volumetric flow raises $Re$ about sixfold and can take the line into the transition range.
-
-## Which Fluid Flows in Which Regime?
-
-At 1.5 m/s in a 50 mm bore pipe:
+In a pipe with a 50 mm bore at 1.5 m/s:
 
 | Fluid | ν (cSt) | Re | Regime |
 |---|---|---|---|
@@ -71,43 +57,59 @@ At 1.5 m/s in a 50 mm bore pipe:
 | ISO VG 46 oil, 40 °C | 46 | 1,630 | Laminar |
 | Air, 20 °C | 15.1 | 4,970 | Turbulent |
 
-## Worked Example 1: Hydraulic Oil Line
+Same pipe, same velocity, and a factor of 45 between water and oil. More often than not it is viscosity, not velocity, that decides the regime.
 
-A 15 m line with a 20 mm bore carries 18.85 L/min of ISO VG 46 oil at 40 °C (ν = 46 cSt, ρ = 875 kg/m³).
+## Worked example 1: hydraulic oil line
+
+18.85 L/min of ISO VG 46 oil at 40 °C (ν = 46 cSt, ρ = 875 kg/m³) in 15 m of pipe with a 20 mm bore.
 
 1. Velocity: v = Q/A = 1.0 m/s
 2. Reynolds number: Re = 1.0 · 0.020 / (46 · 10⁻⁶) = 435, so the flow is laminar
 3. Friction factor: f = 64/435 = 0.147
-4. Pressure loss: ΔP = 32·μ·L·v/D² = 48,300 Pa, or 0.48 bar
+4. Pressure loss (Hagen-Poiseuille):
 
-At 10 °C the same oil is about 260 cSt. Re falls to 76 and the loss rises to 2.7 bar, which is why filter bypass valves open on a cold start.
+$$\Delta P = \frac{32 \, \mu \, L \, v}{D^2} = \frac{32 \cdot 0.04025 \cdot 15 \cdot 1.0}{0.020^2} = 48\,300\ \text{Pa} \approx 0.48\ \text{bar}$$
 
-## Worked Example 2: Water Line
+At 10 °C the same oil has about 260 cSt. The Reynolds number drops to 76 and the pressure loss climbs to 2.7 bar. This is why the filter bypass opens at the first start on a winter morning.
 
-A 50 m commercial steel pipe with an 80 mm bore (ε = 0.045 mm) carries water at 2.5 m/s and 20 °C.
+## Worked example 2: water line
+
+Water at 20 °C and 2.5 m/s in 50 m of commercial steel pipe (ε = 0.045 mm) with an 80 mm bore.
 
 1. Reynolds number: Re = 2.5 · 0.080 / 10⁻⁶ = 200,000, so the flow is turbulent
-2. Haaland equation: f = 0.0190
-3. Pressure loss: ΔP = f·(L/D)·ρv²/2 ≈ 37,000 Pa, or 0.37 bar
+2. Haaland equation:
 
-## Limits of the Thresholds
+$$\frac{1}{\sqrt{f}} = -1.8 \log_{10}\!\left[\left(\frac{\varepsilon/D}{3.7}\right)^{1.11} + \frac{6.9}{Re}\right] \Rightarrow f = 0.0190$$
 
-- **Rectangular ducts** use the [hydraulic diameter](/en/glossary/hydraulic-diameter), D_h = 2ab/(a + b).
-- **External flow over a flat plate** changes regime near Re = 5 · 10⁵, based on plate length.
-- **Stirred tanks** define Re with the impeller diameter and have different limits.
+3. Darcy-Weisbach:
 
-## Related Torqyx Calculation Tool
+$$\Delta P = f \, \frac{L}{D} \, \frac{\rho v^2}{2} = 0.0190 \cdot \frac{50}{0.080} \cdot \frac{1000 \cdot 2.5^2}{2} \approx 37\,000\ \text{Pa} = 0.37\ \text{bar}$$
 
-Calculate Reynolds number, flow regime, friction factor, and Darcy-Weisbach head loss using our online pipe pressure tool:
+## When do the limits change?
 
-<ToolLink href="/en/tools/pipe-pressure-loss" title="Pipe Pressure Loss Calculator" description="Compute flow velocity, Reynolds number, and Darcy friction pressure drops in standard pipes." />
+2300 and 4000 are for straight round pipes. In a pipe with a smooth entrance and no vibration, laminar flow can last to higher values. Elbows and valves bring the transition earlier.
 
-## Related Engineering Guides
+- **In a rectangular duct** use the [hydraulic diameter](/en/glossary/hydraulic-diameter) instead of the diameter: D_h = 2ab/(a + b).
+- **For flow over a flat plate** the transition is around Re = 5 · 10⁵, with the length of the plate as the characteristic dimension.
+- **In mixing tanks** the Reynolds number is defined with the impeller diameter, and the limits are quite different.
 
-- [Fluid Mechanics and Pipe Flow Fundamentals Guide](/en/guides/fluid-dynamics-pipe-duct-flow)
-- [Viscosity Classification Guide](/en/guides/viscosity-classification-guide)
+## Common mistakes
 
-## Reference Standards
+- Taking the viscosity at 40 °C from the catalog and forgetting the cold start.
+- Entering a value in cSt without multiplying by 10⁻⁶. The result is a million times too small.
+- Using the DN size instead of the inside diameter. The bore of a DN50 steel pipe is between 50 and 55 mm, depending on the wall thickness.
+- Slowing the flow in a heat exchanger to save pressure until it turns laminar. The heat transfer falls to a fraction.
 
-- **ISO 5167:** Measurement of fluid flow by means of pressure differential devices inserted in circular cross-section conduits.
-- **VDI 2048:** Uncertainties of measurement in fluid flow and thermodynamic testing.
+## Related pages
+
+<ToolLink href="/en/tools/pipe-pressure-loss" title="Pipe Pressure Loss Calculator" description="Reynolds number, friction factor and pressure loss from flow, bore and roughness." />
+
+- [The Darcy-Weisbach equation](/en/blog/darcy-weisbach-pipe-pressure-loss)
+- [ISO VG viscosity grades](/en/reference/iso-vg-viscosity-grades-table)
+- [Head loss](/en/glossary/head-loss)
+
+## Sources
+
+- O. Reynolds, 1883: experimental study of direct and sinuous motion of water in pipes
+- F. M. White, Fluid Mechanics: chapters on pipe flow
+- Crane TP-410: Flow of fluids through valves, fittings and pipe

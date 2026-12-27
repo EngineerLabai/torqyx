@@ -705,7 +705,7 @@ const SECTIONS_EN: Section[] = [
         title: "9.2 Scuffing & Adhesive Smearing",
         points: [
           "Sudden localized microwelding and tearing of tooth flanks caused by lubricant film flash temperature breakdown under high sliding.",
-          "Preventive measures: Use extreme pressure (EP) sulphur-phosphorus additives, improve surface finish (Ra < 0.3 µm), and reduce sliding velocity.",
+          "Preventive measures: Use extreme pressure (EP) sulfur-phosphorus additives, improve surface finish (Ra < 0.3 µm), and reduce sliding velocity.",
         ],
       },
       {

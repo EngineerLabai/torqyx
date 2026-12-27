@@ -1,84 +1,51 @@
-﻿---
+---
 title: "How to Calculate Hydraulic Cylinder Force and Speed"
-description: "Calculate push and pull forces for hydraulic cylinders using pressure, bore diameter, and rod diameter. Account for mechanical efficiency and buckling safety."
+description: "Push and pull force, speed and rod buckling of a hydraulic cylinder, with a worked example and a force table for 160 bar."
 date: "2026-06-05"
-dateModified: "2026-12-25"
-tags: ["hydraulic cylinder force", "cylinder sizing", "hydraulics", "mechanical engineering"]
+dateModified: "2026-12-27"
+tags: ["hydraulic cylinder", "cylinder force", "rod buckling", "return flow", "ISO 3320"]
 category: "Fluids & Thermal"
 draft: false
-readingTime: 5
-canonical: "https://torqyx.com/blog/hidrolik-silindir-kuvveti-nasil-hesaplanir"
+readingTime: 4
+canonical: "https://torqyx.com/en/blog/how-to-calculate-hydraulic-cylinder-force"
 ---
 
-<Image src="/images/blog/hidrolik-silindir-kuvveti-nasil-hesaplanir.webp" alt="Technical diagram showing hydraulic cylinder cross-section and force calculation vectors" width={1200} height={900} caption="Hydraulic cylinder push and pull force calculation based on effective piston and annular areas." priority />
+<Image src="/images/blog/hidrolik-silindir-kuvveti-nasil-hesaplanir.webp" alt="Section of a hydraulic cylinder with piston area and annulus area" width={1200} height={900} priority />
 
-## Fundamental relationship: force equals pressure times area
+The force of a hydraulic cylinder is the pressure multiplied by the area it acts on. When pushing, the whole piston area works. When pulling, the rod takes up part of that area. At the same pressure the cylinder therefore pulls with less force, but at the same flow it returns faster.
 
-The fundamental governing equation for hydraulic cylinder thrust and pull force is derived from Pascal's law:
+## Formulas
 
-**F_theoretical = p · A**
+$$F_{\text{push}} = p \cdot \frac{\pi D^2}{4} \qquad F_{\text{pull}} = p \cdot \frac{\pi (D^2 - d^2)}{4}$$
 
-where:
-- **F_theoretical** is the ideal static output force (N)
-- **p** is the working fluid pressure acting against the piston face (Pa or N/m²)
-- **A** is the effective cross-sectional area exposed to pressurized hydraulic fluid (m²)
+$D$ is the piston diameter, $d$ the rod diameter and $p$ the working pressure. In the workshop the most practical form uses bar and mm²:
 
-Because a conventional double-acting single-rod cylinder possesses an asymmetric interior geometry, the available working area differs significantly between extension (push) and retraction (pull) strokes:
+$$F\,[\text{kN}] = \frac{p\,[\text{bar}] \cdot A\,[\text{mm}^2]}{10\,000}$$
 
-1. **Extension (Push Stroke) Area**:
-   The full circular bore cross-section is pressurized:
-   **A_bore = (π · D²) / 4**
-   where **D** is the cylinder bore diameter (piston diameter).
-   **F_push = p · A_bore**
-
-2. **Retraction (Pull Stroke) Annular Area**:
-   The piston rod occupies part of the rod-end chamber, reducing the net pressurized area to an annular ring:
-   **A_annulus = π · (D² - d²) / 4**
-   where **d** is the piston rod diameter.
-   **F_pull = p · A_annulus**
-
-Consequently, at an identical system operating pressure, **a single-rod hydraulic cylinder always generates more force on extension than on retraction**. As rod diameter increases to resist buckling on long strokes, the annular area shrinks, amplifying this push/pull force disparity.
-
-## Unit conversions and real-world calculation engineering
-
-In industrial fluid power, pressure is commonly specified in bar or MPa, cylinder dimensions in millimeters (mm), and output forces in kilonewtons (kN). Consistent SI unit handling is imperative:
-
-- **1 bar = 0.1 MPa = 10⁵ Pa = 0.1 N/mm²**
-- **1 kN = 1,000 N**
-
-A convenient engineering rule of thumb:
-**F (kN) = [p (bar) · A (mm²)] / 10,000**
-
-For example, a cylinder with an 80 mm bore operating at 160 bar:
-- A_bore = π · (80)² / 4 ≈ 5,026.55 mm²
-- F_push = (160 · 5026.55) / 10,000 ≈ 80.42 kN (theoretical thrust)
-
-## Real-world losses: mechanical and hydraulic efficiency
-
-Theoretical force calculations represent static equilibrium without friction or fluid throttling. In practical machinery, available output force is reduced by:
-
-1. **Piston and rod seal friction**: Modern polyurethane U-cup or PTFE step seals exert preloaded contact pressure against honed tube walls and chromed rod surfaces. Seal friction consumes roughly 3–8% of available pressure.
-2. **Backpressure in the return line**: Fluid flowing out of the unpressurized chamber must pass through counterbalance valves, directional control valves, pipe friction, and return filter elements, creating resistive backpressure.
-3. **Internal mechanical efficiency (η_mech)**: Industrial sizing typically applies an overall cylinder mechanical efficiency factor between **η_mech = 0.85 and 0.95**:
-   **F_actual = F_theoretical · η_mech**
-
-Designing an actuator with zero force margin invites sluggish cycle times, stalling under cold-oil startup conditions, and premature seal wear.
+because 1 bar = 0.1 N/mm².
 
 ## Worked example: pushing 25 kN at 160 bar
 
-Allow a mechanical efficiency of 0.90 for seal friction and backpressure:
+**1. Area needed.** An efficiency of 0.90 covers seal friction and back pressure in the return line:
 
-1. **Required area:** A = 25,000 / (16 · 0.90) = 1,736 mm², which means a bore of 47.0 mm.
-2. **Standard size:** the next ISO 3320 bore is 50 mm, paired with a 36 mm rod.
-3. **Result:** the 50/36 cylinder pushes 31.4 kN and pulls 15.1 kN in theory, or 28.3 kN and 13.6 kN at 0.90 efficiency.
+$$A = \frac{25\,000}{16 \cdot 0.90} = 1736\ \text{mm}^2 \quad\Rightarrow\quad D = \sqrt{\frac{4 \cdot 1736}{\pi}} = 47.0\ \text{mm}$$
 
-The push stroke keeps about 13% in reserve. If the same 25 kN had to be pulled, even a 63/45 cylinder would fall short at 24.4 kN.
+**2. Standard bore.** The first ISO 3320 value above 47 mm is 50 mm. A 36 mm rod goes with it.
 
-## Force and speed table at 160 bar
+**3. Result.** Forces of the 50/36 cylinder at 160 bar:
 
-Forces are theoretical. Speeds are for 20 L/min and scale directly with flow.
+| | Area (mm²) | Theoretical force | With efficiency 0.90 |
+|---|---|---|---|
+| Push | 1963.5 | 31.4 kN | 28.3 kN |
+| Pull | 945.6 | 15.1 kN | 13.6 kN |
 
-| Bore D (mm) | Rod d (mm) | Push (kN) | Pull (kN) | Extend (mm/s) | Retract (mm/s) |
+Pushing 25 kN leaves a margin of about 13%. If the same load has to be pulled, this cylinder is too small. Even a 63/45 reaches only 24.4 kN in theory, so an 80/56 is needed.
+
+## Force and speed at 160 bar
+
+The forces are theoretical. The speeds are for a flow of 20 L/min and change in proportion to it.
+
+| Piston D (mm) | Rod d (mm) | Push (kN) | Pull (kN) | Push speed (mm/s) | Pull speed (mm/s) |
 |---|---|---|---|---|---|
 | 40 | 28 | 20.1 | 10.3 | 265 | 520 |
 | 50 | 36 | 31.4 | 15.1 | 170 | 353 |
@@ -87,49 +54,45 @@ Forces are theoretical. Speeds are for 20 L/min and scale directly with flow.
 | 100 | 70 | 125.7 | 64.1 | 42 | 83 |
 | 125 | 90 | 196.3 | 94.6 | 27 | 56 |
 
-## Actuator velocity and flow rate dynamics
+At another pressure, scale the force: for 100 bar multiply the table value by 100/160.
 
-Hydraulic pump displacement and flow rate (Q) govern the travel speed of the cylinder rod:
+## Speed and return flow
 
-**v = Q / A**
+Speed is flow divided by the working area: $v = Q/A$. The area is smaller when pulling, so the cylinder moves faster.
 
-where:
-- **v** is rod linear velocity (m/s)
-- **Q** is volumetric flow entering the active chamber (m³/s)
-- **A** is the active chamber area (m²)
+The part that is often missed is the return line. The area ratio of a 50/36 cylinder is 2.08. If the pump delivers 20 L/min while the rod retracts, about 41.5 L/min leaves the piston side. If the return filter and valve are not sized for this flow, back pressure builds up and the cylinder runs slower than expected.
 
-Because annular area is smaller than bore area (A_annulus < A_bore), **the cylinder retracts faster than it extends for an identical pump delivery rate**:
-**v_retract = Q / A_annulus > v_extend = Q / A_bore**
+## Rod buckling
 
-The volumetric ratio **ϕ = A_bore / A_annulus** is a critical parameter in reservoir and valve sizing. When a large bore cylinder retracts rapidly, oil exhausted from the cap end returns to the tank at flow rate **Q_return = ϕ · Q_pump**, which can overwhelm undersized directional valves or return line filters.
+When pushing, a long rod behaves like a column and can bend out sideways before the material yields. The Euler critical load is:
 
-## Long stroke buckling safety (Euler column formula)
+$$F_{cr} = \frac{\pi^2 E I}{L_k^2} \qquad I = \frac{\pi d^4}{64}$$
 
-For push-stroke applications where stroke length exceeds 6–10 times the bore diameter, cylinder selection cannot be based solely on thrust requirements. The extended piston rod acts as a slender structural column subjected to compressive axial loading.
+$L_k$ is the buckling length. For a cylinder with a pin at both ends it equals the distance between the pins with the rod fully extended. Allowable push force for a 36 mm steel rod and a safety factor of 3.5:
 
-According to Euler's buckling theory:
-**F_critical = (π² · E · I) / L_effective²**
+| Buckling length (mm) | 800 | 1000 | 1250 | 1500 |
+|---|---|---|---|---|
+| Allowable force (kN) | 76.3 | 48.8 | 31.2 | 21.7 |
 
-where:
-- **E** is Young's modulus of rod steel (≈ 210,000 MPa)
-- **I** is the second moment of area of the solid rod: **I = (π · d⁴) / 64**
-- **L_effective** is the effective buckling length, dictated by mounting boundary conditions (trunnion, clevis, spherical bearing, or rigid flange mounts as per ISO 6020)
+With this rod the 31.4 kN cylinder in the example is safe up to a buckling length of about 1245 mm. A longer stroke needs a thicker rod or a lower pressure.
 
-A design safety factor **S_buckling ≥ 2.5–3.5** must be verified under maximum peak relief valve pressure before committing to cylinder fabrication.
+## Common mistakes
 
-## Related Torqyx calculator
+- **Taking the pull force as equal to the push force.** At an area ratio of 2:1 it is half.
+- **Checking the force at one point of the stroke.** In a linkage the lever arm changes along the stroke, so calculate the worst position. In a cylinder working at an angle only $F \cdot \cos\theta$ is useful.
+- **Taking pump pressure for cylinder pressure.** Subtract the losses in valves and hoses.
+- **Leaving side load on the rod.** Rod, guide and seal are designed for axial load only. A misaligned flange ruins the seal in a short time.
 
-Use the Torqyx Hydraulic Cylinder Force and Speed Calculator to rapidly compute bore thrust, rod pull, extension/retraction velocities, and fluid volume requirements.
+## Related pages
 
-<ToolLink href="/en/tools/hydraulic-cylinder" title="Hydraulic Cylinder Calculator" description="Compute push and pull forces, velocities, and flow rates from pressure, bore, and rod dimensions." />
+<ToolLink href="/en/tools/hydraulic-cylinder" title="Hydraulic Cylinder Force, Speed and Flow Calculator" description="Push and pull force, speeds and buckling safety from pressure, bore and flow." />
 
-## Related engineering guides
+- [Pump selection guide](/en/guides/pump-types-selection-guide)
+- [Pipe pressure loss calculator](/en/tools/pipe-pressure-loss)
 
-- [Fluid Dynamics Fundamentals: Pipe and Duct Flow](/en/guides/fluid-dynamics-pipe-duct-flow)
-- [Industrial Pump Selection and Sizing Guide](/en/guides/pump-types-selection-guide)
+## Sources
 
-## Technical references
-
-- ISO 4413 — Hydraulic fluid power — General rules and safety requirements for systems and components.
-- ISO 6020-1 — Fluid power cylinders — Mounting dimensions for single rod cylinders, 16 MPa (160 bar) medium series.
-- ISO 6022 — Fluid power cylinders — Mounting dimensions for single rod cylinders, 25 MPa (250 bar) series.
+- ISO 3320: Cylinder bores, piston rod diameters and area ratios
+- ISO 6020-1: Mounting dimensions for single rod cylinders, 16 MPa (160 bar) medium series
+- ISO 6022: Mounting dimensions for single rod cylinders, 25 MPa (250 bar) series
+- ISO 4413: Hydraulic fluid power, general rules and safety requirements

@@ -1,70 +1,87 @@
-﻿---
-title: 'The Difference Between Torque and Power: An Engineering Perspective'
-description: >-
-  Understand the fundamental relationship between torque and power, P = T x
-  omega, and how to size electric motors and gear reducers correctly.
-date: '2026-06-16'
-tags:
-  - torque and power difference
-  - torque and transmission
-  - engineering calculation
+---
+title: "Torque vs Power: Formula, Motor Table and Selection"
+description: "How to calculate torque with T = 9550·P/n, a torque table for motors from 0.75 to 30 kW, and a conveyor and a vehicle example."
+date: "2026-06-16"
+dateModified: "2026-12-27"
+tags: ["torque", "power", "motor torque", "rpm", "gear reducer"]
 category: "Power & Drivetrain"
 draft: false
-readingTime: 5
-canonical: 'https://torqyx.com/blog/tork-ve-guc-arasindaki-fark'
-seoTitle: "Torque vs Power: Difference and P = T·ω Formula"
+readingTime: 4
+canonical: "https://torqyx.com/en/blog/difference-between-torque-and-power"
 ---
 
-<Image src="/images/blog/tork-ve-guc-arasindaki-fark.webp" alt="Technical illustration demonstrating the difference between torque and power in rotary machinery" width={1200} height={900} caption="Engineering diagram illustrating rotary torque and mechanical power relationships." priority />
+<Image src="/images/blog/tork-ve-guc-arasindaki-fark.webp" alt="Relation between torque, speed and power" width={1200} height={900} priority />
 
-## Torque and Power Are Not the Same
+Torque says how hard a shaft is turned, power how fast the work gets done. If the load does not move, torque is missing. If it moves but too slowly, power is missing. Speed links the two.
 
-Torque is the rotational turning moment applied to a shaft, measured in newton-meters (Nm) or pound-feet (lb-ft). Mechanical power is the time rate at which work is performed or energy is transmitted, expressed in watts (W), kilowatts (kW), or horsepower (hp). A machine delivering massive torque does not inherently deliver high power unless it turns at an appreciable rotational velocity. 
+## How is torque calculated?
 
-Power is the mathematical product of torque and angular velocity:
+$$T\,[\text{N·m}] = 9550 \cdot \frac{P\,[\text{kW}]}{n\,[\text{rpm}]} \qquad P = \frac{T \cdot n}{9550}$$
 
+If the power is given in metric horsepower (PS), use 7024 instead of 9550; for mechanical horsepower (hp) use 7121. The number 9550 comes from $P = T \cdot \omega$ when angular speed is converted to rpm and power to kW.
 
-$$P = T \cdot \omega$$
+If you start from a force, torque is force times lever arm: $T = F \cdot r$. Pulling a 0.3 m wrench with 200 N gives 60 N·m.
 
+## Motor torque table
 
-In SI engineering practice with rotational speed in revolutions per minute (rpm), this relationship is expressed as:
+Rated torque (N·m) at the full-load speeds of 50 Hz induction motors:
 
+| Power (kW) | 2-pole, 2900 rpm | 4-pole, 1450 rpm | 6-pole, 960 rpm | 8-pole, 730 rpm |
+|---|---|---|---|---|
+| 0.75 | 2.5 | 4.9 | 7.5 | 9.8 |
+| 1.5 | 4.9 | 9.9 | 14.9 | 19.6 |
+| 3 | 9.9 | 19.8 | 29.8 | 39.2 |
+| 5.5 | 18.1 | 36.2 | 54.7 | 72.0 |
+| 7.5 | 24.7 | 49.4 | 74.6 | 98.1 |
+| 11 | 36.2 | 72.4 | 109.4 | 143.9 |
+| 15 | 49.4 | 98.8 | 149.2 | 196.2 |
+| 22 | 72.4 | 144.9 | 218.9 | 287.8 |
+| 30 | 98.8 | 197.6 | 298.4 | 392.5 |
 
-$$P (\text{kW}) = \frac{T (\text{Nm}) \cdot n (\text{rpm})}{9550}$$
+At the same power, half the speed means twice the torque. That is why a slow motor of the same power is larger and more expensive: torque sets the size of a motor, not power.
 
+## Example 1: motor and gearbox for a conveyor
 
-This formula allows mechanical engineers to derive required power when torque and operating speed are known, or calculate available shaft torque when motor power and speed ratings are provided.
+**Load:** 2,000 N of pull on a 300 mm drum, belt speed 0.5 m/s, overall efficiency 0.85.
 
-## Why Rotational Speed Changes the Outcome
+| Step | Calculation | Result |
+|---|---|---|
+| Drum torque | 2000 · 0.150 | 300 N·m |
+| Power needed | 2000 · 0.5 / 0.85 | 1.18 kW |
+| Motor chosen | next size above 1.18 | 1.5 kW, 1450 rpm |
+| Drum speed | 60 · 0.5 / (π · 0.3) | 31.8 rpm |
+| Ratio | 1450 / 31.8 | 45.6 |
+| Torque reaching the drum | 9.9 · 45.6 · 0.85 | 383 N·m |
 
-A drive shaft delivering 100 Nm at 500 rpm performs work at a drastically different rate than a shaft transmitting that same 100 Nm at 3,000 rpm. The second shaft completes six times as many revolutions per second, requiring six times more input power ($P \approx 31.4\text{ kW}$ versus $5.23\text{ kW}$).
+383 N·m is 27% above the 300 N·m needed. On its own the motor gives 9.9 N·m; the gearbox makes the job possible. A gearbox raises torque, not power: the speed drops in the same proportion, and friction takes a little of the power.
 
-Conversely, at constant input power, reducing shaft speed through a mechanical transmission multiplies available output torque. This explains the function of industrial speed reducers: by stepping down angular velocity, they amplify usable output torque to overcome high starting resistances, such as crane winches, heavy conveyors, or extruder screws.
+## Example 2: a car engine
 
-## Sizing Motors: Evaluating Both Parameters Together
+An engine that gives 250 N·m at 4,000 rpm produces 250 · 4000 / 9550 = 105 kW at that moment, or 140 hp. The same 250 N·m at 2,000 rpm is only 52 kW. Torque at the wheels decides how hard the car pulls away, power decides the top speed. Shifting down raises the torque at the wheels; the power of the engine does not change.
 
-Selecting an electric motor solely on nominal nameplate power ($kW$) introduces operational risk. Mechanical designers must analyze starting torque, breakdown torque, continuous duty cycle, thermal dissipation, and driven inertia ($J$). For example, a standard 7.5 kW 4-pole motor operating at 1,460 rpm provides a continuous shaft torque of approximately 49 Nm. Sizing a gearbox with a 30:1 reduction yields nearly 1,350 Nm of usable torque at ~48 rpm (accounting for mechanical efficiency).
+## What to look at when choosing a motor
 
-Evaluating torque-speed curves across all transient operating states guarantees that equipment starts reliably without tripping over-current protection or stalling under peak resistance.
+- **Starting torque.** A loaded conveyor, a crusher and a piston compressor need more than the rated torque. Check the starting and breakdown torque in the catalog.
+- **Operating speed.** With a frequency inverter the rated torque is still available at low speed, but the fan slows down and the motor heats up. Continuous low speed needs a separate fan.
+- **Above rated speed.** Beyond the rated frequency (50 Hz here) the power stays constant and the torque falls in inverse proportion to the speed.
+- **Service factor.** Choose the gearbox by output torque times service factor, not by motor power.
 
-## Practical Engineering Verification
+## Common mistakes
 
-In mechanical driveline design, continuous torque, peak startup torque, input speed, target output velocity, transmission reduction ratios, and component efficiencies must all be logged. Use the TORQYX Power - Torque - Speed Calculator to quickly verify these relationships and streamline drivetrain component sizing.
+- Taking the power on the nameplate for the power drawn from the grid. The nameplate shows shaft power; the grid supplies that value divided by the efficiency.
+- Thinking that a gearbox "gains" power.
+- Mixing up N·m and kg·m. 1 kg·m = 9.81 N·m.
+- Mixing up torque and joules. Both have the unit N·m, but torque is not work: if the shaft does not turn, no work is done.
 
-## Related TORQYX Tool
+## Related pages
 
-Quickly analyze and convert motor power, operating speed, and shaft torque:
+<ToolLink href="/en/tools/torque-power" title="Power, Torque and Speed Calculator (kW, N·m, rpm)" description="Torque from power and speed, torque after a gearbox and the effect of efficiency." />
 
-<ToolLink href="/en/tools/torque-power" title="Torque - Power - Speed Calculator" description="Compute the exact relationship between mechanical power, rotational speed, and shaft torque." />
+- [How to read a motor torque curve](/en/blog/how-to-read-motor-torque-curve)
+- [5 criteria for choosing a gearbox](/en/blog/5-criteria-gearbox-selection)
+- [Shaft sizing](/en/blog/shaft-sizing-torque-torsional-stress)
 
+## Sources
 
-## Related engineering guides
-
-- [Rotating Equipment Balancing and Vibration Control](/en/guides/rotating-equipment-balancing-vibration-control)
-- [Engineering Unit Systems Guide](/en/guides/standard-unit-systems-guide)
-
-## Technical Standards
-
-- ISO 80000-4 - Quantities and units in mechanics.
-- ISO 3046 - Reciprocating internal combustion engines - Performance.
-- DIN 70020 - Road vehicles - Motor performance.
+- IEC 60034-1: Rotating electrical machines, rating and performance
+- ISO 80000-4: Quantities and units, mechanics

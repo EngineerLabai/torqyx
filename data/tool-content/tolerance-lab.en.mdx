@@ -6,11 +6,11 @@
 - **Comparing Worst-Case and Statistical (RSS) Assembly Limits:** Contrast deterministic 100-percent assembly guarantees against statistical tolerancing strategies to relax manufacturing tolerances and reduce machining costs without sacrificing assembly yield.
 - **Tolerance Budgeting and Sensitivity Contribution:** Identify which dimension contributor accounts for the dominant share of assembly variation so tight manufacturing tolerances can be allocated deliberately rather than uniformly.
 - **Balancing Asymmetric and Unilateral Tolerances:** Automatically transform unilateral tolerances (such as +0.20 / -0.00) into effective mean shifts and symmetric half-ranges, ensuring the nominal assembly center is properly tracked.
-- **Design for Manufacturing (DFM) and Quality Engineering:** Predict assembly scrap rates and gauge compliance based on established process capabilities (Cp, Cpk) across CNC machining, stamping, and injection moulding.
+- **Design for Manufacturing (DFM) and Quality Engineering:** Predict assembly scrap rates and gauge compliance based on established process capabilities (Cp, Cpk) across CNC machining, stamping, and injection molding.
 
 ### When Not to Use
 
-- **Complex 2D and 3D Vector Loops:** When assemblies involve angular tilt, perpendicularity errors, flatness waviness, or rotational degrees of freedom, 1D scalar addition is insufficient; 3D kinematic vector loop simulation or Monte Carlo modelling is required.
+- **Complex 2D and 3D Vector Loops:** When assemblies involve angular tilt, perpendicularity errors, flatness waviness, or rotational degrees of freedom, 1D scalar addition is insufficient; 3D kinematic vector loop simulation or Monte Carlo modeling is required.
 - **Low-Volume Production with Unvalidated Process Capability:** If the manufacturing process is not under statistical process control (Cp less than 1.33) and parts do not exhibit normal (Gaussian) distributions, the RSS method produces overly optimistic results; low-volume custom work should rely exclusively on worst-case analysis.
 - **Dominant Thermal Expansion and Elastic Compliance:** When components operate at elevated temperatures or experience significant mechanical deflection under clamping loads, thermal elongation and strain must be superimposed onto the geometric tolerance loop.
 - **Features Requiring Material Condition Modifiers (MMC / LMC Bonus Tolerance):** When size tolerances interact with geometric position callouts under Maximum Material Condition (MMC) per ASME Y14.5 or ISO 1101, bonus tolerance expands allowable variation; direct 1D linear addition does not capture this dynamic boundary.

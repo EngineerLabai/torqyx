@@ -14,7 +14,7 @@ export const AXIAL_MATERIALS: AxialMaterial[] = [
   { key: "C45", label: { tr: "C45 ıslah edilmiş (16–40 mm)", en: "C45 +QT (16–40 mm)" }, yieldStrength: 430, modulus: 210 },
   { key: "42CrMo4", label: { tr: "42CrMo4 ıslah edilmiş (16–40 mm)", en: "42CrMo4 +QT (16–40 mm)" }, yieldStrength: 750, modulus: 210 },
   { key: "304", label: { tr: "Paslanmaz 1.4301 / 304", en: "Stainless 1.4301 / 304" }, yieldStrength: 190, modulus: 200 },
-  { key: "6082", label: { tr: "Alüminyum 6082-T6 (5–25 mm)", en: "Aluminium 6082-T6 (5–25 mm)" }, yieldStrength: 260, modulus: 70 },
+  { key: "6082", label: { tr: "Alüminyum 6082-T6 (5–25 mm)", en: "Aluminum 6082-T6 (5–25 mm)" }, yieldStrength: 260, modulus: 70 },
 ];
 
 export type AxialStressInput = {

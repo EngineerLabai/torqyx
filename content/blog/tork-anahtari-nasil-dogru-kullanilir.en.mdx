@@ -1,82 +1,93 @@
-﻿---
-title: >-
-  How to Correctly Use a Torque Wrench: Assembly, Calibration, and Best
-  Practices
-description: >-
-  Learn the proper technique for using a torque wrench: range selection, gradual
-  multi-stage tightening, cross patterns, calibration, and storage.
-date: '2026-06-26'
-tags:
-  - torque wrench best practices
-  - bolt tightening
-  - fastener preload
-  - bolted joint assembly
-  - ISO 6789
+---
+title: "How to Use a Torque Wrench: Setting and Tightening Order"
+description: "Using a torque wrench in 8 steps: a torque table for 8.8 bolts, cross-pattern order, correction for extensions and calibration interval."
+date: "2026-06-26"
+dateModified: "2026-12-27"
+tags: ["torque wrench", "tightening sequence", "preload", "calibration", "bolt torque"]
 category: "Power & Drivetrain"
 draft: false
 readingTime: 5
-canonical: 'https://torqyx.com/en/blog/how-to-use-torque-wrench-correctly'
-seoTitle: "How to Use a Torque Wrench Correctly"
+canonical: "https://torqyx.com/en/blog/how-to-use-torque-wrench-correctly"
 ---
 
-<Image src="/images/blog/tork-anahtari-nasil-dogru-kullanilir.webp" alt="Correct torque wrench usage and calibration guide" width={1200} height={900} caption="Proper manual torque wrench operation, grip positioning, and multi-pass tightening." priority />
+<Image src="/images/blog/tork-anahtari-nasil-dogru-kullanilir.webp" alt="Tightening a flange bolt with a torque wrench" width={1200} height={900} priority />
 
-## Why a Torque Wrench Is Not an Ordinary Spanner
+A torque wrench stops you at the turning moment you have set. The aim is not the torque itself but the preload it creates in the bolt. Even with a correct setting, an oily, dirty or rusty thread gives a preload far from the one you expect.
 
-A torque wrench is a precision measurement instrument designed to apply a specified rotational moment to a threaded fastener. Its primary engineering objective is not merely to turn a bolt until it feels tight, but to elongate the fastener elastically and generate a controlled clamping preload ($F_M$) within the joint interface.
+## Correct use in 8 steps
 
-Treating a torque wrench as an ordinary ratchet or breaker bar leads to uncontrolled over-torque, uneven gasket crushing, or fatigue loosening. On standard mechanical click-type wrenches, the internal toggle mechanism releases with a distinct audible click and brief tactile impulse when the calibrated target torque is reached. Continuing to pull after the click applies unmeasured over-torque that can stretch the bolt past its yield point ($R_{p0.2}$).
+1. **Find the value.** Look in the service manual of the machine first. If there is none, take it from a table for the size, the class and the lubrication.
+2. **Choose the wrench.** The target should lie between 20% and 100% of its scale. A 200 N·m wrench is not for 15 N·m.
+3. **Prepare the thread.** Remove rust and dirt. If you lubricate, lubricate every bolt in the same way.
+4. **Start by hand.** Turn the bolt with your fingers for the first few turns. If it resists, it is cross-threaded.
+5. **Set and lock.** Bring the scale to the value and close the lock.
+6. **Pull slowly at the middle of the handle.** The force belongs on the grip mark. Jerks and knocks overshoot the value.
+7. **Stop at the click.** A second click is extra torque.
+8. **Turn the scale back to its lowest value and put the wrench in its case.** A spring left under tension loses its setting. Do not force it below the lowest mark.
 
-## Establishing the True Target Torque
+Never loosen bolts with a torque wrench. The breakaway torque of a rusty bolt can exceed the scale and damage the mechanism.
 
-Before picking up a tool, verify that the tightening specification matches the physical fastener condition:
-- **Fastener Property Class:** An M12 Class 8.8 bolt (S_p = 580 MPa) and an M12 Class 10.9 bolt (S_p = 830 MPa) require very different torque values at c = 0.75 and baseline K = 0.20 (**88.0 N·m** vs. **125.9 N·m**).
-- **Lubrication and Surface State:** Torque values depend directly on nut factor K (e.g. K = 0.30 uncoated black-oxide vs. K = 0.20 zinc-plated/unknown vs. K = 0.18 lubricated). Applying uncoated torque (K = 0.30) to a lubricated fastener (K = 0.18) increases clamping force by 67%, frequently yielding or shearing the bolt during assembly.
-- **Wrench Scale Range:** Operate the torque wrench between $20\%$ and $80\%$ of its full-scale capacity. Using a $200\text{ N}\cdot\text{m}$ wrench to tighten a delicate $15\text{ N}\cdot\text{m}$ M6 bolt falls into the nonlinear bottom of the spring scale, where calibration uncertainty spikes.
+## Torque values for 8.8 bolts
 
-## Proper Tightening Technique and Ergonomics
+The preload is 75% of the proof load. K is the nut factor: 0.20 for a dry or lightly oiled thread and 0.15 for a well lubricated one.
 
-1. **Inspect Threads and Seating Faces:** Fastener threads and bearing faces must be clean, deburred, and free of paint drips, metal chips, or heavy rust. The nut should thread smoothly by hand up to the joint face.
-2. **Grip at the Designated Handle Center:** Most torque wrenches are calibrated for force applied at the centerline of the rubber handle grip. Choking up on the shaft or pulling from the extreme end alters the effective moment arm on dual-pivot mechanism models.
-3. **Smooth, Continuous Pull:** Pull the wrench with a smooth, continuous motion perpendicular to the wrench axis. Never jerk, bounce, or kick the handle; dynamic impact creates instantaneous torque spikes that trigger the click mechanism prematurely before full clamping force is established.
-4. **Stop Immediately at the Click:** Cease pulling the instant the mechanism clicks. Do not give an extra "safety tug."
-5. **Account for Extensions and Crowfoot Adapters:** Using an inline extension does not alter torque. However, using an offset crowfoot adapter or torque multiplier lengthens the effective lever arm ($L$), requiring a recalculated target scale setting:
+| Bolt | Preload (kN) | K = 0.20 (N·m) | K = 0.15 (N·m) |
+|---|---|---|---|
+| M6 | 8.7 | 10 | 8 |
+| M8 | 15.9 | 25 | 19 |
+| M10 | 25.2 | 50 | 38 |
+| M12 | 36.7 | 88 | 66 |
+| M16 | 68.2 | 218 | 164 |
+| M20 | 110.2 | 441 | 330 |
 
+For 10.9, 12.9 and fine threads, see the [bolt tightening torque table](/en/reference/bolt-tightening-torque-table).
 
-$$T_{\text{wrench}} = T_{\text{target}} \cdot \frac{L}{L + E}$$
+## Do not use the dry value on an oily thread
 
+For an M12 8.8 bolt the dry value is 88 N·m, which gives 36.7 kN of preload. The same 88 N·m on an oily thread gives 48.9 kN. That is the full proof load of the bolt, with no margin left. Lower the torque for an oily thread, and do not pull the wrench again because the bolt "feels loose".
 
-Where $E$ is the center-to-center offset length of the crowfoot adapter.
+## Cross-pattern order
 
-## Multi-Pass Star & Cross Tightening Sequences
+If you tighten the first bolt of a flange fully, the opposite side opens. Work across the flange and raise the torque in stages:
 
-When tightening multi-bolt patterns—such as flanged pipe connections, cylinder heads, or motor end shields—tightening individual bolts directly to $100\%$ torque in a circular sequence pinches the flange and causes gasket extrusion.
+| Bolts | Order (numbered clockwise) |
+|---|---|
+| 4 | 1 – 3 – 2 – 4 |
+| 6 | 1 – 4 – 2 – 5 – 3 – 6 |
+| 8 | 1 – 5 – 3 – 7 – 2 – 6 – 4 – 8 |
 
-Always apply a multi-pass cross or star pattern:
-- **Pass 1:** Snug all bolts evenly by hand or with a low-torque wrench to approximately $30\%$ of final torque.
-- **Pass 2:** Tighten all bolts in a diametrical cross/star sequence to $60\%$ of final torque.
-- **Pass 3:** Tighten all bolts in the same cross pattern to $100\%$ of final torque.
-- **Pass 4 (Final Check):** Make one final circular pass at $100\%$ torque to verify that no adjacent bolts relaxed during subsequent clamping cycles.
+The stages are 30%, then 60%, then 100% of the target. Finish with one more round at the same value, bolt by bolt, because the ones tightened first relax as the gasket settles.
 
-## Calibration and Storage Care
+## An extension or crowfoot changes the value
 
-- **Release Spring Tension After Use:** For adjustable micrometer click wrenches, always wind the setting back to the minimum scale graduation (never below zero) before storing. Leaving the internal spring compressed under heavy load leads to permanent spring creep, destroying tool calibration over time.
-- **Never Use for Disassembly:** Do not use a torque wrench as a breaker bar to loosen frozen or rusted bolts. The breakout shock can damage internal calibration pawls.
-- **Periodic Calibration (ISO 6789):** Calibrate every 12 months or 5,000 cycles, whichever comes first. If a wrench is dropped from a workbench or overloaded, remove it from service immediately for recalibration.
+An extension along the lever ($E$) makes the wrench ($L$) longer, and the bolt receives more torque than the scale shows. Set this value instead:
 
-## Related Torqyx Calculation Tool
+$$T_{\text{set}} = T \cdot \frac{L}{L + E}$$
 
-Calculate target tightening torque, preload force, and stress utilization for standard metric bolts:
+Example: target 80 N·m, wrench 400 mm, crowfoot 50 mm. Set the scale to 80 · 400/450 = 71 N·m. With the crowfoot at 90° to the handle no correction is needed. A vertical socket extension does not change the value either, but a long, thin one twists and delays the click.
 
-<ToolLink href="/en/tools/bolt-calculator" title="Bolt Preload & Tightening Torque Calculator" description="Compute tightening torque, proof preload limits (c = 0.75 / 0.90), and surface nut-factor K." />
+## Accuracy and calibration
 
-## Related Engineering Guides
+ISO 6789 allows hand torque wrenches a deviation of ±4% above 10 N·m. Unless the maker says otherwise, calibrate after 12 months or 5,000 tightenings, whichever comes first. If the wrench has been dropped or overloaded, have it checked right away.
 
-- [Bolt Head Styles & Drive Types Guide](/en/guides/bolt-head-styles-and-types)
-- [Standard Unit Systems & Dimensioning Guide](/en/guides/standard-unit-systems-guide)
+The ±4% of the wrench is a small part of the total uncertainty. Because of friction, the same torque can give a preload that scatters by ±25–30%. That is why critical joints are tightened by torque plus angle or by measuring the stretch.
 
-## Reference Standards
+## Common mistakes
 
-- **ISO 6789-1:** Assembly tools for screws and nuts — Hand torque tools — Requirements and test methods for design and quality conformance.
-- **ISO 6789-2:** Assembly tools for screws and nuts — Requirements for calibration and determination of measurement uncertainty.
-- **ISO 16047:** Fasteners — Torque/clamp force testing.
+- Running the bolt down with an impact wrench and then "checking" it with the torque wrench. If the bolt is already too tight, the wrench only clicks.
+- Measuring the torque on a bolt at rest and taking it for the tightening torque. Starting the movement takes a different torque.
+- Tightening an old, stretched or rusty bolt to the value for a new one.
+- Mixing up lb-ft and N·m. 1 lb-ft = 1.356 N·m.
+
+## Related pages
+
+<ToolLink href="/en/tools/bolt-calculator" title="Bolt Preload and Torque Calculator" description="Preload and tightening torque from size, class and friction." />
+
+- [The nut factor (K factor)](/en/blog/what-is-nut-factor-k-factor)
+- [Why bolts come loose](/en/blog/5-main-causes-bolt-loosening)
+
+## Sources
+
+- ISO 6789-1: Hand torque tools, requirements and tests
+- ISO 898-1: Mechanical properties of fasteners
+- VDI 2230 Part 1: Systematic calculation of highly stressed bolted joints

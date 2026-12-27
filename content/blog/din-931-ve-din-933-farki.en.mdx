@@ -1,62 +1,96 @@
-﻿---
-title: "DIN 931 vs DIN 933: Partial Thread vs Full Thread Hex Bolts"
-description: "Understand the critical differences between DIN 931 (partially threaded) and DIN 933 (fully threaded) hex head bolts for shear and tension joints."
+---
+title: "DIN 931 vs DIN 933: Partial or Full Thread?"
+description: "Partial-thread DIN 931 and full-thread DIN 933 compared, with thread lengths, a worked length example, ISO equivalents and wrench sizes."
 date: "2026-06-24"
-tags: ["DIN 931 DIN 933 difference", "bolts", "standards", "mechanical engineering"]
+dateModified: "2026-12-27"
+tags: ["DIN 931", "DIN 933", "ISO 4014", "ISO 4017", "hex bolt"]
 category: "Fasteners & Strength"
 draft: false
 readingTime: 5
 canonical: "https://torqyx.com/en/blog/din-931-vs-din-933-difference"
 ---
 
-<Image src="/images/blog/din-931-ve-din-933-farki.webp" alt="Technical diagram illustrating difference between DIN 931 partial thread and DIN 933 full thread bolts" width={1200} height={900} caption="Side-by-side comparison of partially threaded (DIN 931) and fully threaded (DIN 933) hex bolts." priority />
+<Image src="/images/blog/din-931-ve-din-933-farki.webp" alt="Partial-thread DIN 931 and full-thread DIN 933 bolt" width={1200} height={900} priority />
 
-## The Core Distinction: Unthreaded Shank vs Full-Length Thread
+DIN 931 is a hex bolt with a partial thread, DIN 933 a hex bolt threaded all the way to the head. DIN 931 has a plain shank under the head; DIN 933 has none. Head size, pitch and property classes are the same. In short: use DIN 931 when the load acts across the bolt, and DIN 933 for short lengths and tapped holes.
 
-DIN 931 and DIN 933 are the most prevalent metric hexagon head bolt specifications in global manufacturing. The fundamental geometric distinction is straightforward:
-- **DIN 931 (ISO 4014):** Features an unthreaded smooth shank extending from under the head, with threading applied only over a standardized portion of the nominal length.
-- **DIN 933 (ISO 4017):** Threaded continuously right up to the underside of the hex head (full thread).
+## DIN 931 and DIN 933 compared
 
-While this appears simple on paper, selecting between full-thread and partial-thread bolts significantly alters joint shear capacity, stress concentrations, alignment accuracy, and cyclic fatigue behavior.
+| | DIN 931 | DIN 933 |
+|---|---|---|
+| Thread | Partial, part of the shank is plain | Full length |
+| Current standard | ISO 4014 | ISO 4017 |
+| Load across the bolt (shear) | Suitable, the plain shank carries it | Not suitable, the threaded section is weaker |
+| Load along the bolt, preload | Suitable | Suitable |
+| Tapped blind hole | Limited | Suitable |
+| Choosing the length | Watch where the thread ends | Flexible |
+| Typical use | Flange, frame, pivot | Cover, bracket, sheet metal, adjustment |
 
-## When to Specify DIN 931 (Partial Thread)
+## How long is the thread on DIN 931?
 
-A partially threaded bolt provides substantial advantages in structural and precision shear joints:
-1. **Shear Plane on Solid Shank:** The unthreaded body provides a larger cross-sectional area ($A = \pi d^2 / 4$) compared to the reduced thread stress area ($A_s \approx 0.78 \times A$). Bearing against a smooth shank avoids notch stress concentrations in the shear plane.
-2. **Precision Alignment:** Solid shanks prevent bolt hole play and minimize joint slip in dowelled or fitted assemblies.
-3. **Fatigue Endurance:** Thread runout situated away from the interface plane increases dynamic fatigue life under fluctuating transverse loads.
+It depends on the diameter and the total length: 2d + 6 for L ≤ 125 mm, 2d + 12 for 125–200 mm, and 2d + 25 for longer bolts.
 
-*Design Constraint:* The unthreaded shank length ($l - b$) must match the total clamped grip thickness. If the shank is too long, the nut bottom out against the thread runout before clamping preload is achieved.
+| Bolt | L ≤ 125 mm | 125 &lt; L ≤ 200 mm | L &gt; 200 mm |
+|---|---|---|---|
+| M6 | 18 | 24 | 37 |
+| M8 | 22 | 28 | 41 |
+| M10 | 26 | 32 | 45 |
+| M12 | 30 | 36 | 49 |
+| M16 | 38 | 44 | 57 |
+| M20 | 46 | 52 | 65 |
+| M24 | 54 | 60 | 73 |
 
-## When to Specify DIN 933 (Full Thread)
+The values are thread lengths in mm. The plain shank is roughly L minus the thread length, with a transition of a few pitches in between.
 
-Fully threaded bolts are the standard choice for versatile assembly and general construction:
-1. **Grip Thickness Flexibility:** Ideal for maintenance, variable plate stacks, and clamping varying thickness spacers without stocking multiple bolt lengths.
-2. **Tapped Blind Holes:** Essential when threading into tapped holes where maximum thread engagement is required close to the joint surface.
-3. **Tension-Dominated Joints:** In pure axial tension (e.g., pipe flanges, pressure vessel covers), thread location relative to the interface is less critical because shear stresses are negligible.
+## Why a partial thread for shear?
 
-## ISO Equivalents and Drawing Callouts
+The plain shank of an M12 bolt has 113 mm², while the stress area of the thread is 84.3 mm². If the shear plane passes through the shank, the same bolt works with about 34% more area. The notch at the root of the thread also stays outside the shear zone.
 
-In modern European and international engineering standards:
-- **DIN 931** corresponds closely to **ISO 4014**.
-- **DIN 933** corresponds closely to **ISO 4017**.
+When a fully threaded bolt is used like a pin in a pivot, the threads crush the wall of the hole and the play grows with time.
 
-*Procurement Best Practice:* An engineering bill of materials (BOM) should never call out "M12 bolt" in isolation. Always specify diameter, pitch, length, standard, property class, and plating:  
-`Hex Bolt M12 x 1.75 x 80, Grade 8.8, ISO 4014 (DIN 931), Zinc Flake ISO 10683`.
+## Choosing the length: two 20 mm plates, M12
 
-## Related Torqyx Engineering Tool
+1. Clamped thickness: 2 × 20 = 40 mm
+2. Two washers (ISO 7089): 2 × 2.5 = 5 mm
+3. Nut height (ISO 4032): 10.8 mm
+4. Two or three threads past the nut: about 5 mm
+5. Total 60.8 mm, standard length **M12 × 65**
 
-Verify fastener dimensions, thread pitches, and tensile stress areas across metric standards using our Fastener Database:
+As a DIN 931 bolt this has 30 mm of thread and about 35 mm of plain shank. The joint between the plates lies 22.5 mm below the head, counting the washer, so the shear plane passes through the plain shank. The choice is right.
 
-<ToolLink href="/en/tools/bolt-database" title="Fastener Database" description="Quickly compare metric and imperial standard bolt dimensions, pitch, and tensile stress areas." badge="Database" />
+The second half of the check matters just as much: the thread has to start inside the clamped thickness. If the plates were 25 mm thick together instead of 40 mm, the nut on a 65 mm DIN 931 bolt would run onto the plain shank. The wrench would feel tight, but there would be no preload. This is the most common DIN 931 mistake on site.
 
-## Related Engineering Guides
+## ISO equivalents and wrench sizes
 
-- [Bolt Head Styles and Drive Types](/en/guides/bolt-head-styles-and-types)
-- [Corrosion Resistance and Stainless Steel Fasteners](/en/guides/corrosion-resistance-stainless-steel-selection)
+ISO 4014 has replaced DIN 931 and ISO 4017 has replaced DIN 933. In most sizes the bolts are interchangeable. Four sizes need a different wrench:
 
-## Reference Standards
+| | M10 | M12 | M14 | M22 |
+|---|---|---|---|---|
+| DIN 931 / 933 | 17 | 19 | 22 | 32 |
+| ISO 4014 / 4017 | 16 | 18 | 21 | 34 |
 
-- **ISO 4014 / DIN 931:** Hexagon head bolts — Product grades A and B (partially threaded).
-- **ISO 4017 / DIN 933:** Hexagon head screws — Product grades A and B (fully threaded).
-- **ISO 898-1:** Mechanical properties of fasteners made of carbon steel and alloy steel.
+Where there is little room for a socket, write on the drawing which standard applies.
+
+## Which one should I choose?
+
+- **Load across the bolt, vibration, pivot:** DIN 931 / ISO 4014. The plain shank has to reach past the shear plane.
+- **Tapped hole, thin sheet, short length:** DIN 933 / ISO 4017. The thread of a partial-thread bolt may be too short for the hole.
+- **Flange loaded along the bolts:** either works. A long plain shank is more elastic and gives a small advantage against preload loss and fatigue.
+- **One type in stock:** DIN 933 is more flexible, but mark it so that it does not end up in shear joints.
+
+Strength depends on the class mark on the head, not on the thread length. A DIN 931 and a DIN 933 bolt of class 8.8 are equally strong.
+
+## Related pages
+
+<ToolLink href="/en/tools/bolt-database" title="Metric and Inch Bolt Database" description="Compare size, pitch, stress area and property class, and calculate the torque." />
+
+- [Bolt tightening torque table](/en/reference/bolt-tightening-torque-table)
+- [Metric thread sizes and tap drills](/en/reference/metric-thread-dimensions-table)
+- [Bolt property classes: 8.8, 10.9, 12.9](/en/blog/bolt-property-classes-8-8-10-9-12-9)
+- [Bolt head styles](/en/guides/bolt-head-styles-and-types)
+
+## Sources
+
+- ISO 4014 and ISO 4017: Hexagon head bolts and screws
+- ISO 898-1: Mechanical properties of bolts, screws and studs
+- ISO 4032: Hexagon regular nuts · ISO 7089: Plain washers

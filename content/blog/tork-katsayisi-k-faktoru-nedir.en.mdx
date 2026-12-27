@@ -1,104 +1,96 @@
-﻿---
-title: What Is the Nut Factor (K Factor) in Bolted Joint Calculations?
-description: >-
-  Understand the torque coefficient (K-factor) in bolted joints: friction energy
-  distribution, coating effects, lubrication variables, and preload calculation.
-date: '2026-06-12'
-tags:
-  - nut factor K factor
-  - torque coefficient
-  - bolted joints
-  - bolt tightening
-  - VDI 2230
+---
+title: "What Is the K Factor (Nut Factor)? Table and Calculation"
+description: "The K factor links torque to preload: T = K · F · d. A table of K by friction, where the torque goes, an M12 example and how to measure K."
+date: "2026-06-12"
+dateModified: "2026-12-27"
+tags: ["K factor", "nut factor", "friction coefficient", "preload", "bolt torque"]
 category: "Fasteners & Strength"
 draft: false
-readingTime: 5
-canonical: 'https://torqyx.com/en/blog/what-is-nut-factor-k-factor'
-seoTitle: "What Is Nut Factor (K Factor) in Bolt Torque?"
+readingTime: 4
+canonical: "https://torqyx.com/en/blog/what-is-nut-factor-k-factor"
 ---
 
-<Image src="/images/blog/tork-katsayisi-k-faktoru-nedir.webp" alt="Nut factor K in bolt tightening calculations diagram" width={1200} height={900} caption="Decomposition of tightening torque into friction dissipation and elastic clamping preload." priority />
+<Image src="/images/blog/tork-katsayisi-k-faktoru-nedir.webp" alt="Relation between tightening torque and preload" width={1200} height={900} priority />
 
-## Why Is the K Factor Used? The Short-Form Torque Equation
+The K factor is a number without a unit that links the torque applied to a bolt with the preload that results. It puts all the friction into one figure. For dry or lightly oiled steel use about 0.20, for a well lubricated bolt about 0.15.
 
-In industrial fastener assembly, engineers and assembly technicians frequently calculate tightening torque using the simplified "short-form" empirical formula:
+$$T = K \cdot F_V \cdot d$$
 
+- T: tightening torque (N·m)
+- F_V: preload (kN)
+- d: nominal diameter (mm)
 
-$$T = K \cdot F_M \cdot d$$
+Example: for 36 kN of preload in an M12 bolt with K = 0.20, T = 0.20 · 36 · 12 = 86 N·m.
 
+## Most of the torque does not stretch the bolt
 
-Where:
-- $T$ is the applied tightening torque ($\text{N}\cdot\text{m}$).
-- $K$ is the dimensionless **torque coefficient** or **nut factor**.
-- $F_M$ is the target clamp preload force ($\text{N}$).
-- $d$ is the nominal major thread diameter ($\text{m}$).
+Where the applied torque goes on an M12 bolt with a friction coefficient of 0.12:
 
-While elegant in its simplicity, the nut factor $K$ is often misunderstood as a simple synonym for the coefficient of friction ($\mu$). In reality, $K$ is an empirical catch-all constant that bundles thread pitch angle, thread flank friction ($\mu_{th}$), underhead/nut bearing face friction ($\mu_b$), washer interaction, surface roughness, and plating compliance into a single dimensionless number.
+| Where it goes | Share |
+|---|---|
+| Friction under the head | 47% |
+| Friction in the thread | 39% |
+| Stretching the bolt (preload) | 14% |
 
-## Where Does Applied Tightening Torque Really Go?
+Only one seventh of the torque does useful work. That is why a small change in friction makes a big difference in preload.
 
-When a mechanic applies $100\text{ N}\cdot\text{m}$ to a standard metric bolt:
-- **Only $\approx 10\% - 15\%$** of the energy converts into useful axial tension ($F_M$) that elastically stretches the bolt shank and clamps the joint together.
-- **$\approx 40\% - 45\%$** is dissipated as sliding friction between the mating male and female thread flanks.
-- **$\approx 45\% - 50\%$** is dissipated as rotational friction between the rotating bolt head (or nut) underside and the stationary washer/flange surface.
+## K and preload by friction
 
-Because nearly $90\%$ of the torque is consumed entirely by friction, even a minor change in surface chemistry, lubricant, or plating finish dramatically swings the resulting clamp force.
+M12, coarse thread (1.75 mm), same friction in the thread and under the head:
 
-## Typical K-Factor Values Across Fastener Finishes
+| Friction μ | Typical surface | K | Preload at 80 N·m (kN) | Torque for 40 kN (N·m) |
+|---|---|---|---|---|
+| 0.08 | MoS₂ paste, wax coating | 0.115 | 58 | 55 |
+| 0.10 | Oiled phosphate, zinc flake with lubricant | 0.14 | 48 | 66 |
+| 0.12 | Well lubricated steel | 0.16 | 41 | 77 |
+| 0.14 | Lightly oiled steel | 0.18 | 36 | 88 |
+| 0.16 | Dry machined surface | 0.21 | 32 | 99 |
+| 0.20 | Dry stainless, dry zinc | 0.25 | 26 | 121 |
 
-The table below summarizes empirical $K$-factor ranges commonly observed in industrial assemblies:
+The same 80 N·m gives anything from 26 kN to 58 kN, depending on the surface. The proof load of an M12 8.8 bolt is 48.9 kN: in the first row the bolt yields, in the last row the joint stays loose.
 
-| Fastener Condition & Plating | Typical K-Factor Range | Assembly Implications |
-| :--- | :--- | :--- |
-| **Uncoated / Black Oxide Steel** | 0.25 - 0.35 (0.30 typ.) | High scatter; greater torque needed for same preload |
-| **Zinc-Plated or Unknown Baseline** | 0.20 (baseline) | Common default when exact lubrication state is unverified |
-| **Lubricated (Machine Oil / Grease)** | 0.15 - 0.18 (0.18 typ.) | Lower scatter; reduce torque proportionally |
-| **Cadmium-Plated** | 0.14 - 0.16 (0.16 typ.) | Low thread and collar friction |
-| **Stainless Steel (A2 / A4, Unlubricated)** | 0.25 - 0.35 | Extreme risk of galling and cold welding |
-| **Anti-Seize Moly / PTFE Paste** | 0.09 - 0.14 | Very low friction; high risk of over-stretching if torque is not reduced |
+## Where does K come from?
 
-## The Critical Risk: Applying High-K Torque to Lubricated Bolts
+K is a short form of the torque equation in VDI 2230:
 
-The greatest practical danger in field assembly is applying an uncoated or baseline handbook torque value to a fastener coated with anti-seize paste, grease, or threadlocker.
+$$K = \frac{0.16 \cdot P + 0.58 \cdot \mu_G \cdot d_2 + \mu_K \cdot D_{Km}/2}{d}$$
 
-Consider an M16 Grade 8.8 bolt (d = 16 mm, A_s = 156.67 mm², ISO 898-1 proof stress S_p = 580 MPa, reusable ratio c = 0.75):
-- Baseline zinc-plated / unknown torque (K = 0.20): T = 0.20 * 68,151 N * 0.016 m ≈ **218 N * m** for target preload **F_i ≈ 68.2 kN** (327 N * m if uncoated K = 0.30 is assumed).
-- If a technician applies moly paste (K = 0.11) but continues tightening to 218 N * m:
+P is the pitch, d₂ the pitch diameter of the thread and D_Km the friction diameter under the head. For M12, P = 1.75, d₂ = 10.863 and D_Km ≈ 15 mm. In order, the three terms give the 14%, 39% and 47% of the table above. If the thread and the head bearing surface differ (coated washer, oiled thread), enter the two friction values separately.
 
+## The most dangerous mistake: dry torque on an oiled bolt
 
-`F_i = T / (K * d) = 218 / (0.11 * 0.016) ≈ 123.9 kN`
+The service manual gives a value for a dry thread, the fitter oils the bolt and applies the same torque. When K falls from 0.20 to 0.15, the preload rises by a third. A bolt that should sit at 75% reaches its full proof load and stretches the next time it is tightened.
 
+Rule: if the lubrication changes, the torque changes. Do not mix up the "dry" and "oiled" columns of a table.
 
-The actual clamping force surges to 123.9 kN—far exceeding both the proof load (90.9 kN) and yield load (F_y ≈ 100.3 kN). The fastener stretches past its elastic limit and strips threads or snaps during assembly.
+## Measure K yourself
 
-## Rigorous Calculation: Critical Joints & VDI 2230
+For a critical joint a table is not enough. There are three ways:
 
-Empirical nut factor K can vary by ±25% or more in field conditions. For mission-critical bolted connections (pressure containment, rotating machinery, aerospace mounts), preliminary T = K·F_i·d estimates are replaced by a full VDI 2230 thread physics formulation or certified manufacturer data:
+1. **Load cell or load washer:** the most direct one. ISO 16047 describes the test.
+2. **Elongation:** if you can reach both ends of the bolt, measure its length with a micrometer before and after tightening. The stretch is proportional to the preload.
+3. **Ultrasonic measurement:** for a bolt that can be reached from one end only.
 
+Measure at least 5 bolts, calculate K = T / (F · d) and look at the scatter. With torque-controlled tightening the preload varies by 25–30% even within one batch. If that is not good enough, change to angle-controlled tightening.
 
-$$T = F_M \left( \frac{d_2}{2} \tan(\phi + \rho') + \frac{D_m}{2} \mu_b \right)$$
+## Practical rules
 
+- Tighten all bolts in the same condition: all dry, or all with the same oil.
+- Used bolts and nuts have a higher K than new ones.
+- Changing the washer matters as much as changing the bolt, because half of the torque is spent there.
+- K does not apply to an impact wrench. Do the final tightening with a torque wrench.
 
-Where:
-- $d_2$ is thread pitch diameter.
-- $\phi$ is thread lead angle ($\tan\phi = P / (\pi \cdot d_2)$).
-- $\rho'$ is friction angle on thread flanks ($\tan\rho' = \mu_{th} / \cos(\alpha/2)$).
-- $D_m$ is mean diameter of the bolt head contact face.
-- $\mu_b$ is friction coefficient under the bolt head or nut.
+## Related pages
 
-## Related Torqyx Calculation Tool
+<ToolLink href="/en/tools/bolt-calculator" title="Bolt Preload and Torque Calculator" description="Preload and tightening torque from size, class and K factor." />
 
-Calculate preload force, torque targets, and thread friction sensitivity in seconds:
+- [Bolt tightening torque table](/en/reference/bolt-tightening-torque-table)
+- [Torque example for an M12 10.9 bolt](/en/blog/m12-10-9-bolt-tightening-torque-calculation)
+- [Bolt preload to VDI 2230](/en/blog/bolt-preload-vdi-2230)
+- [How to use a torque wrench](/en/blog/how-to-use-torque-wrench-correctly)
 
-<ToolLink href="/en/tools/bolt-calculator" title="Bolt Preload & Tightening Torque Calculator" description="Compute preliminary clamp preload (c = 0.75 / 0.90 of proof stress) and tightening torque via T = K·F·d." />
+## Sources
 
-## Related Engineering Guides
-
-- [Bolt Head Styles & Drive Types Guide](/en/guides/bolt-head-styles-and-types)
-- [Corrosion Resistance & Stainless Steel Selection](/en/guides/corrosion-resistance-stainless-steel-selection)
-
-## Reference Standards
-
-- **VDI 2230 Part 1:** Systematic calculation of high duty bolted joints — Joints with one cylindrical bolt.
-- **ISO 16047:** Fasteners — Torque/clamp force testing.
-- **ASME PCC-1:** Guidelines for Pressure Boundary Bolted Flange Joint Assembly.
+- VDI 2230 Part 1: Systematic calculation of highly stressed bolted joints
+- ISO 16047: Fasteners, torque and clamp force testing
+- ISO 898-1: Mechanical properties of fasteners

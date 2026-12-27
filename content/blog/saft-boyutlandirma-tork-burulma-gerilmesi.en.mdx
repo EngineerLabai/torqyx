@@ -1,42 +1,46 @@
-﻿---
-title: "Shaft Sizing: Torsional Stress and Angle of Twist"
-description: "Pre-size a solid shaft from torque, allowable shear stress, and angle of twist. Understand why torsion is only the starting point—not the whole design."
+---
+title: "Shaft Sizing: Torque and Torsional Stress Calculation"
+description: "Shaft diameter from power and speed: torsional stress formula, a worked 15 kW example, a diameter table, angle of twist and bending check."
 date: "2026-06-14"
-dateModified: "2026-12-25"
-tags: ["shaft design", "torsional stress", "torque transmission"]
+dateModified: "2026-12-27"
+tags: ["shaft diameter", "torsional stress", "torque", "angle of twist", "C45"]
 category: "Power & Drivetrain"
 draft: false
-readingTime: 5
-canonical: "https://torqyx.com/blog/saft-boyutlandirma-tork-burulma-gerilmesi"
+readingTime: 4
+canonical: "https://torqyx.com/en/blog/shaft-sizing-torque-torsional-stress"
 ---
 
-<Image src="/images/blog/saft-boyutlandirma-tork-burulma-gerilmesi.webp" alt="Technical diagram showing shaft torsion and shear stress distribution" width={1200} height={900} caption="Shaft torsion: shear stress and angle of twist for a solid circular cross-section." priority />
+<Image src="/images/blog/saft-boyutlandirma-tork-burulma-gerilmesi.webp" alt="Distribution of torsional stress in a solid shaft" width={1200} height={900} priority />
 
-## Torque alone does not size a shaft
+Sizing a shaft takes four steps: find the torque from power and speed, get the allowable stress from the material, calculate the smallest diameter, then check the angle of twist and the bending. The first three take a few minutes. Most failures come from skipping the fourth.
 
-The primary function of a shaft is torque transmission, but in practice a shaft simultaneously carries bending loads from gears, pulleys, and sprockets; axial thrust from helical gears or couplings; keyway stress concentrations; and cyclic fatigue from rotating-bending. The first sizing equation for a solid circular shaft is:
+## Formulas
 
-**τ = 16T / (π d³)**
+$$T = 9550 \cdot \frac{P}{n} \qquad \tau = \frac{16\,T}{\pi d^3} \qquad d \ge \sqrt[3]{\frac{16\,T}{\pi\,\tau_{allow}}}$$
 
-where T is torque (N·mm), d is shaft diameter (mm), and τ is shear stress (MPa). Because diameter appears as a cube, a 10% diameter increase reduces shear stress by roughly 25%. The torsion formula is an essential first filter — but it is not a complete design.
+$P$ is in kW, $n$ in rpm and $T$ in N·m; for the stress calculation convert the torque to N·mm. The allowable shear stress follows from the von Mises criterion:
+
+$$\tau_{allow} = \frac{R_e}{\sqrt{3} \cdot S}$$
+
+Stress falls with the cube of the diameter. A shaft 10% thicker has about 25% less torsional stress.
 
 ## Worked example: 15 kW at 960 rpm
 
-**Data:** quenched and tempered C45 with R_e = 430 MPa for diameters of 16–40 mm (EN 10083-2), safety factor S = 3.
+**Given:** quenched and tempered C45, R_e = 430 MPa in the 16–40 mm diameter range (EN 10083-2), safety factor S = 3.
 
 | Step | Calculation | Result |
 |---|---|---|
 | Torque | 9550 · 15 / 960 | 149.2 N·m |
-| Allowable shear stress | 430 / (1.732 · 3) | 82.8 MPa |
-| Minimum diameter | ∛(16 · 149,200 / (π · 82.8)) | 20.9 mm |
+| Allowable stress | 430 / (1.732 · 3) | 82.8 MPa |
+| Smallest diameter | ∛(16 · 149,200 / (π · 82.8)) | 20.9 mm |
 
-That diameter covers pure torsion only. With a keyway and belt or gear loads, start at 25–28 mm.
+This diameter is for pure torsion only. A keyway raises the stress, and a belt or gear adds bending. The first choice should therefore be 25–28 mm.
 
 ## Shaft diameter by power and speed
 
 C45 (R_e = 430 MPa), S = 3, torsion only:
 
-| Power (kW) | Speed (rpm) | Torque (N·m) | Minimum (mm) | Starting size (mm) |
+| Power (kW) | Speed (rpm) | Torque (N·m) | Smallest diameter (mm) | Start with (mm) |
 |---|---|---|---|---|
 | 5.5 | 1450 | 36.2 | 13.1 | 18–20 |
 | 7.5 | 1450 | 49.4 | 14.5 | 20 |
@@ -47,64 +51,47 @@ C45 (R_e = 430 MPa), S = 3, torsion only:
 
 The fast 22 kW shaft and the slow 15 kW shaft need almost the same diameter. Torque sizes a shaft, not power.
 
-## Why angle of twist matters
+## Checking the angle of twist
 
-A shaft can pass the strength check and still twist too much. The angle of twist θ (rad) over length L is:
+A shaft can twist too much without breaking. The angle is:
 
-**θ = TL / (GJ)**
+$$\theta = \frac{T L}{G J} \qquad J = \frac{\pi d^4}{32}$$
 
-where G is the shear modulus (for steel ≈ 80 GPa) and J = π d⁴ / 32 is the polar second moment of area. Excessive twist creates positioning error in indexing systems, unstable gear mesh contact, and phase lag in synchronised drives. In long, slender shafts the stiffness criterion often governs before yield stress does. Always verify both strength and stiffness.
+For steel $G$ is about 80 GPa. For the 149 N·m above, over one meter:
 
-## Sizing steps
+| Diameter (mm) | Torsional stress (MPa) | Twist (degrees/m) |
+|---|---|---|
+| 25 | 48.6 | 2.8 |
+| 28 | 34.6 | 1.8 |
+| 30 | 28.1 | 1.3 |
 
-1. **Determine torque** — identify peak torque (motor starting torque, shock loading) and continuous torque from the drive system.
-2. **Calculate bending moments** — from gear, pulley, and chain reaction forces at each load point along the shaft.
-3. **Identify stress concentration zones** — keyway, shoulder fillet, snap ring groove, spline runout, and thread undercut.
-4. **Select allowable stresses** — based on material yield strength, fatigue limit, surface finish Kₐ, size Kb, reliability Kc, and concentration factor Kt.
-5. **Iterate diameter** — using the combined von Mises equivalent stress for shafts carrying simultaneous bending and torsion.
-6. **Check twist angle** — compare θ against application-specific limits (typically 0.25°–1° per metre for general machinery).
+A common limit in general machinery is 0.25–1° per meter. The 25 mm shaft is comfortable in strength but exceeds this limit on a long line. For long, precise shafts the twist sets the diameter, not the stress.
 
-## Key, coupling, and gear hub effects
+## When bending is added
 
-The weakest cross-section is rarely the plain shaft body. A parallel key slot removes material and introduces a sharp root radius. An improperly fitted gear hub creates fretting wear at the press-fit interface; a misaligned coupling adds a cyclic bending moment across every revolution. Good layout minimises the bending moment span — locate gears and pulleys close to bearings, and keep heavy components inboard.
+A pulley or gear pushes the shaft sideways. With bending and torsion together, use the von Mises equivalent stress:
 
-## Common design mistakes
+$$\sigma_{v} = \sqrt{\sigma_b^2 + 3\tau^2} \qquad \sigma_b = \frac{32\,M}{\pi d^3}$$
 
-- **Using nominal motor torque only.** Starting and peak torques can be 2–3× the rated value and must be checked.
-- **Sizing for stress, ignoring stiffness.** An angle-of-twist check is mandatory in CNC axes, indexing tables, and gear trains.
-- **Neglecting stress concentration.** A keyway Kt of 1.6–2.0 or a sharp shoulder fillet Kt > 2 significantly reduces the effective fatigue limit.
-- **Assuming high-strength steel is always better.** Fatigue strength is sensitive to surface finish, stress concentration, corrosion, and residual stress — a stronger grade does not automatically deliver better fatigue life.
+Take a 28 mm shaft with a belt pull of 1,200 N on a pulley 60 mm outside the bearing. Bending gives 33 MPa, torsion 35 MPa and the equivalent stress 69 MPa, so the safety against yield is about 6. That looks high, but on a rotating shaft the bending changes direction on every turn. Once the notch effect of the keyway and the surface roughness are included, the fatigue safety is far lower. DIN 743 gives the exact calculation.
 
-## Application scenario
+## Common mistakes
 
-Consider a shaft with its gear located far from both bearings. The bending moment at the gear hub can dominate the stress calculation, even though the transmitted torque is modest. Changing the layout to move the gear inboard can reduce the required diameter — without changing any material property. This is why shaft sizing is a system-level task, not just a formula lookup.
+- **Using the rated torque only.** The starting and breakdown torque of an induction motor are 2–3 times the rated value.
+- **Ignoring the keyway.** It both reduces the section and concentrates the stress. The weakest section is usually there.
+- **Making the shaft thinner because the steel is stronger.** All steels are almost equally stiff. A thin shaft twists more, whatever the steel.
+- **Leaving the pulley far from the bearing.** The bending moment is proportional to the distance; 120 mm instead of 60 mm doubles the bending stress.
 
-## What the torsion calculation leaves out
+## Related pages
 
-The torsion formula is a screening tool. A complete shaft design must also address:
+<ToolLink href="/en/tools/shaft-torsion" title="Shaft Torsion Calculator" description="Stress, angle of twist and safety factor from torque, diameter and length." />
 
-- Combined bending and torsion (von Mises or ASME elliptic criterion for ductile materials)
-- Fatigue life at notches and transitions under rotating bending
-- Critical speed (lateral whirling) for long, high-speed shafts
-- Bearing seat geometry, interference fit selection, and fretting risk
-- Coupling type and alignment tolerance
-- Manufacturing tolerances and surface treatment specified on the drawing
+- [Key sizes and tolerances](/en/reference/parallel-key-size-and-tolerance-table)
+- [Parallel key design](/en/guides/parallel-key-design-101)
+- [42CrMo4 or C45?](/en/blog/42crmo4-vs-c45-shaft-material-selection)
+- [Torque and power](/en/blog/difference-between-torque-and-power)
 
-Once a diameter is fixed, the allowable stresses assumed in the calculation must be reproducible in production — specify heat treatment, surface roughness Ra, and inspection requirements on the drawing.
+## Sources
 
-## Related Torqyx calculator
-
-Use the shaft torsion calculator to rapidly evaluate the torque–diameter–length relationship during conceptual sizing.
-
-<ToolLink href="/en/tools/shaft-torsion" title="Shaft Torsion Calculator" description="Calculate torsional shear stress and angle of twist from torque, shaft diameter, and length." />
-
-## Related engineering guides
-
-- [Keyway Design Guide](/en/guides/parallel-key-design-101)
-- [Press-Fit Joints and Tolerance Selection](/en/guides/press-fit-joints-tolerance-selection)
-
-## Technical references
-
-- Shigley's Mechanical Engineering Design — Chapters on shaft design, stress concentrations, and fatigue.
-- DIN 743 — Calculation of load capacity of shafts and axles.
-- ISO 281 — Rolling bearings — Dynamic load ratings and rating life (for bearing seat sizing context).
+- DIN 743: Calculation of load capacity of shafts and axles
+- Shigley's Mechanical Engineering Design: chapters on shafts and fatigue

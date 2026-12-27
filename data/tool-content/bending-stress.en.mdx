@@ -5,7 +5,7 @@
 - **Simply Supported Beam Preliminary Sizing:** Ideal for calculating initial bending stresses, section capacity, and maximum mid-span deflection in machine chassis crossmembers, platform support bars, and spreader beams supported at both ends with a single central point load.
 - **Section Orientation and Bending Stiffness Optimization:** Quickly verify whether a rectangular flat bar or profile is oriented along its strong axis or weak axis, demonstrating how depth h dramatically influences moment of inertia compared to width b.
 - **Serviceability Deflection Limit Checks:** Assess whether the elastic deflection satisfies operational criteria (such as L/300, L/500, or crane girder guidelines) to prevent jamming of linear guides, machine tool chatter, or excessive structural sag.
-- **Static Yield Safety Factor Verification:** Compute the peak tensile and compressive outer-fibre stresses against the specified yield strength (such as S235, S275, S355 structural steels or 6061-T6 aluminium alloys) to guarantee elastic performance.
+- **Static Yield Safety Factor Verification:** Compute the peak tensile and compressive outer-fiber stresses against the specified yield strength (such as S235, S275, S355 structural steels or 6061-T6 aluminum alloys) to guarantee elastic performance.
 - **Engineering Education and Training:** Serves as a clear, rigorous illustration of Euler-Bernoulli beam theory, the flexure formula, and the direct relationship between section modulus and flexural rigidity.
 
 ### When Not to Use
@@ -14,7 +14,7 @@
 - **Cantilever or Continuous Multi-Span Beams:** For beams clamped at one end (cantilever, where M_max = F·L) or statically indeterminate continuous beams across three or more supports, support reactions and moments depend on boundary conditions not modelled by this simple span tool.
 - **Short, Deep Beams Governed by Shear:** When the span-to-depth ratio L/h is less than 10, transverse shear deformations become significant. Under such proportions, Timoshenko beam theory must be employed because Euler-Bernoulli theory underestimates deflection.
 - **Thin-Walled Profiles Susceptible to Lateral-Torsional Buckling:** Slender I-beams, channels, or deep narrow rectangular plates subjected to flexure can undergo out-of-plane lateral-torsional buckling long before yield stress is reached; this calculator evaluates section strength only.
-- **Post-Yield and Plastic Hinge Analysis:** Once outer-fibre stress exceeds the material yield point, an elastic core recedes and a plastic hinge develops. This calculator operates strictly within the linear elastic regime.
+- **Post-Yield and Plastic Hinge Analysis:** Once outer-fiber stress exceeds the material yield point, an elastic core recedes and a plastic hinge develops. This calculator operates strictly within the linear elastic regime.
 
 ---
 
@@ -42,7 +42,7 @@ Equating the internal resisting moment to the applied bending moment M:
 M = integral[ -y * sigma(y) dA ] = (E / rho) * integral[ y^2 dA ] = (E / rho) * I
 ```
 
-Where I is the second moment of area (area moment of inertia) about the neutral bending axis (mm⁴). The peak stress occurs at the extreme outer fibres where y is at its maximum distance (c):
+Where I is the second moment of area (area moment of inertia) about the neutral bending axis (mm⁴). The peak stress occurs at the extreme outer fibers where y is at its maximum distance (c):
 
 <Formula label="Navier Flexure Formula">
 sigma_max = M * c / I = M / W   [MPa]
@@ -98,13 +98,13 @@ delta_max = (F * L^3) / (48 * E * I)   [mm]
 
 ### 4. Static Safety Factor Against Yielding
 
-Comparing the specified yield strength Re to the peak computed outer-fibre bending stress sigma_max yields the safety factor:
+Comparing the specified yield strength Re to the peak computed outer-fiber bending stress sigma_max yields the safety factor:
 
 ```
 n = Re / sigma_max
 ```
 
-When n is greater than 1.0, the entire cross-section remains fully in the linear elastic state. If n is less than 1.0, outer fibres experience plastic deformation and permanent set occurs.
+When n is greater than 1.0, the entire cross-section remains fully in the linear elastic state. If n is less than 1.0, outer fibers experience plastic deformation and permanent set occurs.
 
 ---
 
@@ -127,7 +127,7 @@ The following step-by-step calculation validates the tool using its factory-defa
 M_max = (F * L) / 4 = (2,000 N * 500 mm) / 4 = 1,000,000 / 4 = 250,000 N·mm
 ```
 
-Converting to kiloNewton-metres:
+Converting to kiloNewton-meters:
 
 ```
 M_max = 250,000 N·mm / 1,000,000 = 0.250 kN·m
@@ -182,7 +182,7 @@ The calculated safety factor is **0.61** (less than 1.0). This vital engineering
 ## Common Engineering Mistakes
 
 1. **Confusing Width and Height Orientation:** In rectangular profiles, the depth h must always align parallel to the load direction. Orienting a 40×8 mm bar flat produces I = 1,707 mm⁴, whereas standing it on edge produces I = 42,667 mm⁴. Misinterpreting orientation leads to a 25-fold error in flexural stiffness.
-2. **Ignoring Self-Weight on Longer Spans:** For spans exceeding 1.5 to 2 metres, the beam's own mass contributes a continuous distributed dead load that increases both mid-span moment and total deflection. Omitting self-weight produces unconservative safety margins.
+2. **Ignoring Self-Weight on Longer Spans:** For spans exceeding 1.5 to 2 meters, the beam's own mass contributes a continuous distributed dead load that increases both mid-span moment and total deflection. Omitting self-weight produces unconservative safety margins.
 3. **Overlooking Serviceability Deflection Criteria:** A beam design may satisfy static stress requirements (n greater than 1.0) while still deflecting excessively under load. In precision machinery and architectural glazing supports, deflection limits of L/500 or tighter govern section sizing rather than stress.
 4. **Neglecting Stress Concentrations Near Holes and Cutouts:** Mounting holes or notches located in high-moment regions create local stress raisers (Kt factors between 2.0 and 3.0). Using the gross section modulus without an allowance for net section reduction invites fatigue cracking.
 5. **Treating Ultimate Tensile Strength as the Limit State:** Evaluating safety against ultimate strength Rm instead of yield strength Re produces a misleading margin. Beyond yield, large plastic deformations occur, impairing machine alignment and clearances.
@@ -193,7 +193,7 @@ The calculated safety factor is **0.61** (less than 1.0). This vital engineering
 
 ### 1. How do bending stress and shear stress interact in a beam?
 
-Along the extreme top and bottom surfaces, bending stress reaches its maximum while transverse shear stress is identically zero. At the neutral axis (centreline), bending stress is zero while shear stress reaches its parabolic peak (tau_max = 1.5 · V / A for a rectangular section). At intermediate fibres, both exist simultaneously and can be combined via the von Mises failure criterion (sigma_vm = sqrt(sigma² + 3·tau²)) to assess overall yield resistance.
+Along the extreme top and bottom surfaces, bending stress reaches its maximum while transverse shear stress is identically zero. At the neutral axis (centerline), bending stress is zero while shear stress reaches its parabolic peak (tau_max = 1.5 · V / A for a rectangular section). At intermediate fibers, both exist simultaneously and can be combined via the von Mises failure criterion (sigma_vm = sqrt(sigma² + 3·tau²)) to assess overall yield resistance.
 
 ### 2. What deflection limits are commonly specified in industry?
 
@@ -204,7 +204,7 @@ Standard engineering practice specifies allowable deflections as a fraction of t
 
 ### 3. Does Young's modulus E affect the bending stress in a statically determinate beam?
 
-No. In a statically determinate simply supported beam, internal bending moments and outer-fibre stresses depend strictly on equilibrium and section geometry (W = I / c). Switching from steel (E = 210,000 MPa) to aluminium (E = 70,000 MPa) leaves the bending stress unchanged, but triples the elastic deflection.
+No. In a statically determinate simply supported beam, internal bending moments and outer-fiber stresses depend strictly on equilibrium and section geometry (W = I / c). Switching from steel (E = 210,000 MPa) to aluminum (E = 70,000 MPa) leaves the bending stress unchanged, but triples the elastic deflection.
 
 ### 4. Why does the default example show a safety factor of 0.61?
 
@@ -212,7 +212,7 @@ The default configuration intentionally illustrates a weak-axis loading scenario
 
 ### 5. What is the difference between elastic section modulus W and plastic section modulus Z?
 
-The elastic section modulus W = I / c assumes linear stress distribution up to the onset of outer-fibre yielding. The plastic section modulus Z assumes full section plastification where all fibres reach the yield stress (one half in tension, the other in compression). For a solid rectangle, Z = b·h² / 4, yielding a shape factor of Z / W = 1.5, representing 50 percent reserve capacity before total plastic collapse.
+The elastic section modulus W = I / c assumes linear stress distribution up to the onset of outer-fiber yielding. The plastic section modulus Z assumes full section plastification where all fibers reach the yield stress (one half in tension, the other in compression). For a solid rectangle, Z = b·h² / 4, yielding a shape factor of Z / W = 1.5, representing 50 percent reserve capacity before total plastic collapse.
 
 ---
 

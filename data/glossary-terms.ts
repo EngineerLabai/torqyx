@@ -133,7 +133,7 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     en: {
       term: "Strain (ε)",
       definition:
-        "Change in length divided by the original length: ε = ΔL/L₀. It has no unit. In the elastic range ε = σ/E, so 210 MPa stretches steel by 0.001, or 1 mm per metre.",
+        "Change in length divided by the original length: ε = ΔL/L₀. It has no unit. In the elastic range ε = σ/E, so 210 MPa stretches steel by 0.001, or 1 mm per meter.",
     },
   },
   {
@@ -148,7 +148,7 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     en: {
       term: "Young's modulus (E)",
       definition:
-        "Stiffness in the elastic range: E = σ/ε. About 210 GPa for steel, 70 GPa for aluminium, and 110 GPa for titanium. Deflection and buckling depend on E, not on the strength grade, so a stronger steel does not deflect less.",
+        "Stiffness in the elastic range: E = σ/ε. About 210 GPa for steel, 70 GPa for aluminum, and 110 GPa for titanium. Deflection and buckling depend on E, not on the strength grade, so a stronger steel does not deflect less.",
     },
   },
   {
@@ -283,7 +283,7 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     en: {
       term: "Density (ρ)",
       definition:
-        "Mass per unit volume: ρ = m/V. Steel is about 7850, aluminium 2700, and water 1000 kg/m³. Multiply volume by density to get the mass of a part.",
+        "Mass per unit volume: ρ = m/V. Steel is about 7850, aluminum 2700, and water 1000 kg/m³. Multiply volume by density to get the mass of a part.",
     },
   },
   {
@@ -512,7 +512,7 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     en: {
       term: "Head loss (h_f)",
       definition:
-        "Pressure head lost to pipe friction and fittings: h_f = f·(L/D)·v²/(2g). It is given in metres and added to the head the pump must deliver.",
+        "Pressure head lost to pipe friction and fittings: h_f = f·(L/D)·v²/(2g). It is given in meters and added to the head the pump must deliver.",
     },
   },
   {
@@ -557,7 +557,7 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     en: {
       term: "Cavitation",
       definition:
-        "Collapse of vapour bubbles that form where pressure drops below vapour pressure. It sounds like gravel and erodes the impeller. Keep the available NPSH at least 0.5–1 m above the value the pump requires.",
+        "Collapse of vapor bubbles that form where pressure drops below vapor pressure. It sounds like gravel and erodes the impeller. Keep the available NPSH at least 0.5–1 m above the value the pump requires.",
     },
   },
   {
@@ -695,7 +695,7 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     en: {
       term: "Casting",
       definition:
-        "Solidifying molten metal in a mould. Sand casting suits large or single parts, die casting thin-walled series parts. Patterns are made oversize for shrinkage: about 2% for steel and 1% for cast iron.",
+        "Solidifying molten metal in a mold. Sand casting suits large or single parts, die casting thin-walled series parts. Patterns are made oversize for shrinkage: about 2% for steel and 1% for cast iron.",
     },
   },
   {

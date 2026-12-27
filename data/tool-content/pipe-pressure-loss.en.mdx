@@ -3,7 +3,7 @@
 ### When to Use
 
 - **Industrial Piping Hydraulic Design:** Calculate frictional pressure drop and friction head loss along straight pipe runs in chemical processing plants, thermal power stations, municipal water treatment systems, and commercial HVAC chilled-water circuits.
-- **Pump Sizing and Total Dynamic Head (TDH) Determination:** Accurately evaluate the pipe friction resistance (expressed in metres or feet of liquid column) required to establish the system head curve and select the optimal pump impeller trim.
+- **Pump Sizing and Total Dynamic Head (TDH) Determination:** Accurately evaluate the pipe friction resistance (expressed in meters or feet of liquid column) required to establish the system head curve and select the optimal pump impeller trim.
 - **Economic Pipe Diameter Optimization:** Conduct trade-off studies balancing capital expenditure (smaller pipe, lower initial material cost) against long-term operating power expenditure (higher velocity, drastically increased pump electricity consumption).
 - **Evaluating Various Newtonian Fluids:** Model liquids with distinct densities (rho) and dynamic viscosities (mu), including cooling water, thermal oils, glycol solutions, and liquid fuels across laminar, transitional, and turbulent flow regimes.
 - **Aging Pipe Asset Integrity Audits:** Quantify how internal pipe scale buildup, corrosion tuberculation, or biofilm formation increases surface roughness and restricts operating flow rates or overloads existing pump motors.
@@ -71,7 +71,7 @@ Where rho is the fluid density (kg/m³), v is mean velocity (m/s), D is internal
 f = 0.25 / [ log10( (epsilon / (3.7 * D)) + (5.74 / (Re^0.9)) ) ]^2
 </Formula>
 
-Here epsilon represents the absolute surface roughness of the conduit wall (in metres), and epsilon / D is the dimensionless relative roughness.
+Here epsilon represents the absolute surface roughness of the conduit wall (in meters), and epsilon / D is the dimensionless relative roughness.
 
 ### 4. Darcy-Weisbach Pressure Drop and Head Loss
 
@@ -81,7 +81,7 @@ The fundamental Darcy-Weisbach equation for frictional pressure loss over a pipe
 Delta_P = f * (L / D) * (rho * v^2 / 2)   [Pa]
 </Formula>
 
-To express pressure drop in bar: Delta_P_bar = Delta_P / 100,000. Frictional head loss (h_f), expressed in equivalent metres of fluid column:
+To express pressure drop in bar: Delta_P_bar = Delta_P / 100,000. Frictional head loss (h_f), expressed in equivalent meters of fluid column:
 
 ```
 h_f = Delta_P / (rho * g)   [m]
@@ -174,7 +174,7 @@ Delta_P_bar = 159,159 / 100,000 = 1.592 bar (approximately 1.59 bar)
 
 ### Step 5 — Frictional Head Loss and Pumping Power:
 
-Frictional head loss in metres of fluid column:
+Frictional head loss in meters of fluid column:
 
 ```
 h_f = Delta_P / (rho * g) = 159,159 / (998 * 9.80665) = 159,159 / 9,787.04 = 16.26 m
@@ -222,7 +222,7 @@ At a constant volumetric flow rate Q, doubling internal diameter D reduces veloc
 
 In laminar flow, fluid moves in smooth concentric cylindrical laminas, and a viscous boundary sublayer remains stationary at the wall. The microscopic wall asperities are entirely submerged within this stagnant sublayer, meaning they cannot trigger turbulent eddies in the core flow. Consequently, the friction factor is solely a function of Reynolds number: f = 64 / Re.
 
-### 5. What physical concept does head loss in metres represent?
+### 5. What physical concept does head loss in meters represent?
 
 Frictional head loss (h_f) represents the specific mechanical energy dissipated as heat by viscous friction, expressed as an equivalent vertical height of fluid column. A head loss of 16.26 m indicates that the pumping unit expends as much pressure energy overcoming 30 m of pipe friction as it would lifting the liquid column 16.26 m vertically against gravity.
 

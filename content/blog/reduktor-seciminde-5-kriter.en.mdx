@@ -1,98 +1,97 @@
-﻿---
-title: 5 Critical Criteria for Selecting an Industrial Gear Reducer
-description: >-
-  Master industrial gearbox selection: transmission ratio, continuous and peak
-  torque, service factors, thermal limits, and overhung radial loads.
-date: '2026-06-13'
-tags:
-  - gearbox selection
-  - speed reducer
-  - service factor
-  - gear design
-  - mechanical transmission
+---
+title: "Gearbox Selection: 5 Criteria and a Conveyor Example"
+description: "Choosing a gearbox by ratio, torque, service factor, efficiency and shaft load: a step-by-step conveyor example with service factor and efficiency tables."
+date: "2026-06-13"
+dateModified: "2026-12-27"
+tags: ["gearbox selection", "service factor", "gear reducer", "efficiency", "overhung load"]
 category: "Power & Drivetrain"
 draft: false
-readingTime: 5
-canonical: 'https://torqyx.com/en/blog/5-criteria-gearbox-selection'
+readingTime: 4
+canonical: "https://torqyx.com/en/blog/5-criteria-gearbox-selection"
 ---
 
-<Image src="/images/blog/reduktor-seciminde-5-kriter.webp" alt="Industrial gear reducer selection criteria diagram" width={1200} height={900} caption="Key technical criteria when specifying industrial gearboxes and speed reducers." priority />
+<Image src="/images/blog/reduktor-seciminde-5-kriter.webp" alt="Industrial gearbox connected to a motor" width={1200} height={900} priority />
 
-## 1. Transmission Ratio and Exact Output Speed
+Five questions decide the gearbox: how many rpm, how many N·m, how much shock, how much loss, and what force acts on the shaft? The most common mistake is to choose by power alone, because two gearboxes of the same power can have very different output torques.
 
-The first governing parameter when sizing an industrial gear reducer is the required speed reduction ratio ($i$):
+Below we select the gearbox of a belt conveyor step by step. The drum turns at 45 rpm, needs 800 N·m, runs 16 hours a day and sees medium shocks.
 
+## 1. Ratio and output speed
 
-`i = n_in / n_out`
+i = 1450 / 45 = 32.2. The nearest catalog ratio is 31.5, so the real output speed is 1450 / 31.5 = **46 rpm**. The belt runs 2% faster, which is fine for a conveyor. For a precise job such as dosing, correct it with an inverter.
 
+## 2. Torque and motor power
 
-Where `n_in` is prime mover velocity (e.g., standard 4-pole motor running at 1450 rpm at 50 Hz) and `n_out` is the target machine operational speed (rpm).
+With an efficiency of 0.94 for a helical gearbox:
 
-In precision continuous processes (such as dosing feeders, printing rollers, or synchronized indexing tables), engineers must distinguish between **nominal catalog ratio** and **exact kinematic ratio**. Because standard gear tooth counts are integers, a catalog ratio quoted as "15:1" might actually be `z_2 / z_1 = 46 / 3 = 15.33:1`. Over an extended shift, this 2% variance can disrupt automation timing unless accounted for during control loop calibration.
+$$P = \frac{T \cdot n}{9550 \cdot \eta} = \frac{800 \cdot 46}{9550 \cdot 0.94} = 4.1\ \text{kW}$$
 
-## 2. Continuous Rated Torque vs. Transient Peak Torque
+A 4 kW motor gives 780 N·m at the output, just short of what is needed. The next standard motor is **5.5 kW**, which can produce 1,073 N·m at the output.
 
-A common sizing mistake is matching the gear reducer purely to the electric motor's nominal kW rating. The mechanical stress on gear teeth is dictated by torque, not power alone:
+## 3. Service factor
 
+The service factor says how much stronger the gearbox has to be than the torque the motor can deliver. Common values by daily running time:
 
-`T_out = (9550 × P_in × η) / n_out [N·m]`
+| Load | 8 hours | 16 hours | 24 hours |
+|---|---|---|---|
+| Smooth (fan, light belt) | 1.0 | 1.2 | 1.3 |
+| Medium shock (loaded conveyor, mixer) | 1.2 | 1.4 | 1.6 |
+| Heavy shock (crusher, screen) | 1.5 | 1.7 | 1.9 |
 
+The tables of the makers differ a little with the number of starts. Use the one in your own catalog.
 
-Two distinct torque limits must be validated against gearbox manufacturer limits:
-- **Nominal Gearbox Torque (`T_2N`):** The steady-state continuous torque rating for standard catalog life (typically 20,000 to 100,000 hours per ISO 6336).
-- **Maximum Permissible Peak Torque (`T_2max`):** The highest allowable transient surge during electric motor direct-on-line (DOL) startup, sudden conveyor jams, or emergency stops (typically `2.0–2.5 × T_2N`).
+The example needs 1.4. The allowable output torque of the gearbox must be at least 1073 · 1.4 = **1,500 N·m**. In the catalog, look for the line with a 5.5 kW motor, i = 31.5 and f_B ≥ 1.4.
 
-## 3. Service Factor (f_B or S_F) and Operating Duty Cycle
+## 4. Efficiency, heat and back-driving
 
-The service factor corrects catalog mechanical ratings against real-world operational harshness. A gearbox driving a steady centrifugal water pump 8 hours a day experiences far less cumulative fatigue damage than the same gearbox driving a heavy vibrating screen or hammer mill with frequent shock reversals:
+| Type | Typical efficiency | Note |
+|---|---|---|
+| Helical, 2 stages | 0.95–0.97 | Most economical in continuous operation |
+| Bevel-helical | 0.94–0.96 | 90° output |
+| Planetary, 2 stages | 0.93–0.96 | Small housing, high torque |
+| Worm, i = 10 | 0.80–0.88 | Quiet, cheap |
+| Worm, i = 60 | 0.55–0.70 | Runs hot, hard to drive backward |
 
+On this conveyor a worm gearbox (i ≈ 31.5, efficiency 0.75) would need 5.1 kW of input power. That is 1 kW more than the helical one, or 5,000 kWh over 5,000 hours a year. The price difference is often paid back within a year.
 
-$$T_{\text{selection}} = T_{\text{required}} \cdot f_B$$
+On an inclined belt the load tries to run back when the drive stops. Do not rely on the self-locking of a worm gear, because vibration releases it. Use a brake motor or a backstop.
 
+## 5. Side load on the output shaft
 
-The service factor accounts for:
-1. **Shock Severity:** Uniform load ($f_B \approx 1.0$), moderate shock ($f_B \approx 1.25 - 1.5$), heavy shock ($f_B \ge 1.75 - 2.0$).
-2. **Daily Operating Hours:** 8 hours/day vs. 24/7 continuous duty.
-3. **Start/Stop Frequency:** Frequent cycling multiplies impact tooth stress and oil shear heating.
+A sprocket or pulley on the output shaft pulls the shaft sideways:
 
-Failing to apply an adequate service factor is the leading cause of premature tooth pitting, micropitting, and bearing raceway spalling.
+$$F_R = \frac{2000 \cdot T \cdot f_Z}{d}$$
 
-## 4. Mechanical Efficiency, Thermal Capacity, and Backdriving
+With a 200 mm sprocket and f_Z = 1.25, F_R = 2000 · 800 · 1.25 / 200 = **10,000 N**. The allowable radial load in the catalog has to be higher than this.
 
-Gear types exhibit drastically different internal mechanical efficiencies ($\eta$):
-- **Helical and Bevel-Helical Gearboxes:** $\eta \approx 96\% - 98\%$ per stage. Power loss is minimal.
-- **Planetary Gearboxes:** $\eta \approx 94\% - 97\%$ with compact spatial envelopes.
-- **Worm Gear Reducers:** $\eta \approx 50\% - 85\%$, deteriorating as ratio increases due to sliding friction along bronze gear flanks.
+| Element on the output shaft | f_Z |
+|---|---|
+| Gear with 17 teeth or more | 1.0 |
+| Sprocket with fewer than 20 teeth | 1.25 |
+| Narrow V-belt pulley | 1.75 |
+| Flat belt pulley | 2.5 |
 
-In inefficient gearboxes, lost energy converts entirely into heat. Engineers must verify the **thermal power rating** (`P_th`) of the housing. If actual continuous power through the box exceeds `P_th`, the lubricant temperature will surpass `90 °C`, degrading oil film thickness and triggering tooth scuffing unless external cooling fans or oil coolers are installed.
+If the value is too high, use a larger pulley, move it closer to the housing or add an outboard bearing.
 
-Furthermore, if backdriving prevention (hoisting or downhill braking) is required, do not assume worm gears are fully self-locking under vibration. Independent mechanical brakes are mandatory for safety.
+## Checklist before you order
 
-## 5. Mounting Position, Overhung Radial Loads, and Seals
+- [ ] Ratio and real output speed
+- [ ] Motor power and f_B
+- [ ] Mounting position (it changes the oil quantity and the place of the breather)
+- [ ] Allowable radial and axial load
+- [ ] Ambient temperature, protection class (IP), type of oil
+- [ ] Shaft diameter and key size
 
-A gearbox is not an isolated component; it is mechanically connected to sprockets, pulleys, or couplings on its output shaft.
-- **Overhung Radial Load (`F_r`):** Mounting a roller chain sprocket or V-belt pulley on the output shaft induces a transverse bending load. The applied radial force must be checked against the manufacturer's permissible overhung load (`F_r,allow`):
+## Related pages
 
+<ToolLink href="/en/tools/torque-power" title="Power, Torque and Speed Calculator" description="Motor power needed for a given output torque and speed." />
 
-`F_r = (2 × T_out / d_pitch) × k_r`
+- [Gear ratio calculation](/en/blog/gear-ratio-calculation)
+- [How to read a motor torque curve](/en/blog/how-to-read-motor-torque-curve)
+- [Oil viscosity grades](/en/guides/viscosity-classification-guide)
 
+## Sources
 
-Where $k_r$ is the transmission element factor ($k_r \approx 1.0$ for chains, $1.5$ for timing belts, $2.5$ for V-belts). Excessive overhung load causes rapid bearing failure and shaft deflection.
-- **Mounting Orientation (M1 to M6):** Breather plugs, oil sight glasses, and drain valves must be positioned correctly according to orientation. Operating a gearbox with oil levels arranged for horizontal mounting in a vertical orientation leaves upper bearings starved of lubrication.
-
-## Related Torqyx Calculation Tool
-
-Calculate operating torque, input speed, and mechanical power in SI units:
-
-<ToolLink href="/en/tools/torque-power" title="Power - Torque - Speed Calculator" description="Compute rotational speed, mechanical power, and shaft torque in standard SI units." />
-
-## Related Engineering Guides
-
-- [Rotating Equipment Balancing & Vibration Control](/en/guides/rotating-equipment-balancing-vibration-control)
-- [Lubricant Viscosity Classification Guide](/en/guides/viscosity-classification-guide)
-
-## Reference Standards
-
-- **ISO 6336-1:** Calculation of load capacity of spur and helical gears — Basic principles.
-- **IEC 60034-1:** Rotating electrical machines — Rating and performance.
-- **AGMA 6013:** Standard for industrial enclosed gear drives.
+- ISO 6336-1: Calculation of load capacity of spur and helical gears
+- ISO/TR 14179-1: Gears, thermal capacity
+- IEC 60034-1: Rotating electrical machines, duty types

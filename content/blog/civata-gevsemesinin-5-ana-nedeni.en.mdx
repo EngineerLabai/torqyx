@@ -1,75 +1,95 @@
-﻿---
-title: 5 Root Causes of Bolt Loosening and Engineering Solutions
-description: >-
-  Understand the mechanics of bolt self-loosening under vibration, embedment
-  settling, clamp load decay, thermal cycling, and VDI 2230 design countermeasures.
-date: '2026-06-25'
-tags:
-  - bolt loosening
-  - fasteners
-  - bolted joint
-  - vibration loosening
-  - Junker test
+---
+title: "Why Do Bolts Come Loose? 5 Causes and Fixes"
+description: "How to tell a turning nut from lost preload, five causes of loosening with worked numbers, and which locking methods work under vibration."
+date: "2026-06-25"
+dateModified: "2026-12-27"
+tags: ["bolt loosening", "preload", "transverse vibration", "embedding", "thread locking"]
 category: "Fasteners & Strength"
 draft: false
-readingTime: 6
-canonical: 'https://torqyx.com/en/blog/5-main-causes-bolt-loosening'
+readingTime: 5
+canonical: "https://torqyx.com/en/blog/5-main-causes-bolt-loosening"
 ---
 
-<Image src="/images/blog/civata-gevsemesinin-5-ana-nedeni.webp" alt="Technical diagram illustrating transverse vibration bolt self-loosening and embedment relaxation" width={1200} height={900} caption="Engineering diagram illustrating transverse slip, embedment settling, and thread back-off mechanisms." priority />
+<Image src="/images/blog/civata-gevsemesinin-5-ana-nedeni.webp" alt="Bolt that has come loose in a vibrating joint" width={1200} height={900} priority />
 
-## Bolt loosening is not a single uniform failure mode
+A bolt comes loose in two different ways: the nut turns back, or the preload disappears without the nut turning at all. The first is mostly caused by sideways vibration, the second by surfaces settling. The fixes differ, so find out first which one you have. The easiest way is to draw one line across the nut and the part after tightening. If the line has shifted, the nut has turned.
 
-When a technician reports that "the bolts backed out," standard maintenance protocol often jumps to an intuitive but flawed conclusion: apply a longer cheater pipe and increase the torque. However, bolt loosening is fundamentally divided into two distinct physical failure mechanisms:
-1. **Non-Rotational Clamp Load Decay (Settling & Relaxation):** The fastener does not turn, but initial elastic clamp force degrades due to plastic asperity flattening, paint extrusion, or metallurgical creep.
-2. **Rotational Self-Loosening (Back-Off):** Dynamic transverse shear vibrations eliminate thread friction, causing the nut or bolt to physically back out along its helix angle.
+## From symptom to cause
 
-Treating both conditions with brute-force over-torquing risks yielding the bolt shank or crushing aluminum housings. Achieving permanent joint reliability requires diagnosing the specific root cause among the following five governing failure modes.
+| Symptom | Likely cause | First step |
+|---|---|---|
+| Line shifted, nut has turned | Sideways slip | Raise the preload, stop the slip |
+| Line in place but torque has dropped | Embedding, soft gasket | Clean the surfaces, use a longer grip |
+| Loosens as it heats and cools | Different thermal expansion | Longer bolt, matching material |
+| Loose right after assembly | Low torque or wrong K | Calculate the torque for the real surface condition |
+| Torque reached but the part moves | Bolt has hit the bottom of the hole | Measure bolt length and thread depth |
 
-## 1. Insufficient initial clamp load (preload)
+## 1. Too little preload from the start
 
-The most prevalent catalyst for fastener failure is failing to generate adequate initial elastic stretch during assembly. Surface and lubrication differences across uncoated black-oxide (K ≈ 0.30), zinc-plated (K ≈ 0.20), lubricated (K ≈ 0.18), or cadmium-plated (K ≈ 0.16) hardware alter tightening torque conversion drastically. Under identical wrench torque, an uncoated high-friction bolt may achieve nearly half the clamp force developed by a lubricated bolt.
+The same torque gives a very different preload on oily and dry threads. On an M12 bolt, 80 N·m produces 48 kN at a friction coefficient of 0.10 and 32 kN at 0.16. On a dry, uncoated thread the torque may not give the preload in the table.
 
-Furthermore, short clamp length ratios ($L_K / d < 3$) provide negligible elastic elongation. When a short bolt stretches by only $0.03\text{ mm}$, even microscopic joint settling eliminates 100% of its preload.
+**Fix:** set the torque for the size, the class and the lubrication, and keep the same surface condition on every bolt.
 
-**Solution:** For general nut-factor sizing, set preload via ISO 898-1 proof stress (c = 0.75 for reusable joints, c = 0.90 for permanent joints); in full VDI 2230 analysis, bolts are sized up to 90% equivalent von Mises yield (combining tension and thread torsion, which is not directly comparable to uniaxial proof ratio). Specify grip length ratios of L_K / d >= 4 - 5 using spacer collars, ensuring the bolt stretches significantly (> 0.2 mm) to absorb joint settlement without losing clamp force.
+## 2. Embedding
 
-## 2. Asperity embedding and joint settling relaxation
+Roughness, paint and burrs between the clamped faces are crushed over time. Even a few microns cost a lot in a short bolt, because a short bolt stretches very little. For an M10 8.8 bolt with 27 kN of preload and 10 µm of embedding:
 
-When joints are torqued, contact interface pressure concentrates onto microscopic surface asperities, paint coatings, and washer edges. Under operational dynamic loads, these peaks deform plastically—a phenomenon known as embedment settling ($f_z$).
+| Grip length | Bolt stretch | Preload lost |
+|---|---|---|
+| 20 mm (2d) | 45 µm | 22% |
+| 40 mm (4d) | 91 µm | 11% |
+| 60 mm (6d) | 136 µm | 7% |
+| 80 mm (8d) | 182 µm | 6% |
 
-According to VDI 2230, settling losses range from $2\ \mu\text{m}$ to $5\ \mu\text{m}$ per machined interface, and up to $15\ \mu\text{m}$ for painted or stamped surfaces. In multi-layer joint stacks, cumulative settling rapidly consumes the elastic stretch of short bolts.
+The calculation leaves out the flexibility of the parts, so the real loss is a little smaller. The trend is the same.
 
-**Solution:** Eliminate paint, primer, and thick coatings from clamped interface zones. Specify hardened through-hardened structural washers (ISO 7089 / ASTM F436, $300\text{ HV}$) to eliminate washer dishing. For critical flange joints, schedule a controlled retightening pass after the initial 24 hours of operational run-in.
+**Fix:** use a grip length of at least 4d, with a sleeve under the head if necessary. Keep thick paint out of the clamped area and use hardened washers.
 
-## 3. Transverse vibration and dynamic self-loosening
+## 3. Sideways vibration
 
-As demonstrated by Gerhard Junker's classic research (the Junker Test / DIN 65151), axial cyclic loading rarely causes rotational loosening. However, when dynamic working forces induce alternating transverse shear sliding perpendicular to the bolt axis, the friction angle between mating thread flanks drops to zero instantaneously. Under this momentary zero-friction state, the thread lead angle drives the fastener backwards.
+When the parts slide against each other, the friction in the thread is overcome for a moment on every cycle and the nut unscrews by itself. Junker showed this in tests in 1969. Vibration along the bolt axis alone rarely loosens anything.
 
-**Solution:** The primary defense is generating sufficient clamping force so joint interface friction completely suppresses transverse slip ($F_{preload} \cdot \mu_{joint} > F_{shear}$). Secondary positive locking solutions include:
-- Wedge-locking washers (e.g., Nord-Lock dual cam systems operating on the wedge principle where cam angle $\alpha >$ thread lead angle $\beta$),
-- Prevailing-torque all-metal lock nuts (ISO 7042),
-- Anaerobic chemical threadlockers (Loctite medium/high strength).
-*(Note: Split spring washers and star lock washers flatten completely under standard preload and offer zero anti-loosening protection under dynamic transverse vibration).*
+Here is the preload that prevents slip. The joint carries 10 kN sideways on 4 bolts, the friction coefficient is 0.12 and the safety against slip 1.3:
 
-## 4. Thermal expansion mismatch and creep relaxation
+$$F_V = \frac{1.3 \cdot 10}{0.12 \cdot 4} = 27.1\ \text{kN}$$
 
-When carbon steel fasteners ($a_{steel} \approx 12 \times 10^{-6}\text{ / °C}$) clamp lightweight aluminum housings ($a_{alum} \approx 23 \times 10^{-6}\text{ / °C}$) or polymer skids, operating temperature swings produce massive differential thermal expansion:
+M10 8.8 gives about 25 kN, which is not enough. M12 8.8 starts at 36.7 kN, still has 33 kN after a 10% embedding loss, and holds.
 
-$$\Delta L_{thermal} = L_K \cdot \Delta T \cdot (\alpha_{housing} - \alpha_{bolt})$$
+**Fix:** preload first, locking second. The other way round, the locked nut stays in place while the part keeps moving.
 
-At $120\text{ °C}$, the expanding aluminum housing drastically over-stretches the steel bolt, causing compressive yielding of the aluminum under the bolt collar. When the assembly cools back to ambient, the bolt is completely loose.
+## 4. Temperature difference
 
-**Solution:** Utilize expansion sleeves, high-strength stainless alloys matching thermal coefficients, or disc springs (Belleville washers) engineered to maintain compliant clamp force across the operational thermal envelope.
+Aluminum expands about twice as much as steel. Clamp a 60 mm thick aluminum part with a steel bolt, heat it by 80 °C, and the part grows 56 µm more than the bolt. On an M10 bolt that is up to 11 kN of extra force, which can take the bolt to yield. In the cold the same joint loses preload.
 
-## 5. Inadequate thread engagement and geometric assembly errors
+**Fix:** calculate at both ends of the temperature range and choose a longer, thinner bolt.
 
-Specifying wrong thread pitch pairings, soft tapped casting threads with less than $1.5 \times d$ engagement length, or bottoming out a bolt in a blind hole creates false torque readings. When a bolt tip hits the blind bottom of a tapped hole, the torque wrench clicks at the target value while clamp load across the joint remains exactly zero.
+## 5. Wrong length, wrong thread
 
-**Solution:** Mandate minimum tapped engagement depths: $1.0\times d$ for structural steel, $1.5\times d$ for cast iron, and $2.0\times d$ for aluminum. Always verify blind tapped hole clearance depths ($\ge L_{thread} + 3\times P$).
+If the bolt hits the bottom of a blind hole, the wrench reaches its torque but the part is not clamped. The same happens when the nut of a partially threaded bolt runs onto the plain shank. Mixing fine and coarse threads strips them.
 
-## Related Torqyx engineering tools
+**Fix:** engage at least 1d of thread in steel and 1.5d in aluminum. Leave at least 3 pitches free at the bottom of the hole.
 
-To estimate tightening torque and target clamp preload using the nut-factor method (`T = K·F_i·d`) and ISO 898-1 proof stress, utilize the Bolt Preload and Tightening Torque Calculator (for critical joints or embedment checks, also perform a full VDI 2230 analysis or consult manufacturer data).
+## Which locking method works?
 
-<ToolLink href="/en/tools/bolt-calculator" title="Bolt Preload & Tightening Torque Calculator" description="Compute tightening torque, proof preload limits (c = 0.75 / 0.90), and surface nut-factor K." />
+| Method | Under sideways vibration | Note |
+|---|---|---|
+| Wedge-locking washer pair | Very good | Needs a hard surface, can be reused |
+| Anaerobic thread locker | Very good | Needs a clean thread, has a temperature limit |
+| Nylon insert nut | Fair | Stops the nut falling off, not the loss of preload |
+| Split spring washer | Poor | Goes completely flat on class 8.8 and above |
+| Double nut | Varies | Useless if tightened in the wrong order |
+
+## Related pages
+
+<ToolLink href="/en/tools/bolt-calculator" title="Bolt Preload and Torque Calculator" description="Preload and tightening torque from size, class and K factor." />
+
+- [How to use a torque wrench](/en/blog/how-to-use-torque-wrench-correctly)
+- [What is the K factor?](/en/blog/what-is-nut-factor-k-factor)
+- [Bolt preload to VDI 2230](/en/blog/bolt-preload-vdi-2230)
+- [Bolt tightening torque table](/en/reference/bolt-tightening-torque-table)
+
+## Sources
+
+- VDI 2230 Part 1: Systematic calculation of highly stressed bolted joints
+- G. H. Junker, SAE 690055 (1969): Self-loosening of fasteners under vibration
+- ISO 16130: Dynamic testing of the locking behavior of bolted connections under transverse loading

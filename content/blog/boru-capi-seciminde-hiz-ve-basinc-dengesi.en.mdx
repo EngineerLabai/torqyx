@@ -1,73 +1,85 @@
-﻿---
-title: Balancing Velocity and Pressure Drop in Pipe Sizing
-description: >-
-  A practical engineering guide to sizing pipe diameters by balancing volumetric
-  flow, target fluid velocity, friction head loss, and lifecycle operating
-  costs.
-date: '2026-06-03'
-tags:
-  - pipe sizing
-  - fluids
-  - pressure loss
-  - engineering calculation
-  - hydraulics
+---
+title: "Pipe Sizing: Balancing Velocity and Pressure Loss"
+description: "Recommended velocities for eight kinds of line, a DN65 to DN125 comparison for 40 m³/h of water, and the yearly energy cost of the pipe size."
+date: "2026-06-03"
+dateModified: "2026-12-27"
+tags: ["pipe sizing", "flow velocity", "pressure loss", "pump energy", "DN80"]
 category: "Fluids & Thermal"
 draft: false
-readingTime: 6
-canonical: 'https://torqyx.com/en/blog/pipe-sizing-velocity-pressure-balance'
+readingTime: 4
+canonical: "https://torqyx.com/en/blog/pipe-sizing-velocity-pressure-balance"
 ---
 
-<Image src="/images/blog/boru-capi-seciminde-hiz-ve-basinc-dengesi.webp" alt="Engineering diagram illustrating pipe sizing, flow velocity profiles, and friction head loss optimization" width={1200} height={900} caption="Technical diagram illustrating pipe diameter sizing tradeoffs between capital cost, velocity limits, and pumping energy." priority />
+<Image src="/images/blog/boru-capi-seciminde-hiz-ve-basinc-dengesi.webp" alt="Balance between pipe diameter, flow velocity and pressure loss" width={1200} height={900} priority />
 
-## Pipe sizing is fundamentally an economic and hydraulic balance
+Pipe diameter follows from the flow and the target velocity: D = 18.8 · √(Q/v), with the inside diameter D in mm, the flow Q in m³/h and the velocity v in m/s. A small pipe is cheap but works the pump hard. A large pipe costs more but uses less energy. The right size is the one with the lowest total cost.
 
-It is physically possible to force any volumetric flow rate ($Q$) through an undersized pipe, provided a sufficiently large pump or compressor is installed. However, as fluid velocity ($v$) climbs, friction head loss spikes with the square of velocity ($v^2$), driving up acoustic noise, pipe wall erosion, and pump electric power consumption. Conversely, specifying an oversized pipe inflates upfront capital procurement costs, pipe rack structural dead weight, and insulation expenses, while potentially causing particulate settling in slurry systems.
+## Which velocity for which line?
 
-Optimal pipe sizing is the balance point between upfront capital investment (CAPEX) and recurring lifecycle pumping energy costs (OPEX). The core hydraulic relationship begins with the volumetric continuity equation:
+| Line | Usual velocity (m/s) |
+|---|---|
+| Water, pump suction | 0.6–1.5 |
+| Water, pump discharge | 1.5–3 |
+| Water inside buildings | 0.5–2 |
+| Hydraulic oil, suction | 0.5–1.2 |
+| Hydraulic oil, return | 1.5–3 |
+| Hydraulic oil, pressure line | 4–6 |
+| Compressed air (7 bar), main line | 6–10 |
+| Saturated steam | 25–40 |
 
-$$v = \frac{4 \cdot Q}{\pi \cdot D_i^2}$$
+Suction lines are kept slow on purpose. As velocity rises, the pressure at the pump inlet falls and cavitation begins.
 
-Given a fixed flow rate $Q$, flow velocity varies inversely with the square of the internal bore diameter ($D_i$). Frictional pressure drop is subsequently evaluated using the Darcy-Weisbach formulation:
+## Worked example: 40 m³/h of water over 200 m
 
-$$\Delta P = f \cdot \frac{L}{D_i} \cdot \frac{\rho \cdot v^2}{2}$$
+**Given:** water at 20 °C, steel pipe (roughness 0.045 mm), combined pump and motor efficiency 65%, 6,000 operating hours a year.
 
+For 1.5–3 m/s the formula gives an inside diameter of 68–97 mm. Here are the standard pipes in and around that range:
 
-## Establishing velocity criteria across industrial applications
+| Pipe | Inside diameter (mm) | Velocity (m/s) | Pressure loss (bar) | Power lost (kW) | Energy per year (kWh) |
+|---|---|---|---|---|---|
+| DN65 | 70.3 | 2.86 | 2.25 | 3.85 | 23,100 |
+| DN80 | 82.5 | 2.08 | 1.00 | 1.71 | 10,300 |
+| DN100 | 107.1 | 1.23 | 0.27 | 0.46 | 2,800 |
+| DN125 | 131.7 | 0.82 | 0.10 | 0.17 | 1,000 |
 
-There is no single universal flow velocity suitable for all fluid transport duties. Acceptable velocity windows are dictated by fluid phase, particulate content, cavitation risk, acoustic thresholds, and fluid rheology:
-- **Centrifugal Pump Suction Lines:** $v = 0.8 - 1.2\text{ m/s}$ (Mandatory to minimize suction head loss and guarantee positive NPSH margins to prevent impeller cavitation).
-- **Pump Discharge & Water Distribution:** $v = 1.5 - 2.5\text{ m/s}$ (Economic balance between pump head and pipe diameter).
-- **Compressed Air & Process Gases:** $v = 6.0 - 15.0\text{ m/s}$ (High gas velocities create acoustic noise and drag water droplets into pneumatic tools).
-- **Hydraulic Oil High-Pressure Lines:** $v = 3.0 - 5.0\text{ m/s}$ (Viscous oil dissipation generates thermal overheating).
-- **Boiler Steam Lines:** $v = 20.0 - 35.0\text{ m/s}$ for dry saturated steam, up to $45.0\text{ m/s}$ for superheated steam.
+The losses were calculated with the Darcy-Weisbach equation and the Haaland friction factor.
 
-## The true energy cost of excessive pressure drop
+Choosing DN100 instead of DN80 saves 7,500 kWh a year. Going from DN100 to DN125 saves only another 1,800 kWh. Multiply by your own electricity price and compare it with the extra cost of pipe and valves; in this example the balance usually falls on DN100. If the line ran only 300 hours a year, DN80 would be enough.
 
-Because straight pipe frictional pressure drop scales with $v^2 / D_i$—which mathematically equates to $1 / D_i^5$ for a constant volumetric flow rate—dropping pipe size from DN100 ($100\text{ mm}$) to DN80 ($80\text{ mm}$) increases friction head loss by approximately **300%**!
+## Why does diameter matter so much?
 
-The continuous hydraulic power dissipated into fluid heat is given by:
+In turbulent flow the pressure loss is inversely proportional to the fifth power of the diameter. An inside diameter 10% smaller raises the loss by about 69%. Scale and rust narrow a pipe over the years, which is why pumps in old systems no longer keep up.
 
-$$P_{hydraulic} = Q \cdot \Delta P = \frac{\rho \cdot g \cdot Q \cdot H}{1000} \quad [\text{kW}]$$
+For the same reason, calculate with the real inside diameter and not with the pipe name. DN80 is only a name: its bore is between 78 and 85 mm, depending on the wall thickness.
 
-In continuous 24/7 industrial service ($8000\text{ hours/year}$), an undersized line quickly burns more electrical power in its first two years of operation than the total upfront cost savings realized by purchasing the smaller pipe.
+## Do not forget elbows and valves
 
-## Minor fittings and actual internal diameter (D_i)
+The local loss is ΔP = K · ρv²/2. Suppose the DN100 line has 10 elbows (K = 0.3), 1 globe valve (K = 10) and 1 check valve (K = 2):
 
-A common design error is using nominal pipe size (NPS / DN) in velocity and pressure drop calculations instead of actual internal bore diameter ($D_i$). Schedule wall thickness variations (e.g., Schedule 40 vs Schedule 80 or Schedule 160) substantially reduce internal flow area. For example, a 2-inch Schedule 40 pipe has an inside diameter of $52.5\text{ mm}$, whereas Schedule 80 drops to $49.3\text{ mm}$, increasing velocity and friction by over 15%.
+- Total K = 3 + 10 + 2 = 15
+- ΔP = 15 · 998 · 1.23² / 2 ≈ 11,300 Pa = 0.11 bar
 
-Furthermore, compact mechanical skids containing multiple elbows, check valves, basket strainers, and control valves frequently experience minor fittings losses ($\sum K \cdot \frac{\rho v^2}{2}$) that far exceed straight pipe skin friction.
+That adds 40% to the 0.27 bar lost in the straight pipe. A ball valve (K ≈ 0.1) in place of the globe valve cuts this extra loss to one third.
 
-## Systematic pipe sizing methodology
+## The order of work
 
-1. **Quantify Normal and Peak Volumetric Flow ($Q$):** Base calculations on continuous nominal flow while verifying that peak surge flows do not exceed maximum velocity caps.
-2. **Retrieve Fluid Properties at Operating Temperature:** Determine fluid density ($\rho$) and dynamic viscosity ($\mu$).
-3. **Select Preliminary Target Velocity:** Choose standard target velocities from industry codes (e.g., $1.8\text{ m/s}$ for liquid discharge).
-4. **Calculate Theoretical Bore and Select Standard Schedule:** Compute $D_{calc} = \sqrt{\frac{4Q}{\pi v}}$ and select the nearest standard commercial internal diameter.
-5. **Evaluate Total System Pressure Drop:** Sum straight pipe Darcy-Weisbach loss plus minor fitting resistance ($K$) values.
-6. **Calculate Pump Power and Perform Lifecycle Cost Analysis:** Compare annual kWh energy consumption against pipe procurement and support costs.
+1. Write down the highest and the normal flow separately. Check the diameter with the highest flow and calculate the energy with the normal one.
+2. Pick a velocity range from the table and find the inside diameter with the formula.
+3. Include the next smaller and the next larger standard pipe.
+4. Add straight-pipe and local losses, then compare with the pump curve.
+5. If the liquid carries solids, check the lowest velocity too. In a pipe that is too wide the particles settle.
 
-## Related Torqyx engineering calculators
+## Related pages
 
-To model flow velocities, Reynolds numbers, Darcy friction factors, and hydraulic head losses across commercial steel and plastic pipe schedules, utilize the Pipe Pressure Loss Calculator.
+<ToolLink href="/en/tools/pipe-pressure-loss" title="Pipe Pressure Loss Calculator" description="Velocity, Reynolds number and pressure loss from flow, bore and roughness." />
 
-<ToolLink href="/en/tools/pipe-pressure-loss" title="Pipe Pressure Loss Calculator" description="Compute flow velocity, Reynolds number, and pressure drop across custom pipe lengths and diameters." />
+- [Pressure loss example for a DN50 pipe](/en/blog/dn50-pipe-pressure-loss-calculation-example)
+- [The Darcy-Weisbach equation](/en/blog/darcy-weisbach-pipe-pressure-loss)
+- [Reynolds number: laminar and turbulent flow](/en/blog/reynolds-number-laminar-turbulent-flow)
+- [Pump types and selection](/en/guides/pump-types-selection-guide)
+
+## Sources
+
+- Crane TP-410: Flow of fluids through valves, fittings and pipe
+- EN 10220: Seamless and welded steel tubes, dimensions
+- ISO 4413: Hydraulic fluid power, general rules for systems

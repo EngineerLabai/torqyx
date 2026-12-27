@@ -1,95 +1,96 @@
-﻿---
-title: What Is an Involute Gear Profile? Why Did It Become the Universal Standard?
-description: >-
-  Explore the geometry of the involute gear tooth profile: conjugate action,
-  center distance insensitivity, pressure angle selection, and tooling
-  standardization.
-date: '2026-06-17'
-tags:
-  - involute gear profile
-  - gear design
-  - conjugate action
-  - pressure angle
-  - ISO 21771
+---
+title: "What Is an Involute Gear Profile and Why Is It Standard?"
+description: "Definition and formula of the involute, dimensions for m = 2 and z = 20, and 14.5°, 20° and 25° pressure angles compared."
+date: "2026-06-17"
+dateModified: "2026-12-27"
+tags: ["involute", "base circle", "pressure angle", "contact ratio", "gear profile"]
 category: "Power & Drivetrain"
 draft: false
-readingTime: 5
-canonical: 'https://torqyx.com/en/blog/what-is-involute-gear-profile'
-seoTitle: "What Is an Involute Gear Profile? Design Basics"
+readingTime: 4
+canonical: "https://torqyx.com/en/blog/what-is-involute-gear-profile"
+seoTitle: "What Is an Involute Gear Profile?"
 ---
 
-<Image src="/images/blog/evolvent-dis-profili-nedir.webp" alt="Geometric derivation of an involute gear flank curve from the base circle" width={1200} height={900} caption="Kinematic construction of an involute curve unwinding from a base circle." priority />
+<Image src="/images/blog/evolvent-dis-profili-nedir.webp" alt="Involute curve drawn by a string unwinding from the base circle" width={1200} height={900} priority />
 
-## How Is an Involute Curve Geometrically Generated?
+An involute is the curve drawn by the end of a tight string as it unwinds from a circle. In a gear that circle is called the base circle. When the tooth flanks follow this curve, two gears keep exactly the same speed ratio while the load passes from tooth to tooth. For this reason nearly all metric cylindrical gears have an involute profile.
 
-The involute of a circle is the spiral path traced out by the endpoint of a taut string as it unwinds from the circumference of a cylinder. In gear terminology, this cylinder is known as the **base circle** ($d_b$):
+## How is an involute formed? What is its formula?
 
+The base circle radius follows from the pitch radius and the pressure angle:
 
-$$d_b = d \cdot \cos\alpha$$
+$$r_b = r \cdot \cos\alpha \qquad \text{inv}\,\alpha = \tan\alpha - \alpha$$
 
+With the unwinding angle $\varphi$ in radians, the points of the curve are:
 
-Where `d` is the standard pitch diameter (`d = m × z`) and `α` is the operational pressure angle (standardized internationally at `20°`).
+$$x = r_b(\cos\varphi + \varphi\sin\varphi) \qquad y = r_b(\sin\varphi - \varphi\cos\varphi)$$
 
-While this geometric derivation may sound theoretical, it is the bedrock of modern mechanical power transmission. Every standard cylindrical spur, helical, and planetary gear tooth flank is formed as an involute curve extending from the base circle outwards to the addendum tip diameter ($d_a$).
+These two equations are all you need to draw an involute gear in CAD. Start with $\varphi$ at zero and stop when the point reaches the tip circle. The function inv α is used to calculate tooth thickness; for 20° its value is 0.014904.
 
-## Fundamental Law of Gearing and Conjugate Action
+## Example dimensions: m = 2, z = 20, α = 20°
 
-For any gear pair to transmit rotation smoothly without vibration, the angular velocity ratio must remain strictly constant throughout engagement:
+| Dimension | Calculation | Value |
+|---|---|---|
+| Pitch diameter | m·z | 40.00 mm |
+| Base diameter | d·cos 20° | 37.59 mm |
+| Tip diameter | m·(z + 2) | 44.00 mm |
+| Root diameter | m·(z − 2.5) | 35.00 mm |
+| Tooth thickness at the pitch circle | π·m/2 | 3.14 mm |
+| Tooth thickness at the tip | with the involute function | 1.39 mm |
 
+The root circle lies below the base circle. An involute exists only outside the base circle, so the tool shapes the fillet in this region, and no contact takes place there.
 
-$$\frac{\omega_1}{\omega_2} = \text{constant} = i$$
+## Why did it become the standard?
 
+**1. The speed ratio is constant.** The point of contact always moves along the same straight line, the line of action. If the driving gear turns steadily, so does the driven one.
 
-The **Fundamental Law of Gearing** dictates that this constant velocity ratio is achieved if, and only if, the common normal to the tooth profiles at their instantaneous point of contact passes through a fixed point along the centerline connecting the two shaft axes. This stationary intersection is the **pitch point** ($P$).
+**2. It forgives errors in center distance.** Bearing play or a machining error may move the shafts slightly apart, but the ratio does not change. Only the working pressure angle and the backlash grow. For a 20/40 pair with m = 2:
 
-The involute profile satisfies this kinematic requirement inherently. Because the normal to an involute curve is always tangent to its base circle, the common normal between two meshing involute teeth remains fixed in space along the **line of action** (generating path of contact). Consequently, force transmission occurs along an invariant straight line tilted at the pressure angle ($\alpha$), ensuring zero instantaneous velocity flutter.
+| Center distance | Speed ratio | Working pressure angle |
+|---|---|---|
+| 60.0 mm | 2.000 | 20.00° |
+| 60.1 mm | 2.000 | 20.26° |
+| 60.3 mm | 2.000 | 20.77° |
+| 60.5 mm | 2.000 | 21.26° |
 
-## Center Distance Insensitivity: The Universal Game-Changer
+With a cycloidal profile the same error disturbs the ratio.
 
-Why did the involute profile triumph over historical rivals such as the cycloidal curve? The decisive engineering breakthrough is **center distance insensitivity**.
+**3. It is easy to make.** The rack that matches an involute gear has straight-sided teeth. One hob therefore cuts every tooth count of the same module and pressure angle.
 
-In real-world gearboxes, shaft center distance ($a$) is never mathematically nominal. Elastic casing deflection under load, thermal expansion of bearing housings, bearing radial play, and boring manufacturing tolerances cause shaft spacing to vary dynamically.
+## What does the pressure angle change?
 
-- **Cycloidal Gearing:** A minuscule deviation in center distance destroys the pitch point match, leading to jerky contact, cyclical acceleration spikes, and intense acoustic whine. (Cycloidal curves are largely restricted to clockwork mechanisms where center distances are fixed and low friction is paramount).
-- **Involute Gearing:** If the center distance expands or contracts within reasonable limits:
-  1. The velocity ratio remains **strictly constant** ($i = z_2 / z_1$).
-  2. The effective operating pressure angle ($\alpha_w$) shifts slightly according to $\cos\alpha_w = \frac{a \cdot \cos\alpha}{a_w}$.
-  3. The line of action tilts slightly, but contact remains fully conjugate and kinematically pure.
+| | 14.5° | 20° | 25° |
+|---|---|---|---|
+| Fewest teeth without undercut (theoretical) | 32 | 18 | 12 |
+| Tooth root | Thin | Balanced | Thick |
+| Radial force on the bearings | Low | Medium | High |
+| Noise | Lowest | Low | Higher |
+| Use | Spare parts for old machines | Today's standard (ISO 53) | Heavy load, aerospace |
 
-This remarkable resilience allows involute gears to be produced with standard manufacturing tolerances and assembled into welded or cast casings without requiring micrometer-level match fitting.
+Two gears with different pressure angles do not run together, even if their modules match. When you have a spare gear made for an old machine, this is the first thing to check after the module.
 
-## Pressure Angle (α = 20°) and Tooth Strength
+## Contact ratio
 
-Modern standards (ISO 54, DIN 867, AGMA 2001) standardize the basic rack pressure angle at `α = 20°`:
-- **Bending Strength:** A `20°` pressure angle produces wider, stronger tooth roots compared to legacy `14.5°` systems, dramatically lowering root bending fatigue stress.
-- **Separation Force:** A `20°` flank generates a moderate radial separation force (`F_r = F_t × tan 20° ≈ 0.364 × F_t`), striking an optimal balance between tooth root strength and bearing radial loads.
-- **Transverse Contact Ratio (`ε_α`):** Standard `20°` systems typically maintain contact ratios between `1.2` and `1.6`, ensuring that at least one pair of teeth is fully engaged before the preceding pair exits mesh.
+It shows how many pairs of teeth are in contact on average. For the 20/40 pair above it is 1.64: part of the time two pairs carry the load, the rest of the time one. Spur gears should not go below 1.2, because then the next tooth may not take the load before the last one leaves. A helical gear adds the share of the helix to this value and runs more quietly.
 
-## Undercutting Risks on Small Pinions
+## Limits of the involute
 
-When generating an involute pinion with a standard rack cutter, if the number of teeth drops below a critical threshold, the tip of the cutting tool sweeps into the flank below the base circle. This phenomenon, known as **undercutting**, scoops material out of the tooth root:
+- With few teeth the tool cuts into the root (undercut). The remedy is a profile shift.
+- Two convex surfaces touch, so the surface pressure is high. Heavy loads need hardened teeth.
+- The sliding speed grows toward the ends of the line of action. If the oil film is weak, scuffing starts at the tip and the root.
 
+Cycloidal profiles are found today in mechanical watches and some pumps, and circular-arc (Novikov) profiles in special heavy gearboxes.
 
-`z_min = 2 / sin²(α)`
+## Related pages
 
+<ToolLink href="/en/tools/gear-design/calculators/contact-ratio-calculator" title="Gear Contact Ratio Calculator" description="Profile and total contact ratio from tooth counts, module and helix angle." />
 
-For a standard `20°` pressure angle without profile shift, `z_min ≈ 2 / sin²(20°) ≈ 17.1 → 17 teeth`.
+- [What is gear module and how do you choose it?](/en/blog/what-is-gear-module-how-to-select)
+- [Spur gear or helical gear?](/en/blog/spur-gear-vs-helical-gear)
+- [Backlash calculator](/en/tools/gear-design/calculators/backlash-calculator)
 
-Pinions designed with fewer than 17 teeth suffer catastrophic root thinning unless corrected via positive profile shift ($x > 0$), which withdraws the cutter outwards to preserve tooth thickness.
+## Sources
 
-## Related Torqyx Calculation Tool
-
-Evaluate standard gear modules, root geometry, and center distances across the complete design envelope:
-
-<ToolLink href="/en/tools/gear-design" title="Gear Design Suite" description="Explore involute gear parameters, module selection, and tooth dimension calculations." badge="Calculator" />
-
-## Related Engineering Guides
-
-- [CNC Machining & Material Selection](/en/guides/cnc-machining-material-selection)
-- [Surface Finishing & Treatment Methods](/en/guides/surface-treatment-methods-guide)
-
-## Reference Standards
-
-- **ISO 21771:** Gears — Cylindrical involute gears and gear pairs — Concepts and geometry.
-- **ISO 54:** Cylindrical gears for general engineering and for heavy engineering — Modules.
-- **ISO 1328-1:** Cylindrical gears — ISO system of flank tolerance classification.
+- ISO 53: Cylindrical gears, standard basic rack tooth profile
+- ISO 21771: Cylindrical involute gears, geometry
+- ISO 1328-1: Cylindrical gears, flank tolerance classification

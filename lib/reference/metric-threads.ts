@@ -131,7 +131,7 @@ export const ENGAGEMENT_MATERIALS: readonly EngagementMaterial[] = [
   },
   {
     id: "aluminium",
-    label: { tr: "Alüminyum", en: "Aluminium" },
+    label: { tr: "Alüminyum", en: "Aluminum" },
     factor: 1.5,
     note: { tr: "Sık sökülecekse çelik insert takılır.", en: "Fit a steel insert if it is opened often." },
   },

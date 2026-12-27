@@ -82,7 +82,7 @@ const COPY = {
       invalid: "Please enter positive values.",
     },
     note:
-      "For preliminary sizing: j = 0.04·m + 0.001·b, limits ±20%, Δj = 2·a·Δα·ΔT·tan 20°. For an aluminium housing with steel gears Δα ≈ 11.6; enter 0 if both are steel. Take the final value from the DIN 3967 tolerance class.",
+      "For preliminary sizing: j = 0.04·m + 0.001·b, limits ±20%, Δj = 2·a·Δα·ΔT·tan 20°. For an aluminum housing with steel gears Δα ≈ 11.6; enter 0 if both are steel. Take the final value from the DIN 3967 tolerance class.",
   },
 } as const;
 

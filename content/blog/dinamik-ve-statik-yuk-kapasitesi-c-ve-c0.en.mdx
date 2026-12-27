@@ -1,94 +1,93 @@
-﻿---
-title: 'Dynamic and Static Load Ratings: What Do C and C0 Values Mean?'
-description: >-
-  Understand the critical differences between C and C0 in bearing catalogs:
-  fatigue life calculations, plastic indentation limits, and static safety.
-date: '2026-06-07'
-tags:
-  - dynamic load rating C
-  - static load rating C0
-  - bearing selection
-  - mechanical calculation
-  - ISO 281
+---
+title: "Bearing Load Ratings C and C₀: What Do They Mean?"
+description: "C gives the life of a turning bearing, C₀ shows whether a shock leaves a mark. Catalog values, two worked examples and static safety factors."
+date: "2026-06-07"
+dateModified: "2026-12-27"
+tags: ["dynamic load rating", "static load rating", "C and C0", "bearing life", "ISO 76"]
 category: "Power & Drivetrain"
 draft: false
-readingTime: 5
-canonical: 'https://torqyx.com/en/blog/dynamic-static-load-rating-c-c0'
-seoTitle: "Bearing Load Ratings C vs C0: Meaning & Use"
+readingTime: 4
+canonical: "https://torqyx.com/en/blog/dynamic-static-load-rating-c-c0"
 ---
 
-<Image src="/images/blog/dinamik-ve-statik-yuk-kapasitesi-c-ve-c0.webp" alt="Technical diagram illustrating dynamic and static bearing load ratings C and C0" width={1200} height={900} caption="Engineering reference for basic dynamic (C) and static (C0) load capacities." priority />
+<Image src="/images/blog/dinamik-ve-statik-yuk-kapasitesi-c-ve-c0.webp" alt="Dynamic and static load ratings in a bearing catalog" width={1200} height={900} priority />
 
-## C and C0 Represent Two Distinct Failure Modes
+C tells you how long a bearing lasts while it turns. C₀ tells you whether it is dented while it stands still or turns very slowly. You calculate life with C and check safety with C₀. One can be enough while the other is not, so look at both.
 
-When reviewing rolling element bearing catalogs, engineers frequently encounter two foundational figures: the basic dynamic load rating ($C$) and the basic static load rating ($C_0$). Although both express load capacities in kilonewtons ($\text{kN}$), they address fundamentally different physical failure mechanisms.
+## Definitions
 
-- **Dynamic Load Rating ($C$):** Governed by ISO 281, this metric quantifies the constant radial or axial load that a population of nominally identical bearings can endure for an operating life of one million revolutions with 90% statistical reliability. It directly governs subsurface fatigue life (flaking and spalling).
-- **Static Load Rating ($C_0$):** Governed by ISO 76, this value defines the load under which the total permanent plastic deformation of rolling elements and raceways at the most heavily stressed contact zone reaches $0.0001$ times the rolling element diameter ($0.0001 \cdot D_w$). It addresses brinelling, indentations, and rotational smoothness rather than fatigue.
+- **Dynamic load rating C:** the constant load at which 90% of bearings survive 1 million revolutions (ISO 281).
+- **Static load rating C₀:** the load that leaves a permanent dent of about one ten-thousandth of the ball diameter at the most heavily loaded contact (ISO 76). In a ball bearing this corresponds to a contact stress of 4200 MPa.
 
-Selecting a bearing solely on fatigue life while ignoring static capacity can lead to premature noise, severe vibration, and immediate equipment rejection during machine startup.
+C₀ is not a breaking limit. A bearing loaded beyond it does not fall apart, but it keeps a dent in the raceway, and the dent causes noise and vibration.
 
-## Dynamic Capacity C and L10 Fatigue Life
+## Catalog examples
 
-Under continuous rotation and alternating contact stress, steel experiences subsurface shear stress reversals that eventually initiate microcracks. The basic rating life ($L_{10}$) in millions of revolutions is calculated via the classical Lundberg-Palmgren equation:
+| Bearing | Bore (mm) | C (kN) | C₀ (kN) | C₀/C |
+|---|---|---|---|---|
+| 6208 | 40 | 32.5 | 19.0 | 0.58 |
+| 6210 | 50 | 37.1 | 23.2 | 0.63 |
+| 6308 | 40 | 42.3 | 24.0 | 0.57 |
+| NU 210 | 50 | 73.5 | 69.5 | 0.95 |
 
+The values come from the SKF catalog. In ball bearings C₀ is roughly half of C; in roller bearings the two are close together.
 
-$$L_{10} = \left( \frac{C}{P} \right)^p$$
+## An example where the two disagree
 
+Take the same 6208 bearing in two machines.
 
-Where:
-- $C$ is the basic dynamic load rating ($\text{kN}$).
-- $P$ is the dynamic equivalent load ($\text{kN}$), calculated from combined radial ($F_r$) and axial ($F_a$) components using catalog factors ($X, Y$).
-- $p$ is the fatigue exponent: $p = 3$ for ball bearings (point contact) and $p = 10/3 \approx 3.33$ for roller bearings (line contact).
+**Machine A, a fan:** 1,500 rpm, steady radial load of 5 kN, no shocks.
 
-Because life depends on the third or tenth-third power of the ratio $C/P$, small variations in operating load drastically amplify or diminish bearing lifespan. However, $C$ assumes optimal ISO VG viscosity, clean elastohydrodynamic lubrication (EHL), and zero misalignment. Contamination or insufficient oil film cannot be compensated merely by choosing an oversized $C$.
+- L₁₀ = (32.5 / 5)³ = 275 million revolutions
+- L₁₀h = 275 · 10⁶ / (60 · 1500) ≈ 3,050 hours
+- s₀ = 19 / 5 = 3.8
 
-## When Does Static Load Capacity C0 Become Critical?
+There is plenty of static safety, but running nonstop the bearing lasts only four months. C decides.
 
-Static load limits become the primary design bottleneck whenever bearings experience:
-1. **Stationary Clamping Loads:** Equipment standing under heavy deadweight or transportation tie-downs.
-2. **Slow Oscillation:** Applications moving at fewer than 10 rpm or rocking through tight angular arcs where dynamic oil wedge films cannot develop.
-3. **Shock and Impact Loads:** Instantaneous surge forces occurring during emergency braking, press stamping, or material drops.
+**Machine B, a rotary table:** 10 rpm, steady 5 kN, and a 22 kN shock when a part is dropped on it.
 
-If contact stresses exceed the material's elastic limit, permanent micro-indentations (brinelling) form along the raceway groove. When regular rotation resumes, each rolling element clicks over these depressions, creating vibration, accelerated fatigue initiation, and acoustic failure.
+- L₁₀h = 275 · 10⁶ / (60 · 10) ≈ 458,000 hours
+- s₀ = 19 / 22 = 0.86
 
-Static adequacy is verified using the static safety factor ($s_0$):
+The life calculation shows more than 50 years, but every shock leaves a dent. C₀ decides. For s₀ ≥ 1.5 under the shock, C₀ has to be at least 33 kN.
 
+## How large should the static safety factor be?
 
-$$s_0 = \frac{C_0}{P_0}$$
+It is s₀ = C₀ / P₀. ISO 76 gives these guide values:
 
+| Operation | Ball | Roller |
+|---|---|---|
+| Quiet, free of vibration | 2 | 3 |
+| Normal | 1 | 1.5 |
+| Shock load | 1.5 | 3 |
 
-Where $P_0$ is the equivalent static load. Minimum recommended values for $s_0$:
-- **Quiet, vibration-free operation:** $s_0 \ge 1.5 - 2.0$
-- **General industrial machinery:** $s_0 \ge 1.0 - 1.5$
-- **Impact or heavy shock duty:** $s_0 \ge 2.5 - 3.0$
+For a deep groove ball bearing the equivalent static load is P₀ = 0.6·F_r + 0.5·F_a. If the result is smaller than F_r, use P₀ = F_r.
 
-## Combined Application: Evaluating Both Ratings in Design
+## Which one to check first
 
-A comprehensive bearing sizing workflow requires simultaneous validation of both regimes:
-1. **Dynamic Phase:** Compute dynamic equivalent load $P$, determine required $L_{10h}$ service hours based on design speed ($n$), and check that $C \ge P \cdot (L_{10})^{1/p}$.
-2. **Static & Peak Phase:** Identify maximum transient holding load, peak startup torque, or emergency stops to compute equivalent static load $P_0$. Verify that $C_0 \ge s_0 \cdot P_0$.
-3. **Shaft & Housing Fits:** Ensure press-fit interference does not eliminate radial internal clearance (e.g., C3 vs Normal), which would otherwise introduce artificial pre-stresses that degrade both ratings.
+- **Shaft that turns all the time:** life with C first, then C₀ for the largest shock.
+- **Bearing that stands still, swings or turns below 10 rpm:** C₀ first.
+- **Heavy load at start-up:** C₀ for the load at that moment.
+- **Transport:** the bearing stands still and is shaken. Dents often appear before the machine is first switched on, so lock the shaft for transport.
+- **Assembly:** pressing on the wrong ring dents the raceway through the balls. Always push on the ring with the tight fit.
 
-## Common Mistakes in Catalog Rating Interpretations
+## Common mistakes
 
-- **Confusing Static Indentation with Immediate Fracture:** Exceeding $C_0$ does not imply catastrophic structural rupture; it indicates permanent plastic raceway dimpling that spoils rotational precision and noise characteristics.
-- **Ignoring Assembly Press Forces:** Transmitting mounting press forces through the rolling elements (e.g., pressing an outer ring while fitting onto a shaft) permanently damages raceways before the machine is ever energized.
-- **Overlooking Axial Thrust Components:** Deep groove ball bearings have reduced $C_0$ margins when subjected to high axial thrust, as contact angles shift closer to raceway shoulders.
+- Checking C₀ with the average load. C₀ is checked with the largest momentary load.
+- Mixing up P and P₀. The formulas and factors are different.
+- Using the values of standard bearing steel for a stainless bearing. Both ratings are lower in stainless types.
 
-## Related Torqyx Calculation Tool
+## Related pages
 
-Calculate equivalent dynamic load, L10 revolutions, and operating service hours in seconds:
+<ToolLink href="/en/tools/bearing-life" title="Bearing Life (L10) Calculator" description="Calculate L10 life in hours from C, P and speed." />
 
-<ToolLink href="/en/tools/bearing-life" title="Bearing Life (L10) Calculator" description="Compute basic dynamic rating life and required capacity according to ISO 281." />
+- [Ball bearing or roller bearing?](/en/blog/ball-bearing-vs-roller-bearing)
+- [L10 life to ISO 281](/en/blog/bearing-life-l10-iso-281)
+- [L10 example for a 6205 bearing](/en/blog/6205-bearing-l10-life-calculation-example)
+- [Quick bearing selection guide](/en/guides/quick-bearing-selection-guide)
 
-## Related Engineering Guides
+## Sources
 
-- [Quick Guide to Bearing Selection](/en/guides/quick-bearing-selection-guide)
-- [Machine Component Life & Fatigue Guide](/en/guides/machine-element-life-fatigue-guide)
-
-## Reference Standards
-
-- **ISO 281:** Rolling bearings — Dynamic load ratings and rating life.
-- **ISO 76:** Rolling bearings — Static load ratings.
-- **ISO 15243:** Rolling bearings — Damage and failures — Terms, characteristics and causes.
+- ISO 281: Rolling bearings, dynamic load ratings and rating life
+- ISO 76: Rolling bearings, static load ratings
+- SKF Rolling Bearings catalog

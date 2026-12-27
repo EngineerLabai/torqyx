@@ -274,12 +274,12 @@ export const toolDocumentationById: Partial<Record<string, ToolDocumentationEntr
       ],
       en: [
         "Lubrication, contamination, misalignment, temperature, mounting, and variable-load effects are not resolved in this quick model.",
-        "The L10 result is not a bearing-selection or service-life guarantee; verify it with the manufacturer catalogue and project load spectrum.",
+        "The L10 result is not a bearing-selection or service-life guarantee; verify it with the manufacturer catalog and project load spectrum.",
       ],
     },
     referenceStandards: {
       tr: ["ISO 281 (rulman ömrü hesapları)", "Rulman üreticisinin katalog verileri ve proje şartnamesiyle doğrulama"],
-      en: ["ISO 281 (rolling bearing life calculations)", "Verification against manufacturer catalogue data and the project specification"],
+      en: ["ISO 281 (rolling bearing life calculations)", "Verification against manufacturer catalog data and the project specification"],
     },
     validationExamples: {
       tr: [

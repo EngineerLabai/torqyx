@@ -98,7 +98,7 @@ export default async function MetricThreadDimensionsPage() {
       description={
         isTr
           ? "Kaba ve ince metrik dişlerin hatvesi, diş dibi çapı, gerilme alanı, kılavuz matkabı ve geçiş deliği. Bütün ölçüler milimetredir."
-          : "Pitch, minor diameter, stress area, tap drill, and clearance hole for coarse and fine metric threads. All lengths are in millimetres."
+          : "Pitch, minor diameter, stress area, tap drill, and clearance hole for coarse and fine metric threads. All lengths are in millimeters."
       }
       datePublished={tableDates?.schemaPublished ?? "2026-12-01T00:00:00Z"}
       dateModified={tableDates?.schemaModified ?? "2026-12-26T00:00:00Z"}
