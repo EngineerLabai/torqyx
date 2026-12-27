@@ -118,10 +118,10 @@ export default function KeyTableContent({ locale }: KeyTableContentProps) {
             <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
               <p className="font-bold text-slate-900 text-sm">1. Yüzey Basıncı (Ezilme) Kriteri:</p>
               <div className="my-2 rounded-lg bg-white p-2.5 font-mono text-center text-sm border border-slate-200">
-                p = (2 · T) / (d · t₂ · l<sub>eff</sub>) ≤ p<sub>em</sub>
+                p = (2 · T) / (d · (h − t₁) · l<sub>eff</sub>) ≤ p<sub>em</sub>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Genellikle göbek malzemesi milden ve kamadan daha yumuşaktır (özellikle pik veya sfero döküm göbeklerde). Bu nedenle ezilme kontrolü daima göbek kanal derinliği <strong>t₂</strong> üzerinden yapılır.
+                Genellikle göbek malzemesi milden ve kamadan daha yumuşaktır (özellikle pik veya sfero döküm göbeklerde). Bu nedenle ezilme, kamanın göbeğe giren yüksekliği <strong>h − t₁</strong> üzerinden kontrol edilir. Göbek kanalı derinliği t₂, kamanın üstündeki boşluğu da içerdiği için hesapta kullanılmaz.
               </p>
             </div>
             <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
@@ -150,16 +150,16 @@ export default function KeyTableContent({ locale }: KeyTableContentProps) {
               <li>
                 <strong>Maksimum İzin Verilen Tork:</strong>
                 <br />
-                T<sub>max</sub> = (p<sub>em</sub> · t₂ · l<sub>eff</sub> · d) / 2000 = (100 · 3,3 · 44 · 40) / 2000 = <strong>290,4 N·m</strong>.
+                T<sub>max</sub> = (p<sub>em</sub> · (h − t₁) · l<sub>eff</sub> · d) / 2000 = (100 · 3,0 · 44 · 40) / 2000 = <strong>264 N·m</strong>.
               </li>
               <li>
                 <strong>Kama Kesme Emniyeti Kontrolü:</strong>
                 <br />
-                T<sub>kesme</sub> = (148 · 12 · 44 · 40) / 2000 = <strong>1.562,88 N·m</strong>. (Ezilme emniyeti 290,4 N·m ile kesin belirleyicidir.)
+                T<sub>kesme</sub> = (148 · 12 · 44 · 40) / 2000 = <strong>1.562,88 N·m</strong>. (Sınırı 264 N·m ile ezilme belirler.)
               </li>
             </ol>
             <p className="text-xs text-emerald-900 font-semibold">
-              Sonuç: Bu mil-göbek bağlantısı kalıcı plastik deformasyona uğramadan güvenle en fazla <strong>290,4 N·m</strong> tork taşıyabilir.
+              Sonuç: Bu mil-göbek bağlantısı kalıcı plastik deformasyona uğramadan güvenle en fazla <strong>264 N·m</strong> tork taşıyabilir.
             </p>
           </div>
         </section>
@@ -361,10 +361,10 @@ export default function KeyTableContent({ locale }: KeyTableContentProps) {
           <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
             <p className="font-bold text-slate-900 text-sm">1. Surface Pressure (Bearing Stress) Check:</p>
             <div className="my-2 rounded-lg bg-white p-2.5 font-mono text-center text-sm border border-slate-200">
-              p = (2 · T) / (d · t₂ · l<sub>eff</sub>) ≤ p<sub>em</sub>
+              p = (2 · T) / (d · (h − t₁) · l<sub>eff</sub>) ≤ p<sub>em</sub>
             </div>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Because the hub is typically made of a softer material than the shaft or the heat-treated key steel, bearing pressure is verified against the hub keyway depth <strong>t₂</strong>.
+              Because the hub is typically made of a softer material than the shaft or the heat-treated key steel, bearing pressure is checked over the part of the key that sits in the hub, <strong>h − t₁</strong>. The hub keyway depth t₂ also contains the clearance above the key, so it is not used here.
             </p>
           </div>
           <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
@@ -393,16 +393,16 @@ export default function KeyTableContent({ locale }: KeyTableContentProps) {
             <li>
               <strong>Maximum Transmissible Torque:</strong>
               <br />
-              T<sub>max</sub> = (p<sub>em</sub> · t₂ · l<sub>eff</sub> · d) / 2000 = (100 · 3.3 · 44 · 40) / 2000 = <strong>290.4 N·m</strong>.
+              T<sub>max</sub> = (p<sub>em</sub> · (h − t₁) · l<sub>eff</sub> · d) / 2000 = (100 · 3.0 · 44 · 40) / 2000 = <strong>264 N·m</strong>.
             </li>
             <li>
               <strong>Key Shear Stress Verification:</strong>
               <br />
-              T<sub>shear</sub> = (148 · 12 · 44 · 40) / 2000 = <strong>1562.88 N·m</strong>. (Bearing capacity of 290.4 N·m is the governing threshold.)
+              T<sub>shear</sub> = (148 · 12 · 44 · 40) / 2000 = <strong>1562.88 N·m</strong>. (Surface pressure sets the limit at 264 N·m.)
             </li>
           </ol>
           <p className="text-xs text-emerald-900 font-semibold">
-            Result: This shaft-hub joint safely transmits up to <strong>290.4 N·m</strong> without plastic yielding or flank deformation.
+            Result: This shaft-hub joint safely transmits up to <strong>264 N·m</strong> without plastic yielding or flank deformation.
           </p>
         </div>
       </section>

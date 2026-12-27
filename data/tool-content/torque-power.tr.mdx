@@ -8,7 +8,7 @@
 - **Konveyör, Pompa ve Fan Tahrik Kontrolü:** Sabit devirli ve sürekli yük altında çalışan endüstriyel tesis bileşenlerinin mil zorlanmasını ilk tasarım fazında doğrulamak için kullanılır.
 
 ### Ne Zaman Kullanılmamalıdır?
-- **Kalkış ve Geçici Rejim Analizleri:** Sincap kafesli asenkron motorların ilk kalkış anındaki anlık kilitli rotor torku (pull-up / locked rotor torque) nominal momentin 2,5 ila 3,5 katına kadar çıkabilir. Bu hesaplayıcı yalnızca kararlı hal (steady-state) nominal momentini verir; kalkış pikleri için motorun T-n eğrisi incelenmelidir.
+- **Kalkış ve Geçici Rejim Analizleri:** Sincap kafesli asenkron motorların ilk kalkış anındaki anlık kilitli rotor torku (locked rotor torque) nominal momentin 2 ila 3 katına çıkabilir. Bu hesaplayıcı yalnızca kararlı hal (steady-state) nominal momentini verir; kalkış pikleri için motorun T-n eğrisi incelenmelidir.
 - **Darbeli ve Dinamik Yük Koşulları:** Kırıcılar, eksantrik presler veya pistonlu kompresörler gibi yüksek şok faktörüne (Ka 1,75 ve üzeri) sahip tahrik sistemlerinde nominal tork doğrudan mil boyutlandırmasında kullanılamaz; dinamik servis faktörleri hesaba katılmalıdır.
 - **Değişken Hızlı ve Tork Kontrollü Tahrikler (VFD):** Frekans invertörü ile sürülen motorlarda zayıf alan bölgesinde (sabit güç aralığı) ve düşük frekanslarda (sabit tork aralığı) tork karakteristikleri değişkenlik gösterir; tekil sabit hız formülü tüm frekans skalasını kapsamaz.
 - **Akışkan Gücü ve Termal Güç Sistemleri:** Hidrolik pompa yer değiştirmesi veya buhar türbini ısı düşüşü gibi termodinamik ve akışkan güç hesaplamalarında özgül entalpi veya debi-basınç bağıntıları gerekir; saf mekanik dönme formülü yetersiz kalır.
@@ -115,7 +115,7 @@ Tüm birimler ve fiziksel korunumlar tam olarak doğrulanmıştır.
 2. **Kalkış Momentini Nominal Moment ile Karıştırmak:** Konveyör veya vinç gibi yüksek eylemsizlik kütleli sistemlerde motor mili çapı sadece 35 N·m nominal torka göre hesaplanırsa, kalkış anındaki 85-100 N·m tepe momentleri kamayı veya mili plastik deformasyona uğratabilir.
 3. **Verimi Ondalık ve Yüzde Olarak Karıştırmak:** Formül kutusuna %95 yerine 0,95 yazılması durumunda verim %0,95 kabul edilir ve tork sonucu 100 kat küçük hesaplanır.
 4. **Motor Kayması (Slip) Değerini Yok Saymak:** 4 kutuplu 50 Hz şebeke motorunun senkron hızı 1500 rpm iken tam yükteki anma hızı genellikle 1440-1460 rpm aralığındadır. Gerçek çalışma devri yerine senkron hızın girilmesi torkun %3-4 oranında eksik tahmin edilmesine sebep olur.
-5. **Açısal Hız (rad/s) ile Devir (rpm) Birimlerini Karıştırmak:** Klasik fizikteki P = T · ω bağıntısına rpm cinsinden hız doğrudan yazılırsa sonuç 105 kat hatalı çıkar.
+5. **Açısal Hız (rad/s) ile Devir (rpm) Birimlerini Karıştırmak:** Klasik fizikteki P = T · ω bağıntısına rpm cinsinden hız doğrudan yazılırsa sonuç yaklaşık 9,5 kat büyük çıkar.
 
 ---
 

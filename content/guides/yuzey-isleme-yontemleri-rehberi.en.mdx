@@ -5,7 +5,7 @@ description: >-
   corrosion protection, coating tolerance stack-up, and hydrogen embrittlement
   guide.
 date: '2026-05-09'
-dateModified: "2026-12-26"
+dateModified: "2026-12-27"
 tags:
   - surface treatment
   - coatings
@@ -32,7 +32,7 @@ Even the highest-grade engineering alloys degrade catastrophically if exposed to
 
 ## Assumptions
 
-- Atmospheric corrosivity categories are defined according to ISO 12944 (C1 through C5-M).
+- Atmospheric corrosivity categories are defined according to ISO 12944 (C1 through CX).
 - Coating thickness build-up is factored into pre-plate machining drawing tolerances.
 - External sharp edges feature generous corner break radii ($R \ge 1.0\text{ mm}$) to ensure uniform barrier thickness.
 
@@ -43,7 +43,7 @@ Even the highest-grade engineering alloys degrade catastrophically if exposed to
 1. **Select Coating Process for Application Duty:**
    - **Hot-Dip Galvanizing (HDG - ISO 1461):** $45 - 85\ \mu\text{m}$ thickness; sacrificial cathodic protection providing 30+ years outdoor service life for structural steel.
    - **Electro-Galvanized Zinc (ISO 2081):** $8 - 15\ \mu\text{m}$ thickness with blue/yellow trivalent passivation; cost-effective corrosion protection for precision mechanical fasteners.
-   - **Hard Anodizing / Type III (ISO 7599):** $25 - 50\ \mu\text{m}$ ceramic alumina layer; imparts $60\text{ HRC}$ equivalent surface hardness, dielectric isolation, and wear resistance to aluminum.
+   - **Hard Anodizing / Type III (ISO 10074):** $25 - 50\ \mu\text{m}$ ceramic alumina layer; imparts $60\text{ HRC}$ equivalent surface hardness, dielectric isolation, and wear resistance to aluminum.
    - **Electroless Nickel (ENP - ISO 4527):** $10 - 25\ \mu\text{m}$ uniform autocatalytic deposit; 100% uniform thickness in blind bores, $50 - 65\text{ HRC}$ hardness, and superior chemical resistance.
    - **Hard Chrome Plating:** $20 - 100\ \mu\text{m}$; standard for hydraulic cylinder rods, low friction coefficient ($\mu \approx 0.12$), and $68 - 72\text{ HRC}$ abrasion resistance.
 
@@ -62,19 +62,19 @@ Even the highest-grade engineering alloys degrade catastrophically if exposed to
    Per ISO 4042, steels with tensile strength $R_m \ge 1000\text{ MPa}$ (especially 10.9 and 12.9 grade bolts) must be baked at $200 - 220\text{ °C}$ for 4 to 24 hours **within 4 hours** of electroplating to drive out trapped atomic hydrogen.
 
 4. **Specify Neutral Salt Spray (ISO 9227 NSS) Exposure Benchmarks:**
-   - Commercial zinc with blue trivalent passivate: 72 - 120 hours to white rust, 240 hours to red rust.
+   - Zinc with blue trivalent passivate, 8 - 12 µm: 24 - 72 hours to white rust, about 100 - 200 hours to red rust.
    - Zinc-Nickel alloy plating (12-15% Ni): 720 - 1000 hours red rust resistance.
    - Electroless Nickel (25 $\mu\text{m}$ high-phosphorus): 500+ hours neutral salt spray resistance.
 
 5. **Industrial Worked Example:**
-   A precision journal shaft of `d = 25 mm` with h6 tolerance (`0 / -9 μ m  → 24.991 - 25.000 mm`) requires `15 ± 3 μ m` electroless nickel plating:
+   A shaft of `d = 25 mm` that has to end up at h6 (`0 / -13 µm`, 24.987 - 25.000 mm) gets `15 ± 3 µm` of electroless nickel:
    - Bilateral coating build-up: `2 * (12–18 μ m ) = +24…+36 μ m`.
-   - If machined to nominal 25.000 mm before plating, final diameter becomes $25.024 - 25.036\text{ mm}$, completely failing the bearing fit!
-   - **Correct Engineering Solution:** Pre-plate machining dimensions are derated:
+   - If the shaft is machined to 25.000 mm before plating, the final diameter becomes $25.024 - 25.036\text{ mm}$, and the bearing does not fit.
+   - To stay within h6 in every case, the bare diameter has these limits:
      
-`d_pre-plate = [24.991 - 0.036,  25.000 - 0.024] = 24.955…24.976 mm`
+`smallest: 24.987 - 0.024 = 24.963 mm,  largest: 25.000 - 0.036 = 24.964 mm`
 
-   - Post-plating dimensions will land precisely within the intended h6 tolerance limits.
+   - Only 1 µm of tolerance is left for the bare shaft, which nobody can hold. There are two ways out: plate 25 - 30 µm and grind to h6 afterwards, or tighten the plating tolerance to ±1.5 µm. In the second case the bare diameter is 24.960 - 24.967 mm, which can be ground.
 
 ## Common mistakes
 
@@ -100,14 +100,14 @@ Measuring coating thickness after application is essential for quality control. 
 | Method | Principle | Suitable For | Accuracy |
 |---|---|---|---|
 | Magnetic Induction | Eddy current in ferromagnetic substrate | Non-magnetic coatings on steel (paint, zinc, chrome) | +/- 1-3 % |
-| Eddy Current | Phase shift in non-ferromagnetic substrate | Anodizing, nickel on aluminum | +/- 2-5 % |
+| Eddy Current | Eddy currents in a non-magnetic metal | Anodizing, paint on aluminum | +/- 2-5 % |
 | X-Ray Fluorescence (XRF) | Element-specific X-ray emission | Multi-layer coatings; precious metal plating | +/- 1-2 % |
 | Metallographic Cross-Section | Physical measurement of polished cross-section | Any coating; destructive; most accurate | +/- 0.5 µm |
 | Ultrasonic | Sound wave reflection from interface | Thick coatings (paint, thermal spray) on any substrate | +/- 5 % |
 
 **Calibration requirement:** Magnetic and eddy current gauges must be calibrated on certified reference standards matching the substrate material and surface finish. Surface roughness under Ra 3.2 µm is required for reliable readings. On rough blasted surfaces (Ra > 6 µm), use cross-section metallography for accurate measurement.
 
-**Hard chrome plating verification:** Measure at minimum 5 points per 100 cm2 of plated surface per ISO 4042 sampling plan. Report minimum, maximum, and mean values. Thickness uniformity is a key quality indicator - excessive variation indicates poor current distribution in the plating bath.
+**Hard chrome plating verification:** Measure at minimum 5 points per 100 cm2 of plated surface. Report minimum, maximum, and mean values. Thickness uniformity is a key quality indicator - excessive variation indicates poor current distribution in the plating bath.
 
 ## Environmental Regulations: RoHS and REACH Compliance
 

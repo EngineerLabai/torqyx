@@ -2,7 +2,7 @@
 title: "Tolerance Stack-up Analysis Guide: Worst-Case and Statistical RSS Methods"
 description: "Engineering guide on 1D/2D tolerance stack-up analysis: Worst-Case, Root Sum of Squares (RSS), Six Sigma limits, and process capability (Cp, Cpk) under ASME Y14.5."
 date: "2026-05-22"
-dateModified: "2026-12-26"
+dateModified: "2026-12-27"
 tags: ["tolerance stack-up", "worst-case", "RSS", "tolerance analysis", "ASME Y14.5", "ISO 286", "quality control"]
 category: "Tolerances"
 draft: false
@@ -102,7 +102,7 @@ Where USL = upper spec limit, LSL = lower spec limit, mu = process mean, sigma =
 **RSS method assumption:** The RSS formula `T_total = sqrt(T1^2 + T2^2 + ... + Tn^2)` is only valid when each dimension follows a normal distribution AND the process is centered (Cpk approximately equal to Cp). If processes are off-center (Cpk below 1.0), the RSS prediction is non-conservative - actual rejects will exceed the predicted rate.
 
 **Corrected RSS for off-center processes:** Multiply each individual tolerance by the process capability ratio before applying RSS:
-`T_effective,i = T_i * (1.5 / Cpk_i)` (conservative adjustment for off-center processes)
+`T_total = 1.5 * sqrt(T1^2 + T2^2 + ... + Tn^2)` (the 1.5 is a common allowance for off-center processes)
 
 ## Method Selection Guide
 

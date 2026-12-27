@@ -2,7 +2,7 @@
 title: "Bolt head types guide"
 description: "Engineering comparison of hex, socket head, button head, and countersunk bolts for design, assembly, torque capacity, and service requirements. ISO 4762, ISO 4014, and DIN 931 referenced."
 date: "2026-05-09"
-dateModified: "2026-12-26"
+dateModified: "2026-12-27"
 tags: ["bolt", "fastener", "torque", "ISO", "assembly"]
 category: "Fasteners"
 draft: false
@@ -54,10 +54,12 @@ Each head type limits the maximum tightening torque through its drive geometry. 
 
 | Head Type | Approx. Max Torque | Standard |
 |---|---|---|
-| Hex head | 70–80 N·m | ISO 4014 / DIN 931 |
-| Socket head cap | 55–65 N·m | ISO 4762 |
-| Button head | 30–40 N·m | ISO 7380 |
-| Countersunk | 30–45 N·m | ISO 10642 |
+| Hex head | 71 N·m | ISO 4014 / DIN 931 |
+| Socket head cap | 71 N·m | ISO 4762 |
+| Button head | at most 57 N·m | ISO 7380-1 |
+| Countersunk | at most 57 N·m | ISO 10642 |
+
+The values are for class 10.9 and a friction coefficient of 0.12. Button and countersunk heads have a weaker section: the standards limit their load to 80% of a bolt with a full head and mark the class as 010.9. Their hex socket is only 6 mm at M10, so in practice use the lower torque given by the maker.
 
 Button head and countersunk bolts should not be the primary choice for high-preload structural joints.
 
@@ -65,7 +67,7 @@ Button head and countersunk bolts should not be the primary choice for high-prel
 
 The bearing face diameter of a hex head is generally larger than that of an equivalent socket head cap bolt, reducing bearing stress on the mating surface.
 
-For countersunk bolts, the conical contact angle is typically 90° or 120°. When surface finish or drilling accuracy is inadequate, the cone contacts only at its outer edge. This reduces effective preload and increases separation risk under tensile load. Calculation: `sigma_b = F / A_contact`, where A_contact is derived from the cone geometry.
+For countersunk bolts, the cone angle is 90° on metric bolts and 82° on inch bolts. When surface finish or drilling accuracy is inadequate, the cone contacts only at its outer edge. This reduces effective preload and increases separation risk under tensile load. Calculation: `sigma_b = F / A_contact`, where A_contact is derived from the cone geometry.
 
 Washer decision: For socket head bolts, a conical spring washer improves preload stability. For hex head bolts, a flat washer distributes load over a wider area and is required on soft substrates.
 
@@ -151,7 +153,7 @@ Compact installation in confined spaces combined with high torque capacity makes
 
 ### Question: What key size is required for an M8 socket head bolt?
 
-Per ISO 4762, the M8 socket head cap bolt uses a 6 mm hex socket (SW6). Minimum insertion depth is 5.5 mm; this must be checked against blind hole depth and cover thickness.
+Per ISO 4762, the M8 socket head cap bolt uses a 6 mm hex socket (SW6). The standard requires a socket depth of at least 4 mm; this must be checked against blind hole depth and cover thickness.
 
 ---
 

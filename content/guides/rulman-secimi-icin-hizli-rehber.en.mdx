@@ -2,7 +2,7 @@
 title: "Bearing selection engineering guide"
 description: "Systematic bearing selection guide combining load type, speed, temperature, and service conditions with ISO 281 L10 life calculation. SKF, FAG, and ISO 15312 referenced."
 date: "2026-01-12"
-dateModified: "2026-12-26"
+dateModified: "2026-12-27"
 tags: ["bearing", "ISO 281", "L10 life", "lubrication", "selection"]
 category: "Machine Elements"
 draft: false
@@ -16,7 +16,7 @@ This guide is for initial engineering assessment. For critical applications, alw
 
 ## Problem / Objective
 
-Bearing selection is frequently underestimated in engineering practice. The "larger bearing equals more safety" perception leads to oversizing, unnecessary cost, and sometimes shorter life (internal clearance increases and unloaded-zone fatigue in oversized bearings). Conversely, selecting a low catalog L10 life results in early failure. This guide provides a systematic bearing selection process that integrates load analysis, speed check, lubrication, and life calculation.
+Bearing selection is frequently underestimated in engineering practice. The "larger bearing equals more safety" perception leads to oversizing, unnecessary cost, and sometimes shorter life: when the load is too small, the balls or rollers skid instead of rolling and damage the surface. Conversely, selecting a low catalog L10 life results in early failure. This guide provides a systematic bearing selection process that integrates load analysis, speed check, lubrication, and life calculation.
 
 ## Assumptions
 
@@ -169,7 +169,7 @@ Per ISO 281, it is the life estimate at which 90% of a group of nominally identi
 
 ### Question: Is a larger bearing always longer-lived?
 
-No. L10 life depends on `(C/P)^3`. A higher C value increases life when P is constant; however, an excessively large bearing introduces increased internal clearance and fatigue stress concentration. Optimum sizing is critical.
+No. L10 life depends on `(C/P)^3`. A higher C value increases life when P is constant; however, a bearing needs a minimum load to roll properly. A practical limit is 1% of C for ball bearings and 2% for roller bearings. Below that, a larger bearing can last shorter.
 
 ### Question: Should I choose grease or oil lubrication?
 

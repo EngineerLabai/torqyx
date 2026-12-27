@@ -2,7 +2,7 @@
 title: "Helical Compression Spring Design and Force-Deflection Guide: EN 13906-1"
 description: "Comprehensive engineering guide on helical compression spring rate k, deflection, Wahl stress correction, solid length, and fatigue limits under EN 13906-1."
 date: "2026-05-20"
-dateModified: "2026-12-26"
+dateModified: "2026-12-27"
 tags: ["spring design", "EN 13906-1", "spring rate", "Wahl factor", "mechanical design"]
 category: "Machine Elements"
 draft: false
@@ -93,7 +93,7 @@ Spring material selection determines both mechanical performance and service lif
 | Inconel 718 | 600 °C | 1350 MPa | High-temperature gas turbine |
 | Inconel X-750 | 650 °C | 1200 MPa | Nuclear and aerospace springs |
 
-**Pre-setting (presetting):** After coiling, springs are compressed to solid height one or more times. This introduces favorable compressive residual stresses on the surface, increasing the effective elastic range by 10–20 %. Always specify whether the spring has been preset — a preset spring must not be installed backwards (direction of coiling matters for torsional residual stress distribution).
+**Pre-setting (presetting):** After coiling, springs are compressed to solid height one or more times. This introduces favorable compressive residual stresses on the surface, increasing the effective elastic range by 10–20 %. Note on the drawing whether the spring has been preset, because its free length is measured after this step.
 
 ## Fatigue Life and Goodman Diagram
 
@@ -122,8 +122,8 @@ This factor accounts for curvature effects and direct shear stress concentration
 Spring rate `k = (G × d^4) / (8 × D^3 × n_a)`. To increase k: reduce the number of active coils (n_a) or reduce the mean coil diameter (D). Increasing wire diameter (d) is the most effective lever — stiffness scales with d^4. However, wire diameter is often constrained by envelope requirements.
 
 **How do I calculate the free length from design parameters?**
-`L0 = Lc + (n_a + 1.5) × d` for springs with ground and closed ends.
-Where Lc = solid length = (n_total) × d. Always verify that `L0 / D < 4` to avoid buckling; if the ratio exceeds 4, add a guide rod or change to a nested spring configuration.
+`L0 = Lc + Sa + s_max`
+Here Lc is the solid length (total number of coils × d), s_max the largest deflection and Sa the smallest total clearance that has to remain between the coils; EN 13906-1 gives it from the wire diameter and the spring index. Always verify that `L0 / D < 4` to avoid buckling; if the ratio exceeds 4, add a guide rod or change to a nested spring configuration.
 
 **When does a helical spring buckle during compression?**
-Buckling occurs when the deflection ratio `s/L0 > 0.6` combined with a slenderness ratio `L0/D > 5.2` (for springs with both ends free to pivot). To prevent buckling: use a guide pin, reduce free length, or increase wire diameter. Buckling is most common in long automotive suspension springs operating in compression-only mode.
+Buckling occurs when the deflection ratio `s/L0 > 0.6` combined with a slenderness ratio `L0/D > 5.2` for springs seated between flat parallel plates, or `L0/D > 2.6` if both ends are free to pivot. To prevent buckling: use a guide pin, reduce free length, or increase wire diameter. Buckling is most common in long automotive suspension springs operating in compression-only mode.

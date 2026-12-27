@@ -2,7 +2,7 @@
 title: "Beam Bending Stress and Deflection Guide: Euler-Bernoulli Theory and Standards"
 description: "Engineering guide on beam bending stress, moment of inertia, deflection equations, and L/300, L/500 serviceability limits under Eurocode 3 and DIN 1052."
 date: "2026-05-21"
-dateModified: "2026-12-26"
+dateModified: "2026-12-27"
 tags: ["beam deflection", "bending stress", "Euler-Bernoulli", "moment of inertia", "Eurocode 3", "structural analysis"]
 category: "Structural Analysis"
 draft: false
@@ -89,10 +89,10 @@ Selecting the correct beam cross-section involves balancing flexural stiffness (
 | Section | Weight (kg/m) | Ix (cm^4) | Wx (cm^3) | Typical Application |
 |---|---|---|---|---|
 | IPE 200 | 22.4 | 1943 | 194 | Light floor beams, purlins |
-| HEB 200 | 61.3 | 7340 | 534 | Columns, heavy crane beams |
-| HEA 200 | 42.3 | 3692 | 330 | Medium-duty beams |
-| UB 203x102 (British) | 23.1 | 1818 | 179 | British standard; similar to IPE |
-| Box Section (200x200x8) | 48.0 | 4985 | 499 | Torsion-critical, crane runway |
+| HEB 200 | 61.3 | 5696 | 570 | Columns, heavy crane beams |
+| HEA 200 | 42.3 | 3692 | 389 | Medium-duty beams |
+| UB 203x102x23 (British) | 23.1 | 2105 | 207 | British standard; similar to IPE |
+| Box Section (200x200x8) | 47.7 | 3709 | 371 | Torsion-critical, crane runway |
 
 **Selection strategy:**
 - **IPE:** High section modulus-to-weight ratio for bending; narrow flanges suit tight spaces but limit lateral stability.
@@ -111,7 +111,7 @@ Where:
 - `chi_LT` = LTB reduction factor (from EN 1993-1-1 curves, depending on lambda_LT)
 - `W_y` = plastic or elastic section modulus about major axis
 - `f_y` = yield strength (MPa)
-- `gamma_M1` = partial safety factor = 1.0 (EN) or 1.1 (recommended for welds)
+- `gamma_M1` = partial safety factor, 1.0 in EN 1993-1-1 (check the national annex)
 
 **Non-dimensional slenderness:**
 `lambda_LT = sqrt(W_y * f_y / M_cr)`
@@ -137,12 +137,12 @@ Static beam design covers dead loads. For moving or dynamic loads, an impact fac
 
 The design load is therefore: `F_design = phi * F_static`
 
-For crane beams, additionally check the horizontal surge force (20 % of crane bridge weight applied laterally) and longitudinal braking force (10 % of sum of all wheel loads). These secondary forces frequently govern the connection design.
+For crane beams, also include the horizontal forces from accelerating and skewing of the crane; EN 1991-3 gives the calculation. These forces frequently govern the connection design.
 
 ## Frequently Asked Questions
 
 **Should I check bending stress or deflection first?**
-Always check deflection (serviceability limit state, SLS) first for beams in buildings — it is almost always the governing criterion. Typical limits: L/250 for floors under imposed loads; L/200 for crane beams; L/400 for brittle finishes. Strength (ULS) may govern for heavily loaded transfer beams or short spans.
+Always check deflection (serviceability limit state, SLS) first for beams in buildings — it is almost always the governing criterion. Typical limits: L/250 for floors under imposed loads; L/600 for crane runway beams; L/400 for brittle finishes. Strength (ULS) may govern for heavily loaded transfer beams or short spans.
 
 **What is the deflection formula for a cantilever under a point load at the free end?**
 `delta_max = F * L^3 / (3 * E * I)` at the free tip. For a cantilever under uniform load: `delta_max = q * L^4 / (8 * E * I)`. E = 210,000 MPa for structural steel; I in mm^4; F in N; L in mm → result in mm.

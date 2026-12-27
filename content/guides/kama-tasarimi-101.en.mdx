@@ -4,7 +4,7 @@ description: >-
   DIN 6885 shaft-hub parallel keys, shear and bearing crushing stress
   verification, wedge mechanics, and self-locking conditions.
 date: '2026-05-09'
-dateModified: "2026-12-26"
+dateModified: "2026-12-27"
 tags:
   - keys
   - DIN 6885
@@ -30,7 +30,7 @@ DIN 6885 parallel keys (feather keys) are the most prevalent mechanical coupling
 
 ## Assumptions
 
-- Key material is medium-carbon or alloy engineering steel (e.g., C45E or 16MnCr5) with yield strength equal to or greater than shaft and hub materials.
+- The key is made of ordinary engineering steel such as C45 and is not harder than shaft and hub. Under overload the key should give way first, because it is the easiest part to replace.
 - Tangential force is uniformly distributed along the effective key engagement length (shaft torsional twist distortion is neglected).
 - In round-ended keys (DIN 6885 Form A), the semicircular ends do not bear load; effective length is $l_k = l - b$.
 - The friction coefficient ($\mu$) between steel wedge surfaces is assumed constant for dry or lubricated contact.
@@ -52,7 +52,9 @@ DIN 6885 parallel keys (feather keys) are the most prevalent mechanical coupling
 3. **Verify Hub Surface Bearing/Crushing Stress ($\sigma_p$):**
    Because the hub is usually the softer material, check the compressive stress over the effective engagement length $l_k$:
    
-`σ_p = F_t / (l_k × t_2) ≤ σ_p,allow`
+`σ_p = F_t / (l_k × (h − t_1)) ≤ σ_p,allow`
+   
+   The height that carries the load in the hub is `h − t_1`. The depth of the hub keyway `t_2` includes the clearance above the key, so it is not used here.
 
    *(Permissible crushing limits: Gray Cast Iron GG-25: `60–80 MPa`; Cast Steel GS-45: `90–120 MPa`; Quenched & Tempered C45: `120–150 MPa`)*
 
@@ -70,17 +72,19 @@ DIN 6885 parallel keys (feather keys) are the most prevalent mechanical coupling
    *(Lubricated steel: `μ ≈ 0.10 ⇒ α ≤ 5.7°`; Dry clean steel: `μ ≈ 0.15 ⇒ α ≤ 8.5°`)*
 
 6. **Industrial Worked Example:**
-   A drive shaft with `d = 40 mm` transmits nominal torque `T_nom = 240 N·m` to a cast steel GS-45 hub, with a light-shock application factor `K_A = 1.25`. A DIN 6885 Form A key is specified (`b = 12 mm`, `h = 8 mm`, `t_2 = 3.3 mm`, total length `l = 50 mm`):
+   A drive shaft with `d = 40 mm` transmits nominal torque `T_nom = 240 N·m` to a cast steel GS-45 hub, with a light-shock application factor `K_A = 1.25`. A DIN 6885 Form A key is specified (`b = 12 mm`, `h = 8 mm`, `t_1 = 5 mm`, total length `l = 56 mm`):
    - Design peak torque: `T_d = K_A × T_nom = 1.25 × 240 = 300 N·m`
    - Tangential force: `F_t = (2 × 300) / 0.040 = 15,000 N`
-   - Effective contact length: `l_k = 50 − 12 = 38 mm`
+   - Effective contact length: `l_k = 56 − 12 = 44 mm`, load-carrying height `8 − 5 = 3 mm`
    - Compressive bearing stress:
      
-`σ_p = 15,000 / (38 × 3.3) = 119.6 MPa ≤ σ_p,allow ≈ 120 MPa (Safe)`
+`σ_p = 15,000 / (44 × 3) = 113.6 MPa ≤ σ_p,allow ≈ 120 MPa (acceptable)`
+
+   With a 50 mm key the same calculation gives 131.6 MPa, which is over the limit.
 
    - Key shear stress:
      
-`τ_k = 15,000 / (12 × 38) = 32.9 MPa ≪ τ_allow ≈ 75 MPa (High Safety Factor)`
+`τ_k = 15,000 / (12 × 44) = 28.4 MPa ≪ τ_allow ≈ 75 MPa`
 
 
 ## Common mistakes
@@ -103,7 +107,7 @@ Parallel keys are limited in torque capacity by the shear area of the key and th
 
 **Involute Splines (DIN 5480 / ANSI B92.1):** Multiple teeth distribute the load across a large contact area. Torque capacity is 3–5× higher than a single key of equivalent shaft diameter. Used in gearboxes, automotive driveshafts, and machine tool spindles. Requires precise hobbing or broaching — not suitable for job-shop machining.
 
-**Taper Key and Gib Head Key (DIN 6883/6884):** The taper creates a friction-based clamp between hub and shaft. Self-locking under torque reversal — no fastener required. Limited to low-speed, moderate-torque applications. Difficult to achieve repeatable assembly position.
+**Taper Key and Gib Head Key (DIN 6886/6887):** The taper creates a friction-based clamp between hub and shaft. Self-locking under torque reversal — no fastener required. Limited to low-speed, moderate-torque applications. Difficult to achieve repeatable assembly position.
 
 **Polygon Profiles (P3G, DIN 32711):** Three-lobe polygon shafts use geometric interference to transmit torque without any separate key. Zero keyway stress concentration. Used in wood-working machinery, hydraulic pump drives, and high-speed spindles. Requires a specialized grinding process; not interchangeable with standard round bores.
 
@@ -111,7 +115,7 @@ Parallel keys are limited in torque capacity by the shear area of the key and th
 |---|---|---|---|---|
 | Torque capacity | Moderate | High | Moderate | High |
 | Axial positioning | Via retaining ring | Via snap ring/nut | Fixed | Via clamp nut |
-| Keyway stress conc. | High (Kt ≈ 1.6–2.5) | Low | Low | Negligible |
+| Keyway stress conc. | High (Kt ≈ 1.8–4) | Low | Low | Negligible |
 | Machining complexity | Low | High | Low | Very High |
 
 ## Stress Concentration and Fatigue Factor
@@ -122,10 +126,12 @@ The keyway creates a significant stress concentration at the shaft surface. The 
 
 | r/d Ratio | Kt (Bending) | Kt (Torsion) |
 |---|---|---|
-| 0.005 | 2.50 | 2.20 |
-| 0.010 | 2.20 | 1.95 |
-| 0.020 | 1.85 | 1.70 |
-| 0.040 | 1.60 | 1.50 |
+| 0.005 | 4.0 | 4.0 |
+| 0.010 | 2.9 | 3.2 |
+| 0.020 | 2.2 | 2.6 |
+| 0.040 | 1.8 | 2.3 |
+
+Values for an end-milled keyway in a solid shaft, without the key, calculated from the equations in Peterson's Stress Concentration Factors.
 
 The fatigue notch factor Kf accounts for material notch sensitivity:
 
@@ -141,7 +147,7 @@ Where q is the notch sensitivity index (0 to 1), dependent on material ultimate 
 In practice, both contribute. For a standard H7/k6 (transition fit) or H7/m6 assembly, the friction between shaft and hub transfers a portion of the torque — reducing the key's load. However, design codes (DIN 6885, ISO 773) treat the key as carrying 100 % of the torque, with the interference fit providing only axial retention. This conservative approach accounts for fretting wear and fit relaxation over time.
 
 **What keyway tolerance class should I specify for CNC machining?**
-DIN 6885 specifies keyway width tolerances as JS9 (symmetric, ±IT9/2) for loose-fit keys and P9 for interference-fit keys. For general shaft-hub assemblies, use: shaft keyway = N9, hub keyway = JS9. For precision fits where backlash must be minimized, specify H9/n9 and lap the key to fit.
+DIN 6885 specifies keyway width tolerances as JS9 (symmetric, ±IT9/2) for loose-fit keys and P9 for interference-fit keys. For general shaft-hub assemblies, use: shaft keyway = N9, hub keyway = JS9. Where the torque reverses and the key must not move, use P9 in both shaft and hub.
 
 **What causes fretting corrosion at key-keyway interfaces and how can it be prevented?**
 Fretting occurs when micro-slip (< 0.1 mm) takes place under cyclic loading between mating surfaces. The slip causes oxidation debris (brown powder, Fe2O3) and surface pitting, which initiates fatigue cracks. Prevention: use anti-fretting paste (molybdenum disulfide or copper-based), apply interference press fit alongside the key, minimize clearance in key-keyway fit, or switch to an involute spline.

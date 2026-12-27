@@ -2,7 +2,7 @@
 title: "Rulman seçimi için mühendislik rehberi"
 description: "Yük türü, hız, sıcaklık ve servis şartlarını ISO 281 L10 ömür hesabıyla birleştiren kapsamlı rulman seçim kılavuzu. SKF, FAG ve ISO 15312 referanslı."
 date: "2026-01-12"
-dateModified: "2026-12-26"
+dateModified: "2026-12-27"
 tags: ["rulman", "ISO 281", "L10 ömür", "yağlama", "seçim"]
 category: "Makine Elemanları"
 draft: false
@@ -15,7 +15,7 @@ Bu rehber, ilk mühendislik değerlendirmesi içindir. Kritik uygulamalarda üre
 
 ## Problem / Amaç
 
-Rulman seçimi mühendislik pratiğinde sık küçümsenen bir adımdır. "Büyük rulman daha güvenli" algısı fazla boyutlandırmaya, gereksiz maliyete ve bazen daha kısa ömre yol açar (aşırı boyutlarda iç boşluk artışı ve yüksüz bölge yorulması). Öte yandan düşük katalog L10 ömrü seçmek erken arızayla sonuçlanır. Bu rehber, yük analizi, hız kontrolü, yağlama ve ömür hesabını birleştiren sistematik bir rulman seçim süreci sunar.
+Rulman seçimi mühendislik pratiğinde sık küçümsenen bir adımdır. "Büyük rulman daha güvenli" algısı fazla boyutlandırmaya, gereksiz maliyete ve bazen daha kısa ömre yol açar: yük çok küçük kalınca bilya veya makaralar yuvarlanmak yerine kayar ve yüzeyi bozar. Öte yandan düşük katalog L10 ömrü seçmek erken arızayla sonuçlanır. Bu rehber, yük analizi, hız kontrolü, yağlama ve ömür hesabını birleştiren sistematik bir rulman seçim süreci sunar.
 
 ## Varsayımlar
 
@@ -168,7 +168,7 @@ ISO 281'e göre aynı koşulda çalışan 100 rulmanın %90'ının bu devirden f
 
 ### Soru: Büyük rulman her zaman daha uzun ömürlü mü?
 
-Hayır. L10 ömrü `(C/P)^3` oranına bağlıdır. Daha büyük C değeri P sabitken ömrü artırır; ancak aşırı büyük rulman iç boşluk artışına ve yorulma gerilmesi konsantrasyonuna neden olabilir. Optimum boyutlandırma kritik.
+Hayır. L10 ömrü `(C/P)^3` oranına bağlıdır. Daha büyük C değeri P sabitken ömrü artırır; ancak rulmanın düzgün yuvarlanması için en küçük bir yük gerekir. Pratik sınır bilyalı rulmanda C'nin %1'i, makaralı rulmanda %2'sidir. Yük bunun altındaysa daha büyük rulman daha kısa ömürlü olabilir.
 
 ### Soru: Gres mi, yağ mı seçmeli?
 

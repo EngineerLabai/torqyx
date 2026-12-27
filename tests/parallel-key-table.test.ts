@@ -57,7 +57,7 @@ describe("DIN 6885-1 Parallel Key Reference Table", () => {
         shaftDiameter: row.dNominal,
         keyWidth: row.b,
         keyHeight: row.h,
-        t2: row.t2,
+        t1: row.t1,
         length: row.defaultLength,
         shape: "A",
         pemSteel: 100,
@@ -68,7 +68,7 @@ describe("DIN 6885-1 Parallel Key Reference Table", () => {
         shaftDiameter: row.dNominal,
         keyWidth: row.b,
         keyHeight: row.h,
-        t2: row.t2,
+        t1: row.t1,
         length: row.defaultLength,
         shape: "B",
         pemSteel: 100,
@@ -103,7 +103,7 @@ describe("DIN 6885-1 Parallel Key Reference Table", () => {
       shaftDiameter: 40,
       keyWidth: 12,
       keyHeight: 8,
-      t2: 3.3,
+      t1: 5,
       length: 56,
       shape: "A",
       pemSteel: 100,
@@ -111,10 +111,10 @@ describe("DIN 6885-1 Parallel Key Reference Table", () => {
     });
 
     expect(cap.leff).toBe(44);
-    // T = (100 * 3.3 * 44 * 40) / 2000 = 290.4 N*m
-    expect(cap.torqueSteelNm).toBe(290.4);
-    // T_ci = (60 * 3.3 * 44 * 40) / 2000 = 174.24 N*m
-    expect(cap.torqueCastIronNm).toBe(174.24);
+    // T = (100 * (8 - 5) * 44 * 40) / 2000 = 264 N*m
+    expect(cap.torqueSteelNm).toBe(264);
+    // T_ci = (60 * (8 - 5) * 44 * 40) / 2000 = 158.4 N*m
+    expect(cap.torqueCastIronNm).toBe(158.4);
     // Shear capacity: (148 * 12 * 44 * 40) / 2000 = 1562.88 N*m
     expect(cap.shearCapacityNm).toBe(1562.88);
     expect(cap.limitingFactorSteel).toBe("surface_pressure");
@@ -152,7 +152,7 @@ describe("DIN 6885-1 Parallel Key Reference Table", () => {
     expect(enWords).toBeGreaterThanOrEqual(500);
 
     // Verify worked example values
-    expect(fileContent).toContain("290.4");
+    expect(fileContent).toContain("264 N·m");
     expect(fileContent).toContain("1562.88");
     expect(fileContent).toContain("44");
 

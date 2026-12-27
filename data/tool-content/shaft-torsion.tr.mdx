@@ -153,11 +153,11 @@ Güvenlik oranı **1,70** olup mil kesmede yeterince güvenlidir (n büyüktür 
 
 ### 1. Burulma açısı ne kadar olmalıdır, bir sınır değer var mıdır?
 
-Makine mühendisliği kuralı olarak genel amaçlı transmisyon milleri için uzunluk başına bükülme açısı metre başına 0,5 ila 1,5 derece olarak önerilir (bazı otomotiv uygulamalarında 3°/m'ye kadar tolerans edilir). Bu örnekte 800 mm'de 1,801 derece yani 2,25°/m değeri genel sınıra yakın olmakla birlikte kabul edilebilir aralıktadır.
+Genel makinelerde metre başına 0,25–1 derece yaygın bir sınırdır; hassas konumlama yapan millerde daha küçüğü, bazı otomotiv millerinde 3 dereceye kadarı kabul edilir. Bu örnekte 800 mm'de 1,801 derece, yani metrede 2,25 derece çıkar ve genel sınırın üstündedir. Mil çapı 30 yerine 38 mm yapılırsa dönme metrede 0,87 dereceye iner.
 
 ### 2. İzin verilen kesme gerilmesi (tau_allow) nasıl belirlenir?
 
-Statik yüklemede ASME B106.1M çelik miller için tau_allow = 0,3 * Re veya 0,18 * Rm (hangisi küçükse) önerir. Dinamik ve yorulmalı yükleme durumunda ise Shigley yöntemiyle S_e (düzeltilmiş yorulma dayanımı) üzerinden kesme yorulma dayanımı hesaplanmalıdır.
+Statik yüklemede eski ASME transmisyon mili kuralı yaygındır: tau_allow = 0,3 * Re veya 0,18 * Rm, hangisi küçükse. Kama kanalı varsa sonuç 0,75 ile çarpılır. Dinamik ve yorulmalı yükleme durumunda ise Shigley yöntemiyle S_e (düzeltilmiş yorulma dayanımı) üzerinden kesme yorulma dayanımı hesaplanmalıdır.
 
 ### 3. Dolu mil yerine içi boş mil kullanmanın avantajı nedir?
 

@@ -2,7 +2,7 @@
 title: "Standart birim sistemi ve mühendislik dönüşüm rehberi"
 description: "SI, metrik ve imperial birimleri bilinçli şekilde kullanmak, hesap hatalarını önlemek ve teknik dokümantasyonu tutarlı tutmak için mühendislik rehberi. ISO 80000, ASTM SI10 referanslı."
 date: "2026-05-09"
-dateModified: "2026-12-26"
+dateModified: "2026-12-27"
 tags: ["birim dönüşümü", "SI", "ISO 80000", "standart", "mühendislik"]
 category: "Standartlar"
 draft: false
@@ -53,7 +53,7 @@ Bu seti proje not defteri veya hesap şablonunun başına sabitlemek, ilerleyen 
 
 Tedarikçi veya müşteriden gelen veri farklı birim sisteminde olabilir. Dönüşüm yapılmadan önce kaynak birimini belge üzerinde görmek şarttır. Örnek:
 
-- Tedarikçi veri sayfası: `Akış kapasitesi: 12 GPM` → Kayıt: `12 GPM (kaynak), dönüşüm: 0,758 L/s`
+- Tedarikçi veri sayfası: `Akış kapasitesi: 12 GPM` → Kayıt: `12 GPM (kaynak), dönüşüm: 0,757 L/s`
 - Standart basınç değeri: `150 PSI` → `1.034 kPa` veya `10,34 bar`
 
 Pratik kural: dönüşüm yapılan her değerin yanına kaynak değer ve birim not edilmeli, gerekirse kaynak belge referansı eklenmelidir.
@@ -115,7 +115,7 @@ Tork hesabı: `T = 100 N·m = 100.000 N·mm`. Cıvata ön yük formüllerinde (V
 
 ## Gerçek mühendislik kazası — birim karışıklığının somut sonuçları
 
-Mars İklim Yörüngeleyicisi (1999): Jet Propulsion Laboratory'nin navigasyon yazılımı SI birimi beklerken Lockheed Martin'in yazılımı pound-force·saniye cinsinden veri gönderdi. Sonuç: 327 milyon dolarlık uzay aracı yörüngeden saptı ve kayboldu. Olay, birim yönetiminin mühendislik dokümantasyonundaki kritik önemine dair standart referans vakası olarak kayıtlara geçti.
+Mars İklim Yörüngeleyicisi (1999): Jet Propulsion Laboratory'nin navigasyon yazılımı SI birimi beklerken Lockheed Martin'in yazılımı pound-force·saniye cinsinden veri gönderdi. Sonuç: toplam bütçesi 327 milyon dolar olan görevin yörünge aracı atmosfere fazla alçaktan girdi ve kayboldu. Olay, birim yönetiminin mühendislik dokümantasyonundaki kritik önemine dair standart referans vakası olarak kayıtlara geçti.
 
 Bu örnek aşırı görünse de proje ölçeği küçüldüğünde bağımsız hesap yapan iki mühendis veya iki farklı tedarikçiden gelen veri arasında benzer birim çelişkisi yaşanması olasıdır.
 

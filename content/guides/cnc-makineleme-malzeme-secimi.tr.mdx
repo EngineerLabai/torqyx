@@ -2,7 +2,7 @@
 title: "İmalat Teknolojileri ve CNC İşleme Rehberi: Kesme Hızı, İlerleme ve Taylor Takım Ömrü"
 description: "CNC freze ve tornalamada kesme hızı Vc, diş başına ilerleme fz, talaş hacmi MRR, Taylor takım ömrü denklemi ve hassas taşlama mühendislik kılavuzu."
 date: "2026-05-26"
-dateModified: "2026-12-26"
+dateModified: "2026-12-27"
 tags: ["CNC işleme", "kesme hızı", "Taylor takım ömrü", "talaşlı imalat", "taşlama", "ISO 3685", "titanyum işleme"]
 category: "İmalat"
 draft: false
@@ -45,7 +45,7 @@ Mühendislik optimizasyonu; talaş kaldırma debisi (MRR) ile takım ömrü (T) 
 
 4. **Taylor Takım Ömrü Denklemine Göre Parametreyi Optimize Edin:**
    `V_c * T^m = C`
-   Kaplamalı karbür için `m = 0,25 - 0,40`. Kesme hızı yüzde 20 arttırıldığında takım ömrü yaklaşık yüzde 60 kısalır! Kaba talaşta en yüksek verim **orta kesme hızı + yüksek ilerleme/derinlik** kombinasyonuyla elde edilir.
+   Kaplamalı karbür için `m = 0,25 - 0,40`. Kesme hızı yüzde 20 artırılırsa takım ömrü yüzde 37 (m = 0,40) ile yüzde 52 (m = 0,25) arasında kısalır. Kaba talaşta en yüksek verim **orta kesme hızı + yüksek ilerleme/derinlik** kombinasyonuyla elde edilir.
 
 5. **Örnek senaryo (kurgusal): Ti-6Al-4V'yi çelik parametresiyle frezelemek:**
    - Çelik için ayarlanmış `V_c = 140 m/dk` titanyuma uygulanıyor. Titanyum ısıyı kötü ilettiği için ısının büyük bölümü talaşla gitmez, kesici ağızda kalır ve ağız dakikalar içinde bozulur.
@@ -115,7 +115,7 @@ Ra değeri Rt'nin yaklaşık 1/4'üdür: `Ra ≈ Rt / 4`
 
 Örnek: f = 0,12 mm/devir, r_epsilon = 0,4 mm → `Rt = 0,0144 / 3,2 = 0,0045 mm = 4,5 μm` → `Ra ≈ 1,13 μm`.
 
-Ra ≤ 0,8 μm için ya ilerleme azaltılır (f ≤ 0,08 mm/devir) ya da uç yarıçapı büyütülür.
+Ra ≤ 0,8 μm için ya ilerleme azaltılır (0,4 mm uçta f ≤ 0,10 mm/devir) ya da uç yarıçapı büyütülür.
 
 ## Sık sorulan sorular
 

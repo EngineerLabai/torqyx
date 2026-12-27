@@ -4,7 +4,7 @@ description: >-
   Rotor statik ve dinamik balans ayarı, ISO 21940 balans kalitesi, ISO 20816
   titreşim şiddeti ve rezonans kontrol mühendislik rehberi.
 date: '2026-05-09'
-dateModified: "2026-12-26"
+dateModified: "2026-12-27"
 tags:
   - titreşim
   - rezonans
@@ -43,7 +43,8 @@ Döner makinelerde kütle merkezinin geometrik dönme ekseninden kaçık olması
    - **Çift Düzlem (Dinamik Balans):** Uzun silindirik rotorlar için ($L/D \ge 0{,}20$ veya yüksek devir); elektrik motoru rotorları, çok kademeli pompalar, endüstriyel fanlar.
 
 2. **ISO 21940-11 Kalite Sınıfını ($G$) Belirleyin:**
-   - **G6.3:** Genel endüstriyel fanlar, dişli kutusu milleri, tarım makineleri.
+   - **G16:** Kardan milleri, kırıcılar, tarım makineleri.
+   - **G6.3:** Genel endüstriyel fanlar, pompalar, dişliler.
    - **G2.5:** Elektrik motorları, takım tezgahı ana milleri, türbinler, kompresörler.
    - **G1.0:** Yüksek hassasiyetli taşlama milleri, kayıt cihazları.
 
@@ -57,12 +58,12 @@ Döner makinelerde kütle merkezinin geometrik dönme ekseninden kaçık olması
 4. **Dengesizlik Santrifüj Kuvvetini Doğrulayın:**
    Radyal yataklara iletilen dinamik kuvvet:
    
-`F_c = m_u × r × ω² = (U_per / 1000) × ω² [N]`
+`F_c = m_u × r × ω² = U_per × 10⁻⁶ × ω² [N]` (U_per g·mm cinsinden)
 
 
 5. **ISO 20816 Titreşim Şiddeti Seviyelerini Kontrol Edin:**
-   10 Hz - 1000 Hz frekans bandında ölçülen RMS hız ($v_{rms}$ [$\text{mm/s}$]):
-   - **Bölge A (Yeni/Mükemmel):** `v_rms < 1,4 mm/s` (Orta boy motorlar için)
+   10 Hz - 1000 Hz frekans bandında ölçülen RMS hız ($v_{rms}$ [$\text{mm/s}$]). Sınırlar ISO 20816-3'ün rijit temele bağlı orta boy makineleri (15–300 kW) içindir; başka güçte ve esnek temelde değişir:
+   - **Bölge A (Yeni/Mükemmel):** `v_rms < 1,4 mm/s`
    - **Bölge B (Kabul Edilebilir Sürekli Çalışma):** `1,4 ≤ v_rms ≤ 2,8 mm/s`
    - **Bölge C (Sınırlı İzin - Bakım Planlanmalı):** `2,8 < v_rms ≤ 4,5 mm/s`
    - **Bölge D (Tehlikeli - Acil Durdurma):** $v_{rms} > 4{,}5\text{ mm/s}$
@@ -81,6 +82,7 @@ Döner makinelerde kütle merkezinin geometrik dönme ekseninden kaçık olması
    - Balans cıvatalarının takıldığı yarıçap $r = 120\text{ mm}$ ise eklenecek/çıkarılacak azami tolerans kütlesi:
      
 `m_ek = 238,8 / 120 = 1,99 gram`
+   - Bu sınırda kalan dengesizliğin merkezkaç kuvveti: `F_c = 477,5 × 10⁻⁶ × 314,16² ≈ 47 N`
 
 
 ## Sık hatalar

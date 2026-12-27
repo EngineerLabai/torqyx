@@ -4,7 +4,7 @@ description: >-
   ISO 286 tolerance classes, DIN 7190 contact pressure, Lamé thick-walled
   cylinder equations, assembly press force, and shrink-fit thermal sizing.
 date: '2026-05-09'
-dateModified: "2026-12-26"
+dateModified: "2026-12-27"
 tags:
   - press fit
   - tolerance
@@ -39,14 +39,14 @@ Interference fits provide keyless, backlash-free, and high-fatigue-strength mech
 ## Step by step method
 
 1. **Select ISO 286-1 Standard Fit Pairing:**
-   - **H7/r6:** Medium drive fit; used for demountable gear rings, couplings, and bearing inner rings.
+   - **H7/r6:** Medium drive fit; used for gears and couplings that can still be removed. Bearings have their own tolerance, so their shafts are made to k5 or m6 instead.
    - **H7/s6:** Permanent heavy-duty interference fit; standard for rigid shaft-hub torque transmission.
    - **H7/u6:** Heavy press fit; for massive torque, severe shock reversals, and thick-walled assemblies.
 
 2. **Calculate Effective Interference ($\Delta_{eff}$) Corrected for Asperity Flattening:**
    Surface roughness peaks ($R_z$ [$\mu\text{m}$]) flatten during press assembly (DIN 7190):
    
-   $$\Delta_{eff} = \Delta_{nominal} - 1.2 \cdot (R_{z,shaft} + R_{z,hub}) \quad [\mu\text{m}]$$
+   $$\Delta_{eff} = \Delta_{nominal} - 0.8 \cdot (R_{z,shaft} + R_{z,hub}) \quad [\mu\text{m}]$$
 
 
 3. **Determine Interface Contact Pressure ($p$) via Lamé Equations:**
@@ -85,20 +85,20 @@ Interference fits provide keyless, backlash-free, and high-fatigue-strength mech
    A solid steel shaft of $d = 50\text{ mm}$ is fitted to a C45 hub ($S_y = 360\text{ MPa}$) with outer diameter $D_o = 100\text{ mm}$ and length $L = 60\text{ mm}$ using an H7/s6 tolerance pairing:
    - Hole H7 ($0 / +25\ \mu\text{m}$), Shaft s6 ($+43 / +59\ \mu\text{m}$).
    - $\Delta_{min} = 43 - 25 = 18\ \mu\text{m}$, $\Delta_{max} = 59 - 0 = 59\ \mu\text{m}$.
-   - Asperity loss for ground surfaces: $1.2 \times (3 + 3) \approx 7.2\ \mu\text{m}$.
-   - Effective minimum interference: $\Delta_{eff,min} = 18 - 7.2 = 10.8\ \mu\text{m} = 0.0108\text{ mm}$.
+   - Asperity loss for ground surfaces: $0.8 \times (3 + 3) = 4.8\ \mu\text{m}$.
+   - Effective minimum interference: $\Delta_{eff,min} = 18 - 4.8 = 13.2\ \mu\text{m} = 0.0132\text{ mm}$.
    - Minimum interface pressure:
      
-`p_min = (0.0108 / 50) × (210,000 / 2) × (1 − 50² / 100²) = 0.000216 × 105,000 × 0.75 = 17.0 MPa`
+`p_min = (0.0132 / 50) × (210,000 / 2) × (1 − 50² / 100²) = 0.000264 × 105,000 × 0.75 = 20.8 MPa`
 
    - Transmissible torque with $\mu = 0.14$:
      
-`T = 0.5 × π × 0.050² × 0.060 × (17.0 × 10⁶) × 0.14 = 560.7 N·m`
+`T = 0.5 × π × 0.050² × 0.060 × (20.8 × 10⁶) × 0.14 = 686 N·m`
 
-   - Under `Δ_max`, hub maximum hoop stress `σ_t ≈ 145 MPa < 360 / 1.5 = 240 MPa` (Fully safe against bursting).
+   - With the largest interference (`59 − 4.8 = 54.2 µm`) the pressure is `85 MPa`, the hoop stress at the bore `142 MPa` and the von Mises stress `199 MPa`, which is below the limit of `360 / 1.5 = 240 MPa`.
    - Thermal expansion required for zero-force sliding assembly (`α = 12 × 10⁻⁶ 1/°C`):
      
-`ΔT = (0.059 + 0.030) / (12 × 10⁻⁶ × 50) ≈ 148 °C ⇒ Heat hub to 170 °C.`
+`ΔT = (0.059 + 0.050) / (12 × 10⁻⁶ × 50) ≈ 182 °C ⇒ at 20 °C ambient, heat the hub to about 200 °C.`
 
 
 ## Common mistakes
@@ -153,10 +153,10 @@ Interface pressure for equal-material pair (E_hub = E_shaft):
 where `delta` = interference (mm), `D` = outer diameter of hub (mm).
 
 **Thermal assembly (shrink fit):** Heat the hub to:
-`Delta T = delta / (alpha * d) + 10 °C (assembly clearance margin)`
+`Delta T = (delta + 0.001 * d) / (alpha * d)` (0.001·d is the assembly clearance)
 
 For steel: `alpha = 11.5e-6 /°C`. Example: 50 µm interference on a 60 mm shaft:
-`Delta T = 0.050 / (11.5e-6 * 60) + 10 ≈ 72 + 10 = 82 °C above ambient.`
+`Delta T = (0.050 + 0.060) / (11.5e-6 * 60) ≈ 159 °C above ambient.`
 
 Use an oven (not open flame) to avoid localized overheating and distortion. Maximum recommended heating temperature for most steels: 200 °C to avoid tempering and property loss in heat-treated components.
 

@@ -2,7 +2,7 @@
 title: "Cıvata başı şekilleri ve türleri rehberi"
 description: "Altı köşe, alyan, bombe baş ve havşa baş cıvataların tasarım, montaj, tork ve servis gereksinimleri açısından mühendislik karşılaştırması. ISO 4762, ISO 4014 ve DIN 931 referanslı."
 date: "2026-05-09"
-dateModified: "2026-12-26"
+dateModified: "2026-12-27"
 tags: ["cıvata", "bağlantı", "tork", "ISO", "bağlantı elemanları"]
 category: "Bağlantı Elemanları"
 draft: false
@@ -50,14 +50,16 @@ Kural: Erişim açısı 15° üzerinde yatık olacaksa alyan başta tork iletimi
 
 ### Adım 2 — Ön yük ve tork kapasitesini değerlendir
 
-Her baş tipinin iletebileceği maksimum sıkma torku, yuva ya da köşe geometrisiyle sınırlıdır. Genel karşılaştırma (M10, 10.9 kalite için tipik değerler):
+Sıkma torkunu cıvatanın sınıfı kadar baş tipi de sınırlar. M10, 10.9 sınıfı ve 0,12 sürtünme katsayısı için:
 
 | Baş Tipi | Maks. Tork (yaklaşık) | Standart |
 |---|---|---|
-| Altı köşe | 70–80 N·m | ISO 4014 / DIN 931 |
-| Alyan baş (Hex Socket) | 55–65 N·m | ISO 4762 |
-| Bombe baş (Button) | 30–40 N·m | ISO 7380 |
-| Havşa baş (Countersunk) | 30–45 N·m | ISO 10642 |
+| Altı köşe | 71 N·m | ISO 4014 / DIN 931 |
+| Alyan baş (Hex Socket) | 71 N·m | ISO 4762 |
+| Bombe baş (Button) | en çok 57 N·m | ISO 7380-1 |
+| Havşa baş (Countersunk) | en çok 57 N·m | ISO 10642 |
+
+Bombe ve havşa başın kesiti zayıftır; standart bu cıvataların taşıyabileceği yükü tam başlı cıvatanın %80'iyle sınırlar ve sınıfı 010.9 olarak işaretler. İki başta da M10 için anahtar ağzı yalnız 6 mm'dir, bu yüzden pratikte üreticinin verdiği daha düşük tork uygulanır.
 
 Bombe baş ve havşa baş düşük tork kapasitesi nedeniyle yüksek ön yük gerektiren bağlantılarda birincil seçenek olmamalıdır.
 
@@ -65,7 +67,7 @@ Bombe baş ve havşa baş düşük tork kapasitesi nedeniyle yüksek ön yük ge
 
 Altı köşe başın oturma çapı, eşdeğer alyan başa göre genellikle daha büyüktür; bu da altlık malzeme üzerindeki temas gerilmesini (bearing stress) düşürür.
 
-Havşa başta koni temas açısı genellikle 90° ya da 120°'dir. Yüzey kalitesi ve delme hassasiyeti yetersiz olduğunda koni temas alanı hesaplananın altına düşer; bu durumda ön yük kaybı ve bağlantı gevşemesi görülür. Hesap: `sigma_b = F / A_contact`, A_contact koni geometrisinden türetilir.
+Havşa başın koni açısı metrik cıvatada 90°, inç cıvatada 82°'dir. Yüzey kalitesi ve delme hassasiyeti yetersiz olduğunda koni temas alanı hesaplananın altına düşer; bu durumda ön yük kaybı ve bağlantı gevşemesi görülür. Hesap: `sigma_b = F / A_contact`, A_contact koni geometrisinden türetilir.
 
 Rondela kullanımı kararı: Alyan başta konik federli rondela ön yük stabilitesini artırır. Altı köşe başta düz rondela temas alanını genişletir ve yumuşak alt malzemelerde gereklidir.
 
@@ -151,7 +153,7 @@ Dar alanlarda kompakt montaj sağlar; yüksek tork kapasitesiyle birleşince end
 
 ### Soru: M8 alyan başa hangi anahtar boyutu gerekir?
 
-ISO 4762'ye göre M8 alyan başın iç altı köşe boyutu 6 mm'dir (SW6). Giriş derinliği en az 5,5 mm olmalıdır; bu mesafe kör delik ve kapak kalınlığıyla birlikte kontrol edilmelidir.
+ISO 4762'ye göre M8 alyan başın iç altı köşe boyutu 6 mm'dir (SW6). Yuva derinliği standartta en az 4 mm'dir; bu mesafe kör delik ve kapak kalınlığıyla birlikte kontrol edilmelidir.
 
 ---
 

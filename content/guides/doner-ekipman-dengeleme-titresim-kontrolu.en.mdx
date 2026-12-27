@@ -4,7 +4,7 @@ description: >-
   Rotor static and dynamic balancing, ISO 21940 balance quality grades, ISO
   20816 vibration severity levels, and resonance mitigation guide.
 date: '2026-05-09'
-dateModified: "2026-12-26"
+dateModified: "2026-12-27"
 tags:
   - vibration
   - resonance
@@ -43,7 +43,8 @@ In rotating machinery, any offset between the center of mass and the geometric a
    - **Dual-Plane (Dynamic Balancing):** For elongated cylindrical rotors ($L/D \ge 0.20$ or higher operating speeds), such as electric motor armatures, multi-stage pump impellers, and industrial fans.
 
 2. **Determine the ISO 21940-11 Balance Quality Grade ($G$):**
-   - **G6.3:** Standard industrial fans, gearbox shafts, agricultural equipment.
+   - **G16:** Drive shafts, crushers, agricultural machinery.
+   - **G6.3:** Standard industrial fans, pumps, gears.
    - **G2.5:** Electric motors, machine tool spindles, gas/steam turbines, process compressors.
    - **G1.0:** High-precision grinding spindles, gyroscopes, turbocharger components.
 
@@ -57,12 +58,12 @@ In rotating machinery, any offset between the center of mass and the geometric a
 4. **Quantify Unbalance Dynamic Centrifugal Force:**
    The cyclic force transmitted into radial bearings is:
    
-`F_c = m_u × r × ω² = (U_per / 1000) × ω² [N]`
+`F_c = m_u × r × ω² = U_per × 10⁻⁶ × ω² [N]` (U_per in g·mm)
 
 
 5. **Evaluate ISO 20816 Vibration Severity Zones:**
    Evaluate overall bearing housing RMS velocity ($v_{rms}$ [$\text{mm/s}$]):
-   - **Zone A (New Machine / Commissioning):** `v_rms < 1.4 mm/s` (Medium industrial motors)
+   - **Zone A (New Machine / Commissioning):** `v_rms < 1.4 mm/s` (limits of ISO 20816-3 for medium machines, 15–300 kW, on a rigid foundation)
    - **Zone B (Unrestricted Long-Term Operation):** `1.4 ≤ v_rms ≤ 2.8 mm/s`
    - **Zone C (Restricted Operation / Plan Maintenance):** `2.8 < v_rms ≤ 4.5 mm/s`
    - **Zone D (Unacceptable / Immediate Shutdown):** $v_{rms} > 4.5\text{ mm/s}$
@@ -118,7 +119,7 @@ When amplitude at BPFO exceeds 3× background noise and sideband spacing matches
 
 ## Shaft Alignment Methods
 
-Shaft misalignment accounts for approximately 50 % of all rotating machine failures. It causes elevated vibration at 2X RPM, increased bearing loads, and seal failures.
+Shaft misalignment is one of the most common causes of damage in rotating machines. It causes elevated vibration at 2X RPM, increased bearing loads, and seal failures.
 
 | Method | Accuracy | Equipment Cost | Recommended Application |
 |---|---|---|---|
@@ -127,7 +128,7 @@ Shaft misalignment accounts for approximately 50 % of all rotating machine failu
 | Reverse Dial Indicator | ±0.02 mm | Moderate | Long couplings, high RPM |
 | Laser Alignment | ±0.005 mm | High | Precision machinery, turbines |
 
-**Alignment targets (per ISO 10816, API 686):**
+**Alignment targets (typical values; the limits of the coupling maker come first):**
 - Angular misalignment: < 0.05 mm/100 mm shaft length
 - Parallel (offset) misalignment: < 0.05 mm for machines above 3000 RPM; < 0.10 mm below 1500 RPM
 
@@ -148,14 +149,14 @@ Where:
 - `f_static` = static deflection of the shaft under its own weight (m)
 - `n_krit` = first critical speed (RPM)
 
-**Example:** A shaft deflects 2 mm under self-weight → `n_krit = (30/π) × √(9.81/0.002) ≈ 2100 RPM`. Operating speed must stay at least 20 % below or 30 % above this value.
+**Example:** A shaft deflects 0.2 mm under its own weight → `n_crit = (30/π) × √(9.81/0.0002) ≈ 2115 rpm`. Operating speed must stay at least 20 % below or 30 % above this value.
 
 **Design rule:** For machines running above the first critical speed (supercritical operation), the rotor must pass through resonance during startup and shutdown. A sufficient damping ratio (ζ > 0.1) must be confirmed by rotor dynamics analysis before commissioning.
 
 ## Frequently Asked Questions
 
 **Which ISO balance quality grade (G class) should I use for my application?**
-ISO 21940 defines G classes from G0.4 (precision grinders, gas turbines) to G100 (agricultural machinery crankshafts). For general industrial pumps and fans, G6.3 is standard. For electric motors at 3000 RPM, use G2.5. When in doubt, use a lower (stricter) G class — the cost of field balancing is always lower than an unplanned outage.
+ISO 21940-11 defines G classes from G0.4 (gyroscopes and spindles of high-precision systems) to G4000 (crankshaft drives of large, slow marine diesel engines). For general industrial pumps and fans, G6.3 is standard. For electric motors at 3000 RPM, use G2.5. When in doubt, use a lower (stricter) G class — the cost of field balancing is always lower than an unplanned outage.
 
 **Should I measure vibration in acceleration, velocity, or displacement?**
 - **Displacement (µm):** Best for low-frequency vibration (below 10 Hz); relevant for slow machinery and structural monitoring.

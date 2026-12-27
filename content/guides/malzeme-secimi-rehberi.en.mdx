@@ -2,7 +2,7 @@
 title: "Engineering Materials Selection and Mechanical Properties Guide: ISO 6892-1 and ASTM E8"
 description: "Comprehensive guide on tensile strength, yield strength, Young's modulus, ductility, Hooke's Law, and materials selection matrices under ISO 6892-1 and EN 10083."
 date: "2026-05-25"
-dateModified: "2026-12-26"
+dateModified: "2026-12-27"
 tags: ["materials selection", "tensile strength", "yield strength", "Young's modulus", "ductility", "ISO 6892-1", "steel grades"]
 category: "Materials"
 draft: false
@@ -90,9 +90,9 @@ When multiple materials meet the minimum requirements, a weighted scoring matrix
 | Corrosion Resistance | 0.20 | 1 | 2 | 5 | 4 | 5 |
 | Machinability | 0.15 | 5 | 3 | 3 | 5 | 2 |
 | Cost (lower=better) | 0.20 | 5 | 4 | 3 | 3 | 1 |
-| **Weighted Score** | | **3.00** | **3.30** | **3.20** | **3.75** | **3.65** |
+| **Weighted Score** | | **2.85** | **3.30** | **3.20** | **3.70** | **3.75** |
 
-**Interpretation:** Al 6061-T6 scores highest for this particular weight set — optimal for lightweight, moderate-strength, corrosion-resistant applications. Ti-6Al-4V is close behind but loses on cost. S235 scores lowest due to poor corrosion resistance and lower strength.
+**Interpretation:** Ti-6Al-4V and Al 6061-T6 come out almost equal for this set of weights; a difference of 0.05 is too small to decide on. Move just 0.05 of weight from yield strength to cost and aluminum wins by 3.70 to 3.55. S235 scores lowest because of its poor corrosion resistance and lower strength.
 
 Adjust weights to reflect your application: a chemical process component will weight corrosion resistance at 0.40+; a racing component will weight density at 0.35+.
 
@@ -104,7 +104,7 @@ Heat treatment dramatically alters the mechanical properties of alloy steels. Th
 
 | Condition | Tensile Strength Rm (MPa) | Yield Strength Re (MPa) | Elongation A (%) | Hardness (HB) |
 |---|---|---|---|---|
-| Normalized (+N) | 650–800 | 450 | 20 | 190–235 |
+| Soft annealed (+A) | about 650 | about 420 | 25 | up to 241 |
 | Q+T at 600 °C (+QT600) | 800–950 | 650 | 16 | 235–280 |
 | Q+T at 500 °C (+QT500) | 1000–1200 | 900 | 12 | 290–350 |
 | Q+T at 400 °C (+QT400) | 1100–1400 | 1000 | 10 | 320–400 |

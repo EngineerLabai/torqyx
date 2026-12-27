@@ -2,7 +2,7 @@
 title: "Engineering unit systems and conversion guide"
 description: "Engineering guide for conscious use of SI, metric, and imperial units, preventing calculation errors, and maintaining consistent technical documentation. ISO 80000 and ASTM SI10 referenced."
 date: "2026-05-09"
-dateModified: "2026-12-26"
+dateModified: "2026-12-27"
 tags: ["unit conversion", "SI", "ISO 80000", "standard", "engineering"]
 category: "Standards"
 draft: false
@@ -53,7 +53,7 @@ Fixing this set at the top of the project notebook or calculation template reduc
 
 Data from suppliers or clients may arrive in a different unit system. The source unit must be visible on the document before conversion is performed. Example:
 
-- Supplier data sheet: `Flow capacity: 12 GPM` → Record: `12 GPM (source), conversion: 0.758 L/s`
+- Supplier data sheet: `Flow capacity: 12 GPM` → Record: `12 GPM (source), conversion: 0.757 L/s`
 - Standard pressure value: `150 PSI` → `1,034 kPa` or `10.34 bar`
 
 Practical rule: note the source value and unit next to every converted value; add a source document reference where needed.
@@ -115,7 +115,7 @@ Entering length in mm and force in N while reading area in m² is a common mista
 
 ## Real engineering incident — concrete consequences of unit confusion
 
-Mars Climate Orbiter (1999): JPL's navigation software expected SI units while Lockheed Martin's software transmitted data in pound-force·seconds. Result: a \$327 million spacecraft deviated from orbit and was lost. The incident entered the record as the standard reference case for the critical importance of unit management in engineering documentation.
+Mars Climate Orbiter (1999): JPL's navigation software expected SI units while Lockheed Martin's software transmitted data in pound-force·seconds. Result: the orbiter of a mission with a total budget of \$327 million entered the atmosphere too low and was lost. The incident entered the record as the standard reference case for the critical importance of unit management in engineering documentation.
 
 This example may seem extreme, but in smaller-scale projects, two engineers working independently or data from two different suppliers can produce the same unit clash with the same consequences.
 

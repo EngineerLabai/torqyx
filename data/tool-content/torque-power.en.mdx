@@ -111,7 +111,7 @@ Since 5.5 kW * 0.95 = 5.225 kW, the energy balance is verified exactly.
 2. **Neglecting Induction Motor Slip:** A nominal 4-pole 50 Hz induction motor has a synchronous speed of 1500 rpm, but its actual full-load shaft speed typically ranges between 1430 and 1465 rpm. Using synchronous speed underestimates operating torque by 2% to 5%.
 3. **Overlooking Starting Torque Demands:** Sizing shaft diameters and couplings strictly for steady-state running torque (35 N·m) often causes premature keyway shear or coupling hub cracking when starting under full conveyor load (80 to 110 N·m).
 4. **Incorrect Efficiency Formatting:** Entering efficiency as a decimal scalar (e.g., 0.95) into a field expecting a percentage (95) divides the resulting torque by 100.
-5. **Directly Using rpm in Pure Physics Equations:** Inserting rpm into P = T · ω without the 2π/60 scaling factor results in an error factor of roughly 105.
+5. **Directly Using rpm in Pure Physics Equations:** Inserting rpm into P = T · ω without the 2π/60 scaling factor makes the result about 9.5 times too large.
 
 ---
 

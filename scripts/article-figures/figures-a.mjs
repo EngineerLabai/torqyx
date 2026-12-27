@@ -267,7 +267,7 @@ export const gearModule = ({ s }) => {
   );
 };
 
-export const gearLife = ({ s, n }) => {
+export const gearLife = ({ s }) => {
   const x0 = 84;
   const y0 = 322;
   const w = 560;

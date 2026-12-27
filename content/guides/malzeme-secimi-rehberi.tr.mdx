@@ -2,7 +2,7 @@
 title: "Mühendislik Malzeme Seçimi ve Mekanik Özellikler Rehberi: ISO 6892-1 ve ASTM E8"
 description: "Çekme mukavemeti, akma dayanımı, elastisite modülü, süneklik, Hooke kanunu ve malzeme seçim matrisi. ISO 6892-1 ve EN 10083 mühendislik kılavuzu."
 date: "2026-05-25"
-dateModified: "2026-12-26"
+dateModified: "2026-12-27"
 tags: ["malzeme seçimi", "çekme mukavemeti", "akma dayanımı", "elastisite modülü", "süneklik", "ISO 6892-1", "çelik kaliteleri"]
 category: "Malzeme"
 draft: false
@@ -58,7 +58,7 @@ Tasarımcıların düştüğü en yaygın hata, kataloglardaki en yüksek **Çek
 - **Yüksek Mukavemeti Yüksek Yorulma Ömrü Sanmak:** 1200 MPa üzerindeki çeliklerde yüzey pürüzlülüğü yorulma limitini hızla düşürür. Ham yüzeyli yüksek mukavemetli çelik, taşlanmış orta mukavemetli çelikten daha çabuk çatlayabilir.
 - **Korozyon Tipini Yanlış Teşhis Etmek:** Klorlu deniz suyunda AISI 304 paslanmaz oyuklaşma (pitting) korozyonuna uğrar. Bu ortamlarda AISI 316 veya Dubleks 2205 seçilmelidir.
 - **Galvanik Korozyonu Unutmak:** Alüminyum gövdeye paslanmaz cıvata doğrudan vidalanırsa alüminyum anot gibi erir. İzolasyon pulları gereklidir.
-- **Kaynaklanabilirlik Sınırını Aşmak:** `CEV > 0,45%` olan çelikler ön ısıtmasız kaynak edilirse HAZ'da hidrojen çatlaması oluşur.
+- **Kaynaklanabilirlik Sınırını Aşmak:** `CEV > %0,45` olan çelikler ön ısıtmasız kaynak edilirse HAZ'da hidrojen çatlaması oluşur.
 
 ## İlgili hesaplayıcılar
 
@@ -75,12 +75,12 @@ Gerçek mühendislik tasarımında tek bir parametre üzerinden malzeme seçmek 
 
 | Kriter | Ağırlık | S235 Yapı Çeliği | 42CrMo4 Islah | 304 Paslanmaz | Al 6061-T6 | Ti-6Al-4V |
 |---|---|---|---|---|---|---|
-| Mekanik dayanım | 30% | 3 | 9 | 6 | 7 | 10 |
-| Korozyon direnci | 20% | 2 | 3 | 9 | 7 | 10 |
-| İşlenebilirlik | 15% | 9 | 6 | 5 | 9 | 3 |
-| Maliyet | 20% | 10 | 7 | 5 | 6 | 1 |
-| Özgül ağırlık | 15% | 4 | 4 | 4 | 9 | 8 |
-| **Toplam** | 100% | **5,15** | **5,85** | **5,95** | **7,60** | **6,50** |
+| Mekanik dayanım | %30 | 3 | 9 | 6 | 7 | 10 |
+| Korozyon direnci | %20 | 2 | 3 | 9 | 7 | 10 |
+| İşlenebilirlik | %15 | 9 | 6 | 5 | 9 | 3 |
+| Maliyet | %20 | 10 | 7 | 5 | 6 | 1 |
+| Özgül ağırlık | %15 | 4 | 4 | 4 | 9 | 8 |
+| **Toplam** | %100 | **5,25** | **6,20** | **5,95** | **7,40** | **6,85** |
 
 Puan: 1 (en zayıf) — 10 (en iyi). Bu tablo sabit değil; ağırlıklar uygulamaya göre değiştirilmelidir.
 

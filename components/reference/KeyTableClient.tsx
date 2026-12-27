@@ -334,7 +334,7 @@ export default function KeyTableClient() {
                     shaftDiameter: def.dNominal,
                     keyWidth: def.b,
                     keyHeight: def.h,
-                    t2: def.t2,
+                    t1: def.t1,
                     length: def.defaultLength,
                     shape: shapeForm,
                     pemSteel: pem,

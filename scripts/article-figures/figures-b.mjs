@@ -178,7 +178,7 @@ export const safetyFactor = ({ s, n }) => {
   );
 };
 
-export const zincLife = ({ s, n }) => {
+export const zincLife = ({ s }) => {
   const x0 = 178;
   const w = 500;
   const X = (years) => x0 + (Math.log10(years) / 2) * w;
@@ -219,7 +219,7 @@ export const gearboxDrive = ({ s, n }) => {
   );
 };
 
-export const reynolds = ({ s, n }) => {
+export const reynolds = ({ s }) => {
   const R = 74;
   const pipe = (cy, profile, peak, title, sub, color) => {
     const x0 = 262;

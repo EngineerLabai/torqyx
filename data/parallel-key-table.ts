@@ -492,7 +492,7 @@ export interface KeyCapacityParams {
   shaftDiameter: number; // mm
   keyWidth: number; // mm (b)
   keyHeight: number; // mm (h)
-  t2: number; // mm (hub keyway depth)
+  t1: number; // mm (shaft keyway depth)
   length: number; // mm (L)
   shape?: "A" | "B"; // Form A (round ends) or Form B (square ends)
   pemSteel?: number; // Permissible pressure for steel hub (default: 100 MPa)
@@ -513,7 +513,8 @@ export interface KeyCapacityResult {
 export function calculateKeyCapacity({
   shaftDiameter,
   keyWidth,
-  t2,
+  keyHeight,
+  t1,
   length,
   shape = "A",
   pemSteel = 100,
@@ -523,11 +524,15 @@ export function calculateKeyCapacity({
   // Effective length is L - b. Form B has square flat ends, so leff = L.
   const leff = shape === "A" ? Math.max(1, length - keyWidth) : length;
 
+  // Height of the key flank inside the hub. The hub keyway (t2) is deeper than this,
+  // because it also contains the clearance above the key.
+  const bearingHeight = keyHeight - t1;
+
   // Tangential force limit by hub surface pressure:
-  // p = Ft / (t2 * leff) <= pem  =>  Ft_max = pem * t2 * leff  [N]
+  // p = Ft / ((h - t1) * leff) <= pem  =>  Ft_max = pem * (h - t1) * leff  [N]
   // T_max = (Ft_max * d) / (2 * 1000)  [N*m]
-  const torqueSteelNm = Number(((pemSteel * t2 * leff * shaftDiameter) / 2000).toFixed(2));
-  const torqueCastIronNm = Number(((pemCastIron * t2 * leff * shaftDiameter) / 2000).toFixed(2));
+  const torqueSteelNm = Number(((pemSteel * bearingHeight * leff * shaftDiameter) / 2000).toFixed(2));
+  const torqueCastIronNm = Number(((pemCastIron * bearingHeight * leff * shaftDiameter) / 2000).toFixed(2));
 
   // Shear capacity of key:
   // tau = Ft / (b * leff) <= tau_em  (tau_em ~ 148 MPa for standard C45E key steel)
@@ -578,7 +583,7 @@ export function generateParallelKeyTable(): ParallelKeyRow[] {
       shaftDiameter: def.dNominal,
       keyWidth: def.b,
       keyHeight: def.h,
-      t2: def.t2,
+      t1: def.t1,
       length: def.defaultLength,
       shape: "A",
     });
@@ -587,7 +592,7 @@ export function generateParallelKeyTable(): ParallelKeyRow[] {
       shaftDiameter: def.dNominal,
       keyWidth: def.b,
       keyHeight: def.h,
-      t2: def.t2,
+      t1: def.t1,
       length: def.defaultLength,
       shape: "B",
     });

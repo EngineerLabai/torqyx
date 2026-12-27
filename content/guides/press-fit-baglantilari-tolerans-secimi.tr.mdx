@@ -4,7 +4,7 @@ description: >-
   ISO 286 tolerans sınıfları, DIN 7190 sıkı geçme basıncı, Lamé gerilme
   formülleri, montaj kuvveti ve ısıl montaj mühendislik rehberi.
 date: '2026-05-09'
-dateModified: "2026-12-26"
+dateModified: "2026-12-27"
 tags:
   - press fit
   - tolerans
@@ -39,14 +39,14 @@ Sıkı geçme (press fit / shrink fit), parça üzerinde kama yuvası veya cıva
 ## Adım adım yöntem
 
 1. **ISO 286-1 Standart Geçme Çiftini Belirleyin:**
-   - **H7/r6:** Orta sıkı geçme; sökülebilir dişli çarklar ve rulman iç bilezikleri.
+   - **H7/r6:** Orta sıkı geçme; sökülebilen dişli çarklar ve kaplinler. Rulmanın kendi toleransı ayrı olduğundan rulman millerinde k5 veya m6 seçilir.
    - **H7/s6:** Standart ağır hizmet sıkı geçmesi; yüksek tork aktarımı, kalıcı montaj.
    - **H7/u6:** Çok sıkı pres geçme; büyük torklar, yüksek radyal yükler.
 
 2. **Yüzey Ezilmesi Düzeltmeli Efektif Girişimi ($\Delta_{eff}$) Hesaplayın:**
    Tornalanmış veya taşlanmış yüzey pürüzlülükleri ($R_z$ [$\mu\text{m}$]) montaj presinde kısmen ezilir (DIN 7190 formülü):
    
-   $$\Delta_{eff} = \Delta_{nominal} - 1{,}2 \cdot (R_{z,mil} + R_{z,delik}) \quad [\mu\text{m}]$$
+   $$\Delta_{eff} = \Delta_{nominal} - 0{,}8 \cdot (R_{z,mil} + R_{z,delik}) \quad [\mu\text{m}]$$
 
 
 3. **Lamé Kalın Cidarlı Silindir Denklemiyle Temas Basıncını ($p$) Bulun:**
@@ -85,20 +85,20 @@ Sıkı geçme (press fit / shrink fit), parça üzerinde kama yuvası veya cıva
    $d = 50\text{ mm}$ dolu çelik mil üzerine $D_o = 100\text{ mm}$ dış çaplı, $L = 60\text{ mm}$ boyunda C45 çelik göbek ($R_e = 360\text{ MPa}$) H7/s6 toleransıyla takılacaktır:
    - Delik H7 ($0 / +25\ \mu\text{m}$), Mil s6 ($+43 / +59\ \mu\text{m}$).
    - $\Delta_{min} = 43 - 25 = 18\ \mu\text{m}$, $\Delta_{max} = 59 - 0 = 59\ \mu\text{m}$.
-   - Taşlanmış yüzeylerde ezilme payı: $1{,}2 \times (3 + 3) \approx 7{,}2\ \mu\text{m}$.
-   - Net minimum girişim: $\Delta_{eff,min} = 18 - 7{,}2 = 10{,}8\ \mu\text{m} = 0{,}0108\text{ mm}$.
+   - Taşlanmış yüzeylerde ezilme payı: $0{,}8 \times (3 + 3) = 4{,}8\ \mu\text{m}$.
+   - Net minimum girişim: $\Delta_{eff,min} = 18 - 4{,}8 = 13{,}2\ \mu\text{m} = 0{,}0132\text{ mm}$.
    - Minimum temas basıncı:
      
-`p_min = (0,0108 / 50) × (210.000 / 2) × (1 − 50² / 100²) = 0,000216 × 105.000 × 0,75 = 17,0 MPa`
+`p_min = (0,0132 / 50) × (210.000 / 2) × (1 − 50² / 100²) = 0,000264 × 105.000 × 0,75 = 20,8 MPa`
 
    - Minimum iletilebilir tork ($\mu = 0{,}14$):
      
-`T = 0,5 × π × 0,050² × 0,060 × (17,0 × 10⁶) × 0,14 = 560,7 N·m`
+`T = 0,5 × π × 0,050² × 0,060 × (20,8 × 10⁶) × 0,14 = 686 N·m`
 
-   - `Δ_max` altında göbek teğetsel gerilmesi: `σ_t ≈ 145 MPa < 360 / 1,5 = 240 MPa` (Emniyetli).
+   - En büyük sıkılıkta (`59 − 4,8 = 54,2 µm`) basınç `85 MPa`, göbeğin iç yüzünde teğetsel gerilme `142 MPa`, von Mises gerilmesi `199 MPa` olur; `360 / 1,5 = 240 MPa` sınırının altındadır.
    - Isıl montaj için gereken sıcaklık farkı (`α = 12 × 10⁻⁶ 1/°C`):
      
-`ΔT = (0,059 + 0,030) / (12 × 10⁻⁶ × 50) ≈ 148 °C ⇒ Göbek 170 °C'ye ısıtılır.`
+`ΔT = (0,059 + 0,050) / (12 × 10⁻⁶ × 50) ≈ 182 °C ⇒ 20 °C ortamda göbek yaklaşık 200 °C'ye ısıtılır.`
 
 
 ## Sık hatalar
@@ -151,7 +151,7 @@ Göbek ısıtılarak mil üzerine serbestçe geçirilmesi için gerekli montaj b
 
 alpha = termal genleşme katsayısı (çelik: 12 × 10⁻⁶ 1/°C)
 
-Örnek: d = 80 mm, Delta_max = 0,10 mm, delta_m = 0,08 mm → T_isitma = (0,10 + 0,08) / (12 × 10⁻⁶ × 80) = 187°C → Göbek 200°C'ye ısıtılır.
+Örnek: d = 80 mm, Delta_max = 0,10 mm, delta_m = 0,08 mm → T_isitma = (0,10 + 0,08) / (12 × 10⁻⁶ × 80) = 187 °C → 20 °C ortamda göbek yaklaşık 210 °C'ye ısıtılır.
 
 **Isıl montaj avantajları:** Yüzey hasarı minimumdur; büyük çaplı (Ø > 100 mm) bağlantılarda pres kuvveti aşırı büyüdüğünden ısıl montaj tercih edilir.
 
