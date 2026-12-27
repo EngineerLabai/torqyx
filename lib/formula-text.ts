@@ -72,7 +72,7 @@ export const looksLikeFormula = (text: string) =>
   new RegExp(`^(?:${NAMES})$`).test(text.trim());
 
 const SCRIPT =
-  /\^\{([^}]+)\}|\^\(([^()]+)\)|\^(-?\d+(?:[.,]\d+)?)|\^([A-Za-z])(?![A-Za-z])|(?<=[A-Za-zÇĞİÖŞÜçğıöşüα-ωΑ-Ω0-9)\]])_(?:\{([^}]+)\}|([A-Za-zÇĞİÖŞÜçğıöşüα-ω0-9]+(?:[,_][a-zçğıöşüα-ω0-9]+(?![_\w]))*))/g;
+  /\^\{([^}]+)\}|\^\(([^()]+)\)|\^(-?\d+(?:[.,]\d+)?)|\^([A-Za-z])(?![A-Za-z])|(?<=[A-Za-zÇĞİÖŞÜçğıöşüα-ωΑ-Ω0-9)\]])_(?:\{([^}]+)\}|(p0[.,]2(?!\d)|[A-Za-zÇĞİÖŞÜçğıöşüα-ω0-9]+(?:[,_][a-zçğıöşüα-ω0-9]+(?![_\w]))*))/g;
 
 const splitScripts = (text: string): FormulaPart[] => {
   const parts: FormulaPart[] = [];
@@ -96,7 +96,7 @@ export const formatFormula = (text: string): FormulaPart[] =>
   splitScripts(normalizeOperators(normalizeDelta(text).replace(GREEK_WORD, (name) => GREEK[name])));
 
 const PROSE_SUBSCRIPT = new RegExp(
-  `(?<![${LETTER}\\d_/.-])([${LETTER}]{1,4}|[ΔΣ][${LETTER}])_([${LETTER}\\d]+(?:,[a-zçğıöşü\\d]+)*)(?![${LETTER}\\d_/.]*[/_])`,
+  `(?<![${LETTER}\\d_/.-])([${LETTER}]{1,4}|[ΔΣ][${LETTER}])_(p0[.,]2(?!\\d)|[${LETTER}\\d]+(?:,[a-zçğıöşü\\d]+)*)(?![${LETTER}\\d_/.]*[/_])`,
   "g",
 );
 

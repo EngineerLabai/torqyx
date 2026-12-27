@@ -48,6 +48,13 @@ describe("formula notation", () => {
     expect(print(formatProse("Ön yük S_p'ye göre"))).toBe("Ön yük S<sub>p</sub>'ye göre");
   });
 
+  it("keeps the yield strength symbol in one piece", () => {
+    expect(print(formatFormula("S = R_p0.2 / sigma"))).toBe("S = R<sub>p0.2</sub> / σ");
+    expect(print(formatProse("Akma dayanımı R_p0.2 ve R_p0,2 aynıdır"))).toBe(
+      "Akma dayanımı R<sub>p0.2</sub> ve R<sub>p0,2</sub> aynıdır",
+    );
+  });
+
   it("keeps psi as a unit", () => {
     expect(formatFormula("1 psi = 6.895 kPa")).toEqual(["1 psi = 6.895 kPa"]);
     expect(formatProse("1 bar = 14.5 psi")).toEqual(["1 bar = 14.5 psi"]);

@@ -95,7 +95,7 @@ const MATERIALS_TR: MaterialInfo[] = [
   // Paslanmaz Çelikler
   { name: "AISI 304 / 1.4301", category: "stainless", description: "Östenitik paslanmaz, genel amaç.", typicalUse: "Gıda ekipmanı, dekoratif.", properties: ["İyi korozyon", "Manyetik değil", "Kaynaklanabilir"] },
   { name: "AISI 304L", category: "stainless", description: "Düşük karbonlu 304.", typicalUse: "Kaynaklı tank, boru.", properties: ["Düşük karbür çökelmesi", "Kaynak sonrası dayanım iyi", "Genel korozyon"] },
-  { name: "AISI 316L / 1.4404", category: "stainless", description: "Mo alaşımlı, deniz ortamına dayanıklı.", typicalUse: "Kimya proses, deniz suyu.", properties: ["Klorid direnci 304'ten iyi", "Kaynaklanabilir", "Düşük C"] },
+  { name: "AISI 316L / 1.4404", category: "stainless", description: "Molibdenli; kıyı havasına ve az klorüre dayanır.", typicalUse: "Kimya prosesi, gıda, kıyı yapıları.", properties: ["Klorid direnci 304'ten iyi", "Kaynaklanabilir", "Düşük C"] },
   { name: "AISI 321", category: "stainless", description: "Ti stabilizeli, yüksek sıcaklık.", typicalUse: "Egzoz, ısıl çevrim.", properties: ["Sensitizasyona direnç", "Yüksek sıcaklıkta kararlı", "Östenitik"] },
   { name: "AISI 430 / 1.4016", category: "stainless", description: "Ferritik paslanmaz, ekonomik.", typicalUse: "Ev aleti kapakları.", properties: ["Manyetik", "Orta korozyon", "Ucuz"] },
   { name: "AISI 410 / 1.4006", category: "stainless", description: "Martensitik, sertleştirilebilir.", typicalUse: "Bıçak, şaft, vana içi.", properties: ["Isıl işlemle sertleşir", "Korozyon 304'ten düşük", "Manyetik"] },
