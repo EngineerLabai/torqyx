@@ -2,7 +2,7 @@
 title: "H7/p6 Interference Fit: Press Force, Contact Pressure & Removal Sizing"
 description: "Complete ISO 286-1 H7/p6 interference fit calculation for a 50 mm shaft-hub assembly using thick-wall Lamé contact pressure and axial press/removal force."
 date: "2026-12-01"
-dateModified: "2026-12-03"
+dateModified: "2026-12-27"
 tags: ["tolerance", "H7/p6", "interference fit", "ISO 286", "press fit"]
 category: "General / Standards"
 draft: false
@@ -12,6 +12,8 @@ seoTitle: "H7/p6 Interference Fit & Press Force Sizing"
 ---
 
 `H7/p6` is a classic light-to-medium **interference (press) fit** used to locate gears, pulleys, couplings, and bushings rigidly onto shafts. Under ISO 286-1, every tolerance extreme guarantees positive radial interference, though high-torque drives require checking surface asperity flattening and hub hoop stress.
+
+<Image src="/images/blog/h7-p6-siki-gecme-cikartma-kuvveti.en.svg" alt="Tolerance zones of hole and shaft for Ø50 H7/p6, interference between 1 and 42 µm" width={720} height={405} caption="The zero line is 50.000 mm. The shaft zone starts just above the hole." priority />
 
 ## ISO 286 Deviations at Ø50 mm (`H7/p6`)
 
@@ -27,7 +29,7 @@ Maximum interference (δ_max) = es_shaft − EI_bore = 42 − 0  = +42 µm
 Nominal mean interference    ≈ 21.5 µm
 ```
 
-Asperity flattening during pressing (`Δ_flat ≈ 1.2 × (R_z,shaft + R_z,bore)`) consumes roughly `6–8 µm` on precision ground parts. Therefore, `H7/p6` relies on a parallel key when high shock torque exists, whereas pure friction drives move up to `H7/r6` or `H7/s6`.
+Asperity flattening during pressing (DIN 7190-1: `Δ_flat ≈ 0.8 × (R_z,shaft + R_z,bore)`) consumes roughly `6–8 µm` on precision ground parts. Therefore, `H7/p6` relies on a parallel key when high shock torque exists, whereas pure friction drives move up to `H7/r6` or `H7/s6`.
 
 ## Lamé Contact Pressure and Axial Force Calculation
 

@@ -265,8 +265,8 @@ describe("SEO title & description generation (no truncation, no repeats, unique 
 
     expect(m12Tr?.title).toBe("M12 10.9 Cıvata Sıkma Torku: Hesap ve Tablo");
     expect(m12En?.title).toBe("M12 10.9 Bolt Tightening Torque: Calculation & Table");
-    expect(vdiTr?.title).toBe("Cıvata Ön Yükü ve Sıkma Torku: VDI 2230 Özeti");
-    expect(vdiEn?.title).toBe("Bolt Preload and Tightening Torque: VDI 2230 Summary");
+    expect(vdiTr?.title).toBe("Cıvata Ön Yükü ve Sıkma Torku: VDI 2230 Tablosu");
+    expect(vdiEn?.title).toBe("Bolt Preload and Tightening Torque: VDI 2230 Table");
   });
 
   it("never shows a Turkish search title on an English calculator page", () => {

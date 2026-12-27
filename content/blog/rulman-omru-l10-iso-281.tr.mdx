@@ -1,96 +1,116 @@
-﻿---
-title: "Rulman Ömrü (L10) ve Dinamik Yük Kapasitesi Hesabı: ISO 281"
-description: "ISO 281 standardına göre bilyalı ve makaralı rulmanlarda L10 ve L10h ömür hesabı, eşdeğer yük P, aISO modifiye ömür ve yağlama viskozite oranı."
+---
+title: "Rulman Ömrü Hesabı (L10): ISO 281 Formülü ve Örnek"
+description: "L10 = (C/P)^p formülü, C/P oranına göre ömür tablosu, eşdeğer yük, makineye göre hedef saat ve yağ viskozitesinin etkisi. Çözümlü fan örneği."
 date: "2026-05-17"
-dateModified: "2026-11-30"
-tags: ["rulman ömrü", "L10 hesabı", "ISO 281", "dinamik yük kapasitesi", "makine elemanları"]
+dateModified: "2026-12-27"
+tags: ["rulman ömrü", "L10 hesabı", "ISO 281", "dinamik yük kapasitesi", "eşdeğer yük"]
 category: "Güç ve Aktarma"
 draft: false
-readingTime: 8
-canonical: "https://torqyx.com/blog/rulman-omru-l10-iso-281"
+readingTime: 5
+canonical: "https://torqyx.com/tr/blog/rulman-omru-l10-iso-281"
 ---
 
-<Image src="/images/blog/l10-rulman-omru-nedir-nasil-hesaplanir.webp" alt="ISO 281 L10 rulman yorulma ömrü hesap modeli diyagramı" width={1200} height={900} caption="Dinamik yük kapasitesi C, eşdeğer dinamik yük P ve L10 nominal ömür ilişkisi." priority />
+L10, aynı koşullarda çalışan aynı tip rulmanların %90'ının ulaştığı ömürdür. Katalogdaki dinamik yük sayısı C ile rulmana gelen yük P'den hesaplanır. Bilyalı rulmanda yük iki katına çıkarsa ömür sekizde bire iner.
 
-<Callout type="info" title="Mühendislik Kullanım Notu">
-Bu yazı; redüktör, elektrik motoru, pompa ve sanayi fanlarında kullanılan bilyalı ve makaralı rulmanların temel (`L_10`) ve modifiye (`L_nm`) ömür hesaplarını ISO 281 çerçevesinde açıklar.
-</Callout>
+<Image src="/images/blog/rulman-omru-l10-iso-281.tr.svg" alt="Bilyalı rulmanda yüke göre ömür eğrisi: yük yarıya inince ömür 8 kat, iki katına çıkınca sekizde bir" width={720} height={405} caption="Yükteki küçük değişim ömürde büyük fark yaratır, çünkü üs 3'tür." priority />
 
-Rulman kataloglarındaki temel dinamik yük sayısı (`C`) statik bir akma veya kırılma sınırı değildir. Rulmanlar kusursuz yağlama ve montaj altında bile yuvarlanma elemanları ile bilezikler arasındaki çevrimsel Hertz temas gerilmeleri nedeniyle yüzey altı yorulmasına uğrar. `L_10` ömrü, belirli bir rulman için kesin arıza tarihi değil, aynı koşullarda çalışan aynı tip bir rulman grubunun yüzde 90'ının ulaşması veya aşması beklenen istatistiksel milyon devir sayısıdır.
+## L10 formülü
 
-## ISO 281 temel ömür modeli
+$$L_{10} = \left(\frac{C}{P}\right)^p \qquad L_{10h} = \frac{10^6}{60 \cdot n} \cdot L_{10}$$
 
-### 1. Temel nominal L10 ömrü
+- L₁₀: ömür, milyon devir
+- L₁₀h: ömür, saat
+- C: dinamik yük sayısı, P: eşdeğer yük (ikisi de aynı birimde)
+- p: bilyalı rulmanda 3, makaralı rulmanda 10/3
+- n: devir (d/dak)
 
-ISO 281 temel eşitliği dinamik yük sayısı (`C`) ile dinamik eşdeğer yük (`P`) arasındaki ilişkiyi kurar:
+L10 bir garanti değildir. Yüz rulmandan onunun bu süreden önce yorulması beklenir.
 
-`L_10 = (C / P)^p` (milyon devir)
+## C/P oranından ömür tablosu
 
-- **C:** Katalog temel dinamik yük sayısı (`N`)
-- **P:** Dinamik eşdeğer radyal veya eksenel yük (`N`)
-- **p (ömür üssü):** Bilyalı rulmanlarda `p = 3`, makaralı rulmanlarda `p = 10 / 3` (`≈ 3,333`)
+Saatler 1500 d/dak içindir. 750 d/dak'da iki katını, 3000 d/dak'da yarısını alın.
 
-Üs değerleri yük artışının ömür üzerindeki etkisini belirler: bilyalı rulmanda yük iki katına çıkarsa ömür `2³ = 8` kat düşer; makaralı rulmanda `2^(10/3) ≈ 10` kat kısalır.
+| C/P | Bilyalı: L₁₀ (milyon devir) | Bilyalı: saat | Makaralı: L₁₀ (milyon devir) | Makaralı: saat |
+|---|---|---|---|---|
+| 2 | 8 | 89 | 10 | 112 |
+| 4 | 64 | 711 | 102 | 1.129 |
+| 6 | 216 | 2.400 | 393 | 4.361 |
+| 8 | 512 | 5.689 | 1.024 | 11.378 |
+| 10 | 1.000 | 11.111 | 2.154 | 23.938 |
+| 12 | 1.728 | 19.200 | 3.956 | 43.957 |
+| 15 | 3.375 | 37.500 | 8.324 | 92.483 |
 
-### 2. Çalışma saati cinsinden ömür (L10h)
+Hızlı ön seçim için: 1500 d/dak'da 20.000 saat isteniyorsa bilyalı rulmanda C, yükün yaklaşık 12 katı olmalıdır.
 
-Sabit `n` (`rpm`) devrinde çalışan bir mil için milyon devir değeri saate çevrilir:
+## Kaç saat hedeflenmeli?
 
-`L_10h = (10^6 / (60 * n)) * (C / P)^p`
+| Makine | L₁₀h (saat) |
+|---|---|
+| Ev aleti, tarım makinesi | 300–3.000 |
+| Kısa süreli veya aralıklı çalışan makine | 3.000–8.000 |
+| Günde 8 saat, tam yüklenmeyen: genel motor, redüktör | 10.000–25.000 |
+| Günde 8 saat, tam yüklü: takım tezgâhı, konveyör, fan | 20.000–30.000 |
+| 24 saat çalışan pompa, kompresör | 40.000–50.000 |
+| Durması çok pahalı olan büyük makine | 60.000–100.000 |
 
-Aynı `L_10` milyon devrine karşılık `1500 rpm`'de çalışan bir rulmanın saat cinsinden ömrü, `300 rpm`'deki bir rulmanın beşte biri kadardır. Makine tipine göre hedeflenen `L_10h` aralıkları değişir: kesintili çalışan el aletleri ve tarım ekipmanları için `3.000 - 8.000 saat`, tek vardiya imalat tezgâhları ve konveyörlerde `12.000 - 20.000 saat`, sürekli çalışan pompa ve fanlarda `40.000 - 100.000 saat` mertebesi hedeflenir.
+Bunlar üretici kataloglarındaki yaygın değerlerdir, standart sınır değildir.
 
-### 3. Dinamik eşdeğer yük (P) ve X-Y katsayıları
+## Eşdeğer yük P
 
-Birçok makinede rulman hem radyal (`F_r`) hem eksenel (`F_a`) yük taşır. ISO 281 hesap sınır faktörü `e` üzerinden bileşik yükü tek bir `P` değerine indirger:
+Rulmana hem radyal (F_r) hem eksenel (F_a) kuvvet geliyorsa ikisi tek yüke çevrilir:
 
-- `F_a / F_r <= e` ise `P = F_r`
-- `F_a / F_r > e` ise `P = X * F_r + Y * F_a`
+- F_a / F_r ≤ e ise P = F_r
+- F_a / F_r > e ise P = X · F_r + Y · F_a
 
-`X` ve `Y` katsayıları rulman iç geometrisine, temas açısına ve `F_a / C_0` oranına bağlı olarak katalog tablolarından alınır. Helisel dişli veya konik dişli milleri gibi eksenel itki üreten uygulamalarda `F_a` terimini atlamak `P` yükünü gerçekte olduğundan küçük gösterir.
+e, X ve Y katalogda rulmanın yanında yazar. Tek sıralı sabit bilyalı rulmanda X = 0,56'dır, Y ise eksenel yük büyüdükçe 2,3'ten 1,0'a iner. Helisel ve konik dişli milinde eksenel yükü atlamak en pahalı hatadır; aşağıdaki örnek bunu gösteriyor.
 
-### 4. Modifiye ömür modeli (Lnmh) ve yağlama etkisi
+## Çözümlü örnek: fan yatağı, 22220 EK
 
-Temel `L_10` hesabı tam elastohidrodinamik yağ filmi (`κ`) ve temiz ortam varsayar. Gerçek işletme şartları ISO 281 içinde yer alan modifiye ömür yaklaşımıyla hesaba katılır:
+**Veriler:** oynak makaralı rulman, C = 425 kN, e = 0,24, X = 0,67, Y = 4,2. Devir 1450 d/dak, F_r = 35 kN, F_a = 12 kN.
 
-`L_nm = a_1 * a_ISO * (C / P)^p`
+1. F_a / F_r = 12 / 35 = 0,34. Bu değer 0,24'ten büyük, eksenel yük hesaba girer.
+2. P = 0,67 · 35 + 4,2 · 12 = 73,9 kN
+3. L₁₀ = (425 / 73,9)^(10/3) = 342 milyon devir
+4. L₁₀h = 342 · 10⁶ / (60 · 1450) ≈ **3.900 saat**
 
-- `a_1`: Güvenilirlik faktörü (yüzde 90 için `1,0`, yüzde 99 için `0,25`)
-- `a_ISO`: Viskozite oranı (`κ = ν / ν_1`), kirlenme faktörü (`e_C`) ve yorulma yük limiti (`C_u`) bileşeni
+Eksenel yük unutulup P = 35 kN alınsaydı sonuç 47.300 saat çıkardı: gerçeğin 12 katı. Sürekli çalışan bir fanda 40.000 saat isteniyorsa C en az 853 kN olmalıdır. Bu, aynı mil çapında daha ağır seri bir rulman veya eksenel yükü ayrı bir rulmana almak demektir.
 
-Çalışma sıcaklığı arttığında veya gereğinden ince yağ seçildiğinde `κ < 0,4` seviyesine düşerse metal-metale sınır teması başlar ve `a_ISO` değeri `0,2` civarına inebilir. Açısal hizasızlık da (rulman tipine göre yaklaşık `2 - 10` yay dakikası üzerinde) temas gerilmesini bilezik kenarlarına yığarak ömrü kısaltır.
+## Yağ ömrü nasıl değiştirir?
 
-## Sayısal örnek: 22220 EK oynak makaralı fan yatağı
+Formül, yuvarlanma yüzeylerini ayıran yeterli bir yağ filmi varsayar. Bunu viskozite oranı gösterir: κ = ν / ν₁. ν yağın çalışma sıcaklığındaki viskozitesi, ν₁ gereken viskozitedir. 1000 d/dak ve üstünde:
 
-Bir egzoz fanı tahrik ucunda `22220 EK` oynak makaralı rulman (`C = 425 kN`, `p = 10/3`, sınır değer `e = 0,24`) `n = 1450 rpm` devirde çalışmaktadır. Radyal yük `F_r = 35 kN`, eksenel yük `F_a = 12 kN` ve gövde sıcaklığı `85 °C` olarak kabul edilsin.
+$$\nu_1 = \frac{4500}{\sqrt{n \cdot d_m}}$$
 
-1. Yük oranı: `F_a / F_r = 12 / 35 = 0,343 > 0,24` olduğundan eksenel yük eşdeğer yüke dahil edilmelidir.
-2. Katalog katsayıları (`F_a / F_r > e` bölgesi): `X = 0,67`, `Y = 4,2`.
-3. Dinamik eşdeğer yük: `P = 0,67 * 35 + 4,2 * 12 = 23,45 + 50,40 = 73,85 kN`. (Eksenel yük ihmal edilip `P = 35 kN` alınsaydı hesap iki kattan fazla iyimser çıkardı.)
-4. Temel `L_10` ve `L_10h`:
-   - `L_10 = (425 / 73,85)^(10/3) ≈ 344,8` milyon devir
-   - `L_10h = (10^6 / (60 * 1450)) * 344,8 ≈ 3963 saat`
-5. Yağlama kontrolü (`85 °C`): ISO VG 46 mineral yağın viskozitesi `85 °C`'de yaklaşık `9 mm²/s` mertebesine düşer; ortalama çap `d_m = 140 mm` ve `1450 rpm` için gereken referans viskozite `ν_1 = 20 mm²/s` ise `κ = 9 / 20 = 0,45` olur ve sınır yağlama riski doğurur.
+Yukarıdaki fanda ortalama çap d_m = 140 mm'dir ve ν₁ = 4500 / √(1450 · 140) = 10 mm²/s çıkar. Rulman 85 °C'de çalışırsa:
 
-Bu kontrol; hedef `40.000 saat` ömür istenen sürekli bir fanda mevcut rulman boyutunun, sabit-serbest yataklama düzeninin ve yağ viskozite sınıfının (örneğin yüksek sıcaklığa uygun ISO VG 220 baz yağlı gres) tasarım aşamasında gözden geçirilmesi gerektiğini gösterir.
+| Yağ | 85 °C'de viskozite (mm²/s) | κ |
+|---|---|---|
+| ISO VG 46 | 9,7 | 1,0 |
+| ISO VG 68 | 12,8 | 1,3 |
+| ISO VG 100 | 16,8 | 1,7 |
+| ISO VG 150 | 22,8 | 2,3 |
 
-## Sık yapılan hesap ve montaj hataları
+Hedef κ = 1–4 arasıdır, bu örnekte VG 100 uygun bir başlangıçtır. κ 0,4'ün altına inerse metal metale değer ve ömür L10'un küçük bir bölümüne düşer. ISO 281 bu etkiyi, kirlenmeyle birlikte a_ISO katsayısıyla hesaba katar.
 
-- **Birim uyumsuzluğu:** `C` değerini `kN`, `P` değerini `N` cinsinden formüle koymak `10⁹` kat sapma üretir; iki değer de aynı birimde olmalıdır.
-- **Makaralı rulmanda `p = 3` kullanmak:** Bilyalı ve makaralı üslerini karıştırmak yüksek yük oranlarında sistematik hata oluşturur.
-- **Çift sabit yatak düzeni:** Sıcaklık artışı altında uzayan mili iki uçtan eksenel kilitlemek parazit eksenel yük doğurur.
-- **Darbeli montaj ve aşırı gresleme:** Dış bileziğe çekiç darbesi yuvarlanma yolunda brinelling izi bırakır; yatak boşluğunu yüzde 30 - 50 üzerinde gresle doldurmak çalkalanma ısısı yaratır.
+## Sık yapılan hatalar
 
-## İlgili araç ve rehberler
+- C'yi kN, P'yi N yazmak. Sonuç milyar kat sapar.
+- Makaralı rulmanda p = 3 kullanmak. C/P = 10 iken ömür yarı yarıya eksik görünür.
+- Milin iki ucunu da eksenel sabitlemek. Isınan mil uzar ve rulmanlara hesapta olmayan eksenel yük bindirir.
+- Ortalama yük yerine en büyük yükü kullanmak. Yük değişkense eşdeğer ortalama yük hesaplanır; tersi rulmanı gereksiz büyütür.
+- Yatağı gresle tam doldurmak. Boş hacmin üçte biri ile yarısı yeterlidir, fazlası ısı üretir.
 
-<ToolLink href="/tr/tools/bearing-life" title="Rulman Ömrü (L10) Hesaplayıcı" description="Dinamik yük kapasitesi C, eşdeğer yük P ve devir ile L10 / L10h ömrünü hesaplayın." />
+## İlgili sayfalar
 
-- [Rulman Seçimi İçin Hızlı Rehber](/tr/guides/rulman-secimi-icin-hizli-rehber)
-- [Makine Öğesi Ömrü ve Yorulma Rehberi](/tr/guides/makine-ogesi-omru-yorulma-rehberi)
+<ToolLink href="/tr/tools/bearing-life" title="Rulman Ömrü (L10) Hesaplayıcı" description="C, P ve devirden L10 ömrünü saat olarak hesaplayın." />
 
-## Standartlar ve kaynaklar
+- [6205 rulman için adım adım örnek](/tr/blog/6205-rulman-l10-omru-hesaplama-ornegi)
+- [C ve C₀ ne demek?](/tr/blog/dinamik-ve-statik-yuk-kapasitesi-c-ve-c0)
+- [Bilyalı rulman mı, makaralı rulman mı?](/tr/blog/bilyali-rulman-mi-makarali-rulman-mi)
+- [Rulman seçimi için hızlı rehber](/tr/guides/rulman-secimi-icin-hizli-rehber)
 
-- **ISO 281:2007** — Rolling bearings — Dynamic load ratings and rating life.
-- **ISO 76:2006** — Rolling bearings — Static load ratings.
-- **ISO 15243:2017** — Rolling bearings — Damage and failures — Terms, characteristics and causes.
-- T. A. Harris & M. N. Kotzalas, *Rolling Bearing Analysis*.
+## Kaynaklar
+
+- ISO 281: Rulmanlar, dinamik yük sayıları ve anma ömrü
+- ISO 15243: Rulman hasarları, terimler ve nedenler
+- SKF Rolling Bearings kataloğu: 22220 EK ürün sayfası ve ömür tabloları

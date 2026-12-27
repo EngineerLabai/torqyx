@@ -1,77 +1,101 @@
-﻿---
-title: "Cıvata Mukavemet Sınıfları: 8.8, 10.9 ve 12.9 (ISO 898-1)"
-description: "ISO 898-1 standardına göre 8.8, 10.9 ve 12.9 cıvata sınıflarının çekme ve akma dayanımı, somun eşleştirmesi (ISO 898-2) ve seçim ölçütleri."
+---
+title: "Cıvata Sınıfları: 8.8, 10.9 ve 12.9 Ne Anlama Gelir?"
+description: "Cıvata başındaki sayılar nasıl okunur? ISO 898-1 dayanım tablosu, M12 için taşınan yük, somun eşleşmesi ve hangi sınıfın nerede kullanılacağı."
 date: "2026-06-29"
-dateModified: "2026-11-30"
-tags: ["cıvata mukavemet sınıfları", "ISO 898-1", "8.8", "10.9", "12.9", "bağlantı elemanları"]
+dateModified: "2026-12-27"
+tags: ["cıvata sınıfları", "ISO 898-1", "8.8", "10.9", "12.9"]
 category: "Bağlantı Elemanları ve Mukavemet"
 draft: false
-readingTime: 7
-canonical: "https://torqyx.com/blog/civata-mukavemet-siniflari-8-8-10-9-12-9"
+readingTime: 4
+canonical: "https://torqyx.com/tr/blog/civata-mukavemet-siniflari-8-8-10-9-12-9"
 ---
 
-<Image src="/images/blog/civata-mukavemet-siniflari-8-8-10-9-12-9.webp" alt="ISO 898-1 cıvata mukavemet sınıflarını karşılaştıran teknik görsel" width={1200} height={900} caption="Metrik cıvata başı damgaları (8.8, 10.9, 12.9) ve mekanik dayanım ilişkisi." priority />
+Cıvata başındaki 8.8 iki bilgi verir. İlk sayının 100 katı çekme dayanımıdır: 800 MPa. İki sayının çarpımının 10 katı akma dayanımıdır: 8 · 8 · 10 = 640 MPa. 10.9 ve 12.9 aynı kuralla okunur. Makinelerde en yaygın sınıf 8.8'dir; dar yerde yüksek ön yük gerekiyorsa 10.9, yalnız gerçekten gerekiyorsa 12.9 seçilir.
 
-Metrik cıvata başındaki `8.8`, `10.9` veya `12.9` işareti genel bir kalite etiketi değildir; karbon ve alaşımlı çelik bağlantı elemanlarının mekanik özelliklerini tanımlayan **ISO 898-1** kodlama sistemidir. İki sayıdan oluşan bu gösterim cıvatanın hem nominal çekme dayanımını (`R_m`) hem akma dayanımını (`R_eL` veya `R_p0.2`) doğrudan verir.
+<Image src="/images/blog/civata-mukavemet-siniflari-8-8-10-9-12-9.tr.svg" alt="8.8, 10.9 ve 12.9 cıvataların en küçük çekme ve akma dayanımlarını gösteren sütun grafik" width={720} height={405} caption="8.8 için değerler M16'ya kadardır; daha büyük çapta 830 ve 660 MPa olur." priority />
 
-## ISO 898-1 kodlarının matematiksel anlamı
+## ISO 898-1 dayanım tablosu
 
-`X.Y` biçimindeki mukavemet sınıfında iki basamak şu değerleri temsil eder:
+| Sınıf | Çekme dayanımı, en az (MPa) | Akma dayanımı, en az (MPa) | Kanıt gerilmesi (MPa) | Sertlik | Kopma uzaması |
+|---|---|---|---|---|---|
+| 4.6 | 400 | 240 | 225 | 67–95 HRB | %22 |
+| 5.6 | 500 | 300 | 280 | 79–95 HRB | %20 |
+| 8.8, M16'ya kadar | 800 | 640 | 580 | 22–32 HRC | %12 |
+| 8.8, M16'dan büyük | 830 | 660 | 600 | 23–34 HRC | %12 |
+| 10.9 | 1040 | 940 | 830 | 32–39 HRC | %9 |
+| 12.9 | 1220 | 1100 | 970 | 39–44 HRC | %8 |
 
-1. **İlk sayı (`X`):** `100` ile çarpıldığında nominal minimum çekme dayanımını (`MPa`) verir: `R_m = X * 100`.
-2. **İkinci sayı (`Y`):** `10`'a bölündüğünde akma dayanımının çekme dayanımına oranını verir: `R_p0.2 ≈ X * Y * 10` (`MPa`).
+Kuralla bulunan değer (10.9 için 1000 ve 900 MPa) anma değeridir; standardın istediği en küçük değer biraz daha yüksektir. Kanıt gerilmesi, cıvatanın kalıcı uzama olmadan taşıması gereken gerilmedir.
 
-| Mukavemet Sınıfı | Min. Çekme Dayanımı R_m (MPa) | Min. Akma Dayanımı R_p0.2 (MPa) | Akma / Çekme Oranı | Sertlik Aralığı | Kopma Uzaması A_5 (min.) |
-| --- | --- | --- | --- | --- | --- |
-| **4.6** | `400` | `240` | %60 | `67 - 95 HRB` | %22 |
-| **5.8** | `500` | `400` | %80 | `82 - 95 HRB` | %10 |
-| **8.8** (d ≤ 16 mm) | `800` | `640` | %80 | `22 - 32 HRC` | %12 |
-| **8.8** (d > 16 mm) | `830` (`R_m,min`) | `660` | %80 | `23 - 34 HRC` | %12 |
-| **10.9** | `1000` (`1040` min.) | `900` (`940` nominal) | %90 | `32 - 39 HRC` | %9 |
-| **12.9** | `1200` (`1220` min.) | `1080` (`1100` nominal) | %90 | `39 - 44 HRC` | %8 |
+## M12 cıvata ne kadar taşır?
 
-## 8.8, 10.9 ve 12.9 nerede ayrışır?
+Gerilme alanı 84,3 mm². Ön yük kanıt yükünün %75'i, tork K = 0,20 içindir.
 
-- **Sınıf 8.8 (Genel makine ve çelik yapı imalatı):** Orta karbonlu ıslah çeliğinden üretilir. Yüzde 12 minimum kopma uzamasıyla yeterli süneklik ve darbe tokluğu sunar; şasi, kapak, flanş ve genel redüktör bağlantılarında montaj toleranslarına daha hoşgörülüdür.
-- **Sınıf 10.9 (Ağır hizmet ve kompakt yüksek ön yük):** Alaşımlı ıslah çeliğinden (örneğin `42CrMo4`) üretilir. Sınırlı bağlantı hacminde daha yüksek eksenel ön yük gerekiyorsa tercih edilir.
-- **Sınıf 12.9 (Çok yüksek statik yükler):** En yüksek çekme ve akma değerini sunar ancak sünekliği daha düşüktür (%8 uzama) ve çentik duyarlılığı yüksektir. Elektrokaplama veya asitle temizleme sonrası hidrojen kırılganlığına (`320 HV` üzeri çeliklerde) duyarlı olduğu için uygun ısıl işlem veya çinko lamel kaplama (`ISO 10683`) gerektirir.
+| Sınıf | Akmada yük (kN) | Ön yük (kN) | Sıkma torku (N·m) |
+|---|---|---|---|
+| 8.8 | 54,0 | 36,7 | 88 |
+| 10.9 | 79,2 | 52,5 | 126 |
+| 12.9 | 92,7 | 61,3 | 147 |
 
-## Somun uyumu ve karşı parça kontrolü (ISO 898-2)
+8.8'den 10.9'a geçmek %43, 10.9'dan 12.9'a geçmek yalnız %17 kazandırır. Buna karşılık 12.9 çok daha hassastır.
 
-Aşırı yük altında istenen güvenlik davranışı, dişlerin sessizce sıyrılması değil cıvatanın gövdeden kopmasıdır. **ISO 898-2** uyarınca somun dayanım sınıfı cıvatadan düşük olmamalıdır:
+## Hangi sınıf nerede?
 
-- `8.8` cıvata ile en az **Sınıf 8** somun,
-- `10.9` cıvata ile en az **Sınıf 10** somun,
-- `12.9` cıvata ile en az **Sınıf 12** somun kullanılmalıdır.
+- **8.8:** Gövde, kapak, flanş, motor ayağı. Sünektir, aşırı yükte önce uzar.
+- **10.9:** Kaplin, döner tabla, kalıp, küçük çapta yüksek ön yük. Somun, pul ve sıkma torku da değişmelidir.
+- **12.9:** İmbus cıvatada yaygındır; takım tezgâhı, kalıp ve hassas mekanizma. Kuru ve temiz ortam ister.
+- **4.6 ve 5.6:** Yükü düşük bağlantı, korkuluk, tesisat askısı. Yüksek ön yük verilmez.
 
-Ayrıca alüminyum veya gri dökme demir bir gövdeye doğrudan diş çekilmişse, cıvata sınıfını `8.8`'den `10.9` veya `12.9`'a çıkarmak bağlantıyı güçlendirmez; önce gövdedeki iç diş sıyrılır veya başaltı yüzey ezilir.
+## 12.9 neden her zaman daha iyi değildir?
 
-## Sayısal örnek: M16 Sınıf 8.8 akma kuvveti
+39 HRC'nin üstündeki çelik hidrojene duyarlıdır. Asitle temizleme ve elektrolitik kaplama sırasında çeliğe giren hidrojen, cıvatayı sıkıldıktan saatler sonra uyarısız kırabilir. Bu yüzden 12.9 cıvata elektrolitik olarak kaplanmaz; korozyon koruması gerekiyorsa çinko lamel kaplama (ISO 10683) seçilir. Paslanma da hidrojen üretir, dolayısıyla 12.9 dış ortam için uygun değildir.
 
-Gerilme kesit alanı `A_s = 157 mm²` olan bir `M16` (Sınıf `8.8`, `R_p0.2 = 640 MPa`) cıvata için:
+## Doğru somun
 
-- Nominal akma kuvveti: `F_y = R_p0.2 * A_s = 640 * 157 = 100.480 N ≈ 100,5 kN`
-- VDI 2230 eşdeğer akma kriterine göre üst montaj ön yükü sınırı (çekme + diş burulması): `F_M,max = 0,90 * 100,5 = 90,4 kN` (Not: buradaki %90 oranı eşdeğer akma kullanımına dayandığı için basit `T = K·F_i·d` hesaplayıcıdaki ISO 898-1 proof yük oranı `c = 0,75 / 0,90` ile doğrudan aynı değildir; M16 8.8 için `S_p = 580 MPa` üzerinden `0,75 × 580 × 156,7 = 68,2 kN` elde edilir).
+Aşırı yükte istenen, dişin sıyrılması değil cıvatanın kopmasıdır; kopan cıvata görülür, sıyrılan diş görülmez. Kural: somunun sınıfı cıvatanın ilk sayısından küçük olmasın.
 
-`M10` çapta Sınıf `8.8`'den `10.9`'a geçildiğinde aynı geometride yaklaşık yüzde 40 daha yüksek ön yük kapasitesine ulaşılır; ancak hem tork değerinin hem pul/karşı parça yüzey basıncının yeniden hesaplanması şarttır.
+| Cıvata | En az somun sınıfı |
+|---|---|
+| 8.8 | 8 |
+| 10.9 | 10 |
+| 12.9 | 12 |
+
+Alüminyum veya dökme demir gövdeye açılmış dişte sınıfı yükseltmek bağlantıyı güçlendirmez. Önce gövdedeki diş sıyrılır. Orada diş boyunu uzatın: çelikte 1·d, dökme demirde 1,25·d, alüminyumda 1,5–2·d.
+
+## Çözümlü örnek: M16 8.8 için üç ayrı sınır
+
+Gerilme alanı 156,7 mm². Aynı cıvata için kaynaklarda üç farklı kuvvet görürsünüz:
+
+| Değer | Hesap | Sonuç |
+|---|---|---|
+| Akma yükü | 640 · 156,7 | 100,3 kN |
+| VDI 2230 ön yük sınırı (μ = 0,12) | Burulma dahil, akmanın %90'ı | 81 kN |
+| T = K · F · d yönteminde ön yük | 0,75 · 580 · 156,7 | 68,2 kN |
+
+Üçü de doğrudur, ama farklı soruları yanıtlar. İlk satır düz çekmede sınırdır. Sıkarken cıvata aynı anda burulduğu için bu değere ulaşılamaz, ikinci satır onu gösterir. Üçüncüsü, sürtünme tam bilinmediğinde pay bırakan pratik değerdir.
+
+## Baştaki işareti okuyun
+
+ISO 898-1'e göre M5 ve üstündeki cıvatada sınıf ile üretici işareti birlikte bulunur. Üretici işareti olmayan veya hiç işaretsiz cıvatanın dayanımını bilemezsiniz; yük taşıyan yerde kullanmayın. Paslanmaz cıvatadaki A2-70 ve A4-80 ayrı bir sistemdir (ISO 3506-1) ve 8.8 ile eşdeğer değildir.
 
 ## Sık yapılan hatalar
 
-- **12.9 sınıfını her zaman daha güvenli sanmak:** Yüksek dayanım, darbe altında gevrek kırılma ve hidrojen kırılganlığı hassasiyetini beraberinde getirir.
-- **Sınıfı yükseltip eski torkla sıkmak:** `10.9` cıvatayı `8.8` torkuyla sıkmak hedef ön yüke ulaşmayı engeller ve titreşimle gevşeme yaratır.
-- **Paslanmaz sınıfları karbon çeliklerle eşdeğer tutmak:** `A2-70` veya `A4-80` paslanmaz cıvatalar farklı standartlara (ISO 3506) ve farklı sıkma/sürtünme davranışına tabidir.
+- Sınıfı yükseltip eski torkla sıkmak. 10.9 cıvata 8.8 torkuyla ancak 8.8'in ön yükünü verir.
+- 10.9 cıvatayı sınıf 8 somunla kullanmak.
+- Sökülen 10.9 cıvatayı kritik yerde yeniden kullanmak. Bir kez aktıysa boyu uzamıştır; yeni bir cıvatayla karşılaştırarak ölçün.
 
-## İlgili araç ve rehberler
+## İlgili sayfalar
 
-<ToolLink href="/tr/tools/bolt-calculator" title="Cıvata Ön Yük ve Sıkma Torku Hesaplayıcı" description="Nominal çap, diş adımı, ISO 898-1 proof oranı (c = 0,75 / 0,90) ve yüzey K faktörü varsayımlarını kontrol edin." />
+<ToolLink href="/tr/tools/bolt-calculator" title="Cıvata Ön Yük ve Sıkma Torku Hesaplayıcı" description="Çap, sınıf ve yüzey durumundan ön yükü ve torku hesaplayın." />
 
-- [M3–M36 Metrik Cıvata Sıkma Torku Tablosu](/tr/referans/civata-sikma-torku-tablosu)
-- [Malzeme Seçimi Rehberi](/tr/guides/malzeme-secimi-rehberi)
-- [Cıvata Başı Şekilleri ve Türleri](/tr/guides/civata-basi-sekilleri-ve-turleri)
+- [Cıvata sıkma torku tablosu](/tr/referans/civata-sikma-torku-tablosu)
+- [Cıvata ön yükü: VDI 2230](/tr/blog/civata-on-yuku-vdi-2230)
+- [M12 10.9 sıkma torku örneği](/tr/blog/m12-10-9-civata-sikma-torku-hesaplama)
+- [Paslanmaz cıvata mı, galvanizli mi?](/tr/blog/paslanmaz-celik-civata-mi-galvanizli-mi)
 
 ## Kaynaklar
 
-- **ISO 898-1** — Mechanical properties of fasteners made of carbon steel and alloy steel — Bolts, screws and studs.
-- **ISO 898-2** — Mechanical properties of fasteners — Nuts with specified property classes.
-- **ISO 10683** — Fasteners — Non-electrolytically applied zinc flake coating systems.
-- **VDI 2230 Blatt 1** — Systematic calculation of high duty bolted joints.
+- ISO 898-1: Karbonlu ve alaşımlı çelik cıvataların mekanik özellikleri
+- ISO 898-2: Somunlar
+- ISO 10683: Çinko lamel kaplama
+- VDI 2230 Bölüm 1: Cıvata bağlantılarının hesabı

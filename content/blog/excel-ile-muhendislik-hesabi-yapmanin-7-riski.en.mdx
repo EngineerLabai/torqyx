@@ -1,69 +1,101 @@
-﻿---
-title: "7 Risks of Using Spreadsheets for Mechanical Engineering Calculations"
-description: "Reduce mechanical spreadsheet errors: unit mix-ups, broken formulas, version sprawl, missing input guards, lost assumptions, and audit gaps."
+---
+title: "7 Risks of Engineering Calculations in Excel and How to Check"
+description: "Unit slips, decimal points, radians, overwritten formulas and old files: an example and a remedy for each, plus ready results to test your own sheet."
 date: "2026-05-31"
-dateModified: "2026-11-30"
-tags: ["spreadsheet risks", "engineering verification", "unit safety", "ISO 9001", "ISO 80000-1"]
+dateModified: "2026-12-27"
+tags: ["Excel", "spreadsheet errors", "unit error", "calculation check", "verification"]
 category: "General / Standards"
 draft: false
-readingTime: 6
+readingTime: 5
 canonical: "https://torqyx.com/en/blog/7-risks-engineering-calculations-excel"
 seoTitle: "7 Risks of Engineering Calculations in Excel"
 ---
 
-<Image src="/images/blog/excel-ile-muhendislik-hesabi-yapmanin-7-riski.webp" alt="Analysis of common calculation errors in engineering spreadsheets" width={1200} height={900} caption="Common failure modes in uncontrolled engineering calculation workbooks." priority />
+The biggest risk of an engineering calculation in Excel is that a wrong result looks right. A unit slip, a number typed over a formula or an old file gives no warning; the cell simply shows a tidy number. The seven mistakes below are the most common ones. With the table at the end you can test your own file in a few minutes.
 
-Spreadsheets remain practical for tabular data layout, cost rollups, and quick parametric trials. Trouble begins when recurring machine sizing calculations rely on copied workbooks where formulas, units, valid parameter limits, and active revisions are hidden behind plain grid cells. A minor edit in one cell can propagate silently across multiple projects. The seven failure modes below summarize where spreadsheet errors occur and how engineering teams control them.
+<Image src="/images/blog/excel-ile-muhendislik-hesabi-yapmanin-7-riski.en.svg" alt="Spreadsheet with 0.08, calculated without converting kN, next to the correct result of 79.6 MPa" width={720} height={405} caption="A unit slip gives no warning: both cells look fine." priority />
 
-## 1. Unit inconsistency and dimensional drift
+## 1. Mixed units
 
-Mixing `mm` with `m`, `MPa` with `Pa`, `N` with `kN`, or `rpm` with `rad/s` scales calculated outputs by `10³` or `10⁶`. A bare cell value like `450` gives no indication whether it stands for Newtons, kilonewtons, or foot-pounds. Every input cell needs an adjacent unit label, centralized conversion cells, and explicit dimensional checks.
+A force of 25 kN acts on a section of 314 mm². If the force is entered in kN and divided directly by the area:
 
-## 2. Hardcoded overrides and severed references
+| Formula in the cell | Result | |
+|---|---|---|
+| = 25 / 314 | 0.08 | Wrong, the unit is kN/mm² |
+| = 25 * 1000 / 314 | 79.6 | Right, in MPa |
 
-Under tight project schedules, typing a temporary constant over a formula cell (`12.5` instead of `=B4*COS(C2)`), inserting rows, or sorting filtered ranges silently breaks dependent calculations without raising an error. Input fields should be visually separated from locked formula cells, with independent checks on final outputs.
+The real stress is 1,000 times larger, but 0.08 is a number too and alarms nobody. **Remedy:** write the unit in the cell next to every input. Keep conversion factors in separate, named cells, not inside the formula.
 
-## 3. Version sprawl
+## 2. Decimal point, comma and dates
 
-Files named `"calc_final"`, `"calc_final_v2"`, or `"calc_checked_new"` leave teams unsure which assumptions went into manufacturing drawings. One copy may reference current `ISO 898-1` bolt proof loads while an older file carries outdated tables. Formal revision numbering, change logs, and frozen PDF calculation records reduce version conflicts.
+Type 1/2 for half an inch and Excel stores a date. On a computer with Turkish or German settings the same happens to 12.5: it becomes 12 May. The cell then holds a day number such as 46154, and the formulas use it.
 
-## 4. Missing input boundary validation
+**Remedy:** for inch fractions type a zero and a space first (0 1/2). In a file from another country, multiply one cell by 2 and look at the result before you trust the rest.
 
-Entering a radius instead of a diameter, a friction coefficient of `15` instead of `0.15`, or a negative section width produces numbers that appear mathematically valid unless input bounds are enforced. Apply cell validation rules and clear physical range warnings for every engineering parameter.
+## 3. Degrees instead of radians
 
-## 5. Lost design assumptions
+SIN, COS and TAN expect the angle in radians. =SIN(30) returns –0.99, while =SIN(RADIANS(30)) returns 0.5. The slip is common in calculations for inclined planes, helical gears and lifting slings.
 
-Assumed friction coefficients (`μ = 0.12`), dynamic shock service factors (`K_A`), or operating temperatures frequently sit in unlinked notes or embedded constants. Document every governing assumption right next to the output summary so future reviewers know when the result holds.
+**Remedy:** enter the angle in degrees and convert it once, in a helper cell.
 
-## 6. Missing model and peer verification
+## 4. A number typed over a formula
 
-A sheet with zero syntax errors still gives wrong answers if the physical model is incomplete—for instance, sizing a pump from straight-pipe friction while ignoring valve losses, or evaluating fatigue from static yield formulas. Critical components need second-person review, textbook hand-checks, or cross-checks against verified reference calculations.
+Someone types 12.5 into a formula cell to try something and saves the file. From then on that cell no longer changes, whatever you enter.
 
-## 7. Weak audit trails
+**Remedy:** color the input cells and lock the rest with Review > Protect Sheet. In a file you take over, switch on Formulas > Show Formulas. Where you see a number instead of a formula, you have found the problem.
 
-Quality audits (such as ISO 9001 reviews) and failure investigations require knowing which standard edition, equation, and input set justified a part dimension. Storing inputs, units, governing formulas, and standard references together in an immutable summary record speeds up verification.
+## 5. A range that stops too early
 
-## Combining spreadsheet flexibility with fixed calculation workflows
+Add a row below a list that ends with =SUM(B2:B9), and B10 may not be included. In lists of weights, costs or loads the total quietly stays too small.
 
-Eliminating spreadsheets completely is rarely practical. Separating where each tool fits works better:
+**Remedy:** turn the list into a real table with Insert > Table, so that the range grows by itself. Show the number of rows next to the total.
 
-| Task | Best Fit | Reason |
-| --- | --- | --- |
-| Recurring standard checks (bolts, bearings, pipe loss, gears) | Locked equation module with unit checks | Formulas cannot be accidentally overwritten; assumptions stay visible |
-| Bills of materials (BOM), costing, project schedules | Spreadsheet | Flexible custom columns and commercial aggregation rules |
-| Final verification | Cross-checking two independent methods | Differences over ~5% trigger immediate review of input data or model assumptions |
+## 6. Unchecked input and hidden assumptions
 
-Using fixed, unit-checked calculators for baseline ISO/DIN/VDI physics and transferring verified values into project spreadsheets keeps both calculation integrity and reporting flexibility.
+Enter 15 instead of 0.15 for a friction coefficient and Excel calculates anyway. If the nut factor, safety factor or temperature sits on another sheet, whoever reads the result does not see it.
 
-## Related tool and guides
+**Remedy:** set lower and upper limits with Data > Data Validation. Write the assumptions directly above the result: "K = 0.20 (dry), S = 2, 20 °C".
 
-<ToolLink href="/en/tools" title="Engineering Calculator Library" description="Explore verified mechanical engineering calculators with transparent equations and SI unit checks." badge="Calculator" />
+## 7. Which file is the current one?
 
-- [Standard Unit Systems & Dimensioning Guide](/en/guides/standard-unit-systems-guide)
-- [Tolerance Stacks & GD&T Guide](/en/guides/tolerance-stack-and-gdt-guide)
+Which of "calc_final", "calc_final2" and "calc_new" was used for production? The question usually comes up after a part has failed.
 
-## Technical references
+**Remedy:** put the date and revision into the file name, keep a short list of changes on the first sheet, and store the approved calculation as a PDF as well.
 
-- Panko, R. R. — *What We Know About Spreadsheet Errors*, Journal of End User Computing.
-- **ISO 9001** — *Quality management systems — Requirements* (Documented information control).
-- **ISO 80000-1** — *Quantities and units — Part 1: General*.
+## Test your sheet with these values
+
+Enter the inputs into your own file. If the result differs by more than 1%, look at the units and the assumptions. The article behind each link shows the solution step by step.
+
+| Calculation | Input | Expected result |
+|---|---|---|
+| [Motor torque](/en/blog/difference-between-torque-and-power) | 7.5 kW, 1,450 rpm | 49.4 N·m |
+| [Torsional stress in a shaft](/en/blog/shaft-sizing-torque-torsional-stress) | 149.2 N·m, 28 mm | 34.6 MPa |
+| [Bolt tightening torque](/en/blog/m12-10-9-bolt-tightening-torque-calculation) | M12 10.9, 75% of proof load, K = 0.20 | 126 N·m |
+| [Bearing life](/en/blog/6205-bearing-l10-life-calculation-example) | C = 14 kN, P = 1.2 kN, 1,450 rpm | 18,250 hours |
+| [Cantilever beam](/en/blog/cantilever-beam-bending-stress-deflection) | 5 kN, 400 mm, 30 × 50 mm section | 160 MPa, 1.63 mm |
+| [Pipe pressure loss](/en/blog/dn50-pipe-pressure-loss-calculation-example) | 10 m³/h of water, 50.8 mm bore, 25 m | 10.5 kPa |
+
+## Which work belongs in Excel?
+
+| Work | Suitable tool |
+|---|---|
+| Parts list, cost, schedule | Excel |
+| A special calculation done once | Excel, with a check by hand |
+| A standard calculation done often (bolt, bearing, pipe) | A tested calculator or a locked template |
+| A part whose failure could injure someone | Two separate methods and a second person |
+
+In the audits collected by Panko, most of the spreadsheets examined contained at least one error. The question is not whether there is an error in the sheet, but who finds it, and when.
+
+## Related pages
+
+<ToolLink href="/en/tools/sanity-check" title="Sanity Check Lab" description="Enter your own formula with units and check the result and its dimensions." />
+
+- [Unit converter](/en/tools/unit-converter)
+- [Guide to unit systems](/en/guides/standard-unit-systems-guide)
+- [How to choose a safety factor](/en/blog/factor-of-safety-engineering-calculations)
+
+## Sources
+
+- R. R. Panko: What We Know About Spreadsheet Errors, Journal of End User Computing
+- ISO 80000-1: Quantities and units, general
+- ISO 9001: Quality management systems, documented information

@@ -1,86 +1,118 @@
-﻿---
-title: "Bolt Preload and Tightening Torque: VDI 2230 Summary"
-description: "Overview of bolt preload force FM, tightening torque MA, thread and underhead friction sensitivity, embedment loss, and joint sizing under VDI 2230 guidelines."
+---
+title: "Bolt Preload and Tightening Torque: VDI 2230 Table"
+description: "Preload and tightening torque for M6 to M30 by the VDI 2230 method, tightening scatter, embedding loss and a step-by-step bolt selection example."
 date: "2026-05-19"
-dateModified: "2026-11-30"
-tags: ["bolt preload", "tightening torque", "VDI 2230", "ISO 898-1", "fasteners"]
+dateModified: "2026-12-27"
+tags: ["bolt preload", "VDI 2230", "tightening torque", "bolt calculation", "tightening factor"]
 category: "Fasteners & Strength"
 draft: false
-readingTime: 7
+readingTime: 5
 canonical: "https://torqyx.com/en/blog/bolt-preload-vdi-2230"
-seoDescription: "Metric bolt preload FM, tightening torque MA, thread and underhead friction sensitivity, embedment loss, and VDI 2230 rules."
 ---
 
-<Image src="/images/blog/civata-on-yuk-kuvveti-nedir.webp" alt="Diagram illustrating bolt clamp preload elongation and joint compression" width={1200} height={900} caption="Elastic tension spring behavior of the bolt and compression spring behavior of the clamped plates." priority />
+Preload is the force with which a tightened bolt presses the parts together. VDI 2230 limits it so that the bolt reaches 90% of its yield strength under tension and torsion combined. For an M12 8.8 bolt with a friction coefficient of 0.12 the limit is 43 kN, reached at 84 N·m.
 
-<Callout type="info" title="Engineering Scope">
-This article summarizes metric fastener preload sizing, torque distribution, friction sensitivity, and embedment relaxation under VDI 2230 Part 1 and ISO 898-1. Note that our site's interactive bolt calculator uses the Shigley / Machinery's Handbook nut-factor method (`T = K · F_i · d`) and ISO 898-1 proof stress (`F_i = c · A_s · S_p`) for preliminary sizing; the 90% ratio in VDI 2230 tables represents equivalent yield utilization rather than uniaxial proof load ratio, so critical joints require full VDI 2230 verification or manufacturer data.
-</Callout>
+<Image src="/images/blog/civata-on-yuku-vdi-2230.en.svg" alt="Force-deformation diagram of a bolted joint: with 40 kN of preload, 2 kN of a 10 kN outside force reach the bolt" width={720} height={405} caption="Joint diagram: the bolt stretches like a spring, the parts are compressed like one." priority />
 
-A bolted joint is rarely designed for the fastener shank to carry external loads directly in unassisted tension. Its main job is to generate an axial clamping force (`F_M`) that holds mating interfaces together against separation, transverse shear slip, and vibration. During tightening, the bolt stretches like an elastic tension spring while the clamped flanges compress. When an external load acts on a properly preloaded joint, the clamped interface absorbs most of the cyclic force through decompression; only a small load factor (`Φ_K`, governed by joint stiffness) reaches the bolt shank. If preload is lost and the interface separates, cyclic working loads act directly on the bolt threads and trigger rapid fatigue failure.
+## Why does preload protect the bolt?
 
-## Why tightening torque does not equal preload
+A tightened bolt is like a stretched spring and the parts are like a compressed one. When an outside force pulls on the joint, the two share it. The share Φ that goes to the bolt is mostly between 0.1 and 0.3 for steel parts.
 
-Technicians control wrench torque (`M_A`), while mechanical integrity depends on axial preload (`F_M`). Although the simplified relation `T = K * F_M * d` is widely used for quick estimates, the nut factor `K` is not a universal constant. Only about 10% to 15% of applied wrench torque actually stretches the bolt; the remaining 85% to 90% is consumed by friction along the thread flanks and under the bolt head or nut collar.
+**Example:** preload 40 kN, outside force 10 kN, Φ = 0.2:
 
-Because friction dominates, changing from dry hot-dip galvanized steel to lightly oiled steel at the exact same wrench torque can swing actual clamping preload by a factor of two to three. Calibrated clicker wrenches typically hold `±5%` torque accuracy and transducer tools reach `±2%`, whereas final preload scatter depends primarily on lubrication control. For critical joints with narrow clamping envelopes, torque-angle tightening, ultrasonic elongation measurement, or hydraulic tensioning reduces preload scatter.
+- Force added to the bolt: 0.2 · 10 = 2 kN
+- Clamp force left between the parts: 40 – 0.8 · 10 = 32 kN
 
-## VDI 2230 tightening torque and permissible preload
+Without preload the bolt would carry the full 10 kN. If the load repeats, the difference between 2 kN and 10 kN decides the fatigue life.
 
-### 1. Tightening torque equation
+## Preload and tightening torque to VDI 2230
 
-Under VDI 2230 Part 1, assembly tightening torque (`M_A`) relates to target assembly preload (`F_M`) as:
+Hex head bolt, coarse thread, friction coefficient 0.12 in the thread and under the head:
 
-`M_A = F_M * ( 0.16 * P + 0.58 * d_2 * μ_th + (D_b / 2) * μ_b )`
+| Bolt | 8.8: preload (kN) | 8.8: torque (N·m) | 10.9: preload (kN) | 10.9: torque (N·m) |
+|---|---|---|---|---|
+| M6 | 10.2 | 10 | 15.0 | 15 |
+| M8 | 18.6 | 25 | 27.4 | 36 |
+| M10 | 29.6 | 48 | 43.5 | 71 |
+| M12 | 43.1 | 84 | 63.3 | 123 |
+| M14 | 59.1 | 133 | 86.9 | 196 |
+| M16 | 81.0 | 206 | 119 | 302 |
+| M20 | 130 | 416 | 186 | 592 |
+| M24 | 188 | 714 | 268 | 1,018 |
+| M30 | 300 | 1,430 | 427 | 2,030 |
 
-- `F_M`: Target assembly clamp preload (`N`)
-- `P`: Thread pitch (`mm`)
-- `d_2`: Basic pitch diameter (`d_2 = d - 0.6495 * P`, `mm`)
-- `μ_th`: Thread flank friction coefficient
-- `μ_b`: Under-head or nut bearing friction coefficient
-- `D_b`: Effective bearing diameter (`(d_w + d_h) / 2`, `mm`)
+These are the **highest** values allowed, not an average to aim for. Do not apply this torque to a bolt with a different friction.
 
-### 2. Maximum assembly preload (F_Mzul) and combined stress
+## The torque formula
 
-Tightening superimposes axial tension (`σ_z`) and torsional shear (`τ_t`) across the bolt shank. Combined von Mises stress is typically limited to utilization factor `ν = 0.90` of proof yield strength (`R_p0.2`):
+$$M_A = F_M \cdot \left(0.16 \cdot P + 0.58 \cdot d_2 \cdot \mu_G + \frac{D_{Km}}{2} \cdot \mu_K\right)$$
 
-`σ_eq = sqrt(σ_z² + 3 * τ_t²) <= ν * R_p0.2`
+- F_M: preload, P: pitch, d₂: pitch diameter of the thread
+- μ_G, μ_K: friction coefficient in the thread and under the head
+- D_Km: friction diameter under the head, (d_w + d_h)/2
 
-Across tensile stress area `A_s`, maximum allowable assembly preload is:
+The first term is the part that stretches the bolt. It is only 10–15% of the torque; friction takes the rest.
 
-`F_Mzul = (ν * R_p0.2 * A_s) / sqrt(1 + 3 * ( 1.5 * (d_2 / d_0) * (P / (π * d_2) + 1.155 * μ_th) )²)`
+## Same torque, different surface
 
-Over-tightening must also be checked against clamped parts: aluminum housings, thin flanges, and soft castings can experience local embedment or internal thread stripping before the bolt reaches yield.
+Let us tighten an M30 10.9 bolt with the 2,030 N·m from the table:
 
-### 3. Embedment and settling losses (f_z)
+| Friction μ | Surface | Preload reached (kN) | Compared with the table |
+|---|---|---|---|
+| 0.10 | Very well lubricated | 501 | 117%, the bolt yields |
+| 0.12 | Well lubricated | 427 | 100% |
+| 0.14 | Lightly oiled | 372 | 87% |
+| 0.20 | Dry | 269 | 63% |
+| 0.28 | Dry, hot-dip galvanized | 196 | 46% |
 
-Microscopic surface asperities yield plastically after assembly, shedding roughly 5% to 20% of initial preload. Short-grip connections (`l_k / d < 3`) are particularly stiff, so small embedment displacements wipe out a large portion of preload. Painted surfaces, soft gaskets, and thick coatings amplify relaxation; sleeve spacers help increase elastic grip length where needed.
+An assembly instruction has to state the lubrication next to the torque. On its own, a torque value says very little.
 
-## Numerical sensitivity example: M30 Class 10.9 friction effect
+## Tightening method: the factor α_A
 
-Take an `M30 x 3.5` bolt (tensile stress area `A_s = 561 mm²`, Property Class `10.9`, `R_p0.2 = 940 MPa`), where 90% yield assembly preload corresponds to roughly `F_M ≈ 370 kN`.
+Even if you tighten identical bolts with the same setting, the preload scatters. α_A is the ratio of the highest to the lowest preload:
 
-- **Lubricated black surface (`μ = 0.12`):** Tightening around `1,420 Nm` develops roughly `365 kN` axial preload.
-- **Dry hot-dip galvanized surface (`μ = 0.28`):** Even at `1,850 Nm` torque, thread and collar friction absorb most input energy and leave clamping force near `145 kN` (about 39% of target).
+| Tightening method | α_A |
+|---|---|
+| Elongation or ultrasonic measurement | 1.1–1.2 |
+| Yield-controlled or angle-controlled | 1.2–1.4 |
+| Torque wrench, friction tested | 1.4–1.6 |
+| Torque wrench, friction estimated | 1.6–2.5 |
+| Impact wrench | 2.5–4 |
 
-That contrast shows why specifying torque values without specifying thread and under-head lubrication conditions creates unreliable joints.
+The larger the factor, the larger the bolt you need for the same job. A better tightening method can be cheaper than a thicker bolt.
 
-## Common assembly mistakes and field symptoms
+## Worked example: choosing the bolt
 
-- **Applying universal torque charts:** Oiled steel (`μ ≈ 0.10`), dry bare steel (`μ ≈ 0.15`), and dry galvanized steel (`μ ≈ 0.30`) generate dramatically different clamp forces under identical wrench readings.
-- **Relying on split spring washers (DIN 127):** Under Class 8.8 or higher bolt preloads, split washers crush flat and provide no reliable locking action; DIN 127 has been withdrawn for high-strength bolting in favor of hardened flat washers.
-- **Misreading preload loss symptoms:** Polished fretting marks around bolt holes, crushed paint, recurring gasket weeping, and transverse bending fatigue failures near the first engaged thread frequently indicate low initial preload rather than excessive external overload.
+**Given:** at least 20 kN of clamp force has to remain between the parts. Outside force 10 kN, Φ = 0.2, embedding loss 2 kN. Tightened with a torque wrench, α_A = 1.6.
 
-## Related tool and reference
+1. Smallest preload needed at assembly: 20 + (1 – 0.2) · 10 + 2 = 30 kN
+2. Highest preload: 1.6 · 30 = **48 kN**
+3. From the table: M12 8.8 (43.1 kN) is not enough. **M12 10.9** (63.3 kN) or M14 8.8 (59.1 kN) will do.
+4. The tightening torque of the M12 10.9 bolt is 123 N·m for μ = 0.12.
 
-- [Metric Bolt Tightening Torque Table (M3–M36)](/en/reference/bolt-tightening-torque-table)
-- [Bolt Head Styles and Drive Types](/en/guides/bolt-head-styles-and-types)
+After that, check the pressure under the head, the length of engagement and, if the load repeats, fatigue. On an aluminum part a 10.9 bolt may need a wide, hard washer.
 
-<ToolLink href="/en/tools/bolt-calculator" title="Bolt Preload & Tightening Torque Calculator" description="Compute preliminary clamp preload (c = 0.75 / 0.90 of proof stress) and tightening torque via T = K·F·d." />
+## Embedding loss
 
-## Technical references
+After tightening, the roughness in the thread, under the head and between the parts is flattened. Most steel joints lose 5–15 µm in total. A short bolt stretches little, so it suffers most: in the table of our [article on bolt loosening](/en/blog/5-main-causes-bolt-loosening) an M10 bolt loses 22% at a grip length of 20 mm and 6% at 80 mm.
 
-- **VDI 2230 Part 1** — *Systematic calculation of high duty bolted joints — Joints with one cylindrical bolt*.
-- **ISO 898-1** — *Mechanical properties of fasteners made of carbon steel and alloy steel — Bolts, screws and studs*.
-- **ISO 16047** — *Fasteners — Torque/clamp force testing*.
-- J. H. Bickford, *An Introduction to the Design and Behavior of Bolted Joints*; G. H. Junker, *New Criteria for Self-Loosening of Fasteners Under Vibration*, SAE Paper 690055, 1969.
+## Common mistakes
+
+- Taking the preload in the table as the average to aim for. Because of the scatter, some of the bolts would go beyond yield.
+- Taking the 90% of VDI as 90% of the proof load. VDI means an equivalent stress that includes torsion. The 75% used with T = K · F · d is a percentage of the proof load.
+- Using split spring washers on class 8.8 and above. At this preload they go completely flat and lock nothing.
+
+## Related pages
+
+<ToolLink href="/en/tools/bolt-calculator" title="Bolt Preload and Torque Calculator" description="Preload and torque for a first choice from size, class and K factor." />
+
+- [The nut factor (K factor)](/en/blog/what-is-nut-factor-k-factor)
+- [Bolt tightening torque table](/en/reference/bolt-tightening-torque-table)
+- [Bolt classes: 8.8, 10.9, 12.9](/en/blog/bolt-property-classes-8-8-10-9-12-9)
+- [How to use a torque wrench](/en/blog/how-to-use-torque-wrench-correctly)
+
+## Sources
+
+- VDI 2230 Part 1: Systematic calculation of highly stressed bolted joints
+- ISO 898-1: Mechanical properties of fasteners
+- ISO 16047: Fasteners, torque and clamp force testing

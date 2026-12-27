@@ -1,75 +1,101 @@
-﻿---
-title: "Bolt Property Classes: 8.8, 10.9, and 12.9 Under ISO 898-1"
-description: "Compare ISO 898-1 metric bolt grades 8.8, 10.9, and 12.9: tensile and yield formulas, ISO 898-2 nut compatibility, worked sizing, and selection limits."
+---
+title: "Bolt Classes 8.8, 10.9 and 12.9: What Do They Mean?"
+description: "How to read the numbers on a bolt head: ISO 898-1 strength table, load carried by an M12 bolt, matching nuts and where to use each class."
 date: "2026-06-29"
-dateModified: "2026-11-30"
-tags: ["bolt property classes", "ISO 898-1", "8.8", "10.9", "12.9", "fasteners"]
+dateModified: "2026-12-27"
+tags: ["bolt property classes", "ISO 898-1", "8.8", "10.9", "12.9"]
 category: "Fasteners & Strength"
 draft: false
-readingTime: 7
+readingTime: 5
 canonical: "https://torqyx.com/en/blog/bolt-property-classes-8-8-10-9-12-9"
 ---
 
-<Image src="/images/blog/civata-mukavemet-siniflari-8-8-10-9-12-9.webp" alt="Visual reference comparing ISO 898-1 metric bolt property class markings" width={1200} height={900} caption="ISO metric bolt head markings (8.8, 10.9, 12.9) and mechanical limits." priority />
+The 8.8 on a bolt head tells you two things. The first number times 100 is the tensile strength: 800 MPa. The two numbers multiplied and then times 10 are the yield strength: 8 · 8 · 10 = 640 MPa. 10.9 and 12.9 are read the same way. The most common class in machines is 8.8. Choose 10.9 for high preload in a tight space, and 12.9 only when you really need it.
 
-Head stamps such as `8.8`, `10.9`, or `12.9` on metric fasteners are not arbitrary quality tiers. They define standardized carbon and alloy steel mechanical properties under **ISO 898-1**. The two-number code directly specifies nominal ultimate tensile strength (`R_m`) and yield or `0.2%` proof stress (`R_p0.2`).
+<Image src="/images/blog/civata-mukavemet-siniflari-8-8-10-9-12-9.en.svg" alt="Bar chart of the minimum tensile and yield strength of class 8.8, 10.9 and 12.9 bolts" width={720} height={405} caption="The values for 8.8 apply up to M16; larger sizes have 830 and 660 MPa." priority />
 
-## Mathematical meaning of ISO 898-1 codes
+## ISO 898-1 strength table
 
-For any property class `X.Y`:
+| Class | Tensile strength, min. (MPa) | Yield strength, min. (MPa) | Proof stress (MPa) | Hardness | Elongation |
+|---|---|---|---|---|---|
+| 4.6 | 400 | 240 | 225 | 67–95 HRB | 22% |
+| 5.6 | 500 | 300 | 280 | 79–95 HRB | 20% |
+| 8.8, up to M16 | 800 | 640 | 580 | 22–32 HRC | 12% |
+| 8.8, above M16 | 830 | 660 | 600 | 23–34 HRC | 12% |
+| 10.9 | 1040 | 940 | 830 | 32–39 HRC | 9% |
+| 12.9 | 1220 | 1100 | 970 | 39–44 HRC | 8% |
 
-1. **First number (`X`):** Multiply by `100` to obtain nominal minimum tensile strength in `MPa`: `R_m = X * 100`.
-2. **Second number (`Y`):** Divided by `10`, gives the yield-to-tensile ratio: `R_p0.2 ≈ X * Y * 10` (`MPa`).
+The value found with the rule (1000 and 900 MPa for 10.9) is nominal; the minimum required by the standard is a little higher. The proof stress is what the bolt has to carry without a permanent stretch.
 
-| Property Class | Nominal / Min. Tensile Strength R_m (MPa) | Min. Proof Yield Strength R_p0.2 (MPa) | Yield Ratio | Core Hardness | Min. Elongation A_5 |
-| --- | --- | --- | --- | --- | --- |
-| **4.6** | `400` | `240` | 60% | `67 - 95 HRB` | 22% |
-| **5.8** | `500` | `400` | 80% | `82 - 95 HRB` | 10% |
-| **8.8** (`d <= 16 mm`) | `800` | `640` | 80% | `22 - 32 HRC` | 12% |
-| **8.8** (`d > 16 mm`) | `830` min. | `660` | 80% | `23 - 34 HRC` | 12% |
-| **10.9** | `1000` (`1040` min.) | `900` (`940` nominal) | 90% | `32 - 39 HRC` | 9% |
-| **12.9** | `1200` (`1220` min.) | `1080` (`1100` nominal) | 90% | `39 - 44 HRC` | 8% |
+## How much does an M12 bolt carry?
 
-## Comparing 8.8, 10.9, and 12.9 in design
+Stress area 84.3 mm². The preload is 75% of the proof load, the torque is for K = 0.20.
 
-- **Class 8.8 (General machinery and structural frames):** Quenched and tempered medium-carbon steel offering `12%` minimum elongation and good impact toughness. Tolerates field assembly variation well across brackets, housings, and flanged covers.
-- **Class 10.9 (High-clamp and compact assemblies):** Quenched and tempered alloy steel (such as `42CrMo4`). Used when limited joint space demands higher clamping force against cyclic transverse shear.
-- **Class 12.9 (Extreme static capacity):** Provides the highest strength per unit area, at the trade-off of reduced ductility (`8%` elongation) and higher notch sensitivity. Above `320 HV` hardness, electroplating carries hydrogen embrittlement risk unless baked properly or replaced by non-electrolytic zinc flake coatings (`ISO 10683`).
+| Class | Load at yield (kN) | Preload (kN) | Tightening torque (N·m) |
+|---|---|---|---|
+| 8.8 | 54.0 | 36.7 | 88 |
+| 10.9 | 79.2 | 52.5 | 126 |
+| 12.9 | 92.7 | 61.3 | 147 |
 
-## Nut matching and mating parts (ISO 898-2)
+Going from 8.8 to 10.9 gains 43%, going from 10.9 to 12.9 only 17%. In return, 12.9 is far more sensitive.
 
-Under overload, a bolted joint should fail by ductile bolt shank necking rather than sudden internal thread stripping. Per **ISO 898-2**, nut property class must equal or exceed bolt class:
+## Which class where?
 
-- Class `8.8` bolt -> minimum **Class 8** nut
-- Class `10.9` bolt -> minimum **Class 10** nut
-- Class `12.9` bolt -> minimum **Class 12** nut
+- **8.8:** housings, covers, flanges, motor feet. It is ductile and stretches first when overloaded.
+- **10.9:** couplings, rotary tables, dies, high preload from a small bolt. Nut, washer and torque have to change with it.
+- **12.9:** common for socket head screws in machine tools, dies and precision mechanisms. It needs a dry, clean environment.
+- **4.6 and 5.6:** lightly loaded joints, railings, pipe hangers. Not for high preload.
 
-When tapping directly into aluminum or soft cast iron, upgrading a bolt from `8.8` to `12.9` does not raise joint capacity—the weaker internal housing threads or under-head bearing face will yield or strip first.
+## Why is 12.9 not always better?
 
-## Worked example: M16 Class 8.8 yield and preload
+Steel harder than 39 HRC is sensitive to hydrogen. Hydrogen that enters during pickling and electroplating can break the bolt without warning, hours after it was tightened. That is why 12.9 bolts are not electroplated. If they need corrosion protection, choose a zinc flake coating (ISO 10683). Rusting produces hydrogen too, so 12.9 is not a bolt for outdoors.
 
-For an `M16` coarse fastener (`A_s = 157 mm²`, Class `8.8`, `R_p0.2 = 640 MPa`):
+## The right nut
 
-- Yield force: `F_y = 640 * 157 = 100,480 N ≈ 100.5 kN`
-- Maximum assembly preload at 90% VDI 2230 equivalent yield utilization (combining tension + thread torsion): `F_M,max = 0.90 * 100.5 = 90.4 kN` (Note: this VDI 90% equivalent-stress ratio is not directly comparable to the uniaxial ISO 898-1 proof load ratio `c = 0.75 / 0.90` in simplified `T = K·F_i·d` sizing, which gives `0.75 * 580 * 156.7 = 68.2 kN`).
+Under overload we want the bolt to break and not the thread to strip, because a broken bolt is seen and a stripped thread is not. Rule: the class of the nut should not be lower than the first number of the bolt.
 
-## Common selection mistakes
+| Bolt | Lowest nut class |
+|---|---|
+| 8.8 | 8 |
+| 10.9 | 10 |
+| 12.9 | 12 |
 
-- **Assuming 12.9 is always safer:** Higher strength lowers ductility and raises susceptibility to stress-corrosion cracking and hydrogen embrittlement.
-- **Upgrading grade without updating torque:** Tightening a `10.9` bolt to `8.8` torque values under-clamps the joint and accelerates vibration loosening.
-- **Equating stainless grades with 8.8 or 10.9:** Austenitic stainless fasteners (`A2-70`, `A4-80`) follow ISO 3506 and exhibit distinct yield curves and thread galling behavior.
+In a thread tapped into aluminum or cast iron, a higher class does not make the joint stronger. The thread in the part strips first. Increase the engagement instead: 1·d in steel, 1.25·d in cast iron and 1.5–2·d in aluminum.
 
-## Related tool and guides
+## Worked example: three different limits for M16 8.8
 
-<ToolLink href="/en/tools/bolt-calculator" title="Bolt Preload & Tightening Torque Calculator" description="Check thread diameter, pitch, ISO 898-1 proof ratio (c = 0.75 / 0.90), and surface nut-factor K." />
+Stress area 156.7 mm². For the same bolt you will find three different forces in the literature:
 
-- [Metric Bolt Tightening Torque Table (M3–M36)](/en/reference/bolt-tightening-torque-table)
-- [Materials Selection Guide](/en/guides/material-selection-guide)
-- [Bolt Head Styles and Drive Types](/en/guides/bolt-head-styles-and-types)
+| Value | Calculation | Result |
+|---|---|---|
+| Yield load | 640 · 156.7 | 100.3 kN |
+| Preload limit of VDI 2230 (μ = 0.12) | 90% of yield, torsion included | 81 kN |
+| Preload with T = K · F · d | 0.75 · 580 · 156.7 | 68.2 kN |
 
-## Technical references
+All three are right, but they answer different questions. The first is the limit in plain tension. While being tightened the bolt is twisted at the same time, so it never gets there; the second row shows that. The third is a practical value that leaves a margin when the friction is not exactly known.
 
-- **ISO 898-1** — *Mechanical properties of fasteners made of carbon steel and alloy steel — Bolts, screws and studs*.
-- **ISO 898-2** — *Mechanical properties of fasteners — Nuts with specified property classes*.
-- **ISO 10683** — *Fasteners — Non-electrolytically applied zinc flake coating systems*.
-- **VDI 2230 Part 1** — *Systematic calculation of high duty bolted joints*.
+## Read the mark on the head
+
+ISO 898-1 requires bolts from M5 upward to carry both the class and the mark of the maker. If the maker's mark is missing, or there is no mark at all, you cannot know the strength. Do not use such a bolt where it carries load. A2-70 and A4-80 on stainless bolts belong to another system (ISO 3506-1) and are not equal to 8.8.
+
+## Common mistakes
+
+- Raising the class but keeping the old torque. With the torque of an 8.8 bolt, a 10.9 bolt gives only the preload of 8.8.
+- Using a 10.9 bolt with a class 8 nut.
+- Reusing a 10.9 bolt in a critical place. If it has yielded once, it is longer; measure it against a new one.
+
+## Related pages
+
+<ToolLink href="/en/tools/bolt-calculator" title="Bolt Preload and Torque Calculator" description="Preload and torque from size, class and surface condition." />
+
+- [Bolt tightening torque table](/en/reference/bolt-tightening-torque-table)
+- [Bolt preload to VDI 2230](/en/blog/bolt-preload-vdi-2230)
+- [Torque example for an M12 10.9 bolt](/en/blog/m12-10-9-bolt-tightening-torque-calculation)
+- [Stainless or galvanized bolts?](/en/blog/stainless-steel-vs-galvanized-bolts)
+
+## Sources
+
+- ISO 898-1: Mechanical properties of carbon and alloy steel bolts
+- ISO 898-2: Nuts
+- ISO 10683: Zinc flake coatings
+- VDI 2230 Part 1: Calculation of bolted joints

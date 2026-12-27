@@ -2,7 +2,7 @@
 title: "DN50 Pipe Pressure Loss Example: Step-by-Step Darcy-Weisbach Calculation"
 description: "Complete Darcy-Weisbach pressure drop example for 25 m of DN50 steel water piping including flow velocity, Reynolds number, friction factor, and flow sensitivity table."
 date: "2026-12-01"
-dateModified: "2026-12-03"
+dateModified: "2026-12-27"
 tags: ["pipe", "pressure loss", "DN50", "Darcy-Weisbach", "Reynolds number"]
 category: "Fluids & Thermal"
 draft: false
@@ -13,6 +13,8 @@ seoDescription: "Worked Darcy-Weisbach head loss example for 25 m DN50 steel wat
 ---
 
 `DN50` steel piping (`50.8 mm` nominal internal diameter) is a workhorse size across industrial cooling water, process transfer, and plant utility headers. Undersizing by even one nominal step multiplies friction head loss roughly fourfold, making a transparent Darcy-Weisbach check essential before ordering pumps and valves.
+
+<Image src="/images/blog/dn50-boru-basinc-kaybi-ornegi.en.svg" alt="Pressure loss per meter against flow in DN50 steel pipe: 116 Pa at 5 m³/h and 1,566 Pa at 20 m³/h" width={720} height={405} caption="Bore 50.8 mm, roughness 0.046 mm. Twice the flow means about 3.7 times the loss." priority />
 
 ## Line Design Parameters
 
@@ -49,30 +51,30 @@ With relative roughness `ε / d = 0.046 / 50.8 = 9.06 × 10⁻⁴`, Swamee-Jain 
 
 ```text
 f = 0.25 / [log10( ε/(3.7×d) + 5.74/Re^0.9 )]²
-f ≈ 0.0217
+f ≈ 0.0228
 ```
 
 ### Step 4 — Darcy-Weisbach Pressure Drop (`ΔP`)
 
 ```text
 ΔP = f × (L / d) × (ρ × v² / 2)
-ΔP = 0.0217 × (25 / 0.0508) × (998 × 1.37² / 2)
-ΔP = 0.0217 × 492.1 × 936.6
-ΔP ≈ 10,000 Pa ≈ 10.0 kPa ≈ 0.10 bar
+ΔP = 0.0228 × (25 / 0.0508) × (998 × 1.37² / 2)
+ΔP = 0.0228 × 492.1 × 936.6
+ΔP ≈ 10,500 Pa = 10.5 kPa ≈ 0.11 bar
 ```
 
-**Result:** Straight-run friction loss for `10 m³/h` of water across `25 m` of `DN50` steel pipe is roughly **0.10 bar (`1.02 m` head)**.
+**Result:** Straight-run friction loss for `10 m³/h` of water across `25 m` of `DN50` steel pipe is roughly **0.11 bar (`1.07 m` head)**.
 
 ## DN50 Pressure Drop Sensitivity by Flow Rate
 
 | Flow `Q` (m³/h) | Velocity `v` (m/s) | Reynolds `Re` | Friction `f` | Unit Loss `ΔP/L` (Pa/m) |
 |---|---|---|---|---|
-| `5` | `0.69` | `34,700` | `0.024` | `112` |
-| `10` | `1.37` | `69,320` | `0.022` | `400` |
-| `15` | `2.06` | `104,000` | `0.021` | `860` |
-| `20` | `2.74` | `138,600` | `0.020` | `1,450` |
+| `5` | `0.69` | `34,700` | `0.025` | `116` |
+| `10` | `1.37` | `69,320` | `0.023` | `420` |
+| `15` | `2.06` | `104,000` | `0.022` | `904` |
+| `20` | `2.74` | `138,600` | `0.021` | `1,566` |
 
-Doubling flow from `10` to `20 m³/h` raises straight-pipe pressure drop nearly **3.6×**. In compact equipment skids, always add minor fitting losses (`ΔP_minor = Σξ · ρ·v²/2`) for elbows, valves, and strainers.
+Doubling flow from `10` to `20 m³/h` multiplies the straight-pipe pressure drop by about **3.7**. In compact equipment skids, always add minor fitting losses (`ΔP_minor = Σξ · ρ·v²/2`) for elbows, valves, and strainers.
 
 ## Related Calculators and Guides
 
