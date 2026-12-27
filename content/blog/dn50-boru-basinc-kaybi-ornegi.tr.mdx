@@ -1,8 +1,8 @@
 ---
 title: "DN50 Boru Basınç Kaybı Hesabı: Darcy-Weisbach ile Adım Adım Örnek"
-description: "25 m DN50 çelik su borusunda akış hızı, Reynolds sayısı, Swamee-Jain/Colebrook sürtünme faktörü ve farklı debilerde basınç kaybı tablosu."
+description: "DN50 çelik boruda 10 m³/h su kaç bar kaybeder? Gerçek iç çaplar, adım adım Darcy-Weisbach hesabı, debi ve paslanma tabloları."
 date: "2026-12-01"
-dateModified: "2026-12-27"
+dateModified: "2026-12-28"
 tags: ["boru", "basınç kaybı", "DN50", "Darcy-Weisbach", "Reynolds"]
 category: "Akışkanlar ve Isı"
 draft: false
@@ -11,74 +11,88 @@ canonical: "https://torqyx.com/tr/blog/dn50-boru-basinc-kaybi-ornegi"
 seoTitle: "DN50 Boru Basınç Kaybı Hesabı (Darcy-Weisbach)"
 ---
 
-DN50 boru (tipik iç çap `≈ 50,8–52 mm`), endüstriyel soğutma suyu, yağ transferi ve yardımcı proses hatlarında en çok karşılaşılan standart ölçülerden biridir. Boru çapı gerektiğinden küçük seçildiğinde enerji tüketimi hızla yükselir; bu nedenle tasarım aşamasında Darcy-Weisbach kayıp hesabının adım adım doğrulanması gerekir.
+DN50 orta seri çelik boruda 10 m³/h su, her 100 metrede yaklaşık 0,34 bar basınç kaybeder. 25 metrelik düz hatta kayıp 8,4 kPa, yani 0,084 bar'dır. Aşağıda hesap adım adım, ardından başka debi, et kalınlığı ve eski boru için tablolar var.
 
-<Image src="/images/blog/dn50-boru-basinc-kaybi-ornegi.tr.svg" alt="DN50 çelik boruda debiye göre metre başına basınç kaybı: 5 m³/h'de 116, 20 m³/h'de 1.566 Pa" width={720} height={405} caption="İç çap 50,8 mm, pürüzlülük 0,046 mm. Debi iki katına çıkınca kayıp yaklaşık 3,7 katına çıkar." priority />
+<Image src="/images/blog/dn50-boru-basinc-kaybi-ornegi.tr.svg" alt="DN50 çelik boruda debiye göre metre başına basınç kaybı: 5 m³/h'de 93, 20 m³/h'de 1.250 Pa" width={720} height={405} caption="İç çap 53,1 mm, pürüzlülük 0,046 mm. Debi iki katına çıkınca kayıp yaklaşık 3,7 katına çıkar." priority />
 
-## Hat Parametreleri
+## Önce gerçek iç çap
 
-| Parametre | Değer | Açıklama |
-|---|---|---|
-| Boru standardı | EN 10255 / Schedule 40 | Orta/ağır seri çelik boru |
-| Nominal çap | `DN50` | İç çap `d = 50,8 mm = 0,0508 m` |
-| Hat uzunluğu (`L`) | `25 m` | Düz hat kesimi |
-| Akışkan | Su (`20 °C`) | `ρ = 998 kg/m³`, `ν = 1,004 × 10⁻⁶ m²/s` |
-| Tasarım debisi (`Q`) | `10 m³/h` | `0,002778 m³/s` |
-| Mutlak pürüzlülük (`ε`) | `0,046 mm` | Yeni ticari çelik boru |
+DN50 bir isimdir, iç çap değildir. Dış çap 60,3 mm'dir; iç çap et kalınlığına göre değişir:
 
-## Çözümlü Hesap Adımları
+| Boru | Et kalınlığı (mm) | İç çap (mm) | 10 m³/h suda kayıp (Pa/m) |
+|---|---|---|---|
+| EN 10255 orta seri | 3,6 | 53,1 | 337 |
+| Schedule 40 | 3,9 | 52,5 | 357 |
+| EN 10255 ağır seri | 4,5 | 51,3 | 400 |
+| Schedule 80 | 5,5 | 49,2 | 492 |
 
-### Adım 1 — Ortalama Akış Hızı (`v`)
+Orta seri yerine ağır seri kullanmak kaybı %19 artırır. İç çapı 2 inç, yani 50,8 mm almak da orta seri boruda kaybı %25 fazla gösterir.
 
-```text
-A = (π / 4) × d² = (π / 4) × 0,0508² = 0,002027 m²
-v = Q / A = 0,002778 / 0,002027 = 1,37 m/s
-```
+## Çözümlü örnek: 25 m hat
 
-`1,37 m/s` hız, su basma hatları için önerilen `1,0–2,5 m/s` ekonomik aralığın tam merkezindedir.
+**Veriler:** 20 °C su (ρ = 998 kg/m³, ν = 1,004 · 10⁻⁶ m²/s), Q = 10 m³/h = 0,002778 m³/s, iç çap 53,1 mm, yeni çelik boru (ε = 0,046 mm).
 
-### Adım 2 — Reynolds Sayısı (`Re`)
+1. Kesit: A = π / 4 · 0,0531² = 0,002215 m²
+2. Hız: v = 0,002778 / 0,002215 = 1,254 m/s
+3. Reynolds: Re = 1,254 · 0,0531 / (1,004 · 10⁻⁶) = 66.300, türbülanslı
+4. Bağıl pürüzlülük: ε / d = 0,046 / 53,1 = 0,00087
+5. Sürtünme katsayısı (Colebrook-White): f = 0,0228
+6. Kayıp: ΔP = 0,0228 · (25 / 0,0531) · (998 · 1,254² / 2) = 8.420 Pa = **8,4 kPa**
 
-```text
-Re = (v × d) / ν = (1,37 × 0,0508) / (1,004 × 10⁻⁶)
-Re ≈ 69.320  → Türbülanslı akış (Re > 4000)
-```
+Bu 0,86 m su sütunudur. Colebrook-White denklemi yinelemeyle çözülür; elle hesapta Swamee-Jain formülü yeter ve burada 0,0229 verir:
 
-### Adım 3 — Sürtünme Faktörü (`f`)
+$$f = \frac{0{,}25}{\left[\log_{10}\left(\dfrac{\varepsilon}{3{,}7 \cdot d} + \dfrac{5{,}74}{Re^{0{,}9}}\right)\right]^2}$$
 
-Bağıl pürüzlülük `ε / d = 0,046 / 50,8 = 9,06 × 10⁻⁴` için Swamee-Jain başlangıç kestirimi (ve Colebrook-White iterasyonu):
+## Debiye göre kayıp
 
-```text
-f = 0,25 / [log10( ε/(3,7×d) + 5,74/Re^0,9 )]²
-f ≈ 0,0228
-```
-
-### Adım 4 — Darcy-Weisbach Basınç Kaybı (`ΔP`)
-
-```text
-ΔP = f × (L / d) × (ρ × v² / 2)
-ΔP = 0,0228 × (25 / 0,0508) × (998 × 1,37² / 2)
-ΔP = 0,0228 × 492,1 × 936,6
-ΔP ≈ 10.500 Pa = 10,5 kPa ≈ 0,11 bar
-```
-
-**Sonuç:** `25 m` uzunluğundaki DN50 çelik boruda `10 m³/h` su debisi altında düz boru sürtünme kaybı yaklaşık **0,11 bar (`1,07 mSS`)** olur.
-
-## Farklı Debilerde DN50 Birim Basınç Kaybı
-
-| Debi `Q` (m³/h) | Hız `v` (m/s) | Reynolds `Re` | Sürtünme `f` | Birim Kayıp `ΔP/L` (Pa/m) |
+| Debi (m³/h) | Hız (m/s) | Re | f | Kayıp (Pa/m) |
 |---|---|---|---|---|
-| `5` | `0,69` | `34.700` | `0,025` | `116` |
-| `10` | `1,37` | `69.320` | `0,023` | `420` |
-| `15` | `2,06` | `104.000` | `0,022` | `904` |
-| `20` | `2,74` | `138.600` | `0,021` | `1.566` |
+| 5 | 0,63 | 33.200 | 0,0252 | 93 |
+| 10 | 1,25 | 66.300 | 0,0228 | 337 |
+| 15 | 1,88 | 99.500 | 0,0217 | 723 |
+| 20 | 2,51 | 132.700 | 0,0211 | 1.250 |
 
-Debi 2 katına çıktığında (`10 → 20 m³/h`) basınç kaybı yaklaşık **3,7 katına** çıkar. Kısa makine devrelerinde ayrıca vana, dirsek (`ξ ≈ 0,3–0,9`) ve pislik tutucu yerel kayıpları (`ΔP_yerel = Σξ · ρ·v²/2`) toplama eklenmelidir.
+Debi iki katına çıkınca kayıp yaklaşık 3,7 katına çıkar. Kendi hattınız için Pa/m değerini boyla çarpın.
 
-## İlgili Araçlar ve Rehberler
+## Dirsek ve vanaları ekleyin
 
-<ToolLink href="/tr/tools/pipe-pressure-loss" title="Boru Basınç Kaybı Hesaplayıcı" description="Colebrook-White iterasyonu ile debi, iç çap ve viskoziteye göre hat kaybını hesaplayın." />
+Aynı hatta 4 kısa dişli dirsek (K = 1,5) ve 2 küresel vana (K = 0,2) olsun:
 
-- [Akışkan Dinamiği Temelleri: Boru ve Kanal Akışı](/tr/guides/akiskan-dinamigi-temelleri-boru-kanal-akisi)
-- [Darcy-Weisbach Formülü ile Boru Basınç Kaybı Hesabı](/tr/blog/darcy-weisbach-boru-basinc-kaybi)
-- [Boru Çapı Seçiminde Hız ve Basınç Dengesi](/tr/blog/boru-capi-seciminde-hiz-ve-basinc-dengesi)
+- Toplam K = 4 · 1,5 + 2 · 0,2 = 6,4
+- ΔP = 6,4 · 998 · 1,254² / 2 = 5.000 Pa = 5,0 kPa
+- Hattın toplamı: 8,4 + 5,0 = **13,4 kPa**
+
+Kısa hatta bağlantı parçaları düz borunun yarısından fazlasını ekler. Uzun hatta payları küçülür.
+
+## Boru eskiyince
+
+10 m³/h debide, iç çap aynı kalırsa:
+
+| Boru içi | Pürüzlülük (mm) | Kayıp (Pa/m) |
+|---|---|---|
+| Yeni çelik | 0,046 | 337 |
+| Hafif paslı | 0,2 | 437 |
+| Paslı | 0,5 | 563 |
+| Ağır paslı | 1,0 | 712 |
+
+Pas iç çapı da daralttığı için gerçek artış bundan büyüktür. Pompayı yeni boruya göre seçerseniz birkaç yıl sonra debi düşer.
+
+## Bir boy küçük ya da büyük boru
+
+Aynı debide DN40 (iç çap 41,9 mm) 1.105 Pa/m, DN65 (iç çap 68,9 mm) 92 Pa/m kaybeder. Bir boy küçülmek kaybı 3,3 katına çıkarır, bir boy büyümek yaklaşık dörtte birine indirir.
+
+## İlgili sayfalar
+
+<ToolLink href="/tr/tools/pipe-pressure-loss" title="Boru Basınç Kaybı Hesaplayıcı" description="Debi, iç çap ve pürüzlülükten hız, Reynolds sayısı ve basınç kaybını hesaplayın." />
+
+- [Darcy-Weisbach denklemi](/tr/blog/darcy-weisbach-boru-basinc-kaybi)
+- [Boru çapı nasıl seçilir?](/tr/blog/boru-capi-seciminde-hiz-ve-basinc-dengesi)
+- [Reynolds sayısı: laminar ve türbülanslı akış](/tr/blog/reynolds-sayisi-laminar-turbulansli-akis)
+- [Akışkan dinamiği temelleri rehberi](/tr/guides/akiskan-dinamigi-temelleri-boru-kanal-akisi)
+
+## Kaynaklar
+
+- EN 10255: Kaynak ve diş açmaya uygun çelik borular, orta ve ağır seri
+- ASME B36.10M: Çelik boru ölçüleri, Schedule 40 ve 80
+- C. F. Colebrook, 1939: Turbulent flow in pipes
+- Crane TP-410: Borularda, vanalarda ve bağlantı elemanlarında akış

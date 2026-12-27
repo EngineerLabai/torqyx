@@ -1,8 +1,8 @@
 ---
 title: "H7/g6 Clearance Fit Explained: Tolerance Zones & Worked Calculation"
-description: "Complete ISO 286-1 clearance fit calculation for a 50 mm H7/g6 shaft-hole pair, including IT grade deviations, multi-diameter table, and real applications."
+description: "What does H7/g6 mean and how large is the clearance? 50 mm example, table by diameter, comparison with H7/h6 and H7/f7, effect of heat."
 date: "2026-12-01"
-dateModified: "2026-12-27"
+dateModified: "2026-12-28"
 tags: ["tolerance", "H7/g6", "clearance fit", "ISO 286", "hole basis"]
 category: "General / Standards"
 draft: false
@@ -11,62 +11,80 @@ canonical: "https://torqyx.com/en/blog/h7-g6-clearance-fit-tolerance-calculation
 seoTitle: "H7/g6 Clearance Fit Calculation (ISO 286-1)"
 ---
 
-The `H7/g6` fit is one of the cornerstone **close-sliding clearance fits** in mechanical engineering. Designers specify it wherever smooth axial movement or light oil-film rotation is needed without radial play opening up excessively.
+In an H7/g6 fit the shaft slides in the hole by hand, without visible play. At a diameter of 50 mm the clearance is between 9 and 50 µm. It is made for parts that slide or are often taken apart, not for fast bearings.
 
 <Image src="/images/blog/h7-g6-gecme-toleransi-bosluk-hesabi.en.svg" alt="Tolerance zones of hole and shaft for Ø50 H7/g6, clearance between 9 and 50 µm" width={720} height={405} caption="The zero line is 50.000 mm." priority />
 
-## ISO 286-1 Fit Components
+## What do H7 and g6 mean?
 
-| Symbol | Meaning | Manufacturing Role |
+- **H7** is the tolerance of the hole. Its lower limit is the nominal size itself, so the hole can never be smaller. At 50 mm the hole is between 50.000 and 50.025 mm.
+- **g6** is the tolerance of the shaft. Its upper limit lies slightly below the nominal size. At 50 mm the shaft is between 49.975 and 49.991 mm.
+- The letter gives the position of the zone and the number gives its width. A larger number means a wider tolerance and a cheaper part.
+
+The hole stays at H7 and the letter of the shaft sets the clearance. This way, one reamer and one gauge serve every fit.
+
+## Clearance calculation: 50 mm example
+
+1. Hole deviations: 0 / +25 µm
+2. Shaft deviations: –25 / –9 µm
+3. Smallest clearance: smallest hole – largest shaft = 0 – (–9) = **9 µm**
+4. Largest clearance: largest hole – smallest shaft = 25 – (–25) = **50 µm**
+
+## H7/g6 table by diameter
+
+| Diameter (mm) | H7 hole (µm) | g6 shaft (µm) | Clearance (µm) |
+|---|---|---|---|
+| 6–10 | 0 / +15 | –14 / –5 | 5–29 |
+| 10–18 | 0 / +18 | –17 / –6 | 6–35 |
+| 18–30 | 0 / +21 | –20 / –7 | 7–41 |
+| 30–50 | 0 / +25 | –25 / –9 | 9–50 |
+| 50–80 | 0 / +30 | –29 / –10 | 10–59 |
+| 80–120 | 0 / +35 | –34 / –12 | 12–69 |
+
+The upper limit belongs to the row: read 30 mm in the row 18–30. The values come from ISO 286-2.
+
+## Compared with the neighboring fits
+
+At a diameter of 50 mm:
+
+| Fit | Clearance (µm) | Use |
 |---|---|---|
-| `H` | Hole fundamental deviation | Zero lower deviation (`EI = 0`) |
-| `g` | Shaft fundamental deviation | Small negative upper allowance (`es < 0`) |
-| `7` | Hole tolerance grade (`IT7`) | Standard reaming or precision boring |
-| `6` | Shaft tolerance grade (`IT6`) | Precision cylindrical grinding |
+| H7/h6 | 0–41 | Part mounted by hand that must not move |
+| H7/g6 | 9–50 | Part that slides by hand |
+| H7/f7 | 25–75 | Shaft turning on an oil film, plain bearing |
 
-Because `H7/g6` follows the **hole-basis system**, shops keep standard reamers fixed for the `H7` bore while adjusting shaft grinding limits (`g6`, `h6`, `k6`, `p6`) to achieve the desired fit class.
+Only 9 µm separate g6 and h6, but you feel it during assembly: with h6, the tightest pair of parts has no clearance at all.
 
-## Worked Example: Ø50 H7/g6
+## A difference of 15 °C closes the gap
 
-For nominal diameters above `30` up to `50 mm` per ISO 286-1:
-- `IT6 = 16 µm`, `IT7 = 25 µm`
-- Fundamental shaft deviation for `g`: `es = −9 µm`
+Steel grows by 12 µm per meter for each 1 °C. If the shaft is 15 °C warmer than the hub, a diameter of 50 mm grows by:
 
-### 1. Bore and Shaft Limit Dimensions
+12 · 10⁻⁶ · 50 · 15 = 0.009 mm = 9 µm
 
-```text
-Hole Ø50 H7: EI = 0 µm,  ES = +25 µm        →  50.000 – 50.025 mm
-Shaft Ø50 g6: es = −9 µm, ei = −9 − 16 = −25 µm →  49.975 – 49.991 mm
-```
+The smallest clearance drops to zero and the shaft can seize. This is why a shaft that turns fast or gets warm is made to f7, not g6.
 
-### 2. Minimum and Maximum Clearance
+## Where is it used?
 
-```text
-Minimum clearance = EI − es = 0 − (−9) = +9 µm
-Maximum clearance = ES − ei = +25 − (−25) = +50 µm
-```
+**Suitable:** guide pins and bushings, a gear that slides on its shaft, adjusting rings, mold parts that are changed often, the inner ring of a bearing on an axle that does not turn.
 
-Every part combination stays strictly positive (**+9 µm to +50 µm**), guaranteeing zero interference even at extreme material limits.
+**Not suitable:** a hub expected to carry torque without a key, a fast plain bearing, a part that must stay in place under vibration.
 
-## Standard H7/g6 Clearance Values Across Diameters
+## Common mistakes
 
-| Nominal Dia. `d` (mm) | Hole `H7` (µm) | Shaft `g6` (µm) | Min Clearance (µm) | Max Clearance (µm) |
-|---|---|---|---|---|
-| `18` (`10–18`) | `+18 / 0` | `−6 / −17` | `6` | `35` |
-| `30` (`18–30`) | `+21 / 0` | `−7 / −20` | `7` | `41` |
-| `50` (`30–50`) | `+25 / 0` | `−9 / −25` | `9` | `50` |
-| `80` (`50–80`) | `+30 / 0` | `−10 / −29` | `10` | `59` |
+- **No form tolerance.** Without the envelope requirement (Ⓔ) on the drawing, the size tolerance does not limit ovality. A shaft that is 10 µm out of round jams in a clearance of 9 µm.
+- **Forgetting the coating.** A chrome layer 5 µm thick makes the diameter 10 µm larger. State on the drawing that the tolerance applies after coating.
+- **Measuring with a caliper.** The g6 zone is 16 µm wide, less than the error of a caliper. Use a micrometer.
+- **Writing g6 everywhere.** This shaft usually has to be ground. If the clearance does not matter, a cheaper tolerance such as h9 is enough.
 
-## Typical Engineering Applications
+## Related pages
 
-- **Journal sleeves and bronze bushings:** Provides space for a thin hydrodynamic lubricant film without severe shaft wobble.
-- **Guide pins, spool valves, and sliding couplings:** Enables smooth low-friction axial indexing during thermal expansion cycles.
-- **Stationary outer bearing rings in removable housings:** Allows slide-in assembly and axial float compensation on non-locating bearings.
+<ToolLink href="/en/tools/tolerance-lab" title="ISO 286 Fit and Tolerance Calculator" description="Choose the diameter and the fit to see the limit sizes and the clearance." />
 
-## Related Calculators and Guides
+- [H7/p6 press fit calculation](/en/blog/h7-p6-interference-fit-removal-force)
+- [Bearing tolerances and ISO 286](/en/blog/bearing-tolerances-iso-286-system)
+- [Tolerance chain and GD&T guide](/en/guides/tolerance-stack-and-gdt-guide)
 
-<ToolLink href="/en/tools/tolerance-lab" title="ISO 286 Fit & Tolerance Calculator" description="Inspect upper/lower deviations and clearance vs. interference envelopes across any diameter band." />
+## Sources
 
-- [Tolerance Stacks and GD&T Guide](/en/guides/tolerance-stack-and-gdt-guide)
-- [Press-Fit Joints and Tolerance Selection](/en/guides/press-fit-joints-tolerance-selection)
-- [Bearing Fits and ISO 286 Tolerances](/en/blog/bearing-tolerances-iso-286-system)
+- ISO 286-1 and ISO 286-2: Tolerance system for linear sizes
+- ISO 14405-1: Dimensional tolerancing and the envelope requirement

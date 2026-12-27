@@ -257,7 +257,7 @@ const PrivacyContentTr = () => (
           href="https://policies.google.com/technologies/partner-sites"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-emerald-700 underline underline-offset-2 hover:text-emerald-600"
+          className="break-words text-emerald-700 underline underline-offset-2 hover:text-emerald-600"
         >
           policies.google.com/technologies/partner-sites
         </a>{" "}
@@ -483,7 +483,7 @@ const PrivacyContentEn = () => (
           href="https://policies.google.com/technologies/partner-sites"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-emerald-700 underline underline-offset-2 hover:text-emerald-600"
+          className="break-words text-emerald-700 underline underline-offset-2 hover:text-emerald-600"
         >
           policies.google.com/technologies/partner-sites
         </a>

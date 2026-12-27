@@ -94,7 +94,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
     }
     return (
       <PageShell>
-        <article className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+        <article className="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
           <h1 className="text-balance text-2xl font-semibold text-slate-900 md:text-3xl">{fallbackCopy.title}</h1>
           <p className="mt-3 text-sm text-slate-600">{fallbackCopy.description}</p>
         </article>
@@ -167,7 +167,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
   return (
     <PageShell>
       <JsonLd data={guideJsonLd} />
-      <article className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+      <article className="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
         <div className="space-y-4">
           <Link href={listHref} className="text-xs font-semibold text-sky-700 hover:underline">
             {copy.back}
@@ -196,7 +196,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
           </div>
         </div>
 
-        <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_260px]">
+        <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_260px]">
           <aside className="order-1 lg:order-2">
             <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 shadow-sm lg:sticky lg:top-24">
               <div className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-500">{copy.tocTitle}</div>
@@ -205,7 +205,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
               ) : (
                 <ul className="space-y-2 text-xs text-slate-600">
                   {toc.map((item) => (
-                    <li key={item.id} className={item.level === 3 ? "pl-4" : item.level === 4 ? "pl-7" : "pl-0"}>
+                    <li key={item.id} className={item.level === 3 ? "hidden pl-4 lg:list-item" : item.level === 4 ? "hidden pl-7 lg:list-item" : "pl-0"}>
                       <a href={`#${item.id}`} className="hover:text-sky-700">
                         <FormulaText text={item.text} prose />
                       </a>

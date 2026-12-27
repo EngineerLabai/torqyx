@@ -304,7 +304,7 @@ export default async function ToolReportRoute({ params, searchParams }: PageProp
     return (
       <PageShell>
         <JsonLd data={{ "@context": "https://schema.org", "@graph": [articleJsonLd, breadcrumbJsonLd] }} />
-        <article className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+        <article className="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
           <div className="space-y-3">
             <Link href={toolHref} className="text-xs font-semibold text-sky-700 hover:underline">
               {guideCopy.backToTool}
@@ -323,7 +323,7 @@ export default async function ToolReportRoute({ params, searchParams }: PageProp
             />
           </div>
 
-          <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_260px]">
+          <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_260px]">
             <div className="space-y-8 mdx-content">
               <section className="space-y-4">
                 <MDXRenderer source={guide.content} locale={locale} />

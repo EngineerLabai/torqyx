@@ -47,9 +47,36 @@ describe("formula notation", () => {
     );
     expect(print(formatProse("Ön yük S_p'ye göre"))).toBe("Ön yük S<sub>p</sub>'ye göre");
   });
+
+  it("keeps psi as a unit", () => {
+    expect(formatFormula("1 psi = 6.895 kPa")).toEqual(["1 psi = 6.895 kPa"]);
+    expect(formatProse("1 bar = 14.5 psi")).toEqual(["1 bar = 14.5 psi"]);
+  });
+});
+
+describe("phone layout", () => {
+  it("gives the text column a fixed share so that a wide table cannot push text off the screen", () => {
+    for (const file of [
+      "app/(blog)/blog/[slug]/page.tsx",
+      "app/guides/[slug]/page.tsx",
+      "app/glossary/[slug]/page.tsx",
+      "app/(tools)/tools/[...slug]/page.tsx",
+    ]) {
+      const source = fs.readFileSync(path.join(process.cwd(), file), "utf8");
+      const grids = source.match(/className="[^"]*\bgrid\b[^"]*lg:grid-cols-\[minmax[^"]*"/g) ?? [];
+      expect(grids.length, file).toBeGreaterThan(0);
+      for (const grid of grids) expect(grid, file).toContain("grid-cols-1");
+    }
+  });
 });
 
 describe("article compilation", () => {
+  it("draws a formula on its own line at full size and leaves formulas in a sentence alone", async () => {
+    const { compiledSource } = await serialize("Oran $a/b$ sabittir.\n\n$$\\frac{a}{b} = 2 \\qquad c = 3$$", mdxSerializeOptions);
+    const formulas = [...compiledSource.matchAll(/application\/x-tex",\s*children: "([^"]+)"/g)].map((match) => match[1]);
+    expect(formulas).toEqual(["a/b", "\\\\displaystyle \\\\frac{a}{b} = 2", "\\\\displaystyle c = 3"]);
+  });
+
   it("keeps step and source lists that are written as props", async () => {
     const { compiledSource } = await serialize(
       '<StepList title="Adımlar" steps={["Torku gir", "Sonucu oku"]} />\n\n<Confidence references={["ISO 281"]} />',

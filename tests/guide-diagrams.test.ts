@@ -68,4 +68,34 @@ describe("guide SVG diagrams", () => {
       }
     }
   });
+
+  it("prints labels with local decimals and real subscripts", () => {
+    const label = (variant: GuideDiagramVariant, locale: "tr" | "en") =>
+      renderToStaticMarkup(GuideDiagram({ variant, locale })).replace(/<\/?t(?:ext|span)[^>]*>/g, "|");
+
+    expect(label("cutting-speed-surface-ra", "tr")).toContain("|0,4 mm|");
+    expect(label("cutting-speed-surface-ra", "en")).toContain("|0.4 mm|");
+    expect(label("pitting-pren-stainless", "tr")).toContain("304 (1.4301)");
+    expect(label("si-us-conversion-bridge", "tr")).toContain("× 25,4");
+
+    for (const variant of Object.values(EXPECTED_GUIDE_DIAGRAMS).flat()) {
+      for (const locale of ["tr", "en"] as const) {
+        const svg = renderToStaticMarkup(GuideDiagram({ variant, locale })).match(/<svg[\s\S]*<\/svg>/)?.[0] ?? "";
+        const text = svg.replace(/<[^>]+>/g, " ");
+        expect(text, `${variant} ${locale}`).not.toMatch(/[A-Za-zα-ω]_[A-Za-z]|\^/);
+        if (locale === "tr") expect(text, variant).not.toMatch(/(?:^|[^A-Za-z0-9.])\d+\.\d{1,3}(?!\d)/);
+      }
+    }
+  });
+
+  it("shades only the area below both limits in the Goodman diagram", () => {
+    const html = renderToStaticMarkup(GuideDiagram({ variant: "goodman-fatigue-envelope", locale: "tr" }));
+    const points = html.match(/<polygon points="([^"]+)" fill="#10b981"/)?.[1].split(" ").map((pair) => pair.split(",").map(Number)) ?? [];
+    expect(points.length).toBe(4);
+    for (const [x, y] of points) {
+      const goodman = 80 + ((x - 85) * 140) / 435;
+      const yieldLine = 50 + ((x - 85) * 170) / 300;
+      expect(y).toBeGreaterThanOrEqual(Math.max(goodman, yieldLine) - 0.6);
+    }
+  });
 });

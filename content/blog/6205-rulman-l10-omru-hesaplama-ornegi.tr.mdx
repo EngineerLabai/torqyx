@@ -1,8 +1,8 @@
 ---
 title: "6205 Rulman L10 Ömrü Hesaplama: Adım Adım ISO 281 Örneği"
-description: "6205 derin oluklu bilyalı rulman için ISO 281 temel nominal L10 ve L10h saat ömrü hesabı, yük-ömür tablosu ve hedef ömür optimizasyonu."
+description: "6205 rulman kaç saat dayanır? ISO 281 ile adım adım L10 hesabı, eksenel yüklü örnek ve üç devir için yük-ömür tablosu."
 date: "2026-12-01"
-dateModified: "2026-12-27"
+dateModified: "2026-12-28"
 tags: ["rulman", "L10 ömrü", "6205", "ISO 281", "ömür hesabı"]
 category: "Güç ve Aktarma"
 draft: false
@@ -10,82 +10,80 @@ readingTime: 5
 canonical: "https://torqyx.com/tr/blog/6205-rulman-l10-omru-hesaplama-ornegi"
 ---
 
-`6205` serisi sabit bilyalı rulman, orta güçlü elektrik motorları, santrifüj pompalar ve hafif konveyör tamburlarında en yaygın kullanılan yataklama elemanlarından biridir. Doğru bir yatak seçimi yalnızca mil çapının (`25 mm`) uymasına değil, gerçek radyal/eksenel yükler altında hedeflenen çalışma saatinin (`L10h`) sağlanmasına bağlıdır.
+6205 rulman 1450 d/dak devirde ve 1,2 kN radyal yükte yaklaşık 18.250 saat dayanır. 20.000 saat isteniyorsa yük 1,16 kN'u geçmemelidir. Hesap ISO 281'in temel ömür formülüyle yapılır; aynı adımlar her bilyalı rulmana uyar.
 
 <Image src="/images/blog/6205-rulman-l10-omru-hesaplama-ornegi.tr.svg" alt="6205 rulmanın 0,8 ile 2,0 kN arasındaki yüklerde saat olarak ömrü ve 20.000 saat hedefi" width={720} height={405} caption="Hedefi yalnız 1,0 kN ve altındaki yükler karşılıyor; 1,2 kN az farkla geride kalıyor." priority />
 
-## 6205 Rulman Teknik Verileri
+## 6205'in verileri
 
-| Parametre | Değer | Açıklama |
-|---|---|---|
-| Rulman serisi | `6205` | Tek sıralı sabit (derin oluklu) bilyalı rulman |
-| İç çap (`d`) | `25 mm` | Mil oturma yüzeyi (önerilen tolerans: `k5`) |
-| Dış çap (`D`) | `52 mm` | Yatak yuvası çapı (önerilen tolerans: `H7`) |
-| Genişlik (`B`) | `15 mm` | Standart eksenel genişlik |
-| Dinamik yük kapasitesi (`C`) | `14,0 kN` | Temel dinamik radyal yük oranı (tipik katalog) |
-| Statik yük kapasitesi (`C₀`) | `7,8 kN` | Kalıcı ezilme referans sınırı |
+| Veri | Değer |
+|---|---|
+| İç çap × dış çap × genişlik | 25 × 52 × 15 mm |
+| Dinamik yük sayısı C | 14,0 kN |
+| Statik yük sayısı C₀ | 7,8 kN |
+| Tolerans, iç bilezik dönüyorsa | Mil k5, yuva H7 |
 
-## Çözümlü Örnek: Fan Motoru Mili
+C üreticiye göre 14,0 ile 14,8 kN arasında değişir. Fark küçük görünür, ama ömür oranın küpüyle büyür: 14,8 kN ile aşağıdaki örnek 18.250 yerine 21.560 saat verir. Kendi rulmanınızın kataloğundaki değeri kullanın.
 
-**Senaryo:** Endüstriyel bir fan motoru `n = 1450 d/dak` devirde dönmekte, sabit radyal yük `F_r = 1,2 kN` ve eksenel yük `F_a = 0 N` taşımaktadır. İşletme hedefi minimum `20.000 saat` nominal L10 ömrüdür.
+## Çözümlü örnek: fan motoru
 
-### Adım 1 — Eşdeğer Dinamik Yük (`P`)
+**Veriler:** 1450 d/dak, radyal yük 1,2 kN, eksenel yük yok, hedef 20.000 saat.
 
-Yalnızca radyal yük etki ettiği için (`F_a = 0`, dolayısıyla `X = 1, Y = 0`):
+1. Eşdeğer yük: P = F_r = 1,2 kN
+2. Ömür: L₁₀ = (C / P)³ = (14,0 / 1,2)³ = 1.588 milyon devir
+3. Saat olarak: L₁₀h = 1.588 · 10⁶ / (60 · 1450) = **18.250 saat**
 
-```text
-P = F_r = 1200 N = 1,2 kN
-```
+Sonuç hedefin %9 altındadır. L₁₀, aynı koşuldaki rulmanların %90'ının ulaştığı ömürdür; onda biri daha erken yorulabilir.
 
-### Adım 2 — Temel L10 Ömrü (Milyon Devir)
+## Hedefe nasıl ulaşılır?
 
-ISO 281'e göre bilyalı rulmanlar için ömür üssü `p = 3` alınır:
+20.000 saat için gereken oran: C / P = (20.000 · 60 · 1450 / 10⁶)^(1/3) = 12,03
 
-```text
-L10 = (C / P)^p
-L10 = (14,0 / 1,2)^3 = (11,67)^3
-L10 ≈ 1.588 milyon devir
-```
+- **Yükü düşürün:** 14,0 / 12,03 = 1,16 kN. Kayış gerginliğini azaltmak veya kasnağı rulmana yaklaştırmak yetebilir.
+- **Büyük rulman seçin:** 6305 de 25 mm mile girer. C değeri yaklaşık 21 kN'dur ve aynı yükte 60.000 saati geçer. Dış çapı 62, genişliği 17 mm'dir; yuvayı değiştirmek gerekir.
 
-### Adım 3 — Saat Cinsinden Ömür (`L10h`)
+## Eksenel yük eklenirse
 
-```text
-L10h = (L10 × 10⁶) / (60 × n)
-L10h = (1.588 × 10⁶) / (60 × 1450)
-L10h ≈ 18.250 saat
-```
+Aynı rulmana 0,4 kN eksenel yük de binsin:
 
-**Değerlendirme:** Elde edilen **18.250 saat**, `20.000 saat` hedefinin yaklaşık `%9` altında kalmaktadır.
+1. f₀ · F_a / C₀ = 14 · 0,4 / 7,8 = 0,72. ISO 281 tablosundan e = 0,26 ve Y = 1,70
+2. F_a / F_r = 0,4 / 1,2 = 0,33. Bu e'den büyük, eksenel yük hesaba girer
+3. P = 0,56 · F_r + Y · F_a = 0,56 · 1,2 + 1,70 · 0,4 = 1,35 kN
+4. L₁₀h = **12.800 saat**
 
-### Adım 4 — 20.000 Saat Hedefini Sağlama Seçenekleri
+Eksenel yük 0,2 kN olsaydı sonuç değişmezdi. F_a / F_r = 0,17 oranı sınırın altında kalır ve P yine 1,2 kN olur.
 
-Hedef ömre ulaşmak için gereken maksimum eşdeğer yük:
+## Yük ve devre göre 6205 ömrü
 
-```text
-C / P = (L10h_hedef × 60 × n / 10⁶)^(1/3)
-C / P = (20.000 × 60 × 1450 / 10⁶)^(1/3) = (1.740)^(1/3) ≈ 12,03
-P_maks = 14,0 / 12,03 ≈ 1,16 kN
-```
+Saat olarak, eksenel yük olmadan:
 
-Kayış gergisini veya fan rotor kütle dengesini optimize ederek yükü `≤ 1,16 kN` seviyesine düşürmek ya da aynı mil çapında daha yüksek `C` kapasiteli **6305 (`d = 25 mm`, `C ≈ 21,2 kN`)** serisine geçmek hedefi rahatlıkla aşar.
-
-## Farklı Yük Seviyelerinde 6205 Rulman Ömrü (`n = 1450 d/dak`)
-
-| Radyal Yük `F_r` (kN) | `C / P` Oranı | `L10` (Milyon Devir) | `L10h` (Saat) |
+| Radyal yük (kN) | 730 d/dak | 1450 d/dak | 2900 d/dak |
 |---|---|---|---|
-| `0,8` | `17,50` | `5.359` | `61.600` |
-| `1,0` | `14,00` | `2.744` | `31.540` |
-| `1,2` | `11,67` | `1.588` | `18.250` |
-| `1,5` | `9,33` | `813` | `9.345` |
-| `2,0` | `7,00` | `343` | `3.943` |
+| 0,8 | 122.400 | 61.600 | 30.800 |
+| 1,0 | 62.650 | 31.540 | 15.770 |
+| 1,2 | 36.260 | 18.250 | 9.130 |
+| 1,5 | 18.560 | 9.345 | 4.670 |
+| 2,0 | 7.830 | 3.943 | 1.970 |
 
-Tabloda görüldüğü gibi yükün `%20` azalması (`1,5 → 1,2 kN`) rulman yorulma ömrünü neredeyse **2 katına** çıkarır.
+Yük %20 azalırsa (1,5'ten 1,2 kN'a) ömür neredeyse iki katına çıkar. Devir iki katına çıkarsa saat yarıya iner.
 
-## İlgili Araçlar ve Kaynaklar
+## Bu sayı neyi söylemez?
 
-<ToolLink href="/tr/tools/bearing-life" title="Rulman Ömrü (L10) Hesaplayıcı" description="Rulman C, P ve devir değerlerinden ISO 281 L10 / L10h ömür değerini hesaplayın." />
+- **Gres ömrünü.** Kapalı rulmanın gresi, hesaplanan yorulma ömründen önce yaşlanabilir. Tabloda 60.000 saat yazması bakımsız 60.000 saat demek değildir.
+- **Kirlenmeyi ve kötü montajı.** Toz, su veya eğri takılan bilezik ömrü hesabın çok altına indirir.
+- **Çok hafif yükü.** Yük C'nin yaklaşık %1'inden (0,14 kN) küçükse bilyalar yuvarlanmak yerine kayar ve yüzey aşınır.
 
-- [Rulman Seçimi İçin Hızlı Rehber](/tr/guides/rulman-secimi-icin-hizli-rehber)
-- [L10 Rulman Ömrü Nedir, Nasıl Hesaplanır?](/tr/blog/rulman-omru-l10-iso-281)
-- [Rulman Toleransları ve ISO 286 Sistemi](/tr/blog/rulman-toleranslari-iso-286-sistemi)
-- **ISO 281** — Rulmanlar — Dinamik yük kapasiteleri ve nominal ömür.
+## İlgili sayfalar
+
+<ToolLink href="/tr/tools/bearing-life" title="Rulman Ömrü (L10) Hesaplayıcı" description="C, P ve devirden L10 ömrünü milyon devir ve saat olarak hesaplayın." />
+
+- [L10 rulman ömrü nedir?](/tr/blog/rulman-omru-l10-iso-281)
+- [C ve C₀ yük sayıları](/tr/blog/dinamik-ve-statik-yuk-kapasitesi-c-ve-c0)
+- [Rulman toleransları](/tr/blog/rulman-toleranslari-iso-286-sistemi)
+- [Rulman seçimi rehberi](/tr/guides/rulman-secimi-icin-hizli-rehber)
+
+## Kaynaklar
+
+- ISO 281: Rulmanlar, dinamik yük sayıları ve anma ömrü
+- ISO 76: Rulmanlar, statik yük sayıları
+- ISO 15: Radyal rulmanların ana ölçüleri

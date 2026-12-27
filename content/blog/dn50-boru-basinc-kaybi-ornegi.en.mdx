@@ -1,85 +1,99 @@
 ---
 title: "DN50 Pipe Pressure Loss Example: Step-by-Step Darcy-Weisbach Calculation"
-description: "Complete Darcy-Weisbach pressure drop example for 25 m of DN50 steel water piping including flow velocity, Reynolds number, friction factor, and flow sensitivity table."
+description: "How much pressure does 10 m³/h of water lose in a DN50 steel pipe? Real bores, Darcy-Weisbach step by step, tables for flow and rust."
 date: "2026-12-01"
-dateModified: "2026-12-27"
+dateModified: "2026-12-28"
 tags: ["pipe", "pressure loss", "DN50", "Darcy-Weisbach", "Reynolds number"]
 category: "Fluids & Thermal"
 draft: false
 readingTime: 5
 canonical: "https://torqyx.com/en/blog/dn50-pipe-pressure-loss-calculation-example"
 seoTitle: "DN50 Pipe Pressure Loss Example (Darcy-Weisbach)"
-seoDescription: "Worked Darcy-Weisbach head loss example for 25 m DN50 steel water pipe: velocity, Reynolds number, and flow sensitivity table."
+seoDescription: "How much pressure does 10 m³/h of water lose in a DN50 steel pipe? Real bores, Darcy-Weisbach step by step, tables for flow and rust."
 ---
 
-`DN50` steel piping (`50.8 mm` nominal internal diameter) is a workhorse size across industrial cooling water, process transfer, and plant utility headers. Undersizing by even one nominal step multiplies friction head loss roughly fourfold, making a transparent Darcy-Weisbach check essential before ordering pumps and valves.
+In a DN50 steel pipe of the medium series, 10 m³/h of water loses about 0.34 bar in every 100 meters. On a straight run of 25 meters the loss is 8.4 kPa, or 0.084 bar. Below you will find the calculation step by step, then tables for other flows, wall thicknesses and old pipe.
 
-<Image src="/images/blog/dn50-boru-basinc-kaybi-ornegi.en.svg" alt="Pressure loss per meter against flow in DN50 steel pipe: 116 Pa at 5 m³/h and 1,566 Pa at 20 m³/h" width={720} height={405} caption="Bore 50.8 mm, roughness 0.046 mm. Twice the flow means about 3.7 times the loss." priority />
+<Image src="/images/blog/dn50-boru-basinc-kaybi-ornegi.en.svg" alt="Pressure loss per meter against flow in DN50 steel pipe: 93 Pa at 5 m³/h and 1,250 Pa at 20 m³/h" width={720} height={405} caption="Bore 53.1 mm, roughness 0.046 mm. Twice the flow means about 3.7 times the loss." priority />
 
-## Line Design Parameters
+## First, the real bore
 
-| Parameter | Value | Reference Note |
-|---|---|---|
-| Pipe specification | EN 10255 / Schedule 40 | Commercial steel pipe |
-| Nominal size | `DN50` | Actual inside diameter `d = 50.8 mm = 0.0508 m` |
-| Straight run length (`L`) | `25 m` | Horizontal supply leg |
-| Fluid | Water (`20 °C`) | `ρ = 998 kg/m³`, `ν = 1.004 × 10⁻⁶ m²/s` |
-| Flow rate (`Q`) | `10 m³/h` | `0.002778 m³/s` |
-| Absolute roughness (`ε`) | `0.046 mm` | New commercial steel |
+DN50 is a name, not a bore. The outside diameter is 60.3 mm; the bore depends on the wall thickness:
 
-## Worked Calculation Steps
+| Pipe | Wall thickness (mm) | Bore (mm) | Loss at 10 m³/h of water (Pa/m) |
+|---|---|---|---|
+| EN 10255 medium series | 3.6 | 53.1 | 337 |
+| Schedule 40 | 3.9 | 52.5 | 357 |
+| EN 10255 heavy series | 4.5 | 51.3 | 400 |
+| Schedule 80 | 5.5 | 49.2 | 492 |
 
-### Step 1 — Mean Flow Velocity (`v`)
+Using the heavy series instead of the medium series raises the loss by 19%. Taking the bore as 2 inches, that is 50.8 mm, also overstates the loss of a medium series pipe by 25%.
 
-```text
-A = (π / 4) × d² = (π / 4) × 0.0508² = 0.002027 m²
-v = Q / A = 0.002778 / 0.002027 = 1.37 m/s
-```
+## Worked example: 25 m line
 
-At `1.37 m/s`, the line stays right in the middle of the recommended `1.0–2.5 m/s` economic water-velocity band.
+**Data:** water at 20 °C (ρ = 998 kg/m³, ν = 1.004 · 10⁻⁶ m²/s), Q = 10 m³/h = 0.002778 m³/s, bore 53.1 mm, new steel pipe (ε = 0.046 mm).
 
-### Step 2 — Reynolds Number (`Re`)
+1. Area: A = π / 4 · 0.0531² = 0.002215 m²
+2. Velocity: v = 0.002778 / 0.002215 = 1.254 m/s
+3. Reynolds number: Re = 1.254 · 0.0531 / (1.004 · 10⁻⁶) = 66,300, turbulent
+4. Relative roughness: ε / d = 0.046 / 53.1 = 0.00087
+5. Friction factor (Colebrook-White): f = 0.0228
+6. Loss: ΔP = 0.0228 · (25 / 0.0531) · (998 · 1.254² / 2) = 8,420 Pa = **8.4 kPa**
 
-```text
-Re = (v × d) / ν = (1.37 × 0.0508) / (1.004 × 10⁻⁶)
-Re ≈ 69,320  → Fully turbulent flow (Re > 4000)
-```
+This equals 0.86 m of water. The Colebrook-White equation has to be solved by iteration. By hand, the Swamee-Jain formula is enough; here it gives 0.0229:
 
-### Step 3 — Friction Factor (`f`)
+$$f = \frac{0.25}{\left[\log_{10}\left(\dfrac{\varepsilon}{3.7 \cdot d} + \dfrac{5.74}{Re^{0.9}}\right)\right]^2}$$
 
-With relative roughness `ε / d = 0.046 / 50.8 = 9.06 × 10⁻⁴`, Swamee-Jain gives an explicit match close to Colebrook-White iteration:
+## Loss by flow
 
-```text
-f = 0.25 / [log10( ε/(3.7×d) + 5.74/Re^0.9 )]²
-f ≈ 0.0228
-```
-
-### Step 4 — Darcy-Weisbach Pressure Drop (`ΔP`)
-
-```text
-ΔP = f × (L / d) × (ρ × v² / 2)
-ΔP = 0.0228 × (25 / 0.0508) × (998 × 1.37² / 2)
-ΔP = 0.0228 × 492.1 × 936.6
-ΔP ≈ 10,500 Pa = 10.5 kPa ≈ 0.11 bar
-```
-
-**Result:** Straight-run friction loss for `10 m³/h` of water across `25 m` of `DN50` steel pipe is roughly **0.11 bar (`1.07 m` head)**.
-
-## DN50 Pressure Drop Sensitivity by Flow Rate
-
-| Flow `Q` (m³/h) | Velocity `v` (m/s) | Reynolds `Re` | Friction `f` | Unit Loss `ΔP/L` (Pa/m) |
+| Flow (m³/h) | Velocity (m/s) | Re | f | Loss (Pa/m) |
 |---|---|---|---|---|
-| `5` | `0.69` | `34,700` | `0.025` | `116` |
-| `10` | `1.37` | `69,320` | `0.023` | `420` |
-| `15` | `2.06` | `104,000` | `0.022` | `904` |
-| `20` | `2.74` | `138,600` | `0.021` | `1,566` |
+| 5 | 0.63 | 33,200 | 0.0252 | 93 |
+| 10 | 1.25 | 66,300 | 0.0228 | 337 |
+| 15 | 1.88 | 99,500 | 0.0217 | 723 |
+| 20 | 2.51 | 132,700 | 0.0211 | 1,250 |
 
-Doubling flow from `10` to `20 m³/h` multiplies the straight-pipe pressure drop by about **3.7**. In compact equipment skids, always add minor fitting losses (`ΔP_minor = Σξ · ρ·v²/2`) for elbows, valves, and strainers.
+Twice the flow means about 3.7 times the loss. For your own line, multiply the value in Pa/m by the length.
 
-## Related Calculators and Guides
+## Add the elbows and valves
 
-<ToolLink href="/en/tools/pipe-pressure-loss" title="Pipe Pressure Loss Calculator" description="Solve iterative Colebrook-White friction factors and total line loss across standard pipe schedules." />
+Suppose the same line has 4 short threaded elbows (K = 1.5) and 2 ball valves (K = 0.2):
 
-- [Fluid Dynamics Fundamentals: Pipe and Duct Flow](/en/guides/fluid-dynamics-pipe-duct-flow)
-- [Darcy-Weisbach Pipe Pressure Loss Guide](/en/blog/darcy-weisbach-pipe-pressure-loss)
-- [Pipe Sizing: Speed and Pressure Balance](/en/blog/pipe-sizing-velocity-pressure-balance)
+- Total K = 4 · 1.5 + 2 · 0.2 = 6.4
+- ΔP = 6.4 · 998 · 1.254² / 2 = 5,000 Pa = 5.0 kPa
+- Total for the line: 8.4 + 5.0 = **13.4 kPa**
+
+In a short line, the fittings add more than half of the loss of the straight pipe. In a long line their share becomes small.
+
+## When the pipe gets old
+
+At 10 m³/h, if the bore stays the same:
+
+| Inside of the pipe | Roughness (mm) | Loss (Pa/m) |
+|---|---|---|
+| New steel | 0.046 | 337 |
+| Light rust | 0.2 | 437 |
+| Rusty | 0.5 | 563 |
+| Heavy rust | 1.0 | 712 |
+
+Rust also narrows the bore, so the real increase is larger. If you size the pump for new pipe, the flow will drop after a few years.
+
+## One size smaller or larger
+
+At the same flow, DN40 (bore 41.9 mm) loses 1,105 Pa/m and DN65 (bore 68.9 mm) loses 92 Pa/m. One size smaller makes the loss 3.3 times larger, and one size larger cuts it to about a quarter.
+
+## Related pages
+
+<ToolLink href="/en/tools/pipe-pressure-loss" title="Pipe Pressure Loss Calculator" description="Velocity, Reynolds number and pressure loss from flow, bore and roughness." />
+
+- [The Darcy-Weisbach equation](/en/blog/darcy-weisbach-pipe-pressure-loss)
+- [How to choose a pipe size](/en/blog/pipe-sizing-velocity-pressure-balance)
+- [Reynolds number: laminar and turbulent flow](/en/blog/reynolds-number-laminar-turbulent-flow)
+- [Fluid dynamics basics guide](/en/guides/fluid-dynamics-pipe-duct-flow)
+
+## Sources
+
+- EN 10255: Steel tubes for welding and threading, medium and heavy series
+- ASME B36.10M: Steel pipe dimensions, Schedule 40 and 80
+- C. F. Colebrook, 1939: Turbulent flow in pipes
+- Crane TP-410: Flow of fluids through valves, fittings and pipe

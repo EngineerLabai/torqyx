@@ -4,7 +4,8 @@ export function PumpSystemOperatingPointDiagram({ locale }: DiagramProps) {
   const isTr = locale === "tr";
   return (
     <DiagramFrame
-      title={isTr ? "Pompa H–Q Eğrisi, Sistem Eğrisi ve Çalışma Noktası (BEP)" : "Pump H–Q Curve, System Curve & Operating Point (BEP)"}
+      locale={locale}
+      title={isTr ? "Pompa eğrisi ile sistem eğrisinin kesiştiği çalışma noktası" : "Operating point where the pump curve meets the system curve"}
       ariaLabel={
         isTr
           ? "Pompa basma yüksekliği eğrisi ile statik yük artı sürtünme kaybı sistem eğrisinin BEP noktasında kesişimi"
@@ -12,46 +13,45 @@ export function PumpSystemOperatingPointDiagram({ locale }: DiagramProps) {
       }
       caption={
         isTr
-          ? "Seçilen çalışma noktası (BEP) en yüksek verim bölgesinin %80–%110 aralığında kalmalıdır; kısma vanası yerine frekans invertörü (VFD) kübik enerji tasarrufu sağlar."
-          : "Select the operating point within 80%–110% of BEP; reducing flow via VFD speed follows affinity laws (P ∝ n³) unlike throttling valves."
+          ? "Çalışma noktası, en verimli debinin (BEP) %80–110'u arasında kalmalıdır. Debiyi vanayla kısmak yerine devri düşürmek enerjiyi çok daha fazla azaltır: güç devrin küpüyle değişir."
+          : "Keep the operating point between 80% and 110% of the best efficiency flow (BEP). Lowering the speed saves far more energy than throttling with a valve: power changes with the cube of the speed."
       }
     >
-      <rect x="0" y="0" width="640" height="270" fill="#ffffff" />
       <line x1="72" y1="215" x2="555" y2="215" stroke="#475569" strokeWidth="1.5" />
       <line x1="72" y1="28" x2="72" y2="215" stroke="#475569" strokeWidth="1.5" />
       <text x="315" y="246" textAnchor="middle" fontSize="11" fontWeight="600" fill="#334155">
-        {isTr ? "Debi Q [m³/h]" : "Flow Rate Q [m³/h]"}
+        {isTr ? "Debi Q [m³/h]" : "Flow Q [m³/h]"}
       </text>
       <text x="24" y="122" textAnchor="middle" fontSize="11" fontWeight="600" fill="#334155" transform="rotate(-90 24 122)">
-        {isTr ? "Basma Yüksekliği H [m]" : "Total Head H [m]"}
+        {isTr ? "Basma yüksekliği H [m]" : "Head H [m]"}
       </text>
 
       {/* BEP band */}
       <rect x="285" y="34" width="110" height="181" fill="#dcfce7" opacity="0.55" />
       <text x="340" y="50" textAnchor="middle" fontSize="10" fontWeight="700" fill="#047857">
-        {isTr ? "BEP Verim Bandı" : "BEP Zone"}
+        {isTr ? "En verimli bölge" : "Best efficiency"}
       </text>
 
       {/* Pump H-Q curve */}
       <path d="M 72 60 Q 290 66 510 185" fill="none" stroke="#0284c7" strokeWidth="3.2" />
       <text x="140" y="55" fontSize="10.5" fontWeight="700" fill="#0369a1">
-        {isTr ? "Pompa Eğrisi (n₁)" : "Pump H–Q (n₁)"}
+        {isTr ? "Pompa eğrisi" : "Pump curve"}
       </text>
 
       {/* System curve */}
       <path d="M 72 162 Q 260 156 500 50" fill="none" stroke="#dc2626" strokeWidth="3" />
       <line x1="72" y1="162" x2="500" y2="162" stroke="#94a3b8" strokeDasharray="4 3" strokeWidth="1.2" />
-      <text x="435" y="176" fontSize="10" fill="#64748b">
-        H_statik
+      <text x="84" y="177" fontSize="10" fill="#64748b">
+        {isTr ? "statik yükseklik" : "static head"}
       </text>
       <text x="455" y="45" fontSize="10.5" fontWeight="700" fill="#b91c1c">
-        {isTr ? "Sistem Eğrisi" : "System Curve"}
+        {isTr ? "Sistem eğrisi" : "System curve"}
       </text>
 
       {/* Intersection */}
       <circle cx="342" cy="112" r="6" fill="#059669" stroke="#ffffff" strokeWidth="2" />
-      <text x="355" y="128" fontSize="10.5" fontWeight="700" fill="#047857">
-        {isTr ? "Çalışma Noktası" : "Operating Point"}
+      <text x="376" y="113" fontSize="10.5" fontWeight="700" fill="#047857">
+        {isTr ? "Çalışma noktası" : "Operating point"}
       </text>
     </DiagramFrame>
   );
@@ -61,7 +61,8 @@ export function PumpTypeHeadFlowDiagram({ locale }: DiagramProps) {
   const isTr = locale === "tr";
   return (
     <DiagramFrame
-      title={isTr ? "Pompa Ailesi Seçim Haritası: Debi vs Basınç & Viskozite" : "Pump Family Selection Envelope: Flow vs. Head & Viscosity"}
+      locale={locale}
+      title={isTr ? "Hangi pompa hangi debi, basınç ve viskoziteye uyar?" : "Which pump suits which flow, pressure and viscosity?"}
       ariaLabel={
         isTr
           ? "Santrifüj, dişli, vida ve pistonlu pompaların debi-basınç ve yüksek viskozite uygulama bölgeleri"
@@ -69,16 +70,15 @@ export function PumpTypeHeadFlowDiagram({ locale }: DiagramProps) {
       }
       caption={
         isTr
-          ? "Viskozite > 150 cSt olduğunda santrifüj pompa verimi hızla düşer; pozitif deplasmanlı (dişli/vida) pompalar devreye girer."
-          : "Above ~150 cSt viscosity, centrifugal efficiency plunges and positive displacement pumps (gear, screw, diaphragm) take over."
+          ? "Aralıklar yaklaşıktır. Viskozite 150 cSt'yi geçince santrifüj pompanın verimi hızla düşer; dişli, vidalı veya pistonlu pompa seçilir."
+          : "The ranges are approximate. Above 150 cSt the efficiency of a centrifugal pump drops quickly; choose a gear, screw or piston pump."
       }
     >
-      <rect x="0" y="0" width="640" height="270" fill="#ffffff" />
       {[
-        { x: 24, y: 26, w: 286, h: 100, title: isTr ? "Santrifüj (Radyal / Kademeli)" : "Centrifugal (Radial / Multistage)", sub: isTr ? "Yüksek debi, düşük-orta viskozite (<150 cSt)" : "High flow, clean low-viscosity (<150 cSt)", tag: "0.5–5000 m³/h · ≤40 bar", bg: "#eff6ff", br: "#93c5fd", tc: "#1e3a8a" },
-        { x: 330, y: 26, w: 286, h: 100, title: isTr ? "İçten / Dıştan Dişli Pompa" : "External / Internal Gear Pump", sub: isTr ? "Yağlama ve hidrolik, yüksek viskozite (≤100k cSt)" : "Oils & polymers, steady metering (≤100k cSt)", tag: isTr ? "1–300 bar · Düşük pulsasyon" : "1–300 bar · Low pulsation", bg: "#ecfdf5", br: "#6ee7b7", tc: "#065f46" },
-        { x: 24, y: 142, w: 286, h: 100, title: isTr ? "Eksantrik Vidalı / Monopompa" : "Progressive Cavity / Screw", sub: isTr ? "Çamurlu, tanecikli, kesme hassasiyetli akışkan" : "Slurry, viscous paste, shear-sensitive fluid", tag: isTr ? "≤48 bar · Kendi emişli" : "≤48 bar · Self-priming", bg: "#fffbeb", br: "#fcd34d", tc: "#92400e" },
-        { x: 330, y: 142, w: 286, h: 100, title: isTr ? "Eksenel Pistonlu / Plunger" : "Axial Piston / Triplex Plunger", sub: isTr ? "Çok yüksek basınçlı hidrolik ve dozajlama" : "Ultra-high pressure hydraulic & metering", tag: isTr ? "150–700 bar · %92+ verim" : "150–700 bar · 92%+ efficiency", bg: "#fff1f2", br: "#fda4af", tc: "#9f1239" },
+        { x: 24, y: 26, w: 286, h: 100, title: isTr ? "Santrifüj pompa" : "Centrifugal pump", sub: isTr ? "Yüksek debi, ince akışkan (150 cSt'ye kadar)" : "High flow, thin fluid (up to 150 cSt)", tag: isTr ? "0,5–5000 m³/h, 40 bar'a kadar" : "0.5–5000 m³/h, up to 40 bar", bg: "#eff6ff", br: "#93c5fd", tc: "#1e3a8a" },
+        { x: 330, y: 26, w: 286, h: 100, title: isTr ? "Dişli pompa" : "Gear pump", sub: isTr ? "Yağ ve hidrolik, kalın akışkan" : "Oil and hydraulics, thick fluid", tag: isTr ? "1–300 bar, düzgün akış" : "1–300 bar, even flow", bg: "#ecfdf5", br: "#6ee7b7", tc: "#065f46" },
+        { x: 24, y: 142, w: 286, h: 100, title: isTr ? "Eksantrik vidalı pompa" : "Progressive cavity pump", sub: isTr ? "Çamur, tanecikli ve ezilmemesi gereken akışkan" : "Slurry, solids, fluid that must not be sheared", tag: isTr ? "48 bar'a kadar, kendi emer" : "Up to 48 bar, self-priming", bg: "#fffbeb", br: "#fcd34d", tc: "#92400e" },
+        { x: 330, y: 142, w: 286, h: 100, title: isTr ? "Pistonlu pompa" : "Piston pump", sub: isTr ? "Yüksek basınçlı hidrolik ve dozajlama" : "High-pressure hydraulics and metering", tag: isTr ? "150–700 bar, verim %90 ve üzeri" : "150–700 bar, efficiency 90% and more", bg: "#fff1f2", br: "#fda4af", tc: "#9f1239" },
       ].map((c) => (
         <g key={c.title} transform={`translate(${c.x}, ${c.y})`}>
           <rect x="0" y="0" width={c.w} height={c.h} rx="12" fill={c.bg} stroke={c.br} strokeWidth="1.5" />
@@ -101,7 +101,8 @@ export function PipeThermalExpansionLoopDiagram({ locale }: DiagramProps) {
   const isTr = locale === "tr";
   return (
     <DiagramFrame
-      title={isTr ? "Boru Hattı Termal Uzama (ΔL) ve U-Kompansatör Kontrolü" : "Pipe Thermal Expansion (ΔL) & U-Bend Loop Relief"}
+      locale={locale}
+      title={isTr ? "Isınan borunun uzamasını karşılayan U dönüş" : "A U-shaped loop takes up the expansion of a hot pipe"}
       ariaLabel={
         isTr
           ? "Sabit mesnetler arasına yerleştirilen U-kompansatör ve eksenel körüklü genleşme parçası"
@@ -109,11 +110,10 @@ export function PipeThermalExpansionLoopDiagram({ locale }: DiagramProps) {
       }
       caption={
         isTr
-          ? "ΔL = L · α · ΔT formülüyle 100 m çelik boruda ΔT = 100 °C değişimi ~120 mm uzama üretir; sabit ankraj ve kılavuzsuz hat flanşları kırar."
-          : "By ΔL = L·α·ΔT, a 100 m steel pipe heating 100 °C grows ~120 mm; anchor points and expansion loops prevent nozzle overloads."
+          ? "100 m çelik boru 100 °C ısınınca ΔL = L · α · ΔT = 120 mm uzar. U dönüş esneyerek bu uzamayı alır; kılavuzlar borunun yana kaçmasını önler."
+          : "A steel pipe of 100 m heated by 100 °C grows by ΔL = L · α · ΔT = 120 mm. The loop bends and takes up this length; the guides keep the pipe from moving sideways."
       }
     >
-      <rect x="0" y="0" width="640" height="270" fill="#ffffff" />
       {/* Anchored pipe with U-loop */}
       <g transform="translate(40, 32)">
         {/* Fixed anchors */}
@@ -149,7 +149,7 @@ export function PipeThermalExpansionLoopDiagram({ locale }: DiagramProps) {
         <line x1="485" y1="126" x2="440" y2="126" stroke="#dc2626" strokeWidth="2.5" />
         <polygon points="444,121 436,126 444,131" fill="#dc2626" />
         <text x="280" y="24" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#0369a1">
-          {isTr ? "U-Kompansatör Genleşme Çevrimi" : "U-Bend Expansion Loop"}
+          {isTr ? "U dönüş" : "Expansion loop"}
         </text>
         <text x="280" y="114" textAnchor="middle" fontSize="12" fontWeight="700" fill="#dc2626">
           ΔL = L · α · ΔT
@@ -157,8 +157,8 @@ export function PipeThermalExpansionLoopDiagram({ locale }: DiagramProps) {
       </g>
       <text x="320" y="246" textAnchor="middle" fontSize="10.5" fill="#475569">
         {isTr
-          ? "α_çelik ≈ 12×10⁻⁶ 1/°C  |  α_paslanmaz ≈ 16×10⁻⁶ 1/°C  |  α_bakır ≈ 17×10⁻⁶ 1/°C"
-          : "α_steel ≈ 12×10⁻⁶ /°C  |  α_304SS ≈ 16×10⁻⁶ /°C  |  α_copper ≈ 17×10⁻⁶ /°C"}
+          ? "α (10⁻⁶ 1/°C): çelik 12, paslanmaz çelik 16, bakır 17"
+          : "α (10⁻⁶ 1/°C): steel 12, stainless steel 16, copper 17"}
       </text>
     </DiagramFrame>
   );
@@ -168,7 +168,8 @@ export function InsulationHeatLossProfileDiagram({ locale }: DiagramProps) {
   const isTr = locale === "tr";
   return (
     <DiagramFrame
-      title={isTr ? "Çok Katmanlı Yalıtımda Radyal Sıcaklık Düşümü ve Çiğ Noktası" : "Radial Thermal Gradient Across Pipe Insulation & Condensation Risk"}
+      locale={locale}
+      title={isTr ? "Yalıtımlı boruda sıcaklığın içten dışa düşüşü" : "Temperature from the inside to the outside of an insulated pipe"}
       ariaLabel={
         isTr
           ? "Boru iç akışkanı, çelik cidar ve yalıtım katmanı boyunca sıcaklık gradyanı ve dış yüzeyin çiğ noktası T_dew üzerinde kalması"
@@ -176,11 +177,10 @@ export function InsulationHeatLossProfileDiagram({ locale }: DiagramProps) {
       }
       caption={
         isTr
-          ? "Yalıtım kalınlığı (d_ins) yalnızca enerji kaybını azaltmaz; soğuk hatlarda dış yüzey sıcaklığını çiğ noktası (T_dew) üzerinde tutarak terlemeyi önler."
-          : "Insulation thickness governs both heat loss Q and outer jacket temperature—keeping cold lines safely above ambient dew point T_dew."
+          ? "Düşüşün neredeyse tamamı yalıtımdadır, çünkü çelik ısıyı çok daha iyi iletir. Soğuk hatta aynı yalıtım dış yüzeyi çiğ noktasının üstünde tutar ve terlemeyi önler."
+          : "Almost the whole drop is in the insulation, because steel conducts heat far better. On a cold line the same insulation keeps the surface above the dew point and prevents condensation."
       }
     >
-      <rect x="0" y="0" width="640" height="270" fill="#ffffff" />
       {/* Layers */}
       <g transform="translate(50, 34)">
         <rect x="0" y="0" width="90" height="170" fill="#fee2e2" stroke="#fca5a5" strokeWidth="1" />
@@ -199,7 +199,7 @@ export function InsulationHeatLossProfileDiagram({ locale }: DiagramProps) {
           {isTr ? "Yalıtım (λ = 0,035–0,045 W/m·K)" : "Insulation (λ = 0.035–0.045 W/m·K)"}
         </text>
         <text x="435" y="190" textAnchor="middle" fontSize="10" fontWeight="700" fill="#475569">
-          {isTr ? "Ortam T_∞" : "Ambient T_∞"}
+          {isTr ? "Ortam" : "Air"}
         </text>
 
         {/* Temperature curve */}
@@ -210,16 +210,16 @@ export function InsulationHeatLossProfileDiagram({ locale }: DiagramProps) {
           strokeWidth="3.2"
         />
         <text x="52" y="28" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#b91c1c">
-          T_i = 180°C
+          T_i = 180 °C
         </text>
         <text x="342" y="124" fontSize="10.5" fontWeight="700" fill="#b91c1c">
-          T_s ≤ 45°C
+          T_s = 45 °C
         </text>
       </g>
       <text x="320" y="252" textAnchor="middle" fontSize="10.5" fill="#334155">
         {isTr
-          ? "Emniyet Kuralı: Dokunma koruması için T_s ≤ 50°C | Terleme önleme için T_s > T_dew"
-          : "Safety Criterion: Touch protection T_s ≤ 50°C  |  Anti-sweat cold pipe T_s > T_dew"}
+          ? "Yüzey sıcaklığı T_s: sıcak hatta dokunma için en çok 50 °C, soğuk hatta çiğ noktasının üstünde"
+          : "Surface temperature T_s: at most 50 °C to touch on a hot line, above the dew point on a cold line"}
       </text>
     </DiagramFrame>
   );
@@ -229,7 +229,8 @@ export function TitaniumStrengthTemperatureDiagram({ locale }: DiagramProps) {
   const isTr = locale === "tr";
   return (
     <DiagramFrame
-      title={isTr ? "Titanyum Alaşımlarının Özgül Mukavemet ve Sıcaklık Dayanımı" : "Titanium Alloys: Specific Strength & Elevated Temperature Retention"}
+      locale={locale}
+      title={isTr ? "Sıcaklık arttıkça özgül dayanım (şematik)" : "Specific strength as temperature rises (schematic)"}
       ariaLabel={
         isTr
           ? "Ti-6Al-4V Grade 5, alüminyum 7075 ve 316L paslanmaz çeliğin sıcaklık artışıyla akma dayanımı düşüş eğrileri"
@@ -237,26 +238,25 @@ export function TitaniumStrengthTemperatureDiagram({ locale }: DiagramProps) {
       }
       caption={
         isTr
-          ? "Ti-6Al-4V çeliğin %57 yoğunluğunda 880+ MPa akma dayanımı sunar ve 400°C'ye kadar alüminyumun çok ötesinde dayanımını korur."
-          : "At 57% the density of steel, Ti-6Al-4V delivers 880+ MPa yield strength and maintains structural stability up to 400 °C."
+          ? "Ti-6Al-4V'nin yoğunluğu çeliğin %57'sidir, akma dayanımı oda sıcaklığında yaklaşık 880 MPa'dır. 7075 alüminyum 150 °C'den sonra dayanımını hızla yitirir."
+          : "Ti-6Al-4V has 57% of the density of steel and a yield strength of about 880 MPa at room temperature. 7075 aluminum loses its strength quickly above 150 °C."
       }
     >
-      <rect x="0" y="0" width="640" height="270" fill="#ffffff" />
       <line x1="72" y1="215" x2="545" y2="215" stroke="#475569" strokeWidth="1.5" />
       <line x1="72" y1="28" x2="72" y2="215" stroke="#475569" strokeWidth="1.5" />
       <text x="308" y="246" textAnchor="middle" fontSize="11" fontWeight="600" fill="#334155">
-        {isTr ? "Çalışma Sıcaklığı [°C]" : "Operating Temperature [°C]"}
+        {isTr ? "Çalışma sıcaklığı [°C]" : "Operating temperature [°C]"}
       </text>
       <text x="24" y="122" textAnchor="middle" fontSize="11" fontWeight="600" fill="#334155" transform="rotate(-90 24 122)">
-        {isTr ? "Özgül Dayanım [kN·m/kg]" : "Specific Strength [kN·m/kg]"}
+        {isTr ? "Akma dayanımı / yoğunluk" : "Yield strength / density"}
       </text>
       {/* Ticks */}
       {[
-        { x: 90, t: "20°C" },
-        { x: 205, t: "150°C" },
-        { x: 325, t: "300°C" },
-        { x: 445, t: "450°C" },
-        { x: 525, t: "550°C" },
+        { x: 90, t: "20" },
+        { x: 205, t: "150" },
+        { x: 325, t: "300" },
+        { x: 445, t: "450" },
+        { x: 525, t: "550" },
       ].map((tk) => (
         <text key={tk.t} x={tk.x} y="230" textAnchor="middle" fontSize="9.5" fill="#64748b">
           {tk.t}
@@ -265,17 +265,17 @@ export function TitaniumStrengthTemperatureDiagram({ locale }: DiagramProps) {
       {/* Ti-6Al-4V */}
       <path d="M 90 48 Q 300 62 460 112 L 525 148" fill="none" stroke="#0284c7" strokeWidth="3.2" />
       <text x="375" y="66" fontSize="11" fontWeight="700" fill="#0369a1">
-        Ti-6Al-4V (Grade 5 · ρ = 4.43 g/cm³)
+        Ti-6Al-4V, 4.43 g/cm³
       </text>
       {/* Al 7075 */}
       <path d="M 90 66 Q 185 88 265 188 L 325 212" fill="none" stroke="#d97706" strokeWidth="2.8" />
-      <text x="195" y="148" fontSize="10.5" fontWeight="700" fill="#b45309">
-        {isTr ? "Al 7075-T6 (150 °C üstünde düşer)" : "Al 7075-T6 (drops above 150 °C)"}
+      <text x="246" y="150" fontSize="10.5" fontWeight="700" fill="#b45309">
+        {isTr ? "7075-T6 alüminyum, 2,81 g/cm³" : "7075-T6 aluminum, 2.81 g/cm³"}
       </text>
       {/* 316L SS */}
       <path d="M 90 175 L 525 188" fill="none" stroke="#64748b" strokeWidth="2.5" strokeDasharray="5 3" />
       <text x="390" y="176" fontSize="10.5" fontWeight="700" fill="#475569">
-        AISI 316L (ρ = 8.0 g/cm³)
+        316L, 8.0 g/cm³
       </text>
     </DiagramFrame>
   );
@@ -285,7 +285,8 @@ export function TitaniumHeatZoneShieldingDiagram({ locale }: DiagramProps) {
   const isTr = locale === "tr";
   return (
     <DiagramFrame
-      title={isTr ? "Titanyum TIG Kaynağında Çift Argon Koruması ve Renk Kodu" : "Titanium TIG Welding: Trailing Argon Shield & Heat-Tint Limits"}
+      locale={locale}
+      title={isTr ? "Titanyum TIG kaynağında argon koruması ve kaynak rengi" : "Argon shielding and weld color in titanium TIG welding"}
       ariaLabel={
         isTr
           ? "Torç birincil argon gazı, arka takip koruma pabucu, kök koruma gazı ve gümüşten maviye kaynak renk kabul sınırı"
@@ -293,11 +294,10 @@ export function TitaniumHeatZoneShieldingDiagram({ locale }: DiagramProps) {
       }
       caption={
         isTr
-          ? "Titanyum 400°C üzerinde oksijen ve azotu emip kırılgan alfa-kılıf oluşturur; kaynak sonrası parlak gümüş veya açık saman rengi zorunludur."
-          : "Above 400 °C hot titanium absorbs O₂/N₂ forming brittle alpha-case; trailing and back-purge argon must yield bright silver weld beads."
+          ? "Titanyum 400 °C'nin üstünde oksijen ve azotu emer ve gevrekleşir. Bu yüzden kaynağın önü, arkası ve kökü argonla korunur; dikişin rengi korumanın yeterli olup olmadığını gösterir."
+          : "Above 400 °C titanium absorbs oxygen and nitrogen and turns brittle. This is why argon protects the weld in front, behind and at the root; the color of the bead shows whether the shielding was good enough."
       }
     >
-      <rect x="0" y="0" width="640" height="270" fill="#ffffff" />
       {/* Torch & trailing shield schematic */}
       <g transform="translate(36, 26)">
         <rect x="0" y="110" width="350" height="26" rx="3" fill="#cbd5e1" stroke="#475569" strokeWidth="1.5" />
@@ -307,15 +307,15 @@ export function TitaniumHeatZoneShieldingDiagram({ locale }: DiagramProps) {
         {/* Trailing shield */}
         <rect x="85" y="64" width="100" height="24" rx="4" fill="#bae6fd" stroke="#0284c7" strokeWidth="1.5" />
         <text x="135" y="80" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#0369a1">
-          {isTr ? "Arka Koruma (Ar)" : "Trailing Shield"}
+          {isTr ? "Arka koruma" : "Trailing shield"}
         </text>
         {/* Back purge box */}
         <rect x="85" y="136" width="210" height="28" rx="4" fill="#e0f2fe" stroke="#0284c7" strokeWidth="1.2" />
         <text x="190" y="154" textAnchor="middle" fontSize="10" fontWeight="700" fill="#0369a1">
-          {isTr ? "Kök Koruması: %99.995 Ar (< 50 ppm O₂)" : "Back Purge: 99.995% Argon (< 50 ppm O₂)"}
+          {isTr ? "Kök koruması: %99,995 argon" : "Back purge: 99.995% argon"}
         </text>
         <text x="205" y="24" textAnchor="middle" fontSize="10" fontWeight="700" fill="#0f172a">
-          {isTr ? "TIG Torcu + Gaz Lens" : "TIG Torch + Gas Lens"}
+          {isTr ? "TIG torcu, gaz mercekli" : "TIG torch with gas lens"}
         </text>
       </g>
 
@@ -323,13 +323,13 @@ export function TitaniumHeatZoneShieldingDiagram({ locale }: DiagramProps) {
       <g transform="translate(415, 28)">
         <rect x="0" y="0" width="200" height="212" rx="10" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1.5" />
         <text x="100" y="24" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#0f172a">
-          {isTr ? "AWS D17.1 Renk Kabulü" : "Weld Color Acceptance"}
+          {isTr ? "Dikiş rengi (AWS D17.1)" : "Bead color (AWS D17.1)"}
         </text>
         {[
-          { y: 44, c: "#e2e8f0", label: isTr ? "Parlak Gümüş → KABUL" : "Bright Silver → PASS", tc: "#047857" },
-          { y: 84, c: "#fde68a", label: isTr ? "Açık Saman → SINIRDA" : "Light Straw → MARGINAL", tc: "#b45309" },
-          { y: 124, c: "#93c5fd", label: isTr ? "Koyu Mavi → RED!" : "Dark Blue → REJECT!", tc: "#dc2626" },
-          { y: 164, c: "#f1f5f9", label: isTr ? "Toz Beyaz/Gri → KIRILGAN" : "Flaky White → BRITTLE", tc: "#991b1b" },
+          { y: 44, c: "#e2e8f0", label: isTr ? "Parlak gümüş: kabul" : "Bright silver: accept", tc: "#047857" },
+          { y: 84, c: "#fde68a", label: isTr ? "Açık saman: kabul" : "Light straw: accept", tc: "#b45309" },
+          { y: 124, c: "#93c5fd", label: isTr ? "Koyu mavi: ret" : "Dark blue: reject", tc: "#dc2626" },
+          { y: 164, c: "#f1f5f9", label: isTr ? "Gri, beyaz toz: ret, gevrek" : "Gray, white flakes: reject", tc: "#991b1b" },
         ].map((item) => (
           <g key={item.label} transform={`translate(14, ${item.y})`}>
             <rect x="0" y="0" width="24" height="24" rx="4" fill={item.c} stroke="#64748b" />

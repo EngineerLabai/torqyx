@@ -1,61 +1,95 @@
 ---
 title: "42CrMo4 vs C45 Steel for Shaft Design: Strength, Heat Treatment & Cost"
-description: "Technical comparison between unalloyed C45 (1045) and alloyed 42CrMo4 (4140) quenched & tempered steels for shaft strength, hardenability, fatigue life, and deflection."
+description: "42CrMo4 or C45 for a shaft? Yield strength by diameter, a fatigue example, and when a larger diameter is the better choice."
 date: "2026-12-01"
-dateModified: "2026-12-27"
+dateModified: "2026-12-28"
 tags: ["material selection", "42CrMo4", "C45", "shaft steel", "heat treatment"]
 category: "Power & Drivetrain"
 draft: false
 readingTime: 5
 canonical: "https://torqyx.com/en/blog/42crmo4-vs-c45-shaft-material-selection"
 seoTitle: "42CrMo4 vs C45 Shaft Steel: Strength & Cost"
-seoDescription: "Compare C45 (1045) carbon steel and 42CrMo4 (4140) quenched & tempered steel for shaft strength, hardenability, and fatigue."
+seoDescription: "42CrMo4 or C45 for a shaft? Yield strength by diameter, a fatigue example, and when a larger diameter is the better choice."
 ---
 
-Selecting between plain carbon **C45 (`1.0503` / AISI 1045)** and chromium-molybdenum alloy **42CrMo4 (`1.7225` / AISI 4140)** is one of the most frequent trade-offs in drivetrain engineering. While C45 wins on raw material cost and machinability, heavy shock loads, large bar diameters, and rotating-bending fatigue quickly expose its hardenability limits.
+Up to 40 mm and for moderate loads, C45 is good enough for a shaft. As the diameter grows, or when there are shocks, 42CrMo4 takes the lead: between 40 and 100 mm its yield strength is 650 MPa, against 370 MPa for quenched and tempered C45. If the problem is that the shaft bends, another steel will not help; make the shaft thicker.
 
 <Image src="/images/blog/42crmo4-c45-mil-malzemesi-secimi.en.svg" alt="Minimum yield strength of quenched and tempered C45 and 42CrMo4 by shaft diameter" width={720} height={405} caption="Values from EN 10083-2 and EN 10083-3, quenched and tempered (+QT)." priority />
 
-## Mechanical Property Comparison (EN 10083, 40–100 mm Bar)
+## Strength falls with the diameter
 
-| Property | C45 (Normalized) | C45 (Q&T) | 42CrMo4 (Q&T) |
-|---|---|---|---|
-| Tensile strength `R_m` (MPa) | `≥ 580` | `630 – 780` | `900 – 1100` |
-| Minimum yield strength `R_p0.2` (MPa) | `305` | `370` | `650` |
-| Elongation `A` (%) | `16` | `17` | `12` |
-| Impact energy `KV` (J) | – | `≥ 25` | `≥ 35` |
-| Typical Brinell hardness (HB) | `170 – 210` | `190 – 230` | `265 – 325` |
+Minimum yield strength, quenched and tempered (+QT), in MPa:
 
-## Heat Treatment & Section-Size Effects
-
-- **C45 Unalloyed Carbon Steel:** Excellent machinability and economical for shafts up to `~Ø40 mm`. Its shallow hardenability means through-hardening core strength drops significantly in bars larger than `60 mm`, though induction case hardening (`~55 HRC`) works well for bearing journals.
-- **42CrMo4 Alloyed Q&T Steel:** Chromium and molybdenum additions push hardenability deep into `80–150 mm` sections, giving uniform toughness and high rotating-bending endurance limits throughout the cross-section. It also responds cleanly to gas nitriding (`>700 HV` wear layer).
-
-*Design check:* Both grades share virtually identical Young's modulus (`E ≈ 210 GPa`). Upgrading from C45 to 42CrMo4 **will not reduce shaft deflection or twist angle**—only diameter or bearing span changes stiffness.
-
-## Worked Shaft Selection Example
-
-**Scenario:** Gearbox output shaft, `d = 60 mm`, steady torque `T = 500 N·m` at `1500 rpm` with cyclic belt overhung bending.
-
-1. **Nominal torsional shear stress:**
-```text
-τ = (16 × T) / (π × d³) = (16 × 500,000 N·mm) / (π × 60³) ≈ 11.8 MPa
-```
-2. **Engineering decision:** Under pure static torsion C45 handles this effortlessly. However, once keyway stress concentration (`K_f ≈ 2.2`), shock overloads, and `>10⁸` reversed bending cycles combine on a `Ø60 mm` section, `42CrMo4 Q&T` provides a substantially higher corrected fatigue margin (`S_e' ≈ 450–500 MPa`).
-
-## Summary Decision Matrix
-
-| Selection Criterion | C45 (1045) | 42CrMo4 (4140) |
+| Shaft diameter (mm) | C45 | 42CrMo4 |
 |---|---|---|
-| Light-to-medium duty (`≤ Ø40 mm`) | ✅ Economical choice | Over-specified |
-| Severe shock & reversed fatigue | Limited notch toughness | ✅ Recommended |
-| Heavy bar sizes (`> Ø60 mm` Q&T) | Shallow core hardening | ✅ Uniform through-strength |
-| CNC turning speed | ✅ Higher Vc | Moderate |
+| Up to 16 | 490 | 900 |
+| 16–40 | 430 | 750 |
+| 40–100 | 370 | 650 |
+| 100–160 | No value given | 550 |
 
-## Related Calculators and Guides
+The reason is quenching. The core of a thick part cools slowly and does not harden fully. The chromium and molybdenum in 42CrMo4 carry the hardness deeper, but not without limit: at 160 mm it also drops from 900 to 550 MPa.
 
-<ToolLink href="/en/tools/shaft-torsion" title="Shaft Torsion & Equivalent Stress Calculator" description="Check torsional shear, combined von Mises stress, and safety factor against yield limits." />
+C45 on the market is mostly sold without quenching and tempering. Normalized C45 has a yield strength of 305 MPa between 16 and 100 mm. If the order does not say +QT, calculate with this value.
 
-- [Steel Mechanical Properties Reference Table](/en/reference/steel-mechanical-properties-table)
-- [Material Selection Guide](/en/guides/material-selection-guide)
-- [Machine Element Life and Fatigue Guide](/en/guides/machine-element-life-fatigue-guide)
+## Other differences
+
+| | C45 (1.0503) | 42CrMo4 (1.7225) |
+|---|---|---|
+| Tensile strength, 40–100 mm, +QT (MPa) | 630–780 | 900–1100 |
+| Surface hardness after induction (HRC) | At least 55 | At least 53 |
+| Nitriding | Little hardening | Suitable |
+| Machining | Easy | Slower |
+| Welding | Needs preheating | Needs preheating, more prone to cracks |
+| Modulus of elasticity (GPa) | 210 | 210 |
+
+The last row matters: two shafts of the same diameter bend and twist by the same amount under the same load.
+
+## Worked example: in fatigue the gap is smaller
+
+**Data:** rotating shaft of 50 mm diameter, bending moment 600 N·m, turned surface, with a keyway.
+
+Bending stress σ = 32 · M / (π · d³) = 32 · 600,000 / (π · 50³) = 48.9 MPa. Because the shaft turns, this stress reverses with every revolution, and fatigue decides.
+
+| | C45 | 42CrMo4 |
+|---|---|---|
+| Tensile strength (MPa) | 630 | 900 |
+| Fatigue strength of a test bar, half of it (MPa) | 315 | 450 |
+| Surface factor, turned | 0.82 | 0.74 |
+| Size factor | 0.82 | 0.82 |
+| Fatigue strength of the shaft (MPa) | 212 | 273 |
+| Notch factor of the keyway | 1.8 | 1.9 |
+| Stress at the notch (MPa) | 88 | 93 |
+| **Safety against fatigue** | **2.4** | **2.9** |
+
+A steel with 76% more yield strength gained only about 20% in fatigue. The reason is that hard steel is more sensitive to roughness and notches.
+
+Increasing the same C45 shaft from 50 to 55 mm lowers the stress by 25%. The safety becomes about 3.1, which is better than 42CrMo4. The shaft also becomes 1.46 times stiffer.
+
+## Which one to choose?
+
+1. **Diameter below 40 mm, steady load:** C45.
+2. **The diameter cannot grow and the load is high:** 42CrMo4.
+3. **Shocks or sudden overloads:** 42CrMo4. Here the yield strength decides, and the difference is large.
+4. **The shaft bends or vibrates:** keep the steel and increase the diameter.
+5. **Only the seat of a bearing or seal wears:** C45 with induction hardening in that area.
+
+## Common mistakes
+
+- **Using the first row of the table.** 900 MPa applies only up to 16 mm. For a 60 mm shaft it is 650 MPa.
+- **Turning a thin shaft from a thick bar and using the value for thin bars.** The diameter during heat treatment sets the strength. A 38 mm shaft turned from a 100 mm quenched and tempered bar belongs in the row 40–100 mm.
+- **Buying 42CrMo4 in the annealed state (+A).** Without quenching and tempering, 42CrMo4 is not worth its price.
+
+## Related pages
+
+<ToolLink href="/en/tools/shaft-torsion" title="Shaft Torsion Calculator" description="Calculate torsional stress and twist from torque, diameter and material." />
+
+- [Mechanical properties of steels](/en/reference/steel-mechanical-properties-table)
+- [How to size a shaft](/en/blog/shaft-sizing-torque-torsional-stress)
+- [Fatigue and service life guide](/en/guides/machine-element-life-fatigue-guide)
+- [Material selection guide](/en/guides/material-selection-guide)
+
+## Sources
+
+- EN 10083-2: Non-alloy steels for quenching and tempering (now EN ISO 683-1)
+- EN 10083-3: Alloy steels for quenching and tempering (now EN ISO 683-2)
+- Shigley's Mechanical Engineering Design: surface, size and notch factors

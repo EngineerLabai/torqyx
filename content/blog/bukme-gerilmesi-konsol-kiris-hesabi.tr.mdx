@@ -1,8 +1,8 @@
 ---
 title: "Bükme Gerilmesi Hesabı: Konsol Kirişte Maksimum Moment ve Sehim"
-description: "Konsol kiriş tasarımında kesit mukavemet momenti Wb, atalet momenti I, maksimum eğilme gerilmesi σb ve uç sehimi hesabı ile yük-uzunluk hassasiyet tablosu."
+description: "Konsol kirişte eğilme gerilmesi ve sehim nasıl hesaplanır? Formüller, çözümlü örnek, kesit ve boy değişince ne olduğunu gösteren tablolar."
 date: "2026-12-01"
-dateModified: "2026-12-27"
+dateModified: "2026-12-28"
 tags: ["bükme gerilmesi", "konsol kiriş", "eğilme momenti", "sehim", "mukavemet"]
 category: "Bağlantı Elemanları ve Mukavemet"
 draft: false
@@ -11,60 +11,85 @@ canonical: "https://torqyx.com/tr/blog/bukme-gerilmesi-konsol-kiris-hesabi"
 seoTitle: "Konsol Kirişte Eğilme Gerilmesi ve Sehim Hesabı"
 ---
 
-Makine gövdelerinde taşıyıcı kollar, sensör braketleri, forklift çatalları ve tek taraflı desteklenen akslar doğrudan **konsol kiriş (cantilever)** olarak çalışır. Ankastre mesnet kökünde hem en büyük eğilme momenti doğar hem de uç noktadaki elastik sehim açıklığın küpüyle büyüdüğü için rijitlik sıklıkla mukavemetten önce sınır koşulu oluşturur.
+Konsol kirişte en büyük eğilme gerilmesi tutulan uçtadır: σ = F · L / W. En büyük sehim serbest uçtadır: δ = F · L³ / (3 · E · I). Sehim boyun küpüyle artar; bu yüzden uzun kollarda dayanım yeterken esneme fazla çıkabilir.
 
 <Image src="/images/blog/bukme-gerilmesi-konsol-kiris-hesabi.tr.svg" alt="Ucundan yüklenen konsol kiriş, eğilme momenti dağılımı ve 1,63 mm uç sehimi" width={720} height={405} caption="Moment kökte en büyük, uçta sıfırdır. Sehim abartılı çizilmiştir." priority />
 
-## Temel Formüller (Uç Yükü `F`)
+## Formüller
 
-```text
-M_max = F × L                     [N·mm]
-σ_b   = M_max / W_b               [MPa]
-W_b   = (b × h²) / 6              (dikdörtgen kesit [mm³])
-I     = (b × h³) / 12             (atalet momenti [mm⁴])
-f_max = (F × L³) / (3 × E × I)    (uç sehimi [mm])
-```
+Uçtan F yüküyle yüklenen, L boyundaki kiriş için:
 
-## Çözümlü Örnek: Dikdörtgen Kesit Çelik Konsol Kol
+$$M = F \cdot L \qquad \sigma = \frac{M}{W} \qquad \delta = \frac{F \cdot L^3}{3 \cdot E \cdot I}$$
 
-**Senaryo:** Genişlik `b = 30 mm`, yükseklik `h = 50 mm`, konsol açıklığı `L = 400 mm`, uç yükü `F = 5 kN = 5.000 N`, malzeme ıslah edilmiş C45 (30 mm kalınlıkta `R_e = 370 MPa`, `E = 210.000 MPa`).
+Dikdörtgen kesitte b genişlik, h yük yönündeki yüksekliktir:
 
-### Adım 1 — Kesit Değerleri
+$$W = \frac{b \cdot h^2}{6} \qquad I = \frac{b \cdot h^3}{12}$$
 
-```text
-W_b = (30 × 50²) / 6  = 12.500 mm³
-I   = (30 × 50³) / 12 = 312.500 mm⁴
-```
+## Çözümlü örnek: 400 mm'lik kol
 
-### Adım 2 — Eğilme Gerilmesi ve Akma Güvenliği
+**Veriler:** uçta 5 kN, boy 400 mm, kesit 30 × 50 mm (50 mm dik), ıslah edilmiş C45 (bu kalınlıkta akma dayanımı 370 MPa), E = 210.000 MPa.
 
-```text
-M_max = 5.000 × 400 = 2.000.000 N·mm
-σ_b   = 2.000.000 / 12.500 = 160,0 MPa
+1. Kesit: W = 30 · 50² / 6 = 12.500 mm³ ve I = 30 · 50³ / 12 = 312.500 mm⁴
+2. Moment: M = 5.000 · 400 = 2.000.000 N·mm
+3. Gerilme: σ = 2.000.000 / 12.500 = **160 MPa**
+4. Akma emniyeti: 370 / 160 = 2,3
+5. Sehim: δ = 5.000 · 400³ / (3 · 210.000 · 312.500) = **1,63 mm**
 
-Güvenlik katsayısı: S = R_e / σ_b = 370 / 160 = 2,31
-```
+Dayanım yeterlidir. 1,63 mm'nin kabul edilip edilmeyeceği işe bağlıdır: raf kolunda önemsiz, ölçme aparatında fazladır.
 
-### Adım 3 — Uç Noktası Sehimi (`f_max`)
+## Kesiti değiştirmek ne kazandırır?
 
-```text
-f_max = (5.000 × 400³) / (3 × 210.000 × 312.500)
-f_max = 320.000.000.000 / 196.875.000.000 ≈ 1,63 mm
-```
+Aynı yük ve boyda:
 
-## Aynı Kesitte (`30×50 mm`) Yük ve Açıklık Hassasiyeti
-
-| Uç Yükü `F` (kN) | Açıklık `L` (mm) | Eğilme Gerilmesi `σ_b` (MPa) | Uç Sehimi `f_max` (mm) |
+| Genişlik × yükseklik (mm) | Ağırlık (kg/m) | Gerilme (MPa) | Sehim (mm) |
 |---|---|---|---|
-| `2` | `300` | `48,0` | `0,27` |
-| `5` | `400` | `160,0` | `1,63` |
-| `8` | `500` | `320,0` | `5,08` |
+| 50 × 30 (yatık) | 11,8 | 267 | 4,51 |
+| 30 × 50 | 11,8 | 160 | 1,63 |
+| 40 × 50 | 15,7 | 120 | 1,22 |
+| 30 × 60 | 14,1 | 111 | 0,94 |
+| 30 × 70 | 16,5 | 82 | 0,59 |
 
-*Tasarım notu:* `L = 500 mm`, `F = 8 kN` durumunda gerilme `320 MPa` olur ve akma payı neredeyse kalmaz (`S = 1,16`). **`5,08 mm` sehim** de hassas bir fikstür için fazladır. İkisini birden çözen yol yüksekliği artırmaktır: gerilme `h²`, sehim `h³` ile azalır.
+Aynı çubuğu yan yatırmak sehimi 2,8 katına çıkarır. Yüksekliğe 10 mm eklemek, genişliğe 10 mm eklemekten hem hafif hem etkilidir. Daha dayanımlı çelik sehimi azaltmaz; bütün çeliklerin E değeri neredeyse aynıdır.
 
-## İlgili Araçlar ve Rehberler
+## Boy değişince
 
-<ToolLink href="/tr/tools/bending-stress" title="Kiriş Eğilme Gerilmesi ve Sehim Hesaplayıcı" description="Konsol ve basit mesnetli kirişlerde moment, kesit gerilmesi ve elastik sehimi doğrulayın." />
+30 × 50 mm kesit, uçta 5 kN:
 
-- [Kiriş Eğilme ve Sehim Hesabı (Euler-Bernoulli) Rehberi](/tr/guides/kiris-egilme-ve-sehim-hesabi-euler-bernoulli)
-- [Basit Gerilme ve Güvenlik Faktörü Hesaplayıcı](/tr/tools/simple-stress)
+| Boy (mm) | Gerilme (MPa) | Sehim (mm) |
+|---|---|---|
+| 300 | 120 | 0,69 |
+| 400 | 160 | 1,63 |
+| 500 | 200 | 3,17 |
+| 600 | 240 | 5,49 |
+
+Boy iki katına çıkınca gerilme iki, sehim sekiz katına çıkar.
+
+## Yük başka biçimdeyse
+
+| Yük | En büyük moment | Uçtaki sehim |
+|---|---|---|
+| Uçta F | F · L | F · L³ / (3 · E · I) |
+| Boy boyunca yayılı, toplamı F | F · L / 2 | F · L³ / (8 · E · I) |
+| Duvardan a uzaklıkta F | F · a | F · a² · (3 · L – a) / (6 · E · I) |
+
+Kirişin kendi ağırlığı yayılı yüktür. Örnekteki kol 4,7 kg'dır ve etkisi ihmal edilir. Uzun ve az yüklü kollarda ihmal edilemez.
+
+## Sık yapılan hatalar
+
+- **Köşeyi keskin bırakmak.** Kol gövdeyle dik köşede birleşirse gerilme orada hesaptakinin üstüne çıkar. Değişken yükte çatlak buradan başlar; köşeye yarıçap verin.
+- **Tutulan ucu tam rijit saymak.** Cıvatalı ayak yük altında biraz döner. Gerçek sehim hesaptan büyük çıkar.
+- **b ile h'yi karıştırmak.** h her zaman yük yönündeki ölçüdür. Yer değiştirirseniz sonuç örnekteki gibi 1,7–2,8 kat sapar.
+- **Birim karıştırmak.** N, mm ve MPa birlikte kullanılır. Boyu metre yazmak gerilmeyi 1000 kat küçültür.
+
+## İlgili sayfalar
+
+<ToolLink href="/tr/tools/bending-stress" title="Kiriş Eğilme Gerilmesi ve Sehim Hesaplayıcı" description="Konsol ve iki ucu destekli kirişte moment, gerilme ve sehimi hesaplayın." />
+
+- [Kiriş eğilme ve sehim rehberi](/tr/guides/kiris-egilme-ve-sehim-hesabi-euler-bernoulli)
+- [Güvenlik katsayısı nasıl seçilir?](/tr/blog/muhendislik-hesaplarinda-guvenlik-katsayisi)
+- [Çeliklerin mekanik özellikleri tablosu](/tr/referans/celik-mekanik-ozellikleri-tablosu)
+
+## Kaynaklar
+
+- Roark's Formulas for Stress and Strain: kiriş moment ve sehim tabloları
+- EN 10083-2: Alaşımsız ıslah çelikleri (yeni adı EN ISO 683-1)

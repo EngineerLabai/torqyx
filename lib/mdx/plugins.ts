@@ -4,6 +4,7 @@ import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import type { serialize } from "next-mdx-remote/serialize";
 import rehypeFormulaText from "@/lib/mdx/rehype-formula-text";
+import remarkBlockFormula from "@/lib/mdx/remark-block-formula";
 
 type SerializeOptions = NonNullable<Parameters<typeof serialize>[1]>;
 
@@ -13,7 +14,7 @@ export const mdxSerializeOptions: SerializeOptions = {
   // which left step lists and source lists empty. All MDX here is our own, and dangerous calls stay blocked.
   blockJS: false,
   mdxOptions: {
-    remarkPlugins: [remarkGfm, remarkMath],
+    remarkPlugins: [remarkGfm, remarkMath, remarkBlockFormula],
     // `strict: false`: units and Turkish letters inside formulas are intentional, not worth a warning each.
     rehypePlugins: [rehypeSlug, [rehypeKatex, { strict: false }], rehypeFormulaText],
   },

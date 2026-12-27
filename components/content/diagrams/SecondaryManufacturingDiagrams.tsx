@@ -4,7 +4,8 @@ export function MachinabilityToolCoatingsDiagram({ locale }: DiagramProps) {
   const isTr = locale === "tr";
   return (
     <DiagramFrame
-      title={isTr ? "CNC Malzeme İşlenebilirliği ve Kaplama Seçim Matrisi" : "CNC Machinability Index & Carbide Coating Selection"}
+      locale={locale}
+      title={isTr ? "Malzemeye göre işlenebilirlik, kaplama ve kesme hızı" : "Machinability, coating and cutting speed by material"}
       ariaLabel={
         isTr
           ? "Alüminyum, otomat çeliği, 42CrMo4, AISI 316 ve Ti-6Al-4V malzemelerinin göreli işlenebilirlik skorları ve önerilen kaplamalar"
@@ -12,17 +13,16 @@ export function MachinabilityToolCoatingsDiagram({ locale }: DiagramProps) {
       }
       caption={
         isTr
-          ? "İşlenebilirlik indeksi düştükçe kesme hızı (Vc) kısılmalı, kesici geometrisi pozitifleştirilmeli ve termal bariyerli PVD kaplama (AlTiN/TiAlN) seçilmelidir."
-          : "As machinability drops, lower cutting speed (Vc), use positive rake geometries, and switch to thermal-barrier PVD AlTiN or uncoated sharp carbide."
+          ? "Çubuk göreli işlenebilirliği, sağdaki değer kaplamalı karbür uçla kesme hızı V_c aralığını gösterir. Malzeme zorlaştıkça hız düşer, daha keskin ağız gerekir."
+          : "The bar shows relative machinability, the value on the right the cutting speed V_c with a coated carbide insert. The harder a material is to cut, the lower the speed and the sharper the edge."
       }
     >
-      <rect x="0" y="0" width="640" height="270" fill="#ffffff" />
       {[
-        { y: 36, label: "Al 6061-T6 (Uncoated / DLC)", pct: 92, color: "#059669", speed: "Vc: 300–600 m/min" },
-        { y: 80, label: "11SMn30 (TiCN / TiN)", pct: 78, color: "#10b981", speed: "Vc: 180–280 m/min" },
-        { y: 124, label: "42CrMo4 QT (CVD TiCN+Al₂O₃)", pct: 52, color: "#0284c7", speed: "Vc: 130–200 m/min" },
-        { y: 168, label: "AISI 316L (PVD TiAlN)", pct: 36, color: "#d97706", speed: "Vc: 90–140 m/min" },
-        { y: 212, label: "Ti-6Al-4V (Sharp Uncoated / AlTiN)", pct: 22, color: "#dc2626", speed: "Vc: 40–70 m/min" },
+        { y: 36, label: isTr ? "Al 6061-T6 (kaplamasız, DLC)" : "Al 6061-T6 (uncoated, DLC)", pct: 92, color: "#059669", speed: isTr ? "300–600 m/dak" : "300–600 m/min" },
+        { y: 80, label: "11SMn30 (TiCN, TiN)", pct: 78, color: "#10b981", speed: isTr ? "180–280 m/dak" : "180–280 m/min" },
+        { y: 124, label: "42CrMo4 +QT (CVD TiCN, Al₂O₃)", pct: 52, color: "#0284c7", speed: isTr ? "130–200 m/dak" : "130–200 m/min" },
+        { y: 168, label: "316L (PVD TiAlN)", pct: 36, color: "#d97706", speed: isTr ? "90–140 m/dak" : "90–140 m/min" },
+        { y: 212, label: isTr ? "Ti-6Al-4V (kaplamasız, AlTiN)" : "Ti-6Al-4V (uncoated, AlTiN)", pct: 22, color: "#dc2626", speed: isTr ? "40–70 m/dak" : "40–70 m/min" },
       ].map((row) => (
         <g key={row.label} transform={`translate(24, ${row.y})`}>
           <text x="0" y="14" fontSize="11" fontWeight="700" fill="#0f172a">
@@ -39,66 +39,85 @@ export function MachinabilityToolCoatingsDiagram({ locale }: DiagramProps) {
   );
 }
 
+/** Theoretical Ra in µm for a feed in mm/rev and a nose radius in mm: Ra = f² / (32 · r). */
+const FEED_X = (feed: number) => 72 + feed * 860;
+const RA_Y = (ra: number) => 220 - ra * 13.6;
+const roughnessCurve = (radius: number) =>
+  Array.from({ length: 41 }, (_, i) => i * 0.01)
+    .map((feed, i) => `${i === 0 ? "M" : "L"} ${FEED_X(feed).toFixed(1)} ${RA_Y((feed * feed * 1000) / (32 * radius)).toFixed(1)}`)
+    .join(" ");
+
 export function CuttingSpeedSurfaceRaDiagram({ locale }: DiagramProps) {
   const isTr = locale === "tr";
+  const radii = [
+    { r: 0.4, label: "0.4 mm", color: "#dc2626" },
+    { r: 0.8, label: "0.8 mm", color: "#0284c7" },
+    { r: 1.2, label: "1.2 mm", color: "#059669" },
+  ];
   return (
     <DiagramFrame
-      title={isTr ? "İlerleme (f) ve Uç Radyüsü (r_ε) ile Teorik Yüzey Pürüzlülüğü" : "Feed Rate (f) & Nose Radius (r_ε) Effect on Surface Roughness Ra"}
+      locale={locale}
+      title={isTr ? "İlerleme ve uç yarıçapına göre teorik yüzey pürüzlülüğü" : "Theoretical surface roughness by feed and nose radius"}
       ariaLabel={
         isTr
-          ? "İlerleme f arttıkça pürüzlülüğün karesel arttığını ve büyük uç radyüsünün Ra değerini düşürdüğünü gösteren eğri"
-          : "Quadratic curve showing how doubling feed quadruples theoretical surface roughness while larger tool nose radius reduces Ra"
+          ? "Uç yarıçapı 0,4, 0,8 ve 1,2 mm için ilerlemeye göre Ra eğrileri; ilerleme iki katına çıkınca Ra dört katına çıkar"
+          : "Ra against feed for nose radii of 0.4, 0.8 and 1.2 mm; twice the feed means four times the Ra"
       }
       caption={
         isTr
-          ? "Teorik Ra ≈ f² / (32 · r_ε) bağıntısı gereği ilerlemeyi yarıya indirmek yüzey kalitesini 4 kat iyileştirir."
-          : "By Ra ≈ f² / (32 · r_ε), halving feed rate f reduces surface roughness peaks by 4× without changing insert grade."
+          ? "Ra ≈ f² / (32 · r). İlerlemeyi yarıya indirmek pürüzlülüğü dörtte bire indirir. Gerçek yüzey titreşim ve takım aşınması yüzünden daha pürüzlü çıkar."
+          : "Ra ≈ f² / (32 · r). Half the feed gives a quarter of the roughness. The real surface is rougher because of vibration and tool wear."
       }
     >
-      <rect x="0" y="0" width="640" height="270" fill="#ffffff" />
+      {[5, 10].map((ra) => (
+        <g key={ra}>
+          <line x1="72" y1={RA_Y(ra)} x2="430" y2={RA_Y(ra)} stroke="#e2e8f0" strokeWidth="1" />
+          <text x="64" y={RA_Y(ra) + 4} textAnchor="end" fontSize="10" fill="#64748b">
+            {ra}
+          </text>
+        </g>
+      ))}
       <line x1="72" y1="220" x2="430" y2="220" stroke="#475569" strokeWidth="1.5" />
       <line x1="72" y1="30" x2="72" y2="220" stroke="#475569" strokeWidth="1.5" />
-      <text x="250" y="248" textAnchor="middle" fontSize="11" fontWeight="600" fill="#334155">
-        {isTr ? "İlerleme f [mm/dev]" : "Feed rate f [mm/rev]"}
+      {[0.1, 0.2, 0.3, 0.4].map((feed) => (
+        <text key={feed} x={FEED_X(feed)} y="236" textAnchor="middle" fontSize="10" fill="#64748b">
+          {feed.toFixed(1)}
+        </text>
+      ))}
+      <text x="250" y="256" textAnchor="middle" fontSize="11" fontWeight="600" fill="#334155">
+        {isTr ? "İlerleme f [mm/dev]" : "Feed f [mm/rev]"}
       </text>
       <text x="24" y="125" textAnchor="middle" fontSize="11" fontWeight="600" fill="#334155" transform="rotate(-90 24 125)">
         Ra [µm]
       </text>
-      {/* r = 0.4 mm (steeper) */}
-      <path d="M 72 216 Q 230 198 405 46" fill="none" stroke="#dc2626" strokeWidth="3" />
-      <text x="342" y="55" fontSize="10.5" fontWeight="700" fill="#dc2626">
-        r_ε = 0.4 mm
+      <text x="92" y="46" fontSize="10.5" fontWeight="600" fill="#334155">
+        {isTr ? "Uç yarıçapı r" : "Nose radius r"}
       </text>
-      {/* r = 0.8 mm */}
-      <path d="M 72 216 Q 240 205 405 112" fill="none" stroke="#0284c7" strokeWidth="3" />
-      <text x="342" y="102" fontSize="10.5" fontWeight="700" fill="#0369a1">
-        r_ε = 0.8 mm
-      </text>
-      {/* r = 1.2 mm */}
-      <path d="M 72 216 Q 250 210 405 152" fill="none" stroke="#059669" strokeWidth="3" />
-      <text x="342" y="144" fontSize="10.5" fontWeight="700" fill="#047857">
-        r_ε = 1.2 mm
-      </text>
-
+      {radii.map((item, i) => (
+        <g key={item.label}>
+          <path d={roughnessCurve(item.r)} fill="none" stroke={item.color} strokeWidth="3" />
+          <line x1="92" y1={62 + i * 18} x2="118" y2={62 + i * 18} stroke={item.color} strokeWidth="3" />
+          <text x="126" y={66 + i * 18} fontSize="10.5" fontWeight="700" fill={item.color}>
+            {item.label}
+          </text>
+        </g>
+      ))}
       <g transform="translate(450, 38)">
-        <rect x="0" y="0" width="168" height="175" rx="10" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1.5" />
+        <rect x="0" y="0" width="168" height="150" rx="10" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1.5" />
         <text x="84" y="26" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#0f172a">
-          {isTr ? "Kinemati̇k Formül" : "Kinematic Equation"}
+          {isTr ? "Formül" : "Formula"}
         </text>
-        <text x="84" y="54" textAnchor="middle" fontSize="12" fontWeight="700" fill="#0284c7">
-          Ra ≈ f² / (32 · r_ε)
+        <text x="84" y="52" textAnchor="middle" fontSize="12" fontWeight="700" fill="#0284c7">
+          Ra ≈ f² / (32 · r)
         </text>
-        <text x="14" y="88" fontSize="10" fill="#334155">
-          {isTr ? "• Kaba: f = 0.30 mm/dev" : "• Rough: f = 0.30 mm/rev"}
+        <text x="14" y="82" fontSize="10.5" fill="#334155">
+          {isTr ? "Örnek, r = 0,8 mm:" : "Example, r = 0.8 mm:"}
         </text>
-        <text x="14" y="108" fontSize="10" fill="#334155">
-          {isTr ? "• Finiş: f = 0,08–0,12" : "• Finish: f = 0.08–0.12"}
+        <text x="14" y="102" fontSize="10.5" fill="#334155">
+          {isTr ? "f = 0,30 → Ra 3,5 µm" : "f = 0.30 → Ra 3.5 µm"}
         </text>
-        <text x="14" y="138" fontSize="10" fontWeight="600" fill="#b45309">
-          {isTr ? "Uyarı: Büyük r_ε ince" : "Note: Large r_ε raises"}
-        </text>
-        <text x="14" y="154" fontSize="10" fontWeight="600" fill="#b45309">
-          {isTr ? "cidarda tırlama yapar." : "chatter on thin walls."}
+        <text x="14" y="122" fontSize="10.5" fill="#334155">
+          {isTr ? "f = 0,15 → Ra 0,9 µm" : "f = 0.15 → Ra 0.9 µm"}
         </text>
       </g>
     </DiagramFrame>
@@ -109,7 +128,8 @@ export function FilletWeldThroatStressDiagram({ locale }: DiagramProps) {
   const isTr = locale === "tr";
   return (
     <DiagramFrame
-      title={isTr ? "Köşe Kaynağı Etkin Boğaz Kalınlığı (a = 0,707 · z)" : "Fillet Weld Effective Throat Thickness (a = 0.707 · z)"}
+      locale={locale}
+      title={isTr ? "Köşe kaynağında boğaz kalınlığı: a = 0,707 · z" : "Throat thickness of a fillet weld: a = 0.707 · z"}
       ariaLabel={
         isTr
           ? "45 derece boğaz düzlemi a ve bacak ölçüsü z arasındaki geometrik ilişki ve kaynak kesme gerilmesi"
@@ -117,11 +137,10 @@ export function FilletWeldThroatStressDiagram({ locale }: DiagramProps) {
       }
       caption={
         isTr
-          ? "Eşit bacaklı köşe kaynağında mukavemet bacak ölçüsü (z) yerine en dar kesit olan boğaz kalınlığına (a = z · cos 45°) göre hesaplanır."
-          : "Fillet weld strength is governed across the minimum 45° throat plane a = 0.707 × z rather than leg length z."
+          ? "Eşit kenarlı köşe kaynağında dayanım, dıştan ölçülen kenara (z) göre değil, en dar kesit olan boğaza (a) göre hesaplanır."
+          : "The strength of a fillet weld is calculated with the throat (a), its narrowest section, and not with the leg (z) that you measure from outside."
       }
     >
-      <rect x="0" y="0" width="640" height="270" fill="#ffffff" />
       {/* Base plate & vertical plate */}
       <g transform="translate(55, 25)">
         <rect x="20" y="180" width="250" height="28" fill="#94a3b8" stroke="#334155" strokeWidth="1.5" />
@@ -131,13 +150,13 @@ export function FilletWeldThroatStressDiagram({ locale }: DiagramProps) {
         {/* Throat line */}
         <line x1="77" y1="180" x2="124.5" y2="132.5" stroke="#dc2626" strokeWidth="3" />
         <circle cx="124.5" cy="132.5" r="4" fill="#dc2626" />
-        <text x="112" y="148" fontSize="11.5" fontWeight="700" fill="#b91c1c">
-          a = 0.707·z
+        <text x="134" y="126" fontSize="11.5" fontWeight="700" fill="#b91c1c">
+          a = 0.707 · z
         </text>
         <text x="124" y="198" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#0f172a">
-          {isTr ? "Bacak z" : "Leg z"}
+          {isTr ? "Kenar z" : "Leg z"}
         </text>
-        <text x="18" y="135" fontSize="11.5" fontWeight="700" fill="#0f172a">
+        <text x="30" y="135" fontSize="11.5" fontWeight="700" fill="#0f172a">
           z
         </text>
       </g>
@@ -145,22 +164,22 @@ export function FilletWeldThroatStressDiagram({ locale }: DiagramProps) {
       <g transform="translate(345, 34)">
         <rect x="0" y="0" width="270" height="200" rx="10" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1.5" />
         <text x="16" y="28" fontSize="12" fontWeight="700" fill="#0f172a">
-          {isTr ? "Eurocode 3 / AWS D1.1 Tahkiki" : "Eurocode 3 / AWS D1.1 Check"}
+          {isTr ? "Hesap (Eurocode 3, AWS D1.1)" : "Check (Eurocode 3, AWS D1.1)"}
         </text>
         <text x="16" y="58" fontSize="12" fontWeight="700" fill="#0284c7">
-          a = 0.707 · z   [mm]
+          a = 0.707 · z
         </text>
         <text x="16" y="84" fontSize="12" fontWeight="700" fill="#0284c7">
           A_w = Σ (a · L_eff)
         </text>
         <text x="16" y="110" fontSize="12" fontWeight="700" fill="#dc2626">
-          τ = F / (a · L_eff) ≤ τ_allow
+          {isTr ? "τ = F / A_w ≤ τ_em" : "τ = F / A_w ≤ τ_allow"}
         </text>
         <text x="16" y="144" fontSize="10.5" fill="#475569">
-          {isTr ? "• Başlangıç/bitiş krateri: L_eff = L − 2a" : "• Crater deduction: L_eff = L − 2a"}
+          {isTr ? "L_eff = L − 2a: dikişin iki ucu sayılmaz" : "L_eff = L − 2a: both ends of the bead are left out"}
         </text>
         <text x="16" y="166" fontSize="10.5" fill="#475569">
-          {isTr ? "• Süreksiz dikiş maliyeti yarıya indirir." : "• Intermittent stitch welds cut cost 50%."}
+          {isTr ? "Kesintili dikiş dolguyu azaltır." : "A stitch weld needs less filler."}
         </text>
       </g>
     </DiagramFrame>
@@ -171,7 +190,8 @@ export function WeldCostLegSizeDiagram({ locale }: DiagramProps) {
   const isTr = locale === "tr";
   return (
     <DiagramFrame
-      title={isTr ? "Bacak Ölçüsü (z) Artışının Kaynak Hacmi ve Maliyete Karesel Etkisi" : "Quadratic Impact of Leg Size (z) on Weld Volume & Cost"}
+      locale={locale}
+      title={isTr ? "Köşe kaynağı büyürse dayanım ve dolgu nasıl artar?" : "How strength and filler grow with the size of a fillet weld"}
       ariaLabel={
         isTr
           ? "Kaynak boğaz ölçüsünü 5 mm yerine 10 mm seçmenin taşıma kapasitesini 2 kat artırırken dolgu hacmi ve maliyeti 4 katına çıkarması"
@@ -179,15 +199,14 @@ export function WeldCostLegSizeDiagram({ locale }: DiagramProps) {
       }
       caption={
         isTr
-          ? "Bacak ölçüsü iki katına çıkarıldığında dayanım 2× artar ancak dolgu metali hacmi (z²/2), ısı girdisi ve çarpılma riski 4× büyür."
-          : "Doubling leg size doubles load capacity (linear in a), yet quadruples weld metal area (z²/2), heat input, and thermal distortion."
+          ? "Kenar iki katına çıkınca dayanım 2 katına, dolgu metali ise 4 katına çıkar. Fazla dolgu daha çok ısı ve çarpılma demektir."
+          : "Twice the leg means twice the strength but four times the filler metal. More filler means more heat and more distortion."
       }
     >
-      <rect x="0" y="0" width="640" height="270" fill="#ffffff" />
       {[
-        { y: 36, size: "a = 3.5 mm (z = 5)", strW: 100, volW: 55, cost: "1×", passes: isTr ? "Tek paso" : "1 pass" },
-        { y: 104, size: "a = 5.0 mm (z = 7)", strW: 143, volW: 110, cost: "2×", passes: isTr ? "Tek / Çift" : "1–2 passes" },
-        { y: 172, size: "a = 7.0 mm (z = 10)", strW: 200, volW: 220, cost: "4×", passes: isTr ? "Çok pasolu (3+)" : "Multi-pass (3+)" },
+        { y: 36, size: "a = 3.5 mm (z = 5)", strW: 105, volW: 55, gain: "1×", cost: "1×", passes: isTr ? "Tek paso" : "1 pass" },
+        { y: 104, size: "a = 5.0 mm (z = 7)", strW: 147, volW: 108, gain: "1.4×", cost: "2×", passes: isTr ? "1–2 paso" : "1–2 passes" },
+        { y: 172, size: "a = 7.0 mm (z = 10)", strW: 210, volW: 220, gain: "2×", cost: "4×", passes: isTr ? "3 ve üzeri paso" : "3 passes or more" },
       ].map((r) => (
         <g key={r.size} transform={`translate(24, ${r.y})`}>
           <rect x="0" y="0" width="592" height="56" rx="10" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1.2" />
@@ -198,16 +217,19 @@ export function WeldCostLegSizeDiagram({ locale }: DiagramProps) {
             {r.passes}
           </text>
           <text x="195" y="22" fontSize="10" fontWeight="600" fill="#0369a1">
-            {isTr ? "Dayanım (2×)" : "Strength (∝ z)"}
+            {isTr ? "Dayanım" : "Strength"}
           </text>
           <rect x="295" y="13" width="220" height="10" rx="4" fill="#e2e8f0" />
           <rect x="295" y="13" width={r.strW} height="10" rx="4" fill="#0284c7" />
           <text x="195" y="43" fontSize="10" fontWeight="600" fill="#b91c1c">
-            {isTr ? "Dolgu / Maliyet (4×)" : "Volume / Cost (∝ z²)"}
+            {isTr ? "Dolgu metali" : "Filler metal"}
           </text>
           <rect x="295" y="34" width="220" height="10" rx="4" fill="#e2e8f0" />
           <rect x="295" y="34" width={r.volW} height="10" rx="4" fill="#dc2626" />
-          <text x="550" y="35" textAnchor="middle" fontSize="13" fontWeight="700" fill="#b91c1c">
+          <text x="550" y="23" textAnchor="middle" fontSize="12" fontWeight="700" fill="#0369a1">
+            {r.gain}
+          </text>
+          <text x="550" y="44" textAnchor="middle" fontSize="12" fontWeight="700" fill="#b91c1c">
             {r.cost}
           </text>
         </g>
@@ -220,7 +242,8 @@ export function GalvanicCorrosionSeriesDiagram({ locale }: DiagramProps) {
   const isTr = locale === "tr";
   return (
     <DiagramFrame
-      title={isTr ? "Deniz Suyunda Galvanik Seri: Anodik Korozyon Riski" : "Galvanic Series in Seawater: Dissimilar Metal Coupling Risk"}
+      locale={locale}
+      title={isTr ? "Deniz suyunda galvanik seri" : "Galvanic series in seawater"}
       ariaLabel={
         isTr
           ? "Magnezyum ve alüminyumdan paslanmaz çelik ve titanyuma doğru elektrot potansiyeli sıralaması"
@@ -228,25 +251,24 @@ export function GalvanicCorrosionSeriesDiagram({ locale }: DiagramProps) {
       }
       caption={
         isTr
-          ? "İki metal arasındaki potansiyel farkı 250 mV üzerine çıktığında aktif metal (ör. alüminyum gövde) anot olarak hızla aşınır."
-          : "Coupling metals separated by >250 mV accelerates sacrificial attack on the more active anode (e.g., aluminum housing with SS bolts)."
+          ? "Değerler yaklaşıktır (doymuş kalomel elektroda göre). Aradaki fark 0,25 V'u geçerse soldaki metal belirgin biçimde hızlı aşınır."
+          : "Approximate values against a saturated calomel electrode. If the gap exceeds 0.25 V, the metal on the left corrodes noticeably faster."
       }
     >
-      <rect x="0" y="0" width="640" height="270" fill="#ffffff" />
       <line x1="50" y1="135" x2="590" y2="135" stroke="#64748b" strokeWidth="3" />
       <text x="50" y="114" fontSize="11" fontWeight="700" fill="#dc2626">
-        {isTr ? "← ANOT (Aktif / Önce Aşınır)" : "← ANODIC (Active / Corrodes first)"}
+        {isTr ? "← Anot: önce aşınır" : "← Anode: corrodes first"}
       </text>
       <text x="590" y="114" textAnchor="end" fontSize="11" fontWeight="700" fill="#059669">
-        {isTr ? "KATOT (Soy / Korunur) →" : "CATHODIC (Noble / Protected) →"}
+        {isTr ? "Katot: korunur →" : "Cathode: protected →"}
       </text>
 
       {[
-        { x: 68, m: "Zn / Mg", v: "-1.05 V", c: "#dc2626" },
-        { x: 162, m: "Al 6061", v: "-0.78 V", c: "#ea580c" },
-        { x: 256, m: "C-Steel", v: "-0.65 V", c: "#d97706" },
-        { x: 350, m: isTr ? "Pirinç" : "Brass", v: "-0.32 V", c: "#0284c7" },
-        { x: 444, m: "316L (Pas.)", v: "-0.08 V", c: "#059669" },
+        { x: 68, m: "Zn / Mg", v: "−1.05 V", c: "#dc2626" },
+        { x: 162, m: "Al 6061", v: "−0.78 V", c: "#ea580c" },
+        { x: 256, m: isTr ? "Çelik" : "Steel", v: "−0.65 V", c: "#d97706" },
+        { x: 350, m: isTr ? "Pirinç" : "Brass", v: "−0.32 V", c: "#0284c7" },
+        { x: 444, m: isTr ? "316L (pasif)" : "316L (passive)", v: "−0.08 V", c: "#059669" },
         { x: 540, m: "Ti-6Al-4V", v: "+0.05 V", c: "#047857" },
       ].map((n) => (
         <g key={n.m} transform={`translate(${n.x}, 135)`}>
@@ -263,13 +285,13 @@ export function GalvanicCorrosionSeriesDiagram({ locale }: DiagramProps) {
       <rect x="50" y="198" width="540" height="48" rx="8" fill="#fff7ed" stroke="#fdba74" strokeWidth="1.5" />
       <text x="320" y="219" textAnchor="middle" fontSize="11" fontWeight="700" fill="#9a3412">
         {isTr
-          ? "Kritik Kural: Küçük Anot (Al cıvata) + Büyük Katot (Paslanmaz gövde) hızlı delinme yapar!"
-          : "Area Rule: Small Anode + Large Cathode drives rapid localized pitting; isolate with PTFE/EPDM washers."}
+          ? "Alan kuralı: küçük anot (Al cıvata) ile büyük katot (paslanmaz gövde) en kötü eşleşmedir."
+          : "Area rule: a small anode (Al bolt) with a large cathode (stainless body) is the worst pair."}
       </text>
       <text x="320" y="236" textAnchor="middle" fontSize="10.5" fill="#7c2d12">
         {isTr
-          ? "Çözüm: Yalıtkan burç/pul, uyumlu alaşım çifti veya kurban anot kullanımı."
-          : "Mitigation: Insulating sleeves, compatible fastener alloys, or zinc sacrificial anodes."}
+          ? "Önlem: yalıtkan burç ve pul, birbirine yakın alaşımlar veya kurban anot."
+          : "Remedy: insulating sleeves and washers, alloys close to each other, or a sacrificial anode."}
       </text>
     </DiagramFrame>
   );
@@ -277,44 +299,45 @@ export function GalvanicCorrosionSeriesDiagram({ locale }: DiagramProps) {
 
 export function PittingPrenStainlessDiagram({ locale }: DiagramProps) {
   const isTr = locale === "tr";
+  const grades = [
+    { y: 30, label: "304 (1.4301)", pren: 19, color: "#94a3b8", text: "#475569", note: isTr ? "İç ortam, tatlı su" : "Indoors, fresh water" },
+    { y: 76, label: "316L (1.4404)", pren: 25, color: "#0284c7", text: "#0369a1", note: isTr ? "Kıyı havası, az klorür" : "Coastal air, low chloride" },
+    { y: 122, label: isTr ? "Dubleks 2205 (1.4462)" : "Duplex 2205 (1.4462)", pren: 35, color: "#059669", text: "#047857", note: isTr ? "Klorürlü proses suyu" : "Process water with chloride" },
+    { y: 168, label: isTr ? "Süper dubleks 2507 (1.4410)" : "Super duplex 2507 (1.4410)", pren: 42, color: "#047857", text: "#065f46", note: isTr ? "Sürekli deniz suyu" : "Constant seawater" },
+  ];
   return (
     <DiagramFrame
-      title={isTr ? "Paslanmaz Çeliklerde PREN İndeksi ve Çukurcuk (Pitting) Direnci" : "Stainless Steel PREN Index & Chloride Pitting Threshold"}
+      locale={locale}
+      title={isTr ? "PREN: paslanmaz çeliklerin çukurcuk direnci" : "PREN: pitting resistance of stainless steels"}
       ariaLabel={
         isTr
-          ? "AISI 304, AISI 316L, Dubleks 2205 ve Süper Dubleks 2507 alaşımlarının PREN puanları"
-          : "PREN pitting resistance comparison chart from AISI 304 (19) through 316L (24) to Duplex 2205 (35) and Super Duplex (42)"
+          ? "PREN değerleri: 304 için 19, 316L için 25, dubleks 2205 için 35, süper dubleks 2507 için 42; deniz suyu sınırı 40"
+          : "PREN values: 19 for 304, 25 for 316L, 35 for duplex 2205 and 42 for super duplex 2507; limit for seawater 40"
       }
       caption={
         isTr
-          ? "PREN = %Cr + 3,3·%Mo + 16·%N ≥ 32 sınırı, sıcak klorürlü ortamlarda ve deniz suyunda çukurcuk korozyonuna karşı temel güvencedir."
-          : "PREN = %Cr + 3.3×%Mo + 16×%N ≥ 32 marks the engineering threshold for warm chloride and seawater pitting resistance."
+          ? "PREN = %Cr + 3,3 · %Mo + 16 · %N. Sürekli deniz suyunda en az 40 istenir (NORSOK M-001). Değer yalnız sıralama içindir; sıcaklık ve aralık korozyonu sınırı düşürür."
+          : "PREN = %Cr + 3.3 · %Mo + 16 · %N. Constant contact with seawater calls for at least 40 (NORSOK M-001). The value only ranks steels; heat and crevices lower the limit."
       }
     >
-      <rect x="0" y="0" width="640" height="270" fill="#ffffff" />
-      {[
-        { y: 34, label: "AISI 304 (18Cr-8Ni)", pren: 19, color: "#94a3b8", note: isTr ? "İç ortam, tatlı su" : "Indoor, fresh water" },
-        { y: 80, label: "AISI 316L (17Cr-12Ni-2Mo)", pren: 25, color: "#0284c7", note: isTr ? "Kıyı, kimyasal proses" : "Coastal, light process" },
-        { y: 126, label: "Duplex 2205 (22Cr-3Mo-0.17N)", pren: 35, color: "#059669", note: isTr ? "Deniz suyu, klorür ≥32!" : "Seawater, warm brine ≥32!" },
-        { y: 172, label: "Super Duplex 2507 (25Cr-4Mo)", pren: 42, color: "#047857", note: isTr ? "Offshore, yüksek Cl⁻ + ısı" : "Offshore, harsh chloride" },
-      ].map((g) => (
-        <g key={g.label} transform={`translate(24, ${g.y})`}>
+      {grades.map((grade) => (
+        <g key={grade.label} transform={`translate(24, ${grade.y})`}>
           <text x="0" y="16" fontSize="11" fontWeight="700" fill="#0f172a">
-            {g.label}
+            {grade.label}
           </text>
-          <rect x="215" y="4" width="220" height="16" rx="5" fill="#e2e8f0" />
-          <rect x="215" y="4" width={g.pren * 4.6} height="16" rx="5" fill={g.color} />
-          <text x="446" y="16" fontSize="11" fontWeight="700" fill={g.color}>
-            PREN {g.pren}
+          <rect x="185" y="4" width="200" height="16" rx="5" fill="#e2e8f0" />
+          <rect x="185" y="4" width={grade.pren * 4} height="16" rx="5" fill={grade.color} />
+          <text x="396" y="17" fontSize="12" fontWeight="700" fill={grade.text}>
+            {grade.pren}
           </text>
-          <text x="508" y="16" fontSize="10" fill="#475569">
-            {g.note}
+          <text x="426" y="16" fontSize="10.5" fill="#475569">
+            {grade.note}
           </text>
         </g>
       ))}
-      <line x1="386" y1="24" x2="386" y2="215" stroke="#dc2626" strokeDasharray="5 3" strokeWidth="2" />
-      <text x="386" y="238" textAnchor="middle" fontSize="11" fontWeight="700" fill="#dc2626">
-        {isTr ? "Deniz Suyu Eşiği: PREN ≥ 32" : "Seawater Threshold: PREN ≥ 32"}
+      <line x1="369" y1="22" x2="369" y2="212" stroke="#dc2626" strokeDasharray="5 3" strokeWidth="2" />
+      <text x="369" y="232" textAnchor="middle" fontSize="11" fontWeight="700" fill="#dc2626">
+        {isTr ? "Deniz suyu sınırı: PREN 40" : "Limit for seawater: PREN 40"}
       </text>
     </DiagramFrame>
   );
@@ -324,7 +347,8 @@ export function CoatingThicknessStackDiagram({ locale }: DiagramProps) {
   const isTr = locale === "tr";
   return (
     <DiagramFrame
-      title={isTr ? "Yüzey Kaplama Kalınlığı ve Diş / Geçme Toleransı Etkisi" : "Coating Thickness Buildup & Thread Pitch Diameter Shift"}
+      locale={locale}
+      title={isTr ? "Kaplama kalınlığı ve parçaya eklediği ölçü" : "Coating thickness and what it adds to the part"}
       ariaLabel={
         isTr
           ? "Elektro çinko, eloksal ve toz boyada mikron bazında kalınlık ve vida çapındaki 4 katı etki"
@@ -332,16 +356,15 @@ export function CoatingThicknessStackDiagram({ locale }: DiagramProps) {
       }
       caption={
         isTr
-          ? "60° metrik vidada kaplama kalınlığı (t), yan yüzey açısı nedeniyle bölüm çapında 4·t büyüme yaratır; M6–M12 vidalarda H7/6g sıkışabilir."
-          : "On 60° ISO threads, coating thickness t increases pitch diameter by 4×t (d₂ + 4t), risking galling unless 6e allowance is kept."
+          ? "60° dişte t kalınlığındaki kaplama bölüm çapını 4 · t büyütür. Dişte 6g toleransının boşluğu kalın kaplamaya yetmez; 6e gibi daha geniş bir boşluk seçilir."
+          : "On a 60° thread, a coating of thickness t enlarges the pitch diameter by 4 · t. The allowance of a 6g thread is too small for a thick coating; choose a larger one such as 6e."
       }
     >
-      <rect x="0" y="0" width="640" height="270" fill="#ffffff" />
       {[
-        { y: 32, name: isTr ? "Elektro Çinko (Cr³⁺)" : "Zinc Electroplate", range: "5 – 15 µm", shift: "+20 – 60 µm", color: "#0284c7" },
-        { y: 76, name: isTr ? "Sert Eloksal (Type III)" : "Hard Anodize (50% build)", range: "25 – 60 µm", shift: "+12 – 30 µm / side", color: "#334155" },
-        { y: 120, name: isTr ? "Çinko Lamel (Geomet)" : "Zinc Flake (ISO 10683)", range: "8 – 12 µm", shift: isTr ? "Hidrojen kırılganlığı YOK" : "Zero H₂ embrittlement", color: "#059669" },
-        { y: 164, name: isTr ? "Sıcak Daldırma Galvaniz" : "Hot-Dip Galvanized", range: "45 – 85 µm", shift: isTr ? "Özel fazla çap somun!" : "Requires tapped oversize!", color: "#dc2626" },
+        { y: 32, name: isTr ? "Elektrolitik çinko" : "Electroplated zinc", range: "5–15 µm", shift: isTr ? "Dişte bölüm çapı +20–60 µm" : "Pitch diameter +20–60 µm", color: "#0284c7" },
+        { y: 76, name: isTr ? "Sert eloksal" : "Hard anodizing", range: "25–60 µm", shift: isTr ? "Her yüzeyde +12–30 µm" : "+12–30 µm on each side", color: "#334155" },
+        { y: 120, name: isTr ? "Çinko lamel (ISO 10683)" : "Zinc flake (ISO 10683)", range: "8–12 µm", shift: isTr ? "Hidrojen kırılganlığı yapmaz" : "No hydrogen embrittlement", color: "#059669" },
+        { y: 164, name: isTr ? "Sıcak daldırma galvaniz" : "Hot-dip galvanizing", range: "45–85 µm", shift: isTr ? "Somun dişi büyük açılır" : "Nut thread must be tapped oversize", color: "#dc2626" },
       ].map((c) => (
         <g key={c.name} transform={`translate(24, ${c.y})`}>
           <rect x="0" y="0" width="592" height="36" rx="8" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1.2" />
@@ -360,8 +383,8 @@ export function CoatingThicknessStackDiagram({ locale }: DiagramProps) {
       <rect x="24" y="214" width="592" height="38" rx="8" fill="#eff6ff" stroke="#93c5fd" strokeWidth="1.2" />
       <text x="320" y="237" textAnchor="middle" fontSize="11" fontWeight="700" fill="#1e3a8a">
         {isTr
-          ? "60° Vida Kuralı: Δd₂ = 4 · t   (ör. 10 µm kaplama = 40 µm diş boşluğu tüketimi)"
-          : "60° Thread Rule: Δd₂ = 4 × t   (e.g., 10 µm plate consumes 40 µm pitch clearance)"}
+          ? "60° diş kuralı: Δd₂ = 4 · t. Örnek: 10 µm kaplama bölüm çapını 40 µm büyütür."
+          : "60° thread rule: Δd₂ = 4 · t. Example: 10 µm of coating adds 40 µm to the pitch diameter."}
       </text>
     </DiagramFrame>
   );
@@ -371,25 +394,25 @@ export function SurfaceTreatmentComparisonDiagram({ locale }: DiagramProps) {
   const isTr = locale === "tr";
   return (
     <DiagramFrame
-      title={isTr ? "Tuz Püskürtme (ISO 9227) Dayanımı ve Maliyet Dengesi" : "Salt Spray Corrosion Resistance (ISO 9227) vs. Relative Cost"}
+      locale={locale}
+      title={isTr ? "Kaplamaların tuz püskürtme deneyinde dayandığı süre (ISO 9227)" : "Hours that coatings withstand in the salt spray test (ISO 9227)"}
       ariaLabel={
         isTr
-          ? "Siyah fosfat, elektro çinko, çinko-nikel, çinko lamel ve sert eloksal için kızıl pas öncesi saat değerleri"
-          : "Comparison of hours to red rust from black oxide and zinc electroplate up to zinc-nickel and Geomet zinc-flake coatings"
+          ? "Karartma 24–48, elektrolitik çinko 96–144, sert eloksal 336, çinko-nikel 720, çinko lamel 1000 saat ve üzeri"
+          : "Black oxide 24–48, electroplated zinc 96–144, hard anodizing 336, zinc-nickel 720, zinc flake 1000 hours and more"
       }
       caption={
         isTr
-          ? "10.9 ve 12.9 yüksek mukavemetli cıvatalarda asit temizlikli elektro kaplama hidrojen kırılganlığı riski taşır; çinko lamel (Geomet) tercih edilmelidir."
-          : "For property class 10.9/12.9 high-strength steel, non-electrolytic zinc flake prevents hydrogen embrittlement while delivering 720–1000 h protection."
+          ? "Tipik değerlerdir ve yalnız kaplamaları karşılaştırmaya yarar; dış ortamdaki ömrü vermez. 10.9 ve 12.9 cıvatada elektrolitik kaplama yerine çinko lamel seçin."
+          : "Typical values, useful only for comparing coatings; they do not predict life outdoors. For 10.9 and 12.9 bolts, choose zinc flake instead of electroplating."
       }
     >
-      <rect x="0" y="0" width="640" height="270" fill="#ffffff" />
       {[
-        { y: 34, label: isTr ? "Karartma / Fosfat + Yağ" : "Black Oxide / Phosphate", hrs: "24–48 h", w: 28, color: "#64748b" },
-        { y: 78, label: isTr ? "Elektro Çinko Cr³⁺ (8 µm)" : "Electroplated Zn Cr³⁺", hrs: "96–144 h", w: 72, color: "#0284c7" },
-        { y: 122, label: isTr ? "Sert Eloksal + Sızdırmazlık" : "Sealed Hard Anodize", hrs: "336 h", w: 128, color: "#334155" },
-        { y: 166, label: "Zn-Ni (12–15% Ni)", hrs: "720 h", w: 215, color: "#059669" },
-        { y: 210, label: isTr ? "Çinko Lamel (Geomet / Dacromet)" : "Zinc Flake (Geomet)", hrs: "1000+ h", w: 270, color: "#047857" },
+        { y: 34, label: isTr ? "Karartma veya fosfat, yağlı" : "Black oxide or phosphate, oiled", hrs: isTr ? "24–48 saat" : "24–48 h", w: 28, color: "#64748b" },
+        { y: 78, label: isTr ? "Elektrolitik çinko, 8 µm" : "Electroplated zinc, 8 µm", hrs: isTr ? "96–144 saat" : "96–144 h", w: 72, color: "#0284c7" },
+        { y: 122, label: isTr ? "Sert eloksal, gözenek kapatılmış" : "Hard anodizing, sealed", hrs: isTr ? "336 saat" : "336 h", w: 128, color: "#334155" },
+        { y: 166, label: isTr ? "Çinko-nikel (%12–15 Ni)" : "Zinc-nickel (12–15% Ni)", hrs: isTr ? "720 saat" : "720 h", w: 215, color: "#059669" },
+        { y: 210, label: isTr ? "Çinko lamel" : "Zinc flake", hrs: isTr ? "1000+ saat" : "1000+ h", w: 270, color: "#047857" },
       ].map((s) => (
         <g key={s.label} transform={`translate(24, ${s.y})`}>
           <text x="0" y="16" fontSize="11" fontWeight="700" fill="#0f172a">

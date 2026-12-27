@@ -1,8 +1,8 @@
 ---
 title: "42CrMo4 mi C45 mi? Mil Malzemesi Seçimi ve Teknik Karşılaştırma"
-description: "Redüktör ve şaft tasarımlarında C45 karbon çeliği ile 42CrMo4 (1.7225) ıslah çeliğinin mekanik özellikleri, ısıl işlem, maliyet ve yorulma karşılaştırması."
+description: "Mil için 42CrMo4 mü C45 mi? Çapa göre akma dayanımı, yorulma hesabı örneği ve çapı büyütmenin ne zaman daha iyi olduğu."
 date: "2026-12-01"
-dateModified: "2026-12-27"
+dateModified: "2026-12-28"
 tags: ["malzeme seçimi", "42CrMo4", "C45", "mil", "ıslah çeliği"]
 category: "Güç ve Aktarma"
 draft: false
@@ -11,50 +11,84 @@ canonical: "https://torqyx.com/tr/blog/42crmo4-c45-mil-malzemesi-secimi"
 seoTitle: "42CrMo4 mi C45 mi? Mil Malzemesi Karşılaştırması"
 ---
 
-Mil ve şaft tasarımında mühendislerin en sık karşılaştığı kararlardan biri, standart alaşımsız **C45 (`1.0503`)** ile krom-molibden alaşımlı **42CrMo4 (`1.7225`)** ıslah çeliği arasında doğru seçimi yapmaktır. İlk malzeme maliyeti C45 lehine görünse de kesit büyüdükçe, darbe ve eğilme-burulma yorulması arttıkça yanlış çelik seçimi erken kırılmaya yol açar.
+40 mm'ye kadar, orta yüklü millerde C45 yeterlidir. Çap büyüdükçe veya darbe varsa 42CrMo4 öne geçer: 40–100 mm arasında akma dayanımı 650 MPa'dır, ıslah edilmiş C45'te 370 MPa. Sorun milin esnemesiyse çelik değiştirmek işe yaramaz; çapı büyütün.
 
 <Image src="/images/blog/42crmo4-c45-mil-malzemesi-secimi.tr.svg" alt="Mil çapına göre C45 ve 42CrMo4 ıslah çeliğinin en küçük akma dayanımı" width={720} height={405} caption="EN 10083-2 ve EN 10083-3 değerleri, ıslah edilmiş (+QT) durum." priority />
 
-## Mekanik Özellikler (EN 10083 / 40–100 mm Kesit)
+## Dayanım çapla düşer
 
-| Özellik | C45 (Normalize) | C45 (Islah / QT) | 42CrMo4 (Islah / QT) |
-|---|---|---|---|
-| Çekme dayanımı `R_m` (MPa) | `≥ 580` | `630 – 780` | `900 – 1100` |
-| Minimum akma dayanımı `R_e` (MPa) | `305` | `370` | `650` |
-| Kopma uzaması `A` (%) | `16` | `17` | `12` |
-| Çentik darbe enerjisi KV (J) | – | `≥ 25` | `≥ 35` |
-| Tipik sertlik aralığı (HB) | `170 – 210` | `190 – 230` | `265 – 325` |
+Islah edilmiş (+QT) durumda en küçük akma dayanımı, MPa:
 
-## Isıl İşlem ve Sertleşebilirlik Farkı
-
-- **C45 (Alaşımsız Karbon Çeliği):** İşlenebilirliği mükemmeldir ve küçük çaplarda (`≤ Ø40 mm`) su verme + temperleme ile ekonomik dayanım verir. Ancak sertleşebilirlik derinliği sınırlıdır; `Ø60 mm` üzerindeki millerde çekirdek düşük sertlikte kalır. İndüksiyonla yüzey sertleştirmeye (~55 HRC) uygundur.
-- **42CrMo4 (Cr-Mo Alaşımlı Çelik):** Krom ve molibden sayesinde yüksek sertleşebilirliğe sahiptir; kalın millerde dahi (`Ø80–150 mm`) merkeze kadar homojen temperlenmiş yapı sağlar. Aynı zamanda gaz nitrürlemeye çok uygundur (`>700 HV` ince aşınma tabakası).
-
-*Önemli nokta:* Her iki çeliğin elastisite modülü aynıdır (`E ≈ 210 GPa`). Dolayısıyla **C45 yerine 42CrMo4 seçmek milin burulma açısını veya eğilme sehimini değiştirmez**, yalnızca yorulma ve akma emniyetini artırır.
-
-## Çözümlü Seçim Örneği
-
-**Senaryo:** Redüktör çıkış mili, çap `d = 60 mm`, iletilen tork `T = 500 N·m`, değişken darbe ve eğilme momenti mevcut (`n = 1500 d/dak`).
-
-1. **Nominal burulma gerilmesi:**
-```text
-τ = (16 × T) / (π × d³) = (16 × 500.000 N·mm) / (π × 60³) ≈ 11,8 MPa
-```
-2. **Karar kriteri:** Saf statik tork açısından C45 fazlasıyla yeterli görünür. Ancak kama kanalı ve rulman kademesi kaynaklı gerilme yığılması (`K_f ≈ 2,2`), tersinir eğilme yükü ve yüksek devirde `> 10⁸` çevrim beklentisi eklendiğinde `42CrMo4 QT` çok daha yüksek yorulma sınırı (`S_e' ≈ 450–500 MPa`) ile net üstünlük sağlar.
-
-## Özet Karar Tablosu
-
-| Seçim Kriteri | C45 | 42CrMo4 |
+| Mil çapı (mm) | C45 | 42CrMo4 |
 |---|---|---|
-| Düşük/orta tork, küçük çap (`≤ Ø40 mm`) | ✅ Ekonomik ve yeterli | Fazla maliyet |
-| Yüksek darbe ve tam tersinir yorulma | Sınırlı | ✅ Tercih edilir |
-| Büyük kesitli ıslah (`> Ø60 mm`) | Çekirdek yumuşak kalır | ✅ Derin sertleşme |
-| Talaşlı işleme kolaylığı | ✅ Çok iyi | Orta (daha düşük Vc) |
+| 16'ya kadar | 490 | 900 |
+| 16–40 | 430 | 750 |
+| 40–100 | 370 | 650 |
+| 100–160 | Değer verilmez | 550 |
 
-## İlgili Araçlar ve Referanslar
+Nedeni su vermedir. Kalın parçanın içi yavaş soğur ve tam sertleşmez. 42CrMo4'teki krom ve molibden sertliği daha derine taşır, ama sınırsız değildir: 160 mm'de o da 900'den 550 MPa'ya iner.
 
-<ToolLink href="/tr/tools/shaft-torsion" title="Şaft Boyutlandırma ve Burulma Hesaplayıcı" description="Tork, eğilme momenti ve akma sınırına göre mil çapı ve eşdeğer gerilmeyi kontrol edin." />
+Piyasadaki C45 çoğunlukla ıslah edilmeden satılır. Normalize C45'in akma dayanımı 16–100 mm arasında 305 MPa'dır. Siparişte +QT yazmıyorsa hesabı bu değerle yapın.
 
-- [Çeliklerin Mekanik Özellikleri Referans Tablosu](/tr/referans/celik-mekanik-ozellikleri-tablosu)
-- [Malzeme Seçimi Rehberi](/tr/guides/malzeme-secimi-rehberi)
-- [Makine Öğesi Ömrü ve Yorulma Rehberi](/tr/guides/makine-ogesi-omru-yorulma-rehberi)
+## Öteki farklar
+
+| | C45 (1.0503) | 42CrMo4 (1.7225) |
+|---|---|---|
+| Çekme dayanımı, 40–100 mm, +QT (MPa) | 630–780 | 900–1100 |
+| İndüksiyonla yüzey sertliği (HRC) | En az 55 | En az 53 |
+| Nitrürleme | Az sertleşir | Uygun |
+| Talaşlı işleme | Kolay | Daha yavaş |
+| Kaynak | Ön ısıtma ister | Ön ısıtma ister, çatlamaya daha yatkın |
+| Elastisite modülü (GPa) | 210 | 210 |
+
+Son satır önemlidir: aynı çapta iki mil aynı yükte aynı miktarda eğilir ve burulur.
+
+## Çözümlü örnek: yorulmada fark küçülür
+
+**Veriler:** 50 mm çapında dönen mil, eğilme momenti 600 N·m, tornalanmış yüzey, kama kanalı var.
+
+Eğilme gerilmesi σ = 32 · M / (π · d³) = 32 · 600.000 / (π · 50³) = 48,9 MPa. Mil döndüğü için bu gerilme her turda yön değiştirir ve hesabı yorulma belirler.
+
+| | C45 | 42CrMo4 |
+|---|---|---|
+| Çekme dayanımı (MPa) | 630 | 900 |
+| Deney çubuğunun yorulma dayanımı, yarısı (MPa) | 315 | 450 |
+| Yüzey katsayısı, tornalanmış | 0,82 | 0,74 |
+| Boyut katsayısı | 0,82 | 0,82 |
+| Milin yorulma dayanımı (MPa) | 212 | 273 |
+| Kama kanalının çentik katsayısı | 1,8 | 1,9 |
+| Çentikteki gerilme (MPa) | 88 | 93 |
+| **Yorulma emniyeti** | **2,4** | **2,9** |
+
+Akma dayanımı %76 yüksek olan çelik, yorulmada yalnız %20 kadar kazandırdı. Nedeni, sert çeliğin pürüze ve çentiğe daha duyarlı olmasıdır.
+
+Aynı C45 milin çapını 50'den 55 mm'ye çıkarmak gerilmeyi %25 düşürür. Emniyet yaklaşık 3,1 olur, yani 42CrMo4'ü geçer. Mil ayrıca 1,46 kat rijitleşir.
+
+## Hangisini seçmeli?
+
+1. **Çap 40 mm'den küçük, yük düzgün:** C45.
+2. **Çap büyütülemiyor ve yük yüksek:** 42CrMo4.
+3. **Darbe veya ani aşırı yük var:** 42CrMo4. Burada akma dayanımı belirler ve fark büyüktür.
+4. **Mil esniyor veya titriyor:** Çelik aynı kalsın, çap büyüsün.
+5. **Yalnız rulman veya keçe yeri aşınıyor:** C45 ve o bölgeye indüksiyon.
+
+## Sık yapılan hatalar
+
+- **Tablonun ilk satırını kullanmak.** 900 MPa yalnız 16 mm'ye kadar geçerlidir. 60 mm milde 650 MPa'dır.
+- **Kalın çubuktan ince mil çıkarıp ince değeri almak.** Dayanımı ısıl işlem sırasındaki çap belirler. 100 mm ıslah çubuktan tornalanan 38 mm mil, 40–100 mm satırındadır.
+- **42CrMo4'ü yumuşatılmış (+A) almak.** Islah edilmeden kullanılan 42CrMo4 parasını karşılamaz.
+
+## İlgili sayfalar
+
+<ToolLink href="/tr/tools/shaft-torsion" title="Mil Burulma Hesaplayıcı" description="Tork, çap ve malzemeden burulma gerilmesi ve dönme açısını hesaplayın." />
+
+- [Çeliklerin mekanik özellikleri tablosu](/tr/referans/celik-mekanik-ozellikleri-tablosu)
+- [Mil çapı nasıl hesaplanır?](/tr/blog/saft-boyutlandirma-tork-burulma-gerilmesi)
+- [Makine elemanlarında yorulma rehberi](/tr/guides/makine-ogesi-omru-yorulma-rehberi)
+- [Malzeme seçimi rehberi](/tr/guides/malzeme-secimi-rehberi)
+
+## Kaynaklar
+
+- EN 10083-2: Alaşımsız ıslah çelikleri (yeni adı EN ISO 683-1)
+- EN 10083-3: Alaşımlı ıslah çelikleri (yeni adı EN ISO 683-2)
+- Shigley's Mechanical Engineering Design: yüzey, boyut ve çentik katsayıları

@@ -1,8 +1,8 @@
 ---
 title: "H7/p6 Interference Fit: Press Force, Contact Pressure & Removal Sizing"
-description: "Complete ISO 286-1 H7/p6 interference fit calculation for a 50 mm shaft-hub assembly using thick-wall Lamé contact pressure and axial press/removal force."
+description: "Interference, contact pressure, removal force and torque of a 50 mm H7/p6 fit. Why the loosest pair does not hold and what r6 and s6 add."
 date: "2026-12-01"
-dateModified: "2026-12-27"
+dateModified: "2026-12-28"
 tags: ["tolerance", "H7/p6", "interference fit", "ISO 286", "press fit"]
 category: "General / Standards"
 draft: false
@@ -11,55 +11,86 @@ canonical: "https://torqyx.com/en/blog/h7-p6-interference-fit-removal-force"
 seoTitle: "H7/p6 Interference Fit & Press Force Sizing"
 ---
 
-`H7/p6` is a classic light-to-medium **interference (press) fit** used to locate gears, pulleys, couplings, and bushings rigidly onto shafts. Under ISO 286-1, every tolerance extreme guarantees positive radial interference, though high-torque drives require checking surface asperity flattening and hub hoop stress.
+H7/p6 is a light press fit: at a diameter of 50 mm the shaft is 1 to 42 µm larger than the hole. It centers the hub without play, but do not rely on it alone to carry torque. In the loosest pair of parts the holding force drops to zero.
 
 <Image src="/images/blog/h7-p6-siki-gecme-cikartma-kuvveti.en.svg" alt="Tolerance zones of hole and shaft for Ø50 H7/p6, interference between 1 and 42 µm" width={720} height={405} caption="The zero line is 50.000 mm. The shaft zone starts just above the hole." priority />
 
-## ISO 286 Deviations at Ø50 mm (`H7/p6`)
+## Interference calculation: 50 mm example
 
-| Dimension / Deviation | Bore `H7` (`50 mm`) | Shaft `p6` (`50 mm`) |
+| | Smallest (mm) | Largest (mm) |
 |---|---|---|
-| Upper deviation (`ES / es`) | `+25 µm` | `+42 µm` |
-| Lower deviation (`EI / ei`) | `0 µm` | `+26 µm` |
-| Size tolerance band | `50.000 – 50.025 mm` | `50.026 – 50.042 mm` |
+| Hole H7 (0 / +25 µm) | 50.000 | 50.025 |
+| Shaft p6 (+26 / +42 µm) | 50.026 | 50.042 |
 
-```text
-Minimum interference (δ_min) = ei_shaft − ES_bore = 26 − 25 = +1 µm
-Maximum interference (δ_max) = es_shaft − EI_bore = 42 − 0  = +42 µm
-Nominal mean interference    ≈ 21.5 µm
-```
+- Smallest interference: 50.026 – 50.025 = **1 µm**
+- Largest interference: 50.042 – 50.000 = **42 µm**
 
-Asperity flattening during pressing (DIN 7190-1: `Δ_flat ≈ 0.8 × (R_z,shaft + R_z,bore)`) consumes roughly `6–8 µm` on precision ground parts. Therefore, `H7/p6` relies on a parallel key when high shock torque exists, whereas pure friction drives move up to `H7/r6` or `H7/s6`.
+## Surface roughness reduces the interference
 
-## Lamé Contact Pressure and Axial Force Calculation
+During assembly the peaks of both surfaces are flattened. DIN 7190-1 gives this loss as 0.8 · (Rz shaft + Rz hub). With both surfaces ground to Rz 3 µm, 4.8 µm are lost. Nothing is left of the smallest interference of 1 µm.
 
-**Design inputs:** Solid steel shaft (`d = 50 mm`), outer steel hub `D_o = 100 mm` (`D_o / d = 2`), length `L = 60 mm`, `E = 210 GPa`, clean dry friction `μ = 0.12`, effective interference `δ_eff = 20 µm = 0.020 mm`:
+## Pressure, removal force and torque
 
-```text
-p = (δ_eff / d) × (E / 2) × (1 − (d / D_o)²)
-p = (0.020 / 50) × 105,000 × (1 − 0.5²)
-p = 0.0004 × 105,000 × 0.75 = 31.5 MPa
+**Data:** solid steel shaft d = 50 mm, steel hub with an outside diameter D = 100 mm, length of the fit L = 60 mm, E = 210,000 MPa, friction coefficient μ = 0.12.
 
-F_press = F_removal = μ × p × π × d × L
-F_removal = 0.12 × 31.5 × π × 50 × 60 ≈ 35,600 N ≈ 35.6 kN
-```
+$$p = \frac{\delta}{d} \cdot \frac{E}{2} \cdot \left(1 - \frac{d^2}{D^2}\right) \qquad F = \mu \cdot p \cdot \pi \cdot d \cdot L \qquad T = F \cdot \frac{d}{2}$$
 
-| Effective Interference `δ_eff` (µm) | Contact Pressure `p` (MPa) | Press / Removal Force (kN) |
-|---|---|---|
-| `5` (lower band) | `7.9` | `8.9` |
-| `20` (nominal mean) | `31.5` | `35.6` |
-| `35` (upper band) | `55.1` | `62.3` |
+| Pair of parts | Interference (µm) | After roughness loss δ (µm) | Pressure (MPa) | Removal force (kN) | Slipping torque (N·m) |
+|---|---|---|---|---|---|
+| Loosest | 1 | 0 | 0 | 0 | 0 |
+| Average | 21.5 | 16.7 | 26 | 30 | 744 |
+| Tightest | 42 | 37.2 | 59 | 66 | 1,657 |
 
-## Practical Design Safeguards
+The average row in steps:
 
-- **Check hub hoop stress:** At maximum interference, verify tangential tensile stress at the hub bore (`σ_t = p_max · (D_o² + d²) / (D_o² − d²)`) remains safely below the hub material yield strength (`R_p0.2`).
-- **Lead-in chamfers:** Specify a `15°–20°` chamfer on both shaft nose and bore entry to prevent metal shaving and galling during hydraulic pressing.
-- **Avoid uncontrolled assembly greases:** Heavy anti-seize lubricants halve the hydraulic press force (`μ` drops toward `0.06`), yet cut transmissible torque capacity by the same 50%. Use clean thermal shrink-fitting instead when clean dry friction is mandatory.
+1. p = (0.0167 / 50) · 105,000 · 0.75 = 26.3 MPa
+2. F = 0.12 · 26.3 · π · 50 · 60 = 29,750 N
+3. T = 29,750 · 0.025 = 744 N·m
 
-## Related Calculators and Guides
+Of two joints made from the same drawing, one carries no torque and the other carries 1,657 N·m. The design has to use the loosest pair, so the torque you can count on with H7/p6 is zero.
 
-<ToolLink href="/en/tools/tolerance-lab" title="ISO 286 Fit & Tolerance Calculator" description="Verify exact interference ranges and tolerance zones for H7/p6, H7/r6, and H7/s6 assemblies." />
+## Which fit for carrying torque?
 
-- [Press-Fit Joints and Tolerance Selection Guide](/en/guides/press-fit-joints-tolerance-selection)
-- [H7/g6 Clearance Fit Calculation](/en/blog/h7-g6-clearance-fit-tolerance-calculation)
-- [Shaft-Hub Connections: Keyed, Flanged, and Shrink Fits](/en/blog/shaft-hub-connections-keyed-flanged-shrink)
+Same shaft and hub, roughness loss already deducted:
+
+| Fit | Interference (µm) | Smallest torque (N·m) | Largest torque (N·m) |
+|---|---|---|---|
+| H7/p6 | 1–42 | 0 | 1,657 |
+| H7/r6 | 9–50 | 187 | 2,013 |
+| H7/s6 | 18–59 | 588 | 2,414 |
+
+If you use p6, let a key carry the torque. For a joint without a key, start with s6 and keep the smallest torque at least 1.5 times the torque you need.
+
+## Is the hub strong enough?
+
+The highest stress is at the bore of the hub:
+
+$$\sigma_t = p \cdot \frac{D^2 + d^2}{D^2 - d^2} = 58.6 \cdot \frac{12\,500}{7\,500} = 98\ \text{MPa}$$
+
+Even mild structural steel carries this. In a thin hub the stress rises, but it does not exceed E · δ / d = 156 MPa. A cast iron hub is weak in tension; check it separately.
+
+## Assembly
+
+- **Lead-in chamfer:** give the end of the shaft a taper of at most 5°, about 4 mm long. DIN 7190-1 gives the length as ∛d. A steep chamfer scrapes the surface.
+- **Pressing:** apply a thin film of oil and press without stopping. The tightest pair needs 66 kN, so choose the press for that force.
+- **Heating the hub:** for 42 µm of interference and 50 µm of assembly clearance, the hub must be 153 °C warmer than the shaft. In a room at 20 °C this means about 175 °C.
+
+## Common mistakes
+
+- **Calculating with the average interference.** In series production the loosest pair will turn up one day.
+- **A p6 shaft for a rolling bearing.** The bore of a bearing is not H7. At 50 mm its tolerance is 0 / –12 µm. A p6 shaft would sit 26 to 54 µm tight and remove the internal clearance of the bearing.
+- **Confusing Ra and Rz.** The formula needs Rz. On most surfaces Rz is 4 to 6 times Ra.
+
+## Related pages
+
+<ToolLink href="/en/tools/tolerance-lab" title="ISO 286 Fit and Tolerance Calculator" description="Choose the diameter and the fit to see the limit sizes and the interference." />
+
+- [Press fit guide](/en/guides/press-fit-joints-tolerance-selection)
+- [H7/g6 sliding fit](/en/blog/h7-g6-clearance-fit-tolerance-calculation)
+- [How to connect a shaft and a hub](/en/blog/shaft-hub-connections-keyed-flanged-shrink)
+
+## Sources
+
+- ISO 286-2: Tables of limit deviations for holes and shafts
+- DIN 7190-1: Calculation and design rules for cylindrical press fits
+- ISO 492: Rolling bearings, radial bearings, tolerances

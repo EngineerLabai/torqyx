@@ -1,8 +1,8 @@
 ---
 title: "Cantilever Beam Bending Stress & Deflection: Worked Engineering Example"
-description: "Step-by-step cantilever beam calculation for section modulus Wb, second moment of area I, maximum root bending stress, and tip deflection."
+description: "How to calculate the bending stress and deflection of a cantilever beam: formulas, worked example, and tables for section and length."
 date: "2026-12-01"
-dateModified: "2026-12-27"
+dateModified: "2026-12-28"
 tags: ["bending stress", "cantilever beam", "moment", "deflection", "strength"]
 category: "Fasteners & Strength"
 draft: false
@@ -11,60 +11,85 @@ canonical: "https://torqyx.com/en/blog/cantilever-beam-bending-stress-deflection
 seoTitle: "Cantilever Beam Bending Stress & Deflection"
 ---
 
-Support brackets, sensor mounts, fork arms, and overhung machine frames all behave structurally as **cantilever beams**. Because peak bending stress occurs right at the clamped root while tip deflection scales with the **cube** of span length (`L³`), stiffness frequently becomes critical well before material yield.
+In a cantilever beam the highest bending stress is at the fixed end: σ = F · L / W. The largest deflection is at the free end: δ = F · L³ / (3 · E · I). Deflection grows with the cube of the length, so a long arm can be strong enough and still bend too much.
 
 <Image src="/images/blog/bukme-gerilmesi-konsol-kiris-hesabi.en.svg" alt="Cantilever beam loaded at the tip, its bending moment and the deflection of 1.63 mm" width={720} height={405} caption="The moment is highest at the root and zero at the tip. The deflection is exaggerated." priority />
 
-## Governing Equations (Tip Point Load `F`)
+## Formulas
 
-```text
-M_max = F × L                     [N·mm]
-σ_b   = M_max / W_b               [MPa]
-W_b   = (b × h²) / 6              (rectangular bar [mm³])
-I     = (b × h³) / 12             (moment of inertia [mm⁴])
-f_max = (F × L³) / (3 × E × I)    (tip deflection [mm])
-```
+For a beam of length L with a load F at its tip:
 
-## Worked Example: Rectangular Steel Cantilever Arm
+$$M = F \cdot L \qquad \sigma = \frac{M}{W} \qquad \delta = \frac{F \cdot L^3}{3 \cdot E \cdot I}$$
 
-**Scenario:** Width `b = 30 mm`, height `h = 50 mm`, cantilever span `L = 400 mm`, end force `F = 5 kN = 5,000 N`, quenched and tempered C45 steel (`R_e = 370 MPa` at 30 mm thickness, `E = 210,000 MPa`).
+For a rectangular section, b is the width and h is the height in the direction of the load:
 
-### Step 1 — Cross-Section Properties
+$$W = \frac{b \cdot h^2}{6} \qquad I = \frac{b \cdot h^3}{12}$$
 
-```text
-W_b = (30 × 50²) / 6  = 12,500 mm³
-I   = (30 × 50³) / 12 = 312,500 mm⁴
-```
+## Worked example: 400 mm arm
 
-### Step 2 — Peak Bending Stress & Yield Safety Factor
+**Data:** 5 kN at the tip, length 400 mm, section 30 × 50 mm (50 mm upright), quenched and tempered C45 (yield strength 370 MPa at this thickness), E = 210,000 MPa.
 
-```text
-M_max = 5,000 × 400 = 2,000,000 N·mm
-σ_b   = 2,000,000 / 12,500 = 160.0 MPa
+1. Section: W = 30 · 50² / 6 = 12,500 mm³ and I = 30 · 50³ / 12 = 312,500 mm⁴
+2. Moment: M = 5,000 · 400 = 2,000,000 N·mm
+3. Stress: σ = 2,000,000 / 12,500 = **160 MPa**
+4. Safety against yielding: 370 / 160 = 2.3
+5. Deflection: δ = 5,000 · 400³ / (3 · 210,000 · 312,500) = **1.63 mm**
 
-Safety factor: S = R_e / σ_b = 370 / 160 = 2.31
-```
+The strength is sufficient. Whether 1.63 mm is acceptable depends on the job: it does not matter for a shelf bracket, but it is too much for a measuring fixture.
 
-### Step 3 — Elastic Tip Deflection (`f_max`)
+## What does another section gain?
 
-```text
-f_max = (5,000 × 400³) / (3 × 210,000 × 312,500)
-f_max = 320,000,000,000 / 196,875,000,000 ≈ 1.63 mm
-```
+With the same load and length:
 
-## Load & Span Sensitivity (`30×50 mm` Section)
-
-| End Load `F` (kN) | Span `L` (mm) | Root Stress `σ_b` (MPa) | Tip Deflection `f_max` (mm) |
+| Width × height (mm) | Weight (kg/m) | Stress (MPa) | Deflection (mm) |
 |---|---|---|---|
-| `2` | `300` | `48.0` | `0.27` |
-| `5` | `400` | `160.0` | `1.63` |
-| `8` | `500` | `320.0` | `5.08` |
+| 50 × 30 (flat) | 11.8 | 267 | 4.51 |
+| 30 × 50 | 11.8 | 160 | 1.63 |
+| 40 × 50 | 15.7 | 120 | 1.22 |
+| 30 × 60 | 14.1 | 111 | 0.94 |
+| 30 × 70 | 16.5 | 82 | 0.59 |
 
-At `8 kN / 500 mm` the stress reaches `320 MPa` and almost no yield margin is left (`S = 1.16`). The **`5.08 mm` tip deflection** is also too much for a precise fixture. A taller section fixes both: stress falls with `h²` and deflection with `h³`.
+Laying the same bar flat makes the deflection 2.8 times larger. Adding 10 mm to the height is lighter and works better than adding 10 mm to the width. A stronger steel does not reduce the deflection, because E is almost the same for all steels.
 
-## Related Calculators and Guides
+## When the length changes
 
-<ToolLink href="/en/tools/bending-stress" title="Beam Bending Stress & Deflection Calculator" description="Evaluate maximum bending moment, section stress, and elastic beam deflection." />
+Section 30 × 50 mm, 5 kN at the tip:
 
-- [Beam Bending and Deflection Guide (Euler-Bernoulli)](/en/guides/beam-bending-deflection-euler-bernoulli)
-- [Simple Stress and Factor of Safety Calculator](/en/tools/simple-stress)
+| Length (mm) | Stress (MPa) | Deflection (mm) |
+|---|---|---|
+| 300 | 120 | 0.69 |
+| 400 | 160 | 1.63 |
+| 500 | 200 | 3.17 |
+| 600 | 240 | 5.49 |
+
+Twice the length means twice the stress and eight times the deflection.
+
+## Other kinds of load
+
+| Load | Largest moment | Deflection at the tip |
+|---|---|---|
+| F at the tip | F · L | F · L³ / (3 · E · I) |
+| Spread over the length, F in total | F · L / 2 | F · L³ / (8 · E · I) |
+| F at a distance a from the wall | F · a | F · a² · (3 · L – a) / (6 · E · I) |
+
+The weight of the beam itself is a spread load. The arm in the example weighs 4.7 kg, which can be ignored. For a long arm with a light load it cannot.
+
+## Common mistakes
+
+- **Leaving a sharp corner.** Where the arm meets the frame at a sharp corner, the stress is higher than calculated. Under a changing load the crack starts there, so give the corner a radius.
+- **Treating the fixed end as fully rigid.** A bolted foot turns a little under load. The real deflection is larger than calculated.
+- **Mixing up b and h.** h is always the dimension in the direction of the load. Swapping them changes the result by a factor of 1.7 to 2.8, as in the example.
+- **Mixing units.** N, mm and MPa belong together. Entering the length in meters makes the stress 1000 times too small.
+
+## Related pages
+
+<ToolLink href="/en/tools/bending-stress" title="Beam Bending Stress and Deflection Calculator" description="Calculate moment, stress and deflection for cantilever and simply supported beams." />
+
+- [Beam bending and deflection guide](/en/guides/beam-bending-deflection-euler-bernoulli)
+- [How to choose a factor of safety](/en/blog/factor-of-safety-engineering-calculations)
+- [Mechanical properties of steels](/en/reference/steel-mechanical-properties-table)
+
+## Sources
+
+- Roark's Formulas for Stress and Strain: tables of beam moments and deflections
+- EN 10083-2: Non-alloy steels for quenching and tempering (now EN ISO 683-1)

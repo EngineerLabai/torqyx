@@ -94,7 +94,7 @@ export default async function GlossaryPage({ params }: GlossaryPageProps) {
     }
     return (
       <PageShell>
-        <article className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+        <article className="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
           <h1 className="text-balance text-2xl font-semibold text-slate-900 md:text-3xl">{fallbackCopy.title}</h1>
           <p className="mt-3 text-sm text-slate-600">{fallbackCopy.description}</p>
         </article>
@@ -171,7 +171,7 @@ export default async function GlossaryPage({ params }: GlossaryPageProps) {
   return (
     <PageShell>
       <JsonLd data={termJsonLd} />
-      <article className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+      <article className="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
         <div className="space-y-4">
           <Link href={glossaryHref} className="text-xs font-semibold text-orange-700 hover:underline">
             {copy.back}
@@ -203,7 +203,7 @@ export default async function GlossaryPage({ params }: GlossaryPageProps) {
           </div>
         </div>
 
-        <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+        <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
           <div className="space-y-8">
             <section className="space-y-4">
               <h2 className="text-xl font-semibold text-slate-900">{copy.definitionTitle}</h2>

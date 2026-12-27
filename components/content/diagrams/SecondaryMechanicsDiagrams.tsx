@@ -4,69 +4,61 @@ export function KeywayShearBearingDiagram({ locale }: DiagramProps) {
   const isTr = locale === "tr";
   return (
     <DiagramFrame
-      title={isTr ? "DIN 6885 Kama Bağlantısında Kesme ve Ezilme Alanları" : "DIN 6885 Keyway Shear vs. Bearing Stress Zones"}
+      locale={locale}
+      title={isTr ? "DIN 6885 kamada kesme ve ezilme yüzeyleri" : "Shear and bearing faces of a DIN 6885 key"}
       ariaLabel={
         isTr
-          ? "Mil ve göbek kanalı arasındaki kamada kesme yüzeyi b çarpı L ve ezilme yan yüzeyi t2 çarpı L gösterimi"
-          : "Cross-section and side view showing key shear plane b by L and side bearing compression face h/2 by L"
+          ? "Mil ve göbek arasındaki kamanın kesiti: yatay kesme düzlemi ve yan yüzeylerdeki ezilme bölgeleri"
+          : "Section of a key between shaft and hub: the horizontal shear plane and the bearing zones on the flanks"
       }
       caption={
         isTr
-          ? "Darbe altında en yüksek gerilme yan ezilme yüzeyinde (h/2 · L) doğar; ezilme tahkiki genelde kesme tahkikinden önce sınır belirler."
-          : "Bearing pressure on the flank height (h/2 × L) is typically twice as critical as core shear across width b × L."
+          ? "Göbek tarafında taşıyan yükseklik h − t₁'dir ve mil tarafındakinden küçüktür. Bu yüzden sınırı çoğunlukla göbek yüzeyindeki ezilme belirler."
+          : "On the hub side the loaded height is h − t₁, less than on the shaft side. This is why bearing pressure on the hub flank usually sets the limit."
       }
     >
-      <rect x="0" y="0" width="640" height="270" fill="#ffffff" />
-      {/* Shaft & Hub cross-section on left */}
-      <g transform="translate(155, 138)">
-        <circle cx="0" cy="0" r="88" fill="#f1f5f9" stroke="#64748b" strokeWidth="2" strokeDasharray="5 3" />
-        <text x="-80" y="-76" fontSize="11" fontWeight="600" fill="#475569">
-          {isTr ? "Göbek (Hub)" : "Hub bore"}
-        </text>
+      <g transform="translate(155, 146)">
+        <circle cx="0" cy="0" r="88" fill="#f1f5f9" stroke="#64748b" strokeWidth="2" />
         <circle cx="0" cy="0" r="56" fill="#e2e8f0" stroke="#334155" strokeWidth="2" />
-        {/* Key pocket */}
         <rect x="-15" y="-73" width="30" height="32" rx="2" fill="#fde68a" stroke="#b45309" strokeWidth="2" />
-        {/* Bearing face highlight */}
         <line x1="15" y1="-73" x2="15" y2="-56" stroke="#dc2626" strokeWidth="4" />
         <line x1="-15" y1="-56" x2="-15" y2="-41" stroke="#dc2626" strokeWidth="4" />
-        {/* Shear line */}
-        <line x1="-22" y1="-56" x2="22" y2="-56" stroke="#0284c7" strokeWidth="2.5" strokeDasharray="4 2" />
-        <text x="0" y="6" textAnchor="middle" fontSize="12" fontWeight="700" fill="#0f172a">
-          d
+        <line x1="-15" y1="-56" x2="15" y2="-56" stroke="#0284c7" strokeWidth="2.5" strokeDasharray="4 2" />
+        <text x="0" y="22" textAnchor="middle" fontSize="12" fontWeight="700" fill="#0f172a">
+          {isTr ? "Mil, d" : "Shaft, d"}
         </text>
-        <text x="0" y="-79" textAnchor="middle" fontSize="11" fontWeight="700" fill="#92400e">
-          b
+        <text x="0" y="76" textAnchor="middle" fontSize="11" fontWeight="600" fill="#475569">
+          {isTr ? "Göbek" : "Hub"}
         </text>
-        <text x="24" y="-62" fontSize="10" fontWeight="700" fill="#dc2626">
-          {isTr ? "Ezilme (~h/2)" : "Bearing (~h/2)"}
+        <line x1="17" y1="-66" x2="62" y2="-96" stroke="#dc2626" strokeWidth="1.2" />
+        <text x="66" y="-98" fontSize="11" fontWeight="700" fill="#dc2626">
+          {isTr ? "Ezilme: h − t₁" : "Bearing: h − t₁"}
         </text>
-        <text x="-84" y="-52" fontSize="10" fontWeight="700" fill="#0369a1">
-          {isTr ? "Kesme (b·L)" : "Shear (b·L)"}
+        <line x1="-13" y1="-56" x2="-62" y2="-96" stroke="#0369a1" strokeWidth="1.2" />
+        <text x="-66" y="-98" textAnchor="end" fontSize="11" fontWeight="700" fill="#0369a1">
+          {isTr ? "Kesme: b" : "Shear: b"}
         </text>
       </g>
-
-      {/* Formula / criteria boxes on right */}
       <g transform="translate(320, 34)">
         <rect x="0" y="0" width="295" height="92" rx="10" fill="#eff6ff" stroke="#93c5fd" strokeWidth="1.5" />
         <text x="16" y="24" fontSize="12" fontWeight="700" fill="#1e3a8a">
-          {isTr ? "1. Kesme Gerilmesi (Shear)" : "1. Key Cross-Section Shear"}
+          {isTr ? "1. Kesme gerilmesi" : "1. Shear stress"}
         </text>
         <text x="16" y="48" fontSize="13" fontWeight="700" fill="#0284c7">
-          τ = F_t / (b · L_eff) ≤ τ_allow
+          {isTr ? "τ = F_t / (b · l_tr) ≤ τ_em" : "τ = F_t / (b · l_tr) ≤ τ_allow"}
         </text>
-        <text x="16" y="72" fontSize="11" fill="#334155">
-          {isTr ? "F_t = 2·T / d   |   Alan: b × L_eff" : "F_t = 2·T / d   |   Shear area: b × L_eff"}
+        <text x="16" y="74" fontSize="11" fill="#334155">
+          {isTr ? "F_t = 2 · T / d,  l_tr: taşıyan boy" : "F_t = 2 · T / d,  l_tr: loaded length"}
         </text>
-
         <rect x="0" y="108" width="295" height="96" rx="10" fill="#fef2f2" stroke="#fca5a5" strokeWidth="1.5" />
         <text x="16" y="132" fontSize="12" fontWeight="700" fill="#991b1b">
-          {isTr ? "2. Yan Yüzey Ezilmesi (Bearing)" : "2. Side Flank Bearing Pressure"}
+          {isTr ? "2. Yan yüzeyde ezilme" : "2. Bearing pressure on the flank"}
         </text>
         <text x="16" y="156" fontSize="13" fontWeight="700" fill="#dc2626">
-          p = (F_t · K_A) / ((h − t₁) · L_eff) ≤ p_allow
+          {isTr ? "p = F_t · K_A / ((h − t₁) · l_tr) ≤ p_em" : "p = F_t · K_A / ((h − t₁) · l_tr) ≤ p_allow"}
         </text>
-        <text x="16" y="180" fontSize="11" fill="#334155">
-          {isTr ? "K_A: Darbe/yük paylaşım katsayısı (≥1,25)" : "K_A: Application & multi-key shock factor"}
+        <text x="16" y="182" fontSize="11" fill="#334155">
+          {isTr ? "K_A: çalışma katsayısı, darbede 1,25 ve üzeri" : "K_A: application factor, 1.25 or more with shocks"}
         </text>
       </g>
     </DiagramFrame>
@@ -77,52 +69,47 @@ export function KeywayNotchConcentrationDiagram({ locale }: DiagramProps) {
   const isTr = locale === "tr";
   return (
     <DiagramFrame
-      title={isTr ? "Kama Kanalında Gerilme Yığılması (Kt / Kf)" : "Stress Concentration Factor at Shaft Keyway Corners"}
+      locale={locale}
+      title={isTr ? "Kama kanalı köşesinde gerilme yığılması (K_t)" : "Stress concentration at the corner of a keyway (K_t)"}
       ariaLabel={
         isTr
-          ? "Sled-runner yuvarlatılmış bitişli kanal ile keskin dik freze kanalının burulma yorulma faktörlerinin karşılaştırması"
-          : "Comparison of sled-runner round-end keyway against sharp end-milled keyseat corner stress concentration"
+          ? "Keskin köşeli kanalda K_t yaklaşık 4, yuvarlatılmış köşede eğilmede 1,8 ve burulmada 2,3"
+          : "K_t is about 4 for a sharp corner, and 1.8 in bending and 2.3 in torsion for a rounded corner"
       }
       caption={
         isTr
-          ? "Küçük köşe radyüsü (r) ve keskin kanal bitişi Kt değerini 3,0 üzerine çıkarır; sled-runner freze ve boncuk radyüs yorulma ömrünü belirgin artırır."
-          : "Tight fillet radii (r/h < 0.02) push torsional Kt above 3.0; generous bottom radii and sled-runner runouts cut fatigue failures."
+          ? "r kanal dibindeki köşe yarıçapı, d mil çapıdır. Değerler aşağıdaki tablonun ilk ve son satırıdır; köşeyi yuvarlatmak gerilme yığılmasını yarıya indirir."
+          : "r is the corner radius at the bottom of the keyway and d the shaft diameter. The values are the first and last row of the table below; rounding the corner halves the stress concentration."
       }
     >
-      <rect x="0" y="0" width="640" height="270" fill="#ffffff" />
       <g transform="translate(26, 26)">
         <rect x="0" y="0" width="280" height="215" rx="12" fill="#fff1f2" stroke="#fda4af" strokeWidth="1.5" />
         <text x="140" y="26" textAnchor="middle" fontSize="12" fontWeight="700" fill="#9f1239">
-          {isTr ? "Keskin Köşeli / Kutu Bitiş (Profile)" : "Sharp Corner / Profiled End-Mill"}
+          {isTr ? "Keskin köşe: r/d = 0,005" : "Sharp corner: r/d = 0.005"}
         </text>
         <rect x="35" y="48" width="210" height="90" rx="8" fill="#cbd5e1" stroke="#475569" strokeWidth="1.5" />
-        <rect x="85" y="48" width="110" height="44" fill="#ffffff" stroke="#be123c" strokeWidth="2.5" />
-        <circle cx="85" cy="92" r="10" fill="none" stroke="#e11d48" strokeWidth="2" strokeDasharray="3 2" />
-        <circle cx="195" cy="92" r="10" fill="none" stroke="#e11d48" strokeWidth="2" strokeDasharray="3 2" />
-        <text x="140" y="164" textAnchor="middle" fontSize="12" fontWeight="700" fill="#be123c">
-          K_t ≈ 2.8 – 3.4 (r → 0.1 mm)
+        <path d="M 85 48 L 85 96 L 195 96 L 195 48" fill="#ffffff" stroke="#be123c" strokeWidth="2.5" />
+        <circle cx="85" cy="96" r="11" fill="none" stroke="#e11d48" strokeWidth="2" strokeDasharray="3 2" />
+        <circle cx="195" cy="96" r="11" fill="none" stroke="#e11d48" strokeWidth="2" strokeDasharray="3 2" />
+        <text x="140" y="168" textAnchor="middle" fontSize="13" fontWeight="700" fill="#be123c">
+          K_t ≈ 4.0
         </text>
-        <text x="140" y="188" textAnchor="middle" fontSize="10.5" fill="#475569">
-          {isTr ? "Yüksek burulma çentik hassasiyeti" : "Severe torsional fatigue crack initiation"}
+        <text x="140" y="192" textAnchor="middle" fontSize="11" fill="#475569">
+          {isTr ? "eğilmede ve burulmada" : "in bending and in torsion"}
         </text>
       </g>
       <g transform="translate(334, 26)">
         <rect x="0" y="0" width="280" height="215" rx="12" fill="#ecfdf5" stroke="#6ee7b7" strokeWidth="1.5" />
         <text x="140" y="26" textAnchor="middle" fontSize="12" fontWeight="700" fill="#065f46">
-          {isTr ? "Sled-Runner + Köşe Radyüsü" : "Sled-Runner + Generous Fillet r"}
+          {isTr ? "Yuvarlak köşe: r/d = 0,04" : "Rounded corner: r/d = 0.04"}
         </text>
         <rect x="35" y="48" width="210" height="90" rx="8" fill="#cbd5e1" stroke="#475569" strokeWidth="1.5" />
-        <path
-          d="M 65 48 Q 95 48 110 82 Q 116 92 130 92 L 185 92 Q 198 92 204 82 Q 214 48 245 48 Z"
-          fill="#ffffff"
-          stroke="#059669"
-          strokeWidth="2.5"
-        />
-        <text x="140" y="164" textAnchor="middle" fontSize="12" fontWeight="700" fill="#047857">
-          K_t ≈ 1.6 – 2.1 (r ≥ 0.05·d)
+        <path d="M 85 48 L 85 78 Q 85 96 103 96 L 177 96 Q 195 96 195 78 L 195 48" fill="#ffffff" stroke="#059669" strokeWidth="2.5" />
+        <text x="140" y="168" textAnchor="middle" fontSize="13" fontWeight="700" fill="#047857">
+          {isTr ? "K_t ≈ 1,8 eğilmede" : "K_t ≈ 1.8 in bending"}
         </text>
-        <text x="140" y="188" textAnchor="middle" fontSize="10.5" fill="#475569">
-          {isTr ? "Akıcı gerilme çizgisi · Yüksek ömür" : "Smooth stress flow · Higher endurance limit"}
+        <text x="140" y="192" textAnchor="middle" fontSize="13" fontWeight="700" fill="#047857">
+          {isTr ? "K_t ≈ 2,3 burulmada" : "K_t ≈ 2.3 in torsion"}
         </text>
       </g>
     </DiagramFrame>
@@ -133,7 +120,8 @@ export function HelicalSpringGeometryDiagram({ locale }: DiagramProps) {
   const isTr = locale === "tr";
   return (
     <DiagramFrame
-      title={isTr ? "EN 13906 Helisel Bası Yayı Geometrisi ve Wahl Faktörü" : "EN 13906 Helical Spring Geometry & Wahl Curvature"}
+      locale={locale}
+      title={isTr ? "Helisel basma yayı: ölçüler ve Wahl katsayısı" : "Helical compression spring: dimensions and Wahl factor"}
       ariaLabel={
         isTr
           ? "Tel çapı d, ortalama sarım çapı D, yay indeksi C = D/d ve iç lifte Wahl gerilme yoğunlaşması"
@@ -141,11 +129,10 @@ export function HelicalSpringGeometryDiagram({ locale }: DiagramProps) {
       }
       caption={
         isTr
-          ? "Önerilen yay indeksi C = D/d genellikle 4–12 arasındadır. İç sarım yüzeyi eğrilik nedeniyle en yüksek τ_max gerilmesine maruz kalır."
-          : "Recommended spring index C = D/d stays between 4 and 12; inner coil fibers experience maximum torsional + direct shear multiplied by Kw."
+          ? "Önerilen yay indeksi C = D/d genellikle 4–12 arasındadır. En yüksek gerilme τ_max, eğrilik yüzünden sarımın iç yüzünde oluşur (kırmızı nokta)."
+          : "Recommended spring index C = D/d stays between 4 and 12; because of the curvature, the highest stress τ_max is at the inside of the coil (red dot)."
       }
     >
-      <rect x="0" y="0" width="640" height="270" fill="#ffffff" />
       {/* Coil schematic on left */}
       <g transform="translate(55, 34)">
         <line x1="115" y1="0" x2="115" y2="205" stroke="#94a3b8" strokeDasharray="5 3" strokeWidth="1.5" />
@@ -161,7 +148,7 @@ export function HelicalSpringGeometryDiagram({ locale }: DiagramProps) {
         <circle cx="65" cy="75" r="4" fill="#dc2626" />
         <line x1="55" y1="205" x2="175" y2="205" stroke="#0284c7" strokeWidth="1.5" />
         <text x="115" y="220" textAnchor="middle" fontSize="11" fontWeight="700" fill="#0369a1">
-          D ({isTr ? "Ort. Çap" : "Mean Dia."})
+          {isTr ? "D, ortalama çap" : "D, mean diameter"}
         </text>
         <text x="14" y="79" fontSize="11" fontWeight="700" fill="#0f172a">
           d
@@ -172,30 +159,30 @@ export function HelicalSpringGeometryDiagram({ locale }: DiagramProps) {
       <g transform="translate(295, 28)">
         <rect x="0" y="0" width="320" height="106" rx="10" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1.5" />
         <text x="16" y="24" fontSize="12" fontWeight="700" fill="#0f172a">
-          {isTr ? "Wahl Gerilme Düzeltmesi (τ_max)" : "Wahl Shear Stress Equation (τ_max)"}
+          {isTr ? "En büyük kayma gerilmesi" : "Highest shear stress"}
         </text>
         <text x="16" y="48" fontSize="12.5" fontWeight="700" fill="#0284c7">
-          τ = K_w · (8 · F · D) / (π · d³)
+          τ_max = K_w · 8 · F · D / (π · d³)
         </text>
         <text x="16" y="72" fontSize="11" fill="#334155">
           K_w = (4C − 1)/(4C − 4) + 0.615/C   (C = D/d)
         </text>
         <text x="16" y="94" fontSize="10.5" fill="#dc2626">
-          {isTr ? "• C = 4 → K_w = 1.40 (%40 ek gerilme!)" : "• C = 4 → K_w = 1.40 (+40% inner fiber stress)"}
+          {isTr ? "C = 4 için K_w = 1,40: gerilme %40 artar" : "For C = 4, K_w = 1.40: 40% more stress"}
         </text>
 
         <rect x="0" y="118" width="320" height="94" rx="10" fill="#ecfdf5" stroke="#6ee7b7" strokeWidth="1.5" />
         <text x="16" y="142" fontSize="12" fontWeight="700" fill="#065f46">
-          {isTr ? "Yay İndeksi Tasarım Penceresi" : "Spring Index Design Window"}
+          {isTr ? "Yay indeksi C nasıl seçilir?" : "Choosing the spring index C"}
         </text>
         <text x="16" y="166" fontSize="11" fill="#334155">
-          {isTr ? "C < 4 : Sarım zorluğu, aşırı K_w" : "C < 4 : Coiling difficulty, excessive K_w"}
+          {isTr ? "C < 4: sarması zor, K_w büyük" : "C < 4: hard to coil, large K_w"}
         </text>
         <text x="16" y="184" fontSize="11" fontWeight="700" fill="#047857">
-          {isTr ? "4 ≤ C ≤ 12 : İdeal imalat ve kararlılık" : "4 ≤ C ≤ 12 : Optimal manufacture & buckling margin"}
+          {isTr ? "4 ≤ C ≤ 12: uygun aralık" : "4 ≤ C ≤ 12: suitable range"}
         </text>
         <text x="16" y="202" fontSize="11" fill="#334155">
-          {isTr ? "C > 14 : Dolaşma ve düşük burkulma yükü" : "C > 14 : Tangling & low buckling stability"}
+          {isTr ? "C > 12: yaylar birbirine dolanır, burkulma kolaylaşır" : "C > 12: springs tangle and buckle more easily"}
         </text>
       </g>
     </DiagramFrame>
@@ -206,7 +193,8 @@ export function SpringForceDeflectionDiagram({ locale }: DiagramProps) {
   const isTr = locale === "tr";
   return (
     <DiagramFrame
-      title={isTr ? "Kuvvet–Sehim Karakteristiği ve Blok Boyu Emniyeti" : "Force–Deflection Curve & Solid-Height Margin"}
+      locale={locale}
+      title={isTr ? "Yayın kuvvet–sehim doğrusu ve blok boyu" : "Force–deflection line of a spring and its solid height"}
       ariaLabel={
         isTr
           ? "Ön yük F1, çalışma yükü F2 ve blok boyu F_c arasındaki lineer yay sertliği R eğrisi"
@@ -214,11 +202,10 @@ export function SpringForceDeflectionDiagram({ locale }: DiagramProps) {
       }
       caption={
         isTr
-          ? "Çalışma stroku s2 sonunda blok boyuna (Lc) çarpmamak için minimum sarım boşluğu emniyet payı (sa) bırakılmalıdır."
-          : "Maintain an active coil clearance margin (sa) beyond working deflection s2 so dynamic surges do not hit solid height Lc."
+          ? "En büyük çalışma sehimi s₂ ile sarımların birbirine değdiği blok boyu L_c arasında bir pay (s_a) kalmalıdır."
+          : "Keep a margin (s_a) between the largest working deflection s₂ and the solid height L_c, where the coils touch."
       }
     >
-      <rect x="0" y="0" width="640" height="270" fill="#ffffff" />
       <line x1="75" y1="220" x2="585" y2="220" stroke="#475569" strokeWidth="1.5" />
       <line x1="75" y1="28" x2="75" y2="220" stroke="#475569" strokeWidth="1.5" />
       <text x="330" y="250" textAnchor="middle" fontSize="11" fontWeight="600" fill="#334155">
@@ -232,7 +219,7 @@ export function SpringForceDeflectionDiagram({ locale }: DiagramProps) {
       <rect x="470" y="34" width="110" height="186" fill="#fee2e2" opacity="0.65" />
       <line x1="470" y1="34" x2="470" y2="220" stroke="#dc2626" strokeWidth="2" strokeDasharray="5 3" />
       <text x="525" y="54" textAnchor="middle" fontSize="10" fontWeight="700" fill="#b91c1c">
-        {isTr ? "Blok Bölgesi" : "Solid Bind"}
+        {isTr ? "Blok bölgesi" : "Coils touch"}
       </text>
 
       {/* Force line F = R*s */}
@@ -253,13 +240,13 @@ export function SpringForceDeflectionDiagram({ locale }: DiagramProps) {
         s_c (L_c)
       </text>
       <text x="292" y="195" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#075985">
-        {isTr ? "Çalışma Stroku h" : "Working Stroke h"}
+        {isTr ? "Çalışma stroku h" : "Working stroke h"}
       </text>
       <text x="430" y="135" textAnchor="middle" fontSize="10" fontWeight="600" fill="#059669">
-        s_a ≥ 10%
+        {isTr ? "s_a ≥ %10" : "s_a ≥ 10%"}
       </text>
-      <text x="220" y="96" fontSize="11.5" fontWeight="700" fill="#0f172a">
-        R = (G · d⁴) / (8 · D³ · n) [N/mm]
+      <text x="95" y="52" fontSize="12" fontWeight="700" fill="#0f172a">
+        R = G · d⁴ / (8 · D³ · n) [N/mm]
       </text>
     </DiagramFrame>
   );
@@ -269,7 +256,8 @@ export function BeamBendingShearMomentDiagram({ locale }: DiagramProps) {
   const isTr = locale === "tr";
   return (
     <DiagramFrame
-      title={isTr ? "Euler-Bernoulli Kiriş: Kesme Kuvveti V(x) ve Eğilme Momenti M(x)" : "Euler-Bernoulli Beam: Shear V(x) & Moment M(x) Diagrams"}
+      locale={locale}
+      title={isTr ? "Yayılı yüklü kirişte kesme kuvveti V ve eğilme momenti M" : "Shear force V and bending moment M of a beam with a spread load"}
       ariaLabel={
         isTr
           ? "Basit mesnetli yayılı yüklü kirişte maksimum moment M_max ve tarafsız eksen gerilme dağılımı"
@@ -277,11 +265,10 @@ export function BeamBendingShearMomentDiagram({ locale }: DiagramProps) {
       }
       caption={
         isTr
-          ? "Kesme kuvvetinin sıfırlandığı (V = 0) kesitte eğilme momenti M_max tepe yapar; gerilme en dış lifte (y = c) maksimumdur."
-          : "Peak bending moment M_max coincides with zero shear (V = 0); normal stress σ = M·y / I peaks at outer fibers."
+          ? "Kesme kuvvetinin sıfır olduğu kesitte moment en büyüktür. Gerilme ise eksenden en uzak lifte (c) en büyüktür."
+          : "The moment is highest where the shear force is zero. The stress is highest at the fiber farthest from the axis (c)."
       }
     >
-      <rect x="0" y="0" width="640" height="270" fill="#ffffff" />
       {/* Beam schematic top-left */}
       <g transform="translate(45, 22)">
         <rect x="20" y="34" width="310" height="14" fill="#64748b" rx="2" />
@@ -293,7 +280,7 @@ export function BeamBendingShearMomentDiagram({ locale }: DiagramProps) {
           </g>
         ))}
         <line x1="35" y1="12" x2="305" y2="12" stroke="#0284c7" strokeWidth="2" />
-        <text x="175" y="8" textAnchor="middle" fontSize="10" fontWeight="700" fill="#0369a1">
+        <text x="175" y="2" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#0369a1">
           w [kN/m]
         </text>
         {/* Supports */}
@@ -303,17 +290,17 @@ export function BeamBendingShearMomentDiagram({ locale }: DiagramProps) {
         <line x1="20" y1="108" x2="330" y2="108" stroke="#94a3b8" strokeWidth="1" />
         <polygon points="20,84 175,108 20,108" fill="#bae6fd" stroke="#0284c7" strokeWidth="1.5" />
         <polygon points="175,108 330,132 330,108" fill="#bae6fd" stroke="#0284c7" strokeWidth="1.5" />
-        <text x="0" y="102" fontSize="10" fontWeight="700" fill="#0369a1">
-          V(x)
+        <text x="14" y="112" textAnchor="end" fontSize="10" fontWeight="700" fill="#0369a1">
+          V
         </text>
         {/* Moment diagram M(x) */}
         <line x1="20" y1="168" x2="330" y2="168" stroke="#94a3b8" strokeWidth="1" />
         <path d="M 20 168 Q 175 245 330 168 Z" fill="#fef3c7" stroke="#d97706" strokeWidth="2" />
-        <text x="0" y="182" fontSize="10" fontWeight="700" fill="#b45309">
-          M(x)
+        <text x="14" y="172" textAnchor="end" fontSize="10" fontWeight="700" fill="#b45309">
+          M
         </text>
         <text x="175" y="228" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#b45309">
-          M_max = w·L² / 8
+          M_max = w · L² / 8
         </text>
       </g>
 
@@ -321,7 +308,7 @@ export function BeamBendingShearMomentDiagram({ locale }: DiagramProps) {
       <g transform="translate(415, 28)">
         <rect x="0" y="0" width="200" height="212" rx="10" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1.5" />
         <text x="100" y="24" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#0f172a">
-          {isTr ? "Kesit Gerilme Dağılımı" : "Section Stress Profile"}
+          {isTr ? "Kesitte gerilme" : "Stress in the section"}
         </text>
         {/* Linear stress diagram */}
         <line x1="100" y1="45" x2="100" y2="145" stroke="#475569" strokeWidth="2" />
@@ -330,16 +317,16 @@ export function BeamBendingShearMomentDiagram({ locale }: DiagramProps) {
         <polygon points="100,95 155,140 100,140" fill="#93c5fd" opacity="0.65" />
         <line x1="45" y1="50" x2="155" y2="140" stroke="#0f172a" strokeWidth="2" />
         <text x="110" y="56" fontSize="9.5" fontWeight="700" fill="#b91c1c">
-          {isTr ? "Bası (-σ)" : "Comp. (-σ)"}
+          {isTr ? "Basma (−σ)" : "Comp. (−σ)"}
         </text>
         <text x="42" y="138" fontSize="9.5" fontWeight="700" fill="#1d4ed8">
           {isTr ? "Çekme (+σ)" : "Tensile (+σ)"}
         </text>
         <text x="100" y="172" textAnchor="middle" fontSize="11" fontWeight="700" fill="#0284c7">
-          σ_max = M · c / I_z
+          σ_max = M · c / I
         </text>
         <text x="100" y="194" textAnchor="middle" fontSize="10.5" fontWeight="600" fill="#475569">
-          δ_max = 5·w·L⁴ / (384·E·I)
+          δ_max = 5 · w · L⁴ / (384 · E · I)
         </text>
       </g>
     </DiagramFrame>
@@ -348,53 +335,50 @@ export function BeamBendingShearMomentDiagram({ locale }: DiagramProps) {
 
 export function BeamProfileInertiaDiagram({ locale }: DiagramProps) {
   const isTr = locale === "tr";
+  // Sections of nearly the same area (15–16 cm²); the factor compares with a solid square of equal area.
+  const sections = [
+    { x: 24, name: isTr ? "Dolu kare 39 × 39" : "Solid square 39 × 39", factor: "1×", inertia: "I = 19 cm⁴", bar: 6 },
+    { x: 224, name: isTr ? "Kutu 100 × 100 × 4" : "Box 100 × 100 × 4", factor: "12×", inertia: "I = 232 cm⁴", bar: 73 },
+    { x: 424, name: "IPE 140", factor: "24×", inertia: "I = 541 cm⁴", bar: 146 },
+  ];
   return (
     <DiagramFrame
-      title={isTr ? "Eşit Kesit Alanında Profil Şeklinin Atalet Momenti (I) Etkisi" : "Cross-Section Inertia (I) Comparison at Equal Material Area"}
+      locale={locale}
+      title={isTr ? "Aynı miktarda çelik, farklı kesit: atalet momenti I" : "Same amount of steel, different section: moment of inertia I"}
       ariaLabel={
         isTr
-          ? "Dolu kare, kutu profil ve IPE profilin aynı kütlede sunduğu farklı atalet momenti değerleri"
-          : "Comparison of solid bar, hollow box tube, and I-beam second moment of area at equivalent cross-sectional area"
+          ? "Kesit alanı yaklaşık 15 cm² olan dolu kare, kutu profil ve IPE 140'ın atalet momentleri: 19, 232 ve 541 cm⁴"
+          : "Moments of inertia of a solid square, a box section and an IPE 140 with about 15 cm² of steel: 19, 232 and 541 cm⁴"
       }
       caption={
         isTr
-          ? "Malzemeyi tarafsız eksenden uzaklaştırmak (başlık/flanş) aynı ağırlıkta eğilme rijitliğini (I) 5–12 kat artırır."
-          : "Distributing flange material away from the neutral axis multiplies section stiffness (I) and load capacity without adding weight."
+          ? "Üç kesit de metrede yaklaşık 12–13 kg'dır. Malzeme eksenden uzaklaştıkça kiriş aynı ağırlıkta çok daha az esner."
+          : "All three sections weigh about 12–13 kg per meter. The farther the material is from the axis, the less a beam of the same weight bends."
       }
     >
-      <rect x="0" y="0" width="640" height="270" fill="#ffffff" />
-      {[
-        { x: 24, name: isTr ? "Dolu Kare" : "Solid Square", idx: "1.0× I", note: isTr ? "Yüksek öz ağırlık" : "Low stiffness/mass", w: 30 },
-        { x: 224, name: isTr ? "Kutu Profil (SHS)" : "Hollow Box (SHS)", idx: "4.8× I", note: isTr ? "Burulmaya da dirençli" : "Balanced torsion & bend", w: 85 },
-        { x: 424, name: isTr ? "I-Profil (IPE / HEB)" : "I-Beam (IPE / HEB)", idx: "10.5× I", note: isTr ? "Maksimum eğilme verimi" : "Peak bending efficiency", w: 145 },
-      ].map((p, i) => (
-        <g key={p.name} transform={`translate(${p.x}, 24)`}>
+      {sections.map((section, i) => (
+        <g key={section.name} transform={`translate(${section.x}, 24)`}>
           <rect x="0" y="0" width="190" height="218" rx="12" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1.5" />
           <text x="95" y="26" textAnchor="middle" fontSize="12" fontWeight="700" fill="#0f172a">
-            {p.name}
+            {section.name}
           </text>
-          {i === 0 && <rect x="67" y="54" width="56" height="56" fill="#64748b" />}
-          {i === 1 && (
-            <g>
-              <rect x="57" y="44" width="76" height="76" fill="#0284c7" />
-              <rect x="69" y="56" width="52" height="52" fill="#ffffff" />
-            </g>
-          )}
+          {i === 0 && <rect x="79" y="66" width="32" height="32" fill="#64748b" />}
+          {i === 1 && <rect x="56" y="43" width="78" height="78" fill="none" stroke="#0284c7" strokeWidth="4" />}
           {i === 2 && (
             <g fill="#059669">
-              <rect x="58" y="42" width="74" height="14" />
-              <rect x="88" y="56" width="14" height="52" />
-              <rect x="58" y="108" width="74" height="14" />
+              <rect x="66" y="36" width="58" height="6" />
+              <rect x="93" y="42" width="4" height="80" />
+              <rect x="66" y="122" width="58" height="6" />
             </g>
           )}
           <line x1="36" y1="82" x2="154" y2="82" stroke="#dc2626" strokeDasharray="3 2" strokeWidth="1" />
-          <text x="95" y="148" textAnchor="middle" fontSize="13" fontWeight="700" fill="#0f172a">
-            {p.idx}
+          <text x="95" y="154" textAnchor="middle" fontSize="14" fontWeight="700" fill="#0f172a">
+            {section.factor}
           </text>
-          <rect x="22" y="160" width="146" height="10" rx="5" fill="#e2e8f0" />
-          <rect x="22" y="160" width={p.w} height="10" rx="5" fill="#0284c7" />
-          <text x="95" y="192" textAnchor="middle" fontSize="10.5" fill="#475569">
-            {p.note}
+          <rect x="22" y="166" width="146" height="10" rx="5" fill="#e2e8f0" />
+          <rect x="22" y="166" width={section.bar} height="10" rx="5" fill="#0284c7" />
+          <text x="95" y="200" textAnchor="middle" fontSize="11" fill="#475569">
+            {section.inertia}
           </text>
         </g>
       ))}
@@ -402,48 +386,47 @@ export function BeamProfileInertiaDiagram({ locale }: DiagramProps) {
   );
 }
 
+/** Normal distribution of the assembly, drawn to the same scale as the two limits: 575 units per mm. */
+const SIGMA = 0.2 / 3;
+const assemblyCurve = Array.from({ length: 81 }, (_, i) => -0.28 + i * 0.007)
+  .map((gap, i) => `${i === 0 ? "M" : "L"} ${(320 + gap * 575).toFixed(1)} ${(200 - 130 * Math.exp(-(gap * gap) / (2 * SIGMA * SIGMA))).toFixed(1)}`)
+  .join(" ");
+
 export function ToleranceWorstCaseVsRssDiagram({ locale }: DiagramProps) {
   const isTr = locale === "tr";
   return (
     <DiagramFrame
-      title={isTr ? "Tolerans Zinciri: Kötü Durum (Worst-Case) vs İstatistiksel (RSS)" : "Tolerance Stack-Up: Worst-Case vs. Statistical RSS"}
+      locale={locale}
+      title={isTr ? "Tolerans zinciri: en kötü durum ve istatistiksel yöntem (RSS)" : "Tolerance stack: worst case and statistical method (RSS)"}
       ariaLabel={
         isTr
-          ? "Doğrusal toplam T_wc = sum(ti) ile karekök toplam T_rss = sqrt(sum(ti^2)) dağılım farkı"
-          : "Comparison of linear worst-case summation against root-sum-square normal assembly distribution"
+          ? "Dört parçalık zincirde en kötü durum sınırı ±0,40 mm, istatistiksel sınır ±0,20 mm"
+          : "For a stack of four parts the worst-case limit is ±0.40 mm and the statistical limit ±0.20 mm"
       }
       caption={
         isTr
-          ? "Parça sayısı (n) arttıkça hepsinin aynı anda sınırda olma olasılığı düşer; RSS modeli imalat maliyetini azaltırken Cp ≥ 1,33 gerektirir."
-          : "As part count n grows, simultaneous extreme limits become rare; RSS loosens tolerances safely when process capability Cp ≥ 1.33."
+          ? "Dört parçanın hepsinin aynı anda sınırda olması çok seyrektir. RSS bu yüzden daha dar bir aralık verir, ama süreçlerin merkezli ve yeterli olmasını ister (Cp ≥ 1,33)."
+          : "All four parts are very rarely at their limit at the same time. This is why RSS gives a narrower range, but it needs centered and capable processes (Cp ≥ 1.33)."
       }
     >
-      <rect x="0" y="0" width="640" height="270" fill="#ffffff" />
-      <line x1="60" y1="205" x2="580" y2="205" stroke="#475569" strokeWidth="1.5" />
-      {/* Worst-case span */}
-      <line x1="90" y1="180" x2="550" y2="180" stroke="#dc2626" strokeWidth="3" />
-      <line x1="90" y1="168" x2="90" y2="210" stroke="#dc2626" strokeWidth="2" />
-      <line x1="550" y1="168" x2="550" y2="210" stroke="#dc2626" strokeWidth="2" />
-      <text x="320" y="166" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#b91c1c">
-        {isTr ? "Worst-Case: ±T_wc = Σ ±t_i  (%100 garanti)" : "Worst-Case: ±T_wc = Σ ±t_i  (100% deterministic)"}
+      <path d={`${assemblyCurve} Z`} fill="#bae6fd" fillOpacity="0.45" stroke="#0284c7" strokeWidth="2.5" />
+      <line x1="60" y1="200" x2="580" y2="200" stroke="#475569" strokeWidth="1.5" />
+      <line x1="205" y1="46" x2="205" y2="200" stroke="#0369a1" strokeDasharray="4 3" strokeWidth="1.5" />
+      <line x1="435" y1="46" x2="435" y2="200" stroke="#0369a1" strokeDasharray="4 3" strokeWidth="1.5" />
+      <line x1="205" y1="52" x2="435" y2="52" stroke="#0369a1" strokeWidth="2.5" />
+      <text x="320" y="40" textAnchor="middle" fontSize="12" fontWeight="700" fill="#0369a1">
+        {isTr ? "RSS: ±0,20 mm, montajların %99,73'ü" : "RSS: ±0.20 mm, 99.73% of assemblies"}
       </text>
-
-      {/* Normal / RSS bell curve */}
-      <path
-        d="M 110 205 C 180 205 225 62 320 62 C 415 62 460 205 530 205"
-        fill="#bae6fd"
-        opacity="0.45"
-        stroke="#0284c7"
-        strokeWidth="3"
-      />
-      <line x1="175" y1="115" x2="465" y2="115" stroke="#0369a1" strokeWidth="2.5" />
-      <line x1="175" y1="105" x2="175" y2="210" stroke="#0369a1" strokeDasharray="4 3" strokeWidth="1.5" />
-      <line x1="465" y1="105" x2="465" y2="210" stroke="#0369a1" strokeDasharray="4 3" strokeWidth="1.5" />
-      <text x="320" y="42" textAnchor="middle" fontSize="12" fontWeight="700" fill="#0369a1">
-        {isTr ? "RSS (3σ): ±T_rss = √(Σ t_i²)  (%99.73 uyum)" : "RSS (3σ): ±T_rss = √(Σ t_i²)  (99.73% assembly yield)"}
+      <line x1="90" y1="150" x2="90" y2="222" stroke="#dc2626" strokeWidth="2" />
+      <line x1="550" y1="150" x2="550" y2="222" stroke="#dc2626" strokeWidth="2" />
+      <line x1="90" y1="216" x2="550" y2="216" stroke="#dc2626" strokeWidth="2.5" />
+      <text x="320" y="234" textAnchor="middle" fontSize="12" fontWeight="700" fill="#b91c1c">
+        {isTr ? "En kötü durum: ±0,40 mm, her montaj" : "Worst case: ±0.40 mm, every assembly"}
       </text>
-      <text x="320" y="236" textAnchor="middle" fontSize="11" fill="#334155">
-        {isTr ? "Örnek (4 × ±0,10 mm): Worst-Case = ±0,40 mm  |  RSS = ±0,20 mm" : "Example (4 × ±0.10 mm): Worst-Case = ±0.40 mm  |  RSS = ±0.20 mm"}
+      <text x="320" y="258" textAnchor="middle" fontSize="11" fill="#334155">
+        {isTr
+          ? "4 parça, her biri ±0,10 mm:  T_wc = Σ t_i = 0,40   T_rss = √(Σ t_i²) = 0,20"
+          : "4 parts at ±0.10 mm each:  T_wc = Σ t_i = 0.40   T_rss = √(Σ t_i²) = 0.20"}
       </text>
     </DiagramFrame>
   );
@@ -453,7 +436,8 @@ export function ProcessCapabilityCpCpkDiagram({ locale }: DiagramProps) {
   const isTr = locale === "tr";
   return (
     <DiagramFrame
-      title={isTr ? "Süreç Yeterliliği: Cp (Yayılım) vs Cpk (Merkezleme)" : "Process Capability: Cp (Spread) vs. Cpk (Centering)"}
+      locale={locale}
+      title={isTr ? "Süreç yeterliliği: Cp yayılımı, Cpk merkezlemeyi ölçer" : "Process capability: Cp measures spread, Cpk centering"}
       ariaLabel={
         isTr
           ? "Merkezlenmiş Cp=Cpk=1,67 süreci ile ortalaması üst spesifikasyon sınırına kaymış düşük Cpk sürecinin karşılaştırması"
@@ -465,10 +449,9 @@ export function ProcessCapabilityCpCpkDiagram({ locale }: DiagramProps) {
           : "High Cp alone cannot prevent scrap if mean shift occurs from tool wear; Cpk captures worst proximity to LSL or USL."
       }
     >
-      <rect x="0" y="0" width="640" height="270" fill="#ffffff" />
       {[
-        { x: 24, ok: true, title: isTr ? "Merkezlenmiş Süreç (Cp = Cpk = 1,67)" : "Centered Process (Cp = Cpk = 1.67)", cx: 140, color: "#059669", bg: "#ecfdf5", br: "#6ee7b7" },
-        { x: 332, ok: false, title: isTr ? "Kaymış Süreç (Cp = 1,67, Cpk = 0,65)" : "Shifted Mean (Cp = 1.67, Cpk = 0.65)", cx: 215, color: "#dc2626", bg: "#fff1f2", br: "#fda4af" },
+        { x: 24, ok: true, title: isTr ? "Merkezde: Cp = Cpk = 1,67" : "Centered: Cp = Cpk = 1.67", cx: 142, color: "#059669", bg: "#ecfdf5", br: "#6ee7b7" },
+        { x: 332, ok: false, title: isTr ? "Kaymış: Cp = 1,67, Cpk = 0,65" : "Shifted: Cp = 1.67, Cpk = 0.65", cx: 199, color: "#dc2626", bg: "#fff1f2", br: "#fda4af" },
       ].map((c) => (
         <g key={c.title} transform={`translate(${c.x}, 24)`}>
           <rect x="0" y="0" width="284" height="218" rx="12" fill={c.bg} stroke={c.br} strokeWidth="1.5" />
@@ -495,7 +478,7 @@ export function ProcessCapabilityCpCpkDiagram({ locale }: DiagramProps) {
           />
           <line x1={c.cx} y1="64" x2={c.cx} y2="175" stroke={c.color} strokeDasharray="3 2" strokeWidth="1.5" />
           <text x="142" y="210" textAnchor="middle" fontSize="10.5" fontWeight="600" fill={c.color}>
-            {c.ok ? (isTr ? "İstatistiksel güvenlik sağlanıyor" : "In statistical control (< 1 ppm)") : (isTr ? "Üst sınır taşma / hurda riski!" : "High USL reject risk!")}
+            {c.ok ? (isTr ? "Dağılım sınırların içinde" : "The spread is inside the limits") : (isTr ? "Üst sınırı aşan parçalar hurda" : "Parts beyond the USL are scrap")}
           </text>
         </g>
       ))}

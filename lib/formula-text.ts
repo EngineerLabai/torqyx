@@ -6,6 +6,7 @@
  */
 export type FormulaPart = string | { tag: "sub" | "sup"; text: string };
 
+/** `psi` is missing on purpose: on this site it is always the unit pound per square inch. */
 const GREEK: Record<string, string> = {
   Delta: "Δ",
   Omega: "Ω",
@@ -26,7 +27,6 @@ const GREEK: Record<string, string> = {
   sigma: "σ",
   tau: "τ",
   phi: "φ",
-  psi: "ψ",
   omega: "ω",
 };
 

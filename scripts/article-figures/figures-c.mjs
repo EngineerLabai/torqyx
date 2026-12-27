@@ -68,12 +68,13 @@ export const dn50 = ({ s, n }) => {
   const x0 = 92;
   const y0 = 320;
   const X = (flow) => x0 + (flow / 21) * 580;
-  const Y = (loss) => y0 - (loss / 1700) * 248;
-  const data = [[5, 116], [10, 420], [15, 904], [20, 1566]];
-  // Fit through the calculated points, exponent about 1.88.
-  const points = Array.from({ length: 60 }, (_, i) => 1 + (i * 19.4) / 59).map((flow) => [X(flow), Y(420 * (flow / 10) ** (flow < 10 ? 1.857 : 1.899))]);
+  const Y = (loss) => y0 - (loss / 1360) * 248;
+  // Bore 53.1 mm (EN 10255 medium series), roughness 0.046 mm.
+  const data = [[5, 93], [10, 337], [15, 723], [20, 1250]];
+  // Fit through the calculated points, exponent about 1.87.
+  const points = Array.from({ length: 60 }, (_, i) => 1 + (i * 19.4) / 59).map((flow) => [X(flow), Y(337 * (flow / 10) ** (flow < 10 ? 1.852 : 1.892))]);
   return (
-    [0, 400, 800, 1200, 1600].map((v) => line(x0, Y(v), X(21), Y(v), { stroke: C.line, width: 1 }) + text(x0 - 10, Y(v) + 7, n(v), { anchor: "end", fill: C.mid })).join("") +
+    [0, 300, 600, 900, 1200].map((v) => line(x0, Y(v), X(21), Y(v), { stroke: C.line, width: 1 }) + text(x0 - 10, Y(v) + 7, n(v), { anchor: "end", fill: C.mid })).join("") +
     curve(points, { stroke: C.green, width: 5 }) +
     data.map(([flow, loss]) => circle(X(flow), Y(loss), 8, { fill: C.orange, stroke: C.white, width: 2.5 }) + text(X(flow) - 14, Y(loss) - 12, n(loss), { ...bold, size: 22, fill: C.orange, anchor: "end", halo: true })).join("") +
     line(x0, y0, X(21), y0) + [0, 5, 10, 15, 20].map((v) => text(X(v), y0 + 28, String(v), { ...mid, fill: C.mid })).join("") +

@@ -1,62 +1,95 @@
 ---
 title: "Stainless Steel Fasteners: A2-70 vs A4-80 Property & Corrosion Guide"
-description: "Engineering comparison of ISO 3506-1 A2-70 (304) and A4-80 (316) stainless steel bolts: yield strength, molybdenum chloride resistance, thread galling, and M12 torque."
+description: "A2-70 or A4-80? Strength and environment tables, tightening torque for M6 to M16, replacing 8.8 bolts, and how to prevent galling."
 date: "2026-12-01"
-dateModified: "2026-12-27"
+dateModified: "2026-12-28"
 tags: ["stainless steel bolt", "A2-70", "A4-80", "ISO 3506", "corrosion"]
 category: "Fasteners & Strength"
 draft: false
 readingTime: 5
 canonical: "https://torqyx.com/en/blog/stainless-steel-bolts-a2-70-vs-a4-80"
 seoTitle: "A2-70 vs A4-80 Stainless Bolts (ISO 3506-1)"
-seoDescription: "Compare ISO 3506-1 A2-70 (304) and A4-80 (316) stainless bolts: yield strength, chloride resistance, galling, and M12 torque."
+seoDescription: "A2-70 or A4-80? Strength and environment tables, tightening torque for M6 to M16, replacing 8.8 bolts, and how to prevent galling."
 ---
 
-In chemical processing, food manufacturing, and marine equipment, standard carbon steel fasteners corrode rapidly. Within ISO 3506-1 austenitic stainless grades, choosing between **A2-70** (`304`-series alloy) and **A4-80** (`316`-series alloy) hinges on both `0.2%` yield strength and `2%–3%` molybdenum protection against chloride pitting.
+In a dry indoor place, A2-70 is enough. With chlorine, salty air or chemical washing, choose A4-80. A4-80 is also stronger: its minimum yield strength is 600 MPa, against 450 MPa for A2-70.
 
 <Image src="/images/blog/paslanmaz-celik-civata-a2-70-a4-80-secimi.en.svg" alt="Bar chart comparing the minimum tensile and yield strength of A2-70, A4-80 and 8.8 bolts" width={720} height={405} caption="A4-80 comes close to 8.8; the yield strength of A2-70 is clearly lower." priority />
 
-## Mechanical Property Comparison (ISO 3506-1)
+## How to read the marking
 
-| Property | A2-70 | A4-80 | Difference |
+- The letter and the first digit name the steel. **A2** is the 304 family and **A4** is the 316 family. A4 contains 2–3% molybdenum, which is what improves its resistance to chlorides.
+- The last number is the strength. Multiplied by 10, it gives the minimum tensile strength: 70 → 700 MPa, 80 → 800 MPa.
+- The two parts are independent. A2-80 and A4-70 bolts are also made.
+
+## Strength compared
+
+| | A2-70 | A4-80 | 8.8 carbon steel |
 |---|---|---|---|
-| Minimum tensile strength `R_m` (MPa) | `700` | `800` | +14% higher UTS |
-| Minimum yield strength `R_p0.2` (MPa) | `450` | `600` | 33% higher |
-| Elongation at fracture | `0.4d` | `0.3d` | A2 offers more ductility |
-| Corrosion protection (Chlorides / Acids) | Moderate | High (`2–3% Mo`) | Marine / washdown safe |
+| Minimum tensile strength (MPa) | 700 | 800 | 800 |
+| Minimum yield strength (MPa) | 450 | 600 | 640 |
+| Elongation after fracture | 0.4 · d | 0.3 · d | 12% |
+| Standard | ISO 3506-1 | ISO 3506-1 | ISO 898-1 |
 
-Note how `A4-80` approaches carbon steel class `8.8` (`640 MPa` yield), whereas `A2-70` sits noticeably lower and cannot drop straight into a `8.8` bolt joint without downsizing preload checks.
+The 8.8 values apply up to M16. Replacing an 8.8 bolt with an A2-70 bolt of the same size lowers the yield strength by 30%. Choose A4-80 instead, or a bolt one size larger.
 
-## Service Environment Suitability Matrix
+## Which one for which environment?
 
-| Environment | A2-70 (`304`) | A4-80 (`316`) |
+| Environment | A2-70 | A4-80 |
 |---|---|---|
-| Indoor machine frame | ✅ Economical | Over-specified |
-| Food / CIP caustic-acid washdown | Marginal | ✅ Preferred |
-| Chlorinated water / treatment plant | Pitting risk | ✅ Suitable |
-| Hangers in the ceiling of an indoor pool | ❌ Stress corrosion cracking | ❌ Ask a specialist |
-| Seawater splash / coastal outdoor | ❌ Rapid pitting | ✅ Reliable (Duplex if submerged) |
+| Indoors, dry | Suitable | Unnecessary cost |
+| Outdoors, city air | Suitable | Suitable |
+| Outdoors near the coast | Stains, may pit | Suitable |
+| Food plant, washing with chlorine | With short contact and thorough rinsing | Preferred |
+| Always in seawater | Not suitable | May pit; choose duplex steel |
+| Ceiling hangers above an indoor pool | Do not use | Do not use |
 
-## M12 Preload & Anti-Galling Tightening Comparison
+The last row is a matter of life safety. The chlorine compounds in pool air, together with constant stress, can crack 304 and 316 steel without any warning. A specialist has to choose the material there.
 
-Because austenitic stainless threads exhibit high cold-welding (**galling**) sensitivity, assembly engineers specify anti-seize paste (`K ≈ 0.16`) and apply a conservative `75%` yield utilization factor (`ν = 0.75`, `A_s = 84.3 mm²`):
+## Preload and tightening torque
 
-```text
-F_M = 0.75 × A_s × R_p0.2
-A2-70 (450 MPa) → F_M = 0.75 × 84.3 × 450 ≈ 28.5 kN
-A4-80 (600 MPa) → F_M = 0.75 × 84.3 × 600 ≈ 37.9 kN
+Preload at 75% of the yield strength, lubricated thread (K = 0.16):
 
-M_A = K × d × F_M   (K = 0.16 lubricated stainless thread)
-M_A (A2-70) ≈ 0.16 × 0.012 × 28,500 ≈ 55 N·m
-M_A (A4-80) ≈ 0.16 × 0.012 × 37,900 ≈ 73 N·m
-```
+| Bolt | A2-70 preload (kN) | A2-70 torque (N·m) | A4-80 preload (kN) | A4-80 torque (N·m) |
+|---|---|---|---|---|
+| M6 | 6.8 | 6.5 | 9.1 | 8.7 |
+| M8 | 12.4 | 16 | 16.5 | 21 |
+| M10 | 19.6 | 31 | 26.1 | 42 |
+| M12 | 28.4 | 55 | 37.9 | 73 |
+| M16 | 52.9 | 135 | 70.5 | 180 |
 
-Never drive dry stainless nuts onto stainless bolts with high-speed impact wrenches—frictional heat tears the passive oxide layer and welds the threads permanently.
+**Calculation for M12 A4-80:** stress area 84.3 mm²
 
-## Related Calculators and Guides
+1. Preload: F = 0.75 · 84.3 · 600 = 37,900 N = 37.9 kN
+2. Torque: T = K · F · d = 0.16 · 37.9 · 12 = **73 N·m**
 
-<ToolLink href="/en/tools/bolt-database" title="Metric Bolt Specification Database" description="Compare metric thread dimensions, stress areas, and material strength ratings side by side." badge="Database" />
+The table is for lubricated threads only. In a dry stainless thread, friction changes a lot from one bolt to the next, and the torque says little about the preload.
 
-- [Stainless Steel vs. Galvanized Bolts](/en/blog/stainless-steel-vs-galvanized-bolts)
-- [Corrosion Resistance and Stainless Steel Selection Guide](/en/guides/corrosion-resistance-stainless-steel-selection)
-- [Bolt Strength and Preload Calculator](/en/tools/bolt-calculator)
+## How to prevent galling
+
+Stainless surfaces can weld together under pressure. The nut locks halfway and the bolt has to be cut off.
+
+1. Apply an anti-seize paste to the thread, or buy nuts with a wax coating.
+2. Tighten slowly. Do not use an impact wrench; heat starts the galling.
+3. Keep the threads clean and free of burrs.
+4. If the nut becomes stiff, stop, turn it back and lubricate again.
+
+## Common mistakes
+
+- **Using a carbon steel washer.** In a wet place the washer rusts first and the joint loosens. The washer and the nut must be stainless too.
+- **Direct contact with aluminum in salty air.** The aluminum corrodes around the bolt. Use insulating washers and a sleeve.
+- **Testing with a magnet.** A cold-formed A2 bolt is slightly magnetic. This does not mean that it is a fake.
+
+## Related pages
+
+<ToolLink href="/en/tools/bolt-calculator" title="Bolt Preload and Tightening Torque Calculator" description="Calculate preload and torque from the bolt size and the K value." />
+
+- [Stainless or galvanized bolts?](/en/blog/stainless-steel-vs-galvanized-bolts)
+- [Corrosion resistance and stainless steel guide](/en/guides/corrosion-resistance-stainless-steel-selection)
+- [What is the torque coefficient K?](/en/blog/what-is-nut-factor-k-factor)
+
+## Sources
+
+- ISO 3506-1: Mechanical properties of stainless steel bolts
+- ISO 898-1: Carbon and alloy steel fasteners
+- EN 1993-1-4: Stainless steel structures, choice of material by environment

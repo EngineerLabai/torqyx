@@ -1,8 +1,8 @@
 ---
 title: "M12 10.9 Cıvata Sıkma Torku: Hesap ve Tablo"
-description: "ISO 898-1 proof gerilmesi (Sp = 830 MPa) ve nut-factor yöntemiyle (T = K·Fi·d) M12 10.9 cıvata için ön yük (c = 0,75 / 0,90) ve sıkma torku tablosu."
+description: "M12 10.9 cıvata kaç N·m sıkılır? Kaplamaya göre tork tablosu, ön yük hesabı, 8.8 ve 12.9 karşılaştırması, VDI 2230 değerinden farkı."
 date: "2026-12-01"
-dateModified: "2026-12-27"
+dateModified: "2026-12-28"
 tags: ["cıvata", "sıkma torku", "M12", "10.9", "ISO 898-1", "nut-factor"]
 category: "Bağlantı Elemanları ve Mukavemet"
 draft: false
@@ -10,71 +10,80 @@ readingTime: 5
 canonical: "https://torqyx.com/tr/blog/m12-10-9-civata-sikma-torku-hesaplama"
 ---
 
-M12 metrik cıvata, makine tasarımında gövde bağlantılarından motor ayaklarına ve kaplin flanşlarına kadar en sık kullanılan standart bağlantı elemanlarından biridir. Özellikle `10.9` mukavemet sınıfı yüksek ön yük ve yorulma direnci gerektiren yapısal bağlantılarda seçilir; ancak doğru sıkma torku `K` (somun / tork faktörü) değerine doğrudan bağlı olduğu için her kaplama ve yağlama koşulunda aynı değer geçerli değildir.
+M12 10.9 cıvatanın sıkma torku çinko kaplı ve yağsız durumda yaklaşık 126 N·m'dir. Yağlanmış cıvatada aynı ön yük için 113 N·m yeter. Tork yüzeye göre değişir; kaplamayı bilmeden tabloya bakmak yanıltır.
 
 <Image src="/images/blog/m12-10-9-civata-sikma-torku-hesaplama.tr.svg" alt="M12 10.9 cıvatada aynı ön yük için dört yüzey durumunda gereken tork: 101, 113, 126 ve 189 N·m" width={720} height={405} caption="Ön yük kanıt yükünün %75'idir (52,5 kN)." priority />
 
-## Temel Parametreler (ISO 898-1)
+## M12 10.9 sıkma torku tablosu
 
-| Parametre | Değer | Açıklama |
-|---|---|---|
-| Cıvata standardı | ISO 898-1 | Karbon ve alaşımlı çelik cıvatalar |
-| Nominal çap | M12 (`d = 12 mm`) | Kaba diş adımı `p = 1,75 mm` |
-| Mukavemet sınıfı | 10.9 | `R_m = 1040 MPa` nominal çekme |
-| Gerilme kesit alanı (`A_s`) | `84,27 mm²` | ISO 898-1 standart alanı |
-| Proof gerilmesi (`S_p`) | `830 MPa` | Kalıcı uzama olmadan proof yük sınırı |
-| Akma sınırı (`R_p0.2`) | `940 MPa` | Nominal minimum akma dayanımı (`d ≤ 16 mm`) |
+Standart hatve (1,75 mm) içindir. Ön yük, sökülüp takılan bağlantıda 52,5 kN, sökülmeyecek bağlantıda 62,9 kN alınmıştır.
 
-## Çözümlü Örnek: Nut-Factor (Tork Katsayısı) Hesabı
-
-Shigley's Mechanical Engineering Design ve Machinery's Handbook yaklaşımında ön yük, ISO 898-1 proof gerilmesi (`S_p`) üzerinden bağlantı tipine göre belirlenir (`c = 0,75` sökülüp tekrar takılan bağlantılar için varsayılan; `c = 0,90` kalıcı bağlantılar içindir):
-
-### 1. Montaj Ön Yükü (`F_i`)
-
-```text
-F_i = c × A_s × S_p
-c = 0,75 (sökülüp tekrar takılan): F_i = 0,75 × 84,27 mm² × 830 N/mm² ≈ 52.456 N ≈ 52,46 kN
-c = 0,90 (kalıcı bağlantı):        F_i = 0,90 × 84,27 mm² × 830 N/mm² ≈ 62.948 N ≈ 62,95 kN
-```
-
-*VDI 2230 notu:* VDI 2230 tablolarındaki `%90` kullanım faktörü, eksenel çekme ile diş sürtünmesinden doğan burulmayı birleştiren eşdeğer akma gerilmesi oranı olduğundan buradaki tek eksenli ISO 898-1 proof yük oranı (`c`) ile doğrudan karşılaştırılamaz; kritik bağlantılarda tam VDI 2230 hesabı veya üretici verisi kullanılmalıdır.
-
-### 2. Sıkma Torku (`T = K · F_i · d`)
-
-Çinko kaplı veya yüzey durumu bilinmeyen bağlantılar için varsayılan tork faktörü `K = 0,20` alındığında (`c = 0,75`):
-
-```text
-T = K × F_i × d
-T = 0,20 × 52.456 N × 0,012 m ≈ 125,89 N·m
-```
-
-Kalıcı bağlantıda (`c = 0,90`, `K = 0,20`) gereken tork ise `T = 0,20 × 62.948 × 0,012 ≈ 151,07 N·m` olur. Ampirik `K` faktörü sahada `±%25 ve üzeri` dağılım gösterebilir.
-
-### 3. Yüzey ve Kaplama Durumuna Göre Karşılaştırma (`c = 0,75`, `F_i = 52,46 kN`)
-
-| Yüzey / Yağlama Durumu | Tork Faktörü `K` | Sıkma Torku `T` (N·m) | Not |
+| Yüzey | K | Sökülen bağlantı (N·m) | Sökülmeyen bağlantı (N·m) |
 |---|---|---|---|
-| Kaplamasız / siyah yüzey | `0,30` | `188,84` | Yüksek sürtünme; aşırı gerilme riski |
-| Çinko kaplı | `0,20` | `125,89` | Standart kaplama referansı |
-| Bilinmiyor (varsayılan) | `0,20` | `125,89` | Yüzey doğrulanmadığında başlangıç |
-| Yağlanmış | `0,18` | `113,30` | Makine yağı / gres ile yağlı montaj |
-| Kadmiyum kaplı | `0,16` | `100,72` | Düşük sürtünme; aynı torkta daha yüksek ön yük |
+| Kaplamasız, kuru | 0,30 | 189 | 227 |
+| Çinko kaplı | 0,20 | 126 | 151 |
+| Yağlanmış | 0,18 | 113 | 136 |
+| Kadmiyum kaplı | 0,16 | 101 | 121 |
 
-Yağlanmış (`K = 0,18`) veya kadmiyum kaplı (`K = 0,16`) bir cıvataya kaplamasız yüzey torku olan `188,8 N·m` uygulanırsa eksenel ön yük proof sınırının üzerine çıkar (`%67–%88` artış) ve cıvata boyun vermeye (plastik uzamaya) başlar.
+K değerleri Shigley'nin makine tasarımı kitabındandır. Yüzeyi bilmiyorsanız K = 0,20 ile başlayın; önemli bağlantıda [K değerini ölçün](/tr/blog/tork-katsayisi-k-faktoru-nedir).
 
-## Uygulamada Sık Yapılan Hatalar
+## Hesap adım adım
 
-1. **K faktörü belirtmeden tork tablosu kullanmak:** Kaplamasız (`K = 0,30`) ile yağlanmış (`K = 0,18`) iki cıvata arasında sıkma torku %40 değişir; teknik resimde mutlaka yağlama/kaplama koşulu ve hedeflenen `c` oranı tanımlanmalıdır.
-2. **10.9 cıvatada elektro-kaplama seçmek:** Asit temizlemeli elektrolitik çinko kaplama yüksek mukavemetli çeliklerde hidrojen kırılganlığına yol açabilir; M12 10.9 bağlantılarda çinko lamel veya fosfat+yağ tercih edilmelidir.
-3. **Somun kalitesini düşük seçmek:** 10.9 cıvata mutlaka sınıf 10 somun (ISO 898-2) ile eşleştirilmelidir; sınıf 8 somun diş sıyırılmasına neden olur.
+**Veriler (ISO 898-1):** gerilme alanı A_s = 84,27 mm², kanıt gerilmesi S_p = 830 MPa, en küçük akma dayanımı 940 MPa, en küçük çekme dayanımı 1040 MPa.
 
-## İlgili Araçlar ve Kaynaklar
+1. Kanıt yükü: 84,27 · 830 = 69,9 kN. Cıvata bu yüke kadar kalıcı uzamaz.
+2. Ön yük, kanıt yükünün %75'i: F = 0,75 · 69,9 = 52,5 kN. Sökülmeyecek bağlantıda %90 alınır ve 62,9 kN olur.
+3. Tork: T = K · F · d = 0,20 · 52,5 · 12 = **126 N·m**
 
-<ToolLink href="/tr/tools/bolt-calculator" title="Cıvata Ön Yük ve Sıkma Torku Hesaplayıcı" description="M3–M36 cıvatalar için ISO 898-1 proof yükünü (c = 0,75 / 0,90) ve T = K·F_i·d sıkma torkunu hesaplayın." />
+F kN, d mm yazılırsa sonuç doğrudan N·m çıkar.
 
-- [M3–M36 Metrik Cıvata Sıkma Torku Referans Tablosu](/tr/referans/civata-sikma-torku-tablosu)
-- [Tork Katsayısı K Faktörü Nedir?](/tr/blog/tork-katsayisi-k-faktoru-nedir)
-- [Cıvata Mukavemet Sınıfları: 8.8, 10.9 ve 12.9](/tr/blog/civata-mukavemet-siniflari-8-8-10-9-12-9)
-- **ISO 898-1** — Karbon ve alaşımlı çelik bağlantı elemanlarının mekanik özellikleri ve proof gerilmesi.
-- **Shigley's Mechanical Engineering Design & Machinery's Handbook** — Tork katsayısı (`K`) yöntemi (`±%25+` dağılım uyarısıyla).
-- **VDI 2230 Blatt 1** — Kritik bağlantılar için tam sistematik cıvata hesabı referansı.
+## Sınıf veya hatve değişirse
+
+M12, K = 0,20, ön yük kanıt yükünün %75'i:
+
+| Cıvata | Kanıt gerilmesi (MPa) | Ön yük (kN) | Tork (N·m) |
+|---|---|---|---|
+| 8.8 | 580 | 36,7 | 88 |
+| 10.9 | 830 | 52,5 | 126 |
+| 10.9, ince hatve 1,25 mm | 830 | 57,3 | 138 |
+| 12.9 | 970 | 61,3 | 147 |
+
+## VDI 2230 neden başka değer verir?
+
+[VDI 2230 tablosu](/tr/blog/civata-on-yuku-vdi-2230) aynı cıvata için μ = 0,12'de 63,3 kN ön yük ve 123 N·m tork verir. Tork neredeyse aynıdır, ön yük ise %21 fazladır. İki nedeni var:
+
+- μ = 0,12 hafif yağlı yüzeydir; karşılığı K ≈ 0,16'dır. Aynı tork daha çok ön yük üretir.
+- VDI 2230 cıvatayı akma dayanımının %90'ına kadar yükler. Buradaki hesap kanıt yükünün %75'inde durur.
+
+İki tabloyu karıştırmayın. Torku hangisinden aldıysanız ön yükü de ondan alın.
+
+## Yanlış torkun sonucu
+
+- **Kuru değeri yağlı cıvataya uygulamak:** 189 N·m, K = 0,18 ile 87 kN ön yük yapar. Akma yükü 79 kN, kopma yükü 88 kN'dur. Cıvata kalıcı uzar ve kopma sınırına gelir.
+- **Çinko değerini kuru cıvataya uygulamak:** 126 N·m, K = 0,30 ile yalnız 35 kN verir. Bağlantı hedefin üçte biri kadar eksik sıkılır ve çalışırken gevşeyebilir.
+- **Doğru değer bile dağılır:** Tork anahtarıyla ön yük yaklaşık ±%25 oynar, yani 39 ile 66 kN arasında çıkar.
+
+## Sıkmadan önce
+
+1. Somun sınıfı 10 olsun (ISO 898-2). Sınıf 8 somunun dişi, cıvata yükünü alamadan sıyrılabilir.
+2. Pul 300 HV olsun. Yumuşak pul ezilir ve ön yük düşer.
+3. Yüzey durumunu montaj talimatına yazın: "çinko lamel, yağlı" gibi.
+4. İki adımda sıkın: önce yaklaşık 60 N·m, sonra tam değer. Çok cıvatalı flanşta çapraz sırayla ilerleyin.
+5. Elektrolitik çinko yerine çinko lamel kaplama tercih edin. Asitli ön işlem, yüksek dayanımlı çelikte hidrojen kırılganlığına yol açabilir.
+
+## İlgili sayfalar
+
+<ToolLink href="/tr/tools/bolt-calculator" title="Cıvata Ön Yük ve Sıkma Torku Hesaplayıcı" description="M3–M36 cıvatalar için ön yükü ve T = K · F · d torkunu hesaplayın." />
+
+- [M3–M36 sıkma torku tablosu](/tr/referans/civata-sikma-torku-tablosu)
+- [Tork katsayısı K nedir?](/tr/blog/tork-katsayisi-k-faktoru-nedir)
+- [8.8, 10.9 ve 12.9 sınıfları](/tr/blog/civata-mukavemet-siniflari-8-8-10-9-12-9)
+- [Tork anahtarı nasıl kullanılır?](/tr/blog/tork-anahtari-nasil-dogru-kullanilir)
+
+## Kaynaklar
+
+- ISO 898-1: Cıvataların mekanik özellikleri ve kanıt yükleri
+- ISO 898-2: Somunların mekanik özellikleri
+- Shigley's Mechanical Engineering Design: K tablosu ve ön yük önerisi
+- VDI 2230 Bölüm 1: Yüksek gerilmeli cıvata bağlantılarının hesabı
+- ISO 4042: Elektrolitik kaplama ve hidrojen kırılganlığı
