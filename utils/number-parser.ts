@@ -1,6 +1,9 @@
 const STRICT_DECIMAL_REGEX = /^[+-]?(?:\d+(?:[.,]\d*)?|[.,]\d+)(?:[eE][+-]?\d+)?$/;
-const TR_THOUSANDS_REGEX = /^[+-]?(?:\d{1,3}(?:\.\d{3})+(?:,\d+)?)$/;
-const EN_THOUSANDS_REGEX = /^[+-]?(?:\d{1,3}(?:,\d{3})+(?:\.\d+)?)$/;
+// Number boxes and links always write the decimal point as a dot, so "0.001" and "1.250" are decimals in
+// Turkish too. A dot only groups thousands when nothing else fits: "1.234,56" or "1.000.000".
+const TR_THOUSANDS_REGEX = /^[+-]?[1-9]\d{0,2}(?:(?:\.\d{3})+,\d+|(?:\.\d{3}){2,})$/;
+// Number boxes never contain a comma, so "1,234" was typed as text and means 1234. "0,001" is a decimal.
+const EN_THOUSANDS_REGEX = /^[+-]?[1-9]\d{0,2}(?:,\d{3})+(?:\.\d+)?$/;
 
 export type ParseEngineeringNumberOptions = {
   locale?: "tr" | "en";
@@ -18,6 +21,7 @@ export type ParseEngineeringNumberOptions = {
  * - Locale-aware thousands separators (when locale option is provided):
  *     "1.234,56" with { locale: "tr" } -> 1234.56
  *     "1,234.56" with { locale: "en" } -> 1234.56
+ * - A single dot is always the decimal point, also in Turkish: "0.001" -> 0.001, "1.250" -> 1.25
  *
  * Intentionally rejected (returns null):
  * - Trailing characters or unit suffixes: "12,5abc", "100mm"

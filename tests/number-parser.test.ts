@@ -89,6 +89,15 @@ describe("parseEngineeringNumber", () => {
     expect(parseEngineeringNumber("1.23.4", { locale: "tr" })).toBeNull();
     expect(parseEngineeringNumber("1,23,4", { locale: "en" })).toBeNull();
 
+    // Number boxes and links write the decimal point as a dot: never thousands, also in Turkish
+    expect(parseEngineeringNumber("0.001", { locale: "tr" })).toBe(0.001);
+    expect(parseEngineeringNumber("0.045", { locale: "tr" })).toBe(0.045);
+    expect(parseEngineeringNumber("1.250", { locale: "tr" })).toBe(1.25);
+    expect(parseEngineeringNumber("12.345", { locale: "tr" })).toBe(12.345);
+    expect(parseEngineeringNumber("0,001", { locale: "tr" })).toBe(0.001);
+    expect(parseEngineeringNumber("0,001", { locale: "en" })).toBe(0.001);
+    expect(parseEngineeringNumber("1,234", { locale: "en" })).toBe(1234);
+
     // Standard decimals still parse regardless of locale
     expect(parseEngineeringNumber("12,5", { locale: "tr" })).toBe(12.5);
     expect(parseEngineeringNumber("12.5", { locale: "tr" })).toBe(12.5);
