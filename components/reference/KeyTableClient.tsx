@@ -2,426 +2,277 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { formatNumberFixed, localizeDecimals } from "@/utils/number-format";
-import type { Locale } from "@/utils/locale";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import {
   PARALLEL_KEY_DEFINITIONS,
+  PERMISSIBLE_PRESSURE,
   calculateKeyCapacity,
+  getKeyCalculatorUrl,
 } from "@/data/parallel-key-table";
+import type { KeyForm } from "@/lib/parallel-key-strength";
+import { formatNumber, localizeDecimals, parseEngineeringNumber } from "@/utils/number-format";
 
 type RangeCategory = "all" | "small" | "medium" | "heavy";
-type KeyForm = "A" | "B";
-type HubMaterial = "steel" | "cast_iron";
+type HubMaterial = keyof typeof PERMISSIBLE_PRESSURE;
 
 const COPY = {
   tr: {
-    searchPlaceholder: "Mil çapı veya kama ölçüsü ara (örn: 40, 12x8, 20)...",
-    allRanges: "Tüm Çaplar (6–500 mm)",
-    smallRanges: "Küçük / Hassas (6–22 mm)",
-    mediumRanges: "Genel Makine (22–85 mm)",
-    heavyRanges: "Ağır Sanayi (85–500 mm)",
-    filterLabelRange: "Mil Çapı Grubu:",
-    filterLabelForm: "Kama Formu:",
-    filterLabelMaterial: "Göbek Malzemesi:",
-    formADesc: "Form A (Yuvarlak Uçlu, leff = L - b)",
-    formBDesc: "Form B (Düz Uçlu, leff = L)",
-    matSteel: "Çelik Göbek (pem = 100 MPa)",
-    matCastIron: "Pik / Sfero Döküm (pem = 60 MPa)",
-    showingResults: (shown: number, total: number) =>
-      `${total} standart ölçüden ${shown} kademe gösteriliyor`,
-    resetFilters: "Filtreleri Sıfırla",
-    tableHeaders: {
-      shaftRange: "Mil (d)",
-      crossSection: "Kesit (b×h)",
-      t1: "Mil (t₁)",
-      t2: "Göbek (t₂)",
-      tolerances: "Tolerans (P9/JS9)",
-      standardLengths: "Standart Boylar (L)",
-      defaultLength: "Boy (L)",
-      leff: "Etkin (leff)",
-      torque: "Maks. Tork",
+    searchLabel: "Mil çapı veya kama ölçüsü",
+    searchPlaceholder: "Örneğin 40 veya 12x8",
+    rangeLabel: "Çap aralığı",
+    ranges: { all: "Hepsi (6–500 mm)", small: "6–22 mm", medium: "22–85 mm", heavy: "85–500 mm" },
+    formLabel: "Kama tipi",
+    forms: { A: "A: iki ucu yuvarlak", B: "B: iki ucu düz" },
+    materialLabel: "Göbek",
+    materials: { steel: "Çelik (100 MPa)", castIron: "Pik döküm (60 MPa)" },
+    showing: (shown: number, total: number) => `${total} ölçüden ${shown} tanesi gösteriliyor`,
+    reset: "Filtreleri temizle",
+    headers: {
+      shaft: "Mil d (mm)",
+      section: "Kama b × h",
+      t1: "Mil kanalı t₁",
+      t2: "Göbek kanalı t₂",
+      lengths: "Boylar L (mm)",
+      torque: "Tork (N·m)",
       action: "Hesap",
     },
-    tableFootnote:
-      "* Tüm tork değerleri DIN 6885-1 ve Niemann ilkelerine göre göbek yüzey ezilme emniyeti (çelik 100 MPa, döküm 60 MPa) ile hesaplanmıştır.",
-    calculateBtn: "Mil Burulması Hesapla",
-    calculateBtnCompact: "Burulma",
-    clearSearchAria: "Aramayı temizle",
-    nominalLabel: "anma",
-    chamferLabel: "pah",
-    steelPemLabel: "Çelik pem",
-    castIronPemLabel: "Döküm pem",
-    emptyTitle: "Eşleşen kama ölçüsü bulunamadı",
-    emptyDesc: "Arama teriminizi veya aktif filtreleri değiştirerek tekrar deneyin.",
-    calcBannerTitle: "Kama sağlam, peki mil?",
-    calcBannerDesc:
-      "Kama kanalı milde gerilmeyi yerel olarak artırır (Kt ≈ 2,5–3,0). Milin burulma gerilmesini ve burulma açısını mil hesaplayıcısıyla kontrol edin.",
-    calcBannerCta: "Mil burulma hesabını aç",
-    unitMm: "mm",
-    unitNm: "N·m",
+    radius: (value: string) => `köşe r ${value}`,
+    example: (length: string, loaded: string) => `L = ${length}, taşıyan ${loaded}`,
+    forShaft: (diameter: string) => `d = ${diameter} mm için`,
+    footnote:
+      "Tork; tek kama, yük katsayısı 1 ve göbekte seçilen basınç içindir. Taşıyan boy en çok 1,3 · d alınmıştır.",
+    calculate: "Hesapla",
+    calculateLabel: (size: string) => `${size} kamayı hesaplayıcıda aç`,
+    empty: "Bu aramaya uyan kama yok. 6 ile 500 mm arasında bir çap ya da 12x8 gibi bir kesit yazın.",
+    ctaTitle: "Kendi torkunuzla hesaplayın",
+    ctaText: "Gereken kama boyunu, ezilme ve kesme gerilmesini mil çapı ve torktan bulun.",
+    ctaButton: "Kama hesabını aç",
   },
   en: {
-    searchPlaceholder: "Search shaft diameter or key size (e.g. 40, 12x8, 20)...",
-    allRanges: "All Diameters (6–500 mm)",
-    smallRanges: "Small / Precision (6–22 mm)",
-    mediumRanges: "General Machinery (22–85 mm)",
-    heavyRanges: "Heavy Duty (85–500 mm)",
-    filterLabelRange: "Shaft Diameter Group:",
-    filterLabelForm: "Key Shape Form:",
-    filterLabelMaterial: "Hub Material:",
-    formADesc: "Form A (Round Ends, leff = L - b)",
-    formBDesc: "Form B (Square Ends, leff = L)",
-    matSteel: "Steel Hub (pem = 100 MPa)",
-    matCastIron: "Cast Iron Hub (pem = 60 MPa)",
-    showingResults: (shown: number, total: number) =>
-      `Showing ${shown} of ${total} standard shaft size steps`,
-    resetFilters: "Reset Filters",
-    tableHeaders: {
-      shaftRange: "Shaft (d)",
-      crossSection: "Key (b×h)",
-      t1: "Shaft (t₁)",
-      t2: "Hub (t₂)",
-      tolerances: "Fits (P9/JS9)",
-      standardLengths: "Standard Lengths (L)",
-      defaultLength: "Len (L)",
-      leff: "Eff. (leff)",
-      torque: "Max Torque",
-      action: "Tool",
+    searchLabel: "Shaft diameter or key size",
+    searchPlaceholder: "For example 40 or 12x8",
+    rangeLabel: "Diameter range",
+    ranges: { all: "All (6–500 mm)", small: "6–22 mm", medium: "22–85 mm", heavy: "85–500 mm" },
+    formLabel: "Key form",
+    forms: { A: "A: both ends round", B: "B: both ends square" },
+    materialLabel: "Hub",
+    materials: { steel: "Steel (100 MPa)", castIron: "Gray cast iron (60 MPa)" },
+    showing: (shown: number, total: number) => `Showing ${shown} of ${total} sizes`,
+    reset: "Clear filters",
+    headers: {
+      shaft: "Shaft d (mm)",
+      section: "Key b × h",
+      t1: "Shaft keyway t₁",
+      t2: "Hub keyway t₂",
+      lengths: "Lengths L (mm)",
+      torque: "Torque (N·m)",
+      action: "Calculator",
     },
-    tableFootnote:
-      "* All torque capacities are calculated to DIN 6885-1 and Niemann from the permissible surface pressure of the hub (steel 100 MPa, cast iron 60 MPa).",
-    calculateBtn: "Check Shaft Torsion",
-    calculateBtnCompact: "Torsion",
-    clearSearchAria: "Clear search",
-    nominalLabel: "nom.",
-    chamferLabel: "chamfer",
-    steelPemLabel: "Steel pem",
-    castIronPemLabel: "Cast iron pem",
-    emptyTitle: "No matching key sizes found",
-    emptyDesc: "Try adjusting your search query or diameter range filters.",
-    calcBannerTitle: "The key holds. Does the shaft?",
-    calcBannerDesc:
-      "A keyway raises the local stress in the shaft (Kt ≈ 2.5–3.0). Check the torsional stress and the twist angle with the shaft calculator.",
-    calcBannerCta: "Open the shaft torsion calculator",
-    unitMm: "mm",
-    unitNm: "N·m",
+    radius: (value: string) => `corner r ${value}`,
+    example: (length: string, loaded: string) => `L = ${length}, loaded ${loaded}`,
+    forShaft: (diameter: string) => `for d = ${diameter} mm`,
+    footnote:
+      "The torque is for one key, an application factor of 1, and the chosen pressure on the hub. At most 1.3 · d counts as loaded length.",
+    calculate: "Calculate",
+    calculateLabel: (size: string) => `Open the ${size} key in the calculator`,
+    empty: "No key matches this search. Enter a diameter between 6 and 500 mm or a section such as 12x8.",
+    ctaTitle: "Calculate with your own torque",
+    ctaText: "Get the key length you need and the bearing and shear stress from the shaft diameter and torque.",
+    ctaButton: "Open the key calculator",
   },
 } as const;
 
-function formatTorque(val: number, locale: Locale): string {
-  if (val >= 1000) {
-    return formatNumberFixed(val, locale, 0);
-  }
-  if (val >= 10) {
-    return formatNumberFixed(val, locale, 1);
-  }
-  return formatNumberFixed(val, locale, 2);
-}
+const SELECT =
+  "mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-900 focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600 sm:text-sm";
+const LABEL = "block text-sm font-medium text-slate-700";
 
 export default function KeyTableClient() {
   const { locale } = useLocale();
   const copy = COPY[locale];
 
   const [query, setQuery] = useState("");
-  const [rangeFilter, setRangeFilter] = useState<RangeCategory>("all");
-  const [shapeForm, setShapeForm] = useState<KeyForm>("A");
+  const [range, setRange] = useState<RangeCategory>("all");
+  const [form, setForm] = useState<KeyForm>("A");
   const [material, setMaterial] = useState<HubMaterial>("steel");
+  const show = (value: number, digits = 1) => formatNumber(value, locale, { maximumFractionDigits: digits });
 
-  const filteredDefs = useMemo(() => {
-    const q = query.trim().toLowerCase();
+  const rows = useMemo(() => {
+    const text = query.trim().toLowerCase().replace(/\s+/g, "").replace(/[×*]/g, "x").replace(/mm$/, "");
+    const diameter = parseEngineeringNumber(text, { locale });
 
-    return PARALLEL_KEY_DEFINITIONS.filter((def) => {
-      // Range Category filter
-      if (rangeFilter === "small" && def.dMax > 22) return false;
-      if (rangeFilter === "medium" && (def.dMin < 22 || def.dMax > 85)) return false;
-      if (rangeFilter === "heavy" && def.dMin < 85) return false;
-
-      // Query filter
-      if (!q) return true;
-
-      const sizeStr = `${def.b}x${def.h}`.toLowerCase();
-      const crossStr = `${def.b} × ${def.h}`.toLowerCase();
-      const rangeStr = `${def.dMin}-${def.dMax}`.toLowerCase();
-      const dMinStr = String(def.dMin);
-      const dMaxStr = String(def.dMax);
-      const dNominalStr = String(def.dNominal);
-
-      return (
-        def.id.toLowerCase().includes(q) ||
-        sizeStr.includes(q) ||
-        crossStr.includes(q) ||
-        rangeStr.includes(q) ||
-        dMinStr === q ||
-        dMaxStr === q ||
-        dNominalStr === q ||
-        (Number(q) >= def.dMin && Number(q) <= def.dMax)
-      );
+    return PARALLEL_KEY_DEFINITIONS.filter((def, index) => {
+      if (range === "small" && def.dMax > 22) return false;
+      if (range === "medium" && (def.dMin < 22 || def.dMax > 85)) return false;
+      if (range === "heavy" && def.dMin < 85) return false;
+      if (!text) return true;
+      if (text.includes("x")) return `${def.b}x${def.h}`.startsWith(text);
+      return diameter !== null && diameter <= def.dMax && (index === 0 ? diameter >= def.dMin : diameter > def.dMin);
     });
-  }, [query, rangeFilter]);
+  }, [query, range, locale]);
 
-  const hasActiveFilters = query.trim() !== "" || rangeFilter !== "all" || shapeForm !== "A" || material !== "steel";
-
-  const handleReset = () => {
+  const isFiltered = query.trim() !== "" || range !== "all" || form !== "A" || material !== "steel";
+  const reset = () => {
     setQuery("");
-    setRangeFilter("all");
-    setShapeForm("A");
+    setRange("all");
+    setForm("A");
     setMaterial("steel");
   };
 
-  const pem = material === "steel" ? 100 : 60;
-
   return (
-    <div className="space-y-6">
-      {/* Control Panel: Search & Filters */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6 space-y-4">
-        {/* Search Input */}
-        <div>
-          <label htmlFor="key-search-input" className="sr-only">
-            {copy.searchPlaceholder}
-          </label>
-          <div className="relative">
-            <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
-              <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-              </svg>
-            </div>
+    <div className="space-y-5">
+      <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <div className="col-span-2 sm:col-span-1">
+            <label htmlFor="key-search" className={LABEL}>
+              {copy.searchLabel}
+            </label>
             <input
-              id="key-search-input"
+              id="key-search"
               type="text"
+              autoComplete="off"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(event) => setQuery(event.target.value)}
               placeholder={copy.searchPlaceholder}
-              className="block w-full rounded-xl border border-slate-300 bg-slate-50/50 py-2.5 pl-10 pr-10 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+              className={SELECT}
             />
-            {query && (
-              <button
-                type="button"
-                onClick={() => setQuery("")}
-                className="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-600"
-                aria-label={copy.clearSearchAria}
-              >
-                <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              </button>
-            )}
           </div>
-        </div>
-
-        {/* Filter Selectors */}
-        <div className="grid gap-4 sm:grid-cols-3">
-          {/* Shaft Diameter Range Filter */}
-          <div>
-            <label htmlFor="range-filter" className="block text-xs font-semibold uppercase tracking-wider text-slate-500">
-              {copy.filterLabelRange}
+          <div className="col-span-2 sm:col-span-1">
+            <label htmlFor="key-range" className={LABEL}>
+              {copy.rangeLabel}
             </label>
-            <select
-              id="range-filter"
-              value={rangeFilter}
-              onChange={(e) => setRangeFilter(e.target.value as RangeCategory)}
-              className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-800 shadow-sm focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
-            >
-              <option value="all">{copy.allRanges}</option>
-              <option value="small">{copy.smallRanges}</option>
-              <option value="medium">{copy.mediumRanges}</option>
-              <option value="heavy">{copy.heavyRanges}</option>
+            <select id="key-range" value={range} onChange={(event) => setRange(event.target.value as RangeCategory)} className={SELECT}>
+              {(["all", "small", "medium", "heavy"] as const).map((value) => (
+                <option key={value} value={value}>
+                  {copy.ranges[value]}
+                </option>
+              ))}
             </select>
           </div>
-
-          {/* Key Form Selection */}
           <div>
-            <label htmlFor="form-filter" className="block text-xs font-semibold uppercase tracking-wider text-slate-500">
-              {copy.filterLabelForm}
+            <label htmlFor="key-form" className={LABEL}>
+              {copy.formLabel}
             </label>
-            <select
-              id="form-filter"
-              value={shapeForm}
-              onChange={(e) => setShapeForm(e.target.value as KeyForm)}
-              className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-800 shadow-sm focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
-            >
-              <option value="A">{copy.formADesc}</option>
-              <option value="B">{copy.formBDesc}</option>
+            <select id="key-form" value={form} onChange={(event) => setForm(event.target.value as KeyForm)} className={SELECT}>
+              {(["A", "B"] as const).map((value) => (
+                <option key={value} value={value}>
+                  {copy.forms[value]}
+                </option>
+              ))}
             </select>
           </div>
-
-          {/* Hub Material Selection */}
           <div>
-            <label htmlFor="material-filter" className="block text-xs font-semibold uppercase tracking-wider text-slate-500">
-              {copy.filterLabelMaterial}
+            <label htmlFor="key-material" className={LABEL}>
+              {copy.materialLabel}
             </label>
             <select
-              id="material-filter"
+              id="key-material"
               value={material}
-              onChange={(e) => setMaterial(e.target.value as HubMaterial)}
-              className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-800 shadow-sm focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+              onChange={(event) => setMaterial(event.target.value as HubMaterial)}
+              className={SELECT}
             >
-              <option value="steel">{copy.matSteel}</option>
-              <option value="cast_iron">{copy.matCastIron}</option>
+              {(["steel", "castIron"] as const).map((value) => (
+                <option key={value} value={value}>
+                  {copy.materials[value]}
+                </option>
+              ))}
             </select>
           </div>
         </div>
-
-        {/* Results Bar and Reset */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3 text-xs text-slate-500">
-          <span>{copy.showingResults(filteredDefs.length, PARALLEL_KEY_DEFINITIONS.length)}</span>
-          {hasActiveFilters && (
+        <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-slate-600">
+          <span role="status">{copy.showing(rows.length, PARALLEL_KEY_DEFINITIONS.length)}</span>
+          {isFiltered ? (
             <button
               type="button"
-              onClick={handleReset}
-              className="font-medium text-emerald-600 hover:text-emerald-700 underline underline-offset-2 transition"
+              onClick={reset}
+              className="font-medium text-emerald-700 underline underline-offset-2 hover:text-emerald-900"
             >
-              {copy.resetFilters}
+              {copy.reset}
             </button>
-          )}
+          ) : null}
         </div>
       </div>
 
-      {/* Main Table Display */}
-      {filteredDefs.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 p-12 text-center">
-          <svg className="mx-auto h-12 w-12 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
-          <h3 className="mt-4 text-base font-semibold text-slate-900">{copy.emptyTitle}</h3>
-          <p className="mt-1 text-sm text-slate-500">{copy.emptyDesc}</p>
-          <button
-            type="button"
-            onClick={handleReset}
-            className="mt-4 inline-flex items-center rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-emerald-700 transition"
-          >
-            {copy.resetFilters}
-          </button>
-        </div>
+      {rows.length === 0 ? (
+        <p className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-slate-600">{copy.empty}</p>
       ) : (
         <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
           <div className="overflow-x-auto">
-            <table className="min-w-full border-collapse text-left text-xs">
-              <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold text-slate-600">
+            <table className="w-full min-w-[760px] border-collapse text-left text-sm text-slate-700">
+              <thead className="border-b border-slate-200 bg-slate-50 text-slate-700">
                 <tr>
-                  <th scope="col" className="px-2.5 py-3 sm:px-3 whitespace-nowrap">
-                    {copy.tableHeaders.shaftRange}
-                  </th>
-                  <th scope="col" className="px-2.5 py-3 sm:px-3 whitespace-nowrap">
-                    {copy.tableHeaders.crossSection}
-                  </th>
-                  <th scope="col" className="px-2 py-3 text-center whitespace-nowrap">
-                    {copy.tableHeaders.t1}
-                  </th>
-                  <th scope="col" className="px-2 py-3 text-center whitespace-nowrap">
-                    {copy.tableHeaders.t2}
-                  </th>
-                  <th scope="col" className="px-2.5 py-3 text-center hidden lg:table-cell whitespace-nowrap">
-                    {copy.tableHeaders.tolerances}
-                  </th>
-                  <th scope="col" className="px-2 py-3 text-center whitespace-nowrap">
-                    {copy.tableHeaders.defaultLength}
-                  </th>
-                  <th scope="col" className="px-2 py-3 text-center whitespace-nowrap">
-                    {copy.tableHeaders.leff}
-                  </th>
-                  <th scope="col" className="px-2.5 py-3 sm:px-3 text-right font-mono whitespace-nowrap">
-                    {copy.tableHeaders.torque}
-                  </th>
-                  <th scope="col" className="px-2.5 py-3 sm:px-3 text-center whitespace-nowrap">
-                    {copy.tableHeaders.action}
-                  </th>
+                  {[
+                    copy.headers.shaft,
+                    copy.headers.section,
+                    copy.headers.t1,
+                    copy.headers.t2,
+                    copy.headers.lengths,
+                    copy.headers.torque,
+                    copy.headers.action,
+                  ].map((heading, index) => (
+                    <th
+                      key={heading}
+                      scope="col"
+                      className={`px-3 py-3 font-semibold ${index === 0 ? "sticky left-0 z-10 bg-slate-50" : ""} ${index === 5 ? "text-right" : ""}`}
+                    >
+                      {heading}
+                    </th>
+                  ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 font-normal text-slate-600">
-                {filteredDefs.map((def, idx) => {
-                  const cap = calculateKeyCapacity({
+              <tbody className="divide-y divide-slate-100">
+                {rows.map((def) => {
+                  const capacity = calculateKeyCapacity({
                     shaftDiameter: def.dNominal,
                     keyWidth: def.b,
                     keyHeight: def.h,
                     t1: def.t1,
                     length: def.defaultLength,
-                    shape: shapeForm,
-                    pemSteel: pem,
-                    pemCastIron: pem,
+                    shape: form,
                   });
-
-                  const activeTorque = material === "steel" ? cap.torqueSteelNm : cap.torqueCastIronNm;
-
-                  const calcUrl = `/${locale}/tools/shaft-torsion#diameter=${def.dNominal}&torque=${Math.round(activeTorque)}`;
+                  const torque = material === "steel" ? capacity.torqueSteelNm : capacity.torqueCastIronNm;
+                  const size = `${def.b} × ${def.h}`;
+                  const depthTolerance = localizeDecimals(def.tolDepth, locale);
 
                   return (
-                    <tr
-                      key={def.id}
-                      className={idx % 2 === 0 ? "bg-white hover:bg-slate-50/80" : "bg-slate-50/40 hover:bg-slate-50/80"}
-                    >
-                      {/* Shaft Range */}
-                      <td className="px-2.5 py-2.5 sm:px-3 font-semibold text-slate-900 whitespace-nowrap">
-                        <span className="font-mono">{def.dMin}–{def.dMax}</span> {copy.unitMm}
-                        <span className="block text-[10px] font-normal text-slate-400">
-                          ({copy.nominalLabel}: {def.dNominal} {copy.unitMm})
+                    <tr key={def.id} className="group hover:bg-slate-50">
+                      <th
+                        scope="row"
+                        className="sticky left-0 z-10 whitespace-nowrap bg-white px-3 py-2.5 text-left font-semibold text-slate-900 group-hover:bg-slate-50"
+                      >
+                        {def.dMin}–{def.dMax}
+                      </th>
+                      <td className="whitespace-nowrap px-3 py-2.5">
+                        <span className="font-semibold text-slate-900">{size}</span>
+                        <span className="block text-xs text-slate-500">{copy.radius(localizeDecimals(def.cornerRadius, locale))}</span>
+                      </td>
+                      <td className="whitespace-nowrap px-3 py-2.5">
+                        <span className="font-medium text-slate-900">{show(def.t1)}</span>
+                        <span className="block text-xs text-slate-500">{depthTolerance}</span>
+                      </td>
+                      <td className="whitespace-nowrap px-3 py-2.5">
+                        <span className="font-medium text-slate-900">{show(def.t2)}</span>
+                        <span className="block text-xs text-slate-500">{depthTolerance}</span>
+                      </td>
+                      <td className="whitespace-nowrap px-3 py-2.5">
+                        {def.standardLengths[0]}–{def.standardLengths[def.standardLengths.length - 1]}
+                      </td>
+                      <td className="whitespace-nowrap px-3 py-2.5 text-right">
+                        <span className="font-semibold text-slate-900">{show(torque, torque < 100 ? 1 : 0)}</span>
+                        <span className="block text-xs text-slate-500">
+                          {copy.forShaft(show(def.dNominal))}, {copy.example(show(def.defaultLength), show(capacity.leff))}
                         </span>
                       </td>
-
-                      {/* Key Size (b x h) */}
-                      <td className="px-2.5 py-2.5 sm:px-3 font-mono font-medium text-slate-900 whitespace-nowrap">
-                        <span className="inline-block rounded-md bg-emerald-50 px-1.5 py-0.5 text-xs font-bold text-emerald-800 border border-emerald-200">
-                          {def.b}×{def.h}
-                        </span>
-                        <span className="block text-[10px] font-normal text-slate-400">
-                          {copy.chamferLabel}: {localizeDecimals(def.chamfer, locale)}
-                        </span>
-                      </td>
-
-                      {/* Shaft Depth (t1) */}
-                      <td className="px-2 py-2.5 text-center font-mono whitespace-nowrap">
-                        <span className="font-semibold text-slate-800">{formatNumberFixed(def.t1, locale, 1)}</span>
-                        <span className="text-[10px] text-slate-400 block">{localizeDecimals(def.tolDepth, locale)}</span>
-                      </td>
-
-                      {/* Hub Depth (t2) */}
-                      <td className="px-2 py-2.5 text-center font-mono whitespace-nowrap">
-                        <span className="font-semibold text-slate-800">{formatNumberFixed(def.t2, locale, 1)}</span>
-                        <span className="text-[10px] text-slate-400 block">{localizeDecimals(def.tolDepth, locale)}</span>
-                      </td>
-
-                      {/* Tolerances */}
-                      <td className="px-2.5 py-2.5 text-center text-[11px] hidden lg:table-cell whitespace-nowrap">
-                        <span className="font-mono text-slate-700 block">P9: {localizeDecimals(def.tolShaftKeywayP9, locale)}</span>
-                        <span className="font-mono text-slate-500 block">JS9: {localizeDecimals(def.tolHubKeywayJS9, locale)}</span>
-                      </td>
-
-                      {/* Default Length */}
-                      <td className="px-2 py-2.5 text-center font-mono whitespace-nowrap">
-                        <span className="font-medium text-slate-900">{def.defaultLength}</span> {copy.unitMm}
-                        <span className="block text-[10px] text-slate-400">
-                          ({def.standardLengths[0]}–{def.standardLengths[def.standardLengths.length - 1]})
-                        </span>
-                      </td>
-
-                      {/* Effective Length leff */}
-                      <td className="px-2 py-2.5 text-center font-mono font-semibold text-slate-900 whitespace-nowrap">
-                        {cap.leff} {copy.unitMm}
-                        <span className="block text-[10px] font-normal text-slate-400">
-                          {shapeForm === "A" ? "L - b" : "L"}
-                        </span>
-                      </td>
-
-                      {/* Torque Capacity */}
-                      <td className="px-2.5 py-2.5 sm:px-3 text-right font-mono font-bold text-emerald-700 whitespace-nowrap">
-                        <span>{formatTorque(activeTorque, locale)}</span> {copy.unitNm}
-                        <span className="block text-[10px] font-normal text-slate-400">
-                          {material === "steel" ? copy.steelPemLabel : copy.castIronPemLabel}
-                        </span>
-                      </td>
-
-                      {/* Action */}
-                      <td className="px-2.5 py-2.5 sm:px-3 text-center whitespace-nowrap">
+                      <td className="whitespace-nowrap px-3 py-2.5">
                         <Link
-                          href={calcUrl}
-                          className="inline-flex items-center rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs font-semibold text-slate-700 shadow-sm hover:border-emerald-500 hover:text-emerald-700 hover:bg-emerald-50/50 transition"
-                          title={copy.calculateBtn}
-                          aria-label={copy.calculateBtn}
+                          href={getKeyCalculatorUrl(locale, {
+                            shaftDiameter: def.dNominal,
+                            keyLength: def.defaultLength,
+                            torque: Math.max(1, Math.floor(torque)),
+                          })}
+                          aria-label={copy.calculateLabel(size)}
+                          className="font-semibold text-emerald-700 underline decoration-emerald-300 underline-offset-4 hover:decoration-emerald-700"
                         >
-                          <svg className="mr-1 h-3.5 w-3.5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-                          </svg>
-                          <span>{copy.calculateBtnCompact}</span>
+                          {copy.calculate}
                         </Link>
                       </td>
                     </tr>
@@ -430,34 +281,21 @@ export default function KeyTableClient() {
               </tbody>
             </table>
           </div>
-
-          {/* Table Footnote */}
-          <div className="border-t border-slate-200 bg-slate-50/70 px-4 py-3 text-[11px] text-slate-500 sm:px-6">
-            <p>{copy.tableFootnote}</p>
-          </div>
+          <p className="border-t border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600">{copy.footnote}</p>
         </div>
       )}
 
-      {/* Interactive Tool Banner CTA */}
-      <div className="relative overflow-hidden rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50 via-white to-slate-50 p-6 shadow-sm sm:p-8">
-        <div className="max-w-2xl space-y-2">
-          <span className="inline-block rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">
-            {locale === "tr" ? "İleri Seviye Şaft Mukavemeti" : "Advanced Shaft Strength"}
-          </span>
-          <h3 className="text-lg font-bold text-slate-900 sm:text-xl">{copy.calcBannerTitle}</h3>
-          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{copy.calcBannerDesc}</p>
+      <div className="flex flex-col gap-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h3 className="text-lg font-semibold text-slate-900">{copy.ctaTitle}</h3>
+          <p className="mt-1 text-slate-700">{copy.ctaText}</p>
         </div>
-        <div className="mt-5 sm:mt-6">
-          <Link
-            href={`/${locale}/tools/shaft-torsion`}
-            className="inline-flex items-center rounded-xl bg-emerald-600 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow hover:bg-emerald-700 transition"
-          >
-            <span>{copy.calcBannerCta}</span>
-            <svg className="ml-2 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-            </svg>
-          </Link>
-        </div>
+        <Link
+          href={getKeyCalculatorUrl(locale, { shaftDiameter: 40, keyLength: 56, torque: 200 }).split("#")[0]}
+          className="inline-flex shrink-0 items-center justify-center rounded-xl bg-emerald-700 px-5 py-3 font-semibold text-white transition hover:bg-emerald-800"
+        >
+          {copy.ctaButton}
+        </Link>
       </div>
     </div>
   );

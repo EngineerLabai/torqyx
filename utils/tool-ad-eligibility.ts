@@ -9,6 +9,7 @@ export const DEEP_CONTENT_TOOL_IDS = new Set([
   "torque-power",
   "bolt-calculator",
   "shaft-torsion",
+  "parallel-key",
   "bending-stress",
   "pipe-pressure-loss",
   "hydraulic-cylinder",

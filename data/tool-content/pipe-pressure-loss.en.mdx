@@ -51,17 +51,17 @@ Re = (rho * v * D) / mu   [dimensionless]
 </Formula>
 
 Where rho is the fluid density (kg/m³), v is mean velocity (m/s), D is internal pipe diameter (m), and μ is dynamic viscosity (Pa·s = N·s/m²). For circular closed conduits, the flow regimes are defined as:
-- Re less than 2300: **Laminar flow** (streamline parabolic velocity profile, completely independent of pipe roughness)
-- 2300 less than or equal to Re less than 4000: **Transition zone** (intermittent turbulent bursts)
-- Re greater than or equal to 4000: **Fully developed turbulent flow** (chaotic eddy mixing and logarithmic boundary layer profile)
+- Re &lt; 2300: **Laminar flow** (streamline parabolic velocity profile, completely independent of pipe roughness)
+- 2300 ≤ Re &lt; 4000: **Transition zone** (intermittent turbulent bursts)
+- Re ≥ 4000: **Fully developed turbulent flow** (chaotic eddy mixing and logarithmic boundary layer profile)
 
 ### 3. Darcy Friction Factor (f)
 
-- **Laminar Flow (Re less than 2300):** Derived analytically from the exact Hagen-Poiseuille parabolic profile solution:
+- **Laminar Flow (Re &lt; 2300):** Derived analytically from the exact Hagen-Poiseuille parabolic profile solution:
   ```
   f = 64 / Re
   ```
-- **Turbulent Flow (Re greater than or equal to 4000):** The universally accepted industrial benchmark is the implicit Colebrook-White equation:
+- **Turbulent Flow (Re ≥ 4000):** The universally accepted industrial benchmark is the implicit Colebrook-White equation:
   ```
   1 / sqrt(f) = -2 * log10[ (epsilon / (3.7 * D)) + (2.51 / (Re * sqrt(f))) ]
   ```

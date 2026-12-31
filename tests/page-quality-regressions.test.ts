@@ -127,7 +127,7 @@ describe("default page output", () => {
   it("gives a real result when both ends of a heat exchanger have the same temperature difference", async () => {
     const { default: HeatEnergyClient } = await import("@/app/(tools)/tools/heat-energy/Client");
     const html = await renderTr(createElement(HeatEnergyClient as ComponentType<Record<string, unknown>>, {}));
-    expect(html).toContain("50.00 K");
+    expect(html).toContain("50,00 K");
     expect(html).not.toContain("NaN");
   });
 

@@ -1,168 +1,150 @@
 ---
-title: 'Kama tasarımı 101: paralel feder ve kama mekanizmaları'
-description: >-
-  DIN 6885 mil-göbek paralel kamaları, kesme ve ezilme gerilmesi, kama
-  mekanizmalarında sürtünme açısı ve kilitlenme mühendislik rehberi.
-date: '2026-05-09'
-dateModified: "2026-12-27"
+title: "Kama Nedir? Paralel Kama Seçimi ve Tasarımı"
+description: "Kama çeşitleri, mil çapına göre kama seçimi, boy ve malzeme, kama kanalının mile etkisi ve montaj. 30 mm milde çözülmüş kasnak örneğiyle."
+date: "2026-05-09"
+dateModified: "2026-12-31"
 tags:
   - kama
+  - feder
   - DIN 6885
   - mil-göbek
-  - sürtünme
-  - kesme gerilmesi
-  - ezilme
+  - kama kanalı
 category: Makine Elemanları
 draft: false
-readingTime: 9
+readingTime: 7
 ---
 
-<Callout type="info" title="Mühendislik Kullanım Notu">
-Bu rehber, DIN 6885-1 / ISO 773 standardına uygun paralel mil kamaları (feder) ile sürtünmeli takoz/kama mekanizmalarının mekanik dayanım hesapları için hazırlanmıştır. Ağır darbeli veya çift yönlü tersinir yüklerde sıkı geçme, konik burç veya evolvent frezeli şaft tercih edilmelidir.
-</Callout>
-
-## Problem / Amaç
-
-Döner millerde torku dişliye, kasnağa veya kapline aktarırken en yaygın kullanılan eleman DIN 6885 paralel kamalardır. Benzer şekilde pres ve fikstür kalıplarında eğimli kama mekanizmaları yüksek kilitleme kuvveti üretir. Yetersiz boyutlandırılmış veya yanlış seçilmiş kamalarda:
-- Göbek veya mil kanal kenarlarında plastik ezilme (bearing failure) ve boşluk oluşumu,
-- Şok yükler altında kamanın kesme yüzeyinden kopması (shear rupture),
-- Eğimli kama sistemlerinde yetersiz sürtünme açısı sebebiyle yük altında geriye kaçma (self-unlocking) arızaları yaşanır.
-
-## Varsayımlar
-
-- Kama malzemesi C45 gibi genel makine yapım çeliğidir ve mil ile göbekten daha sert seçilmez; aşırı yükte önce değiştirmesi kolay olan kama ezilmelidir.
-- Teğetsel kuvvet kama boyu boyunca üniform yayılı yük olarak etkir (mil burulma deformasyonu ihmal edilmiştir).
-- Yuvarlak uçlu kamalarda (DIN 6885 Form A) uç kavisleri taşıyıcı boya dahil edilmez; aktif boy $l_k = l - b$ alınır.
-- Takoz kamalarında sürtünme katsayısı ($\mu$) kuru veya yağlı çelik-çelik yüzey çiftine göre sabit kabul edilir.
-
-## Adım adım yöntem
+Kama, mil ile üzerindeki dişlinin, kasnağın veya kaplinin birlikte dönmesini sağlayan küçük çelik parçadır. Milde ve göbekte karşılıklı açılan kanala oturur ve torku yan yüzleriyle aktarır. Makinelerde en çok paralel kama kullanılır; atölyede feder, kitaplarda uygu kaması diye de geçer.
 
 <GuideDiagram variant="keyway-shear-bearing" />
 
-1. **İletilen Teğetsel Kuvveti ($F_t$) Bulun:**
-   Mil çapı $d$ [$\text{m}$] ve iletilen nominal tork $T$ [$\text{Nm}$] üzerinden:
-   
-   $$F_t = \frac{2 \cdot T}{d}$$
+## Kama çeşitleri
 
+| Kama | Standart | Torku nasıl taşır? | Nerede kullanılır? |
+|---|---|---|---|
+| Paralel kama (feder) | DIN 6885 | Yan yüzleriyle | Dişli, kasnak, kaplin |
+| Yarım ay (Woodruff) kama | DIN 6888 | Yan yüzleriyle | Küçük tork, konik mil ucu |
+| Eğimli kama | DIN 6886 | Alttan ve üstten sıkışarak | Ağır ve yavaş makineler |
+| Kamalı mil (spline) | DIN 5480, ISO 14 | Çok sayıda dişle | Yüksek tork, kayan göbek |
 
-2. **DIN 6885-1 Standardından Kama Kesitini Seçin:**
-   Mil çapına ($d$) göre kamanın genişliği ($b$), toplam yüksekliği ($h$) ve mil kanalı derinliği ($t_1$) standart tablodan belirlenir:
-   - `d = 38–44 mm` için: `b = 12 mm`, `h = 8 mm`, `t_1 = 5,0 mm`, göbek derinliği `t_2 = 3,3 mm`.
+- **Paralel kama** göbeği merkezinde tutar ve kolay sökülür. Göbeğin mil boyunca kaymasını önlemez.
+- **Yarım ay kama** kanalında dönebildiği için konik mile kendiliğinden uyar. Kanalı derindir ve mili daha çok zayıflatır.
+- **Eğimli kama** 1:100 eğimle çakılır, göbeği hem döndürür hem yerinde tutar. Göbeği bir yana ittiği için hızlı millere uygun değildir.
 
-3. **Göbek Yüzey Ezilme Gerilmesini ($\sigma_p$) Kontrol Edin:**
-   En zayıf halkanın genellikle göbek malzemesi olduğu göz önüne alınarak aktif kama boyu $l_k$ üzerinden temas basıncı:
-   
-`σ_p = F_t / (l_k × (h − t_1)) ≤ σ_p,em`
-   
-   Göbekte yükü taşıyan yükseklik `h − t_1`'dir. Göbek kanalı derinliği `t_2` kamanın üstündeki boşluğu da içerdiği için kullanılmaz.
+## Kama nasıl seçilir?
 
-   *(Emniyetli ezilme sınırları: Gri dökme demir GG-25 için `60–80 MPa`, Çelik döküm GS-45 için `90–120 MPa`, C45 ıslah çeliği için `120–150 MPa`)*
+1. **Kesiti mil çapından alın.** DIN 6885-1 her çap aralığına bir kesit verir. Aşağıdaki tablo sık kullanılanları gösterir.
+2. **Boyu torktan bulun.** Göbekteki basınç, malzemenin sınırını aşmamalı. [Kama hesabı](/tr/tools/kama-hesabi) gereken en kısa boyu verir.
+3. **Tipi kanala göre seçin.** Kapalı kanala iki ucu yuvarlak A tipi, mil ucundaki açık kanala düz uçlu B tipi girer.
+4. **Kamayı göbekten 5–10 mm kısa tutun.** Dışarıda kalan parça yük taşımaz.
+5. **Toleransı belirleyin.** Tek yönlü torkta milde N9, göbekte JS9; yön değiştiren torkta ikisinde de P9.
 
-4. **Kama Kesme Gerilmesini ($\tau_k$) Kontrol Edin:**
-   Kamanın gövde kesitindeki kayma gerilmesi:
-   
-`τ_k = F_t / (b × l_k) ≤ τ_em ≈ 0,6 × R_e / S_g`
+| Mil çapı | Kama b × h | Mil kanalı t₁ | Göbek kanalı t₂ | Standart boylar |
+|---|---|---|---|---|
+| 17–22 mm | 6 × 6 | 3,5 mm | 2,8 mm | 14–70 mm |
+| 22–30 mm | 8 × 7 | 4 mm | 3,3 mm | 18–90 mm |
+| 30–38 mm | 10 × 8 | 5 mm | 3,3 mm | 22–110 mm |
+| 38–44 mm | 12 × 8 | 5 mm | 3,3 mm | 28–140 mm |
+| 44–50 mm | 14 × 9 | 5,5 mm | 3,8 mm | 36–160 mm |
+| 50–58 mm | 16 × 10 | 6 mm | 4,3 mm | 45–180 mm |
 
+Öteki çaplar ve tolerans değerleri [kama ölçüleri tablosunda](/tr/referans/kama-olculeri-ve-tolerans-tablosu).
 
-5. **Mekanik Kama/Takoz Açısı ve Kendi Kendine Kilitlenme Kontrolü:**
-   Kuvvet artıran eğimli takoz mekanizmalarında kamayı yerinde tutan kendi kendine kilitlenme (self-locking) şartı:
-   
-`tan(α) ≤ μ ⇒ α ≤ arctan(μ)`
+## Örnek: 30 mm milde kasnak
 
-   *(Yağlanmış çelikte `μ ≈ 0,10 ⇒ α ≤ 5,7°`; kuru çelikte `μ ≈ 0,15 ⇒ α ≤ 8,5°`)*
+Kasnak 60 N·m aktarıyor, yük hafif darbeli (K_A = 1,25), göbek çelik, izin verilen basınç 100 MPa.
 
-6. **Çözümlü Endüstriyel Tasarım Örneği:**
-   `d = 40 mm` çapındaki elektrik motoru milinden `T_nom = 240 N·m` nominal tork GS-45 döküm çelik göbeğe aktarılacaktır. Hafif darbeli tahrik için uygulama katsayısı `K_A = 1,25` seçilir. Standart kama `b = 12 mm`, `h = 8 mm`, `t_1 = 5 mm`, toplam boy `l = 56 mm` (Form A yuvarlak uçlu):
-   - Tasarım torku: `T_d = K_A × T_nom = 1,25 × 240 = 300 N·m`
-   - Teğetsel kuvvet: `F_t = (2 × 300) / 0,040 = 15.000 N`
-   - Aktif temas boyu: `l_k = 56 − 12 = 44 mm`, taşıyan yükseklik `8 − 5 = 3 mm`
-   - Yüzey ezilme gerilmesi:
-     
-`σ_p = 15.000 / (44 × 3) = 113,6 MPa ≤ σ_p,em ≈ 120 MPa (uygun)`
+1. 30 mm mile 8 × 7 mm kama girer. Mil kanalı 4 mm'dir, göbekte 3 mm yükseklik kalır.
+2. Kamaya gelen kuvvet: 2000 · 1,25 · 60 / 30 = 5000 N
+3. Gereken taşıyan boy: 5000 / (100 · 3) = 16,7 mm
+4. A tipi kamanın yuvarlak uçları yük taşımaz: 16,7 + 8 = 24,7 mm. Üstündeki ilk standart boy 25 mm'dir.
 
-   Aynı hesap 50 mm'lik kamayla 131,6 MPa verir ve sınırı aşar.
+25 mm kâğıt üzerinde yeter ama pay bırakmaz. Boy uzadıkça basınç düşer:
 
-   - Kesme gerilmesi:
-     
-`τ_k = 15.000 / (12 × 44) = 28,4 MPa ≪ τ_em ≈ 75 MPa`
+| Kama boyu | Taşıyan boy | Basınç |
+|---|---|---|
+| 25 mm | 17 mm | 98 MPa |
+| 28 mm | 20 mm | 83 MPa |
+| **32 mm** | **24 mm** | **69 MPa** |
+| 36 mm | 28 mm | 60 MPa |
 
+Göbek 40 mm uzunluktaysa 32 mm kama iyi bir seçimdir: göbeğin içinde kalır ve sınırın üçte birini yedek bırakır.
 
-## Sık hatalar
+## Kama hangi malzemeden yapılır?
 
-- **Aktif Boyu Toplam Boy ile Aynı Almak:** DIN 6885 Form A yuvarlak başlı kamalarda iki uç kavis yük taşımaz; $l_k = l - b$ formülü kullanılmalıdır.
-- **Dinamik Darbe Faktörünü ($K_A$) Unutmak:** Pistonlu kompresör veya pres tahriklerinde anlık tepe tork nominalin 2-3 katına çıkabilir; ezilme hesabı tepe yükte yapılmalıdır.
-- **Kanal Açılan Mil Kesitinde Çentik Etkisini İhmal Etmek:** Kama kanalı milin yorulma mukavemetinde $K_t \approx 2{,}5 - 3{,}0$ mertebesinde stres yoğunlaşması yaratır.
-- **Göbek Et Kalınlığını Yetersiz Bırakmak:** Kama yuvasının üzerindeki göbek radyal et kalınlığı en az $1{,}5 \times h$ olmalıdır; aksi halde göbek çatlar.
+Standart kama soğuk çekilmiş C45 çeliğidir (C45+C). Mil ve göbekten daha sert seçilmez. Aşırı yükte ucuz ve kolay değişen parça ezilmeli, mil değil.
 
-## İlgili hesaplayıcılar
+Gıda ve kimya makinelerinde paslanmaz kama kullanılır. Akma dayanımı çoğu zaman daha düşüktür; malzemeyi değiştirdiyseniz boyu yeniden hesaplayın.
 
-- [Mil-Göbek Bağlantısı ve Tork İletimi](/tr/blog/mil-gobek-baglantisi-kamali-flansli-gecme-cakma)
-- [Şaft Boyutlandırma ve Burulma Gerilmesi](/tr/tools/shaft-torsion)
-- [Güç - Tork - Devir Hesaplayıcı](/tr/tools/torque-power)
-- [Basit Gerilme ve Güvenlik Faktörü](/tr/tools/simple-stress)
-
-## Kama Alternatifi: Spline ve Kamalı Disk Bağlantıları
-
-Paralel kama bağlantısının tork kapasitesi sınırlandığında veya konumlandırma hassasiyeti kritik olduğunda alternatif çözümler devreye girer:
-
-**Dişli (Spline) Bağlantılar (DIN 5480 / ISO 4156):**
-
-- Tork çok sayıda diş üzerinden dağıtılır; yüzey basıncı belirgin biçimde düşer
-- Eksenel kayma gerekiyorsa dişli spline tercih edilir (ör. üniversal mafsal mili)
-- İç/dış sertleştirme ile yüksek döngüsel yük kapasitesi
-- Üretim maliyeti kamalı bağlantıya göre daha yüksektir
-
-**Çekme Geçme (Taper Interference) Bağlantılar:**
-
-- Koniklik (1:10 veya 1:20) eksenel kuvvetle tork iletimini sürtünme yoluyla sağlar
-- Kendiliğinden merkezleme; demontaj için itme somunu veya çekme aparatı gerekir
-- Kama yuvasının yarattığı gerilme yoğunlaşması yoktur — yorulma ömrü avantajlıdır
-
-**Profil Bağlantıları (Polygonal, Loblar):**
-
-- Üçgen veya P3G / P4C profil mil-göbek bağlantısı
-- Kama yuvası yok → stres konsantrasyonu minimumdur
-- Çok eksenli yüklerde (eğilme + burulma) avantajlı
-- Özel takım ve işleme gerektirir
-
-## Stres Yoğunlaşması ve Yorulma Faktörü
+## Kama kanalı mili ne kadar zayıflatır?
 
 <GuideDiagram variant="keyway-notch-concentration" />
 
-Kama kanalının milin yorulma dayanımına etkisi genellikle düşük tahmin edilir. Temel gerçek: kama kanalı köşesi gerilme yoğunlaştırıcı görevi görür.
+Kanal dibindeki köşe gerilmeyi büyütür. Ne kadar büyüttüğü, köşe yarıçapı r ile mil çapı d'nin oranına bağlıdır:
 
-Teorik gerilme yoğunlaşma faktörü Kt, kanal köşe yarıçapı r ve mil çapı d oranına bağlıdır:
-
-| r/d | Kt (eğilme) | Kt (burulma) |
+| r/d | Eğilmede K_t | Burulmada K_t |
 |---|---|---|
 | 0,005 | 4,0 | 4,0 |
 | 0,010 | 2,9 | 3,2 |
 | 0,020 | 2,2 | 2,6 |
 | 0,040 | 1,8 | 2,3 |
 
-Değerler dolu milde parmak frezeyle açılmış, kamasız kanal içindir ve Peterson'ın gerilme yığılması denklemlerinden hesaplanmıştır.
+DIN 6885-1, 40 mm mildeki 12 mm'lik kanal için r = 0,25–0,40 mm verir. Bu r/d = 0,006–0,010 eder; köşedeki gerilme düz mildekinin yaklaşık **3 ile 3,7 katıdır**.
 
-Gerçek uygulamada yüzey işlemi ve malzeme hassasiyeti faktörü (q) eklenerek yorulma stres konsantrasyon faktörü Kf = 1 + q * (Kt - 1) elde edilir.
+- Köşeyi toleransın üst sınırında işleyin, burada 0,40 mm. Daha büyük yarıçap kamanın pahına çarpar.
+- Kanalı çap değişiminden uzak tutun. İki çentik üst üste binmesin.
+- Kanalı eğilmenin az olduğu yere koyun.
 
-**Pratik kural:** Kama kanalı köşe yarıçapı minimum r = 0,5 mm (tercihen r = 0,8–1,0 mm) olmalıdır. Keskin köşe hem üretimde çatlak başlangıç noktası hem de kanalı frezeleme sırasında takım ucu gerilmesi yaratır.
+Yorulma hesabında K_t yerine K_f = 1 + q · (K_t − 1) kullanılır. Çentik duyarlılığı q yumuşak çelikte 0,6, sertleştirilmiş çelikte 0,9 dolayındadır.
+
+## Kama nasıl takılır?
+
+1. Kanalların çapağını alın, kamayı mildeki kanala plastik çekiçle oturtun.
+2. Kamanın üstü ile göbek arasında 0,2–0,5 mm boşluk kaldığını kontrol edin. Kama üstten sıkışırsa göbek eksenden kaçar.
+3. Göbeği montaj pastası sürerek takın. Pasta, yüzeyler arasındaki sürtünme korozyonunu geciktirir.
+4. Göbeği segman, fatura veya uç cıvatasıyla yerinde tutun.
+5. Setskur kullanıyorsanız kamanın tam üstüne denk getirin.
+
+## Eğimli kama neden geri kaçmaz?
+
+Eğim açısı sürtünme açısından küçükse kama kendini kilitler: α ≤ arctan(μ).
+
+| Yüzey | Sürtünme katsayısı μ | En büyük açı |
+|---|---|---|
+| Yağlı çelik | 0,10 | 5,7° |
+| Kuru çelik | 0,15 | 8,5° |
+
+DIN 6886 kamanın 1:100 eğimi 0,6° eder ve sınırın çok altındadır. Bu yüzden çakıldığı yerde kalır; sık sökülecekse burunlu tip (DIN 6887) seçilir. Aynı kural takım ve fikstür kamalarında da geçerlidir. Titreşim sürtünmeyi düşürdüğü için açıyı sınırdan belirgin biçimde küçük tutun.
+
+## Ne zaman kama kullanmamalı?
+
+- **Tork sürekli yön değiştiriyorsa.** Kama kanalda oynar ve yuvayı genişletir. Sıkı geçme veya sıkma bileziği daha uygundur.
+- **Devir çok yüksekse.** Kanal, milin dengesini bozar.
+- **İki kama bile yetmiyorsa.** Kamalı mile (spline) geçin.
+- **Göbek inceyse.** Kanal göbeği zayıflatır; çatlak kanalın köşesinden başlar.
+
+Seçenekleri aynı mil üzerinde karşılaştırmak için: [kama, flanş ve sıkı geçme](/tr/blog/mil-gobek-baglantisi-kamali-flansli-gecme-cakma).
 
 ## Sık sorulan sorular
 
-### Soru: Kama bağlantısı moment aktarımını tek başına üstlenir mi?
+**Kama ile feder aynı şey mi?** Feder, paralel kamanın atölyedeki adıdır. Yüzleri paraleldir ve yalnızca yandan yük taşır. Dar anlamda kama, alttan ve üstten sıkışan eğimli olanıdır.
 
-Evet, paralel kama bağlantısı tork iletiminin ana elemanıdır. Ancak çok yüksek momentlerde veya şok yüklerinde kama ile birlikte sıkı geçme (pres veya sıcak geçme) kombinasyonu kullanılması tork kapasitesini ve güvenilirliği artırır.
+**Kalın mile küçük kama takılabilir mi?** Evet, tork yetiyorsa takılabilir. Tersi olmaz: ince mile büyük kama açılırsa kanal mili fazla zayıflatır.
 
-### Soru: Kama kanalı frezesinde hangi tolerans verilir?
+**İki kama iki kat tork taşır mı?** Hayır, hesapta 1,5 kat alınır. İmalat hatası yüzünden yük eşit bölünmez.
 
-DIN 6885 Form A için kama kanalı eni toleransı genellikle JS9 (göbek tarafı) ve N9 (mil tarafı) şeklinde verilir. Değişken yüklü uygulamalarda P9 (dar geçme) tercih edilir.
+**Kama kanalı nasıl açılır?** Milde parmak freze veya disk frezeyle, göbekte broş ya da dik planyayla açılır.
 
-### Soru: Kama bağlantısı dinamik yük altında neden gevşeyebilir?
+## İlgili sayfalar
 
-Yüzey basıncı döngüsel olduğunda fretting korozyonu (temas aşınması) başlar; kama ile yuva arasındaki temas yüzeyinde oksit partikülleri birikerek salınım yaratır. Antikorrozif yağ ve doğru ön yük bu riski azaltır.
+- [Kama hesabı](/tr/tools/kama-hesabi): ezilme, kesme ve gereken boy
+- [Kama ölçüleri ve tolerans tablosu](/tr/referans/kama-olculeri-ve-tolerans-tablosu)
+- [Mil burulma hesabı](/tr/tools/shaft-torsion)
+- [Sıkı geçme bağlantıları](/tr/guides/press-fit-baglantilari-tolerans-secimi)
 
-## İlgili standartlar
+## Kaynaklar
 
-- **[DIN 6885-1 Paralel Kama Boyutlandırma ve Tolerans Tablosu](/tr/referans/kama-olculeri-ve-tolerans-tablosu):** 6–500 mm mil çapları için standart kesitler, kanal derinlikleri ve tork kapasiteleri.
-- **DIN 6885-1:** Sürüş Kamaları ve Paralel Kamalar (Form A, Form B).
-- **ISO 773:** Dikdörtgen Paralel Kamalar ve Kama Yuvaları Boyutları.
-- **ASME B17.1:** Keys and Keyseats Standard.
+- DIN 6885-1:2021-11, Paralel kamalar: ölçüler ve toleranslar
+- DIN 6886, DIN 6887 ve DIN 6888: eğimli, burunlu ve yarım ay kamalar
+- DIN 6892:2025-10, Paralel kamalar: hesap ve tasarım
+- Pilkey ve Bi, Peterson's Stress Concentration Factors: parmak frezeyle açılmış kama kanalı denklemleri

@@ -7,7 +7,7 @@ L₁₀ = (C / P)³ million revolutions   |   L₁₀h = 10⁶ · L₁₀ / (60 
 </Formula>
 
 <Formula label="Parallel key">
-F = 2000 · T / d   |   τ = F / (b · L)   |   σ = F / (h/2 · L)
+F = 2000 · T / d   |   τ = F / (b · l_tr)   |   p = F / ((h − t₁) · l_tr)
 </Formula>
 
 <Formula label="Spur gear">
@@ -19,5 +19,5 @@ T is in N·m, all lengths are in mm, forces are in N. Roller bearings use the ex
 ## Reading the results
 
 - **Bearing:** 20,000–30,000 hours suits machines that run one shift for years. Check the static load factor C₀/P₀ too when the bearing turns slowly or takes shocks.
-- **Key:** bearing stress on the side of the key decides, not shear. Use the length that really carries load, without the rounded ends.
+- **Key:** bearing pressure on the side of the key decides, not shear. The loaded length l_tr leaves out the round ends (L − b) and is at most 1.3 · d. For the length you need, use the [parallel key calculator](/en/tools/parallel-key-calculator).
 - **Gear:** these forces load the shaft and the bearings. They are not a strength check of the teeth.

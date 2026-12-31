@@ -9,6 +9,7 @@ import {
   calculateCompressorCc,
   type CompressorCcInput,
 } from "@/tools/compressor-cc/logic";
+import { useNumberFormat } from "@/hooks/useNumberFormat";
 
 type Inputs = CompressorCcInput;
 
@@ -127,6 +128,7 @@ type CompressorCcClientProps = {
 };
 
 export default function CompressorCcPage({ initialDocs }: CompressorCcClientProps) {
+  const { num } = useNumberFormat();
   const { locale } = useLocale();
   const copy = COPY[locale];
   const [inputs, setInputs] = useState<Inputs>(INITIAL);
@@ -227,19 +229,19 @@ export default function CompressorCcPage({ initialDocs }: CompressorCcClientProp
               <div className="space-y-2">
                 <ResultRow
                   label={copy.results.sweptCc}
-                  value={`${results.geometricDisplacementCcPerRev.toFixed(1)} ${copy.units.cc}`}
+                  value={`${num(results.geometricDisplacementCcPerRev, 1)} ${copy.units.cc}`}
                 />
                 <ResultRow
                   label={copy.results.sweptL}
-                  value={`${results.geometricDisplacementLPerRev.toFixed(3)} ${copy.units.lPerRev}`}
+                  value={`${num(results.geometricDisplacementLPerRev, 3)} ${copy.units.lPerRev}`}
                 />
                 <ResultRow
                   label={copy.results.theoreticalFlow}
-                  value={`${results.geometricFlowLMin.toFixed(1)} ${copy.units.lPerMin}`}
+                  value={`${num(results.geometricFlowLMin, 1)} ${copy.units.lPerMin}`}
                 />
                 <ResultRow
                   label={copy.results.actualFlow}
-                  value={`${results.efficiencyAdjustedFlowLMin.toFixed(1)} ${copy.units.lPerMin}`}
+                  value={`${num(results.efficiencyAdjustedFlowLMin, 1)} ${copy.units.lPerMin}`}
                 />
                 <div className="rounded-lg bg-slate-50 px-3 py-2 text-[11px] text-slate-700">
                   {copy.results.assumptions}

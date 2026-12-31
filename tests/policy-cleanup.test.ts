@@ -56,12 +56,12 @@ describe("IP-3 policy cleanup & consistency", () => {
     expect(formatToolVersionBadge("tr", undefined, undefined, false)).toBe("v1.0 · Son güncelleme: 6 Aralık 2026");
     expect(formatToolVersionBadge("en", undefined, undefined, false)).toBe("v1.0 · Last updated: 6 Dec 2026");
 
-    expect(toolCatalog).toHaveLength(38);
-    expect(FORMULA_DISPLAY_TOOL_COUNT).toBe(33);
-    expect(DETAILED_TOOL_DOCUMENTATION_COUNT).toBe(6);
+    expect(toolCatalog).toHaveLength(39);
+    expect(FORMULA_DISPLAY_TOOL_COUNT).toBe(34);
+    expect(DETAILED_TOOL_DOCUMENTATION_COUNT).toBe(7);
 
     const testedCount = toolCatalog.filter((tool) => tool.hasAutomatedTests).length;
-    expect(testedCount).toBe(22);
+    expect(testedCount).toBe(23);
 
     for (const tool of toolCatalog) {
       const expectedDate = getToolLastUpdated(tool.id);

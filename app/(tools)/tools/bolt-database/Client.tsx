@@ -25,6 +25,7 @@ import {
 import { calculateBolt } from "@/tools/bolt-calculator/logic";
 import { formatNumberFixed } from "@/utils/number-format";
 import { withLocalePrefix } from "@/utils/locale-path";
+import { useNumberFormat } from "@/hooks/useNumberFormat";
 
 type ThreadInfo = {
   name: string;
@@ -190,6 +191,7 @@ type BoltDatabaseClientProps = {
 };
 
 export default function BoltDatabasePage({ initialDocs }: BoltDatabaseClientProps) {
+  const { num } = useNumberFormat();
   const { locale } = useLocale();
   const isEn = locale === "en";
   const t = COPY[isEn ? "en" : "tr"];
@@ -290,7 +292,7 @@ export default function BoltDatabasePage({ initialDocs }: BoltDatabaseClientProp
 
             <div className="mt-3 text-sm">
               <p>
-                <strong>{t.majorDia}</strong> {thread.majorDia.toFixed(2)} mm
+                <strong>{t.majorDia}</strong> {num(thread.majorDia, 2)} mm
               </p>
               <p>
                 <strong>{t.pitch}</strong> {thread.pitch}

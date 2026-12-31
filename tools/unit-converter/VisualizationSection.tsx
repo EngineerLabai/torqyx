@@ -8,29 +8,24 @@ import ExportPanel from "@/components/tools/ExportPanel";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { getMessages } from "@/utils/messages";
 import { exportSvg, exportSvgToPng, getSvgPreview } from "@/utils/export";
-import { formatNumber, formatNumberFixed } from "@/utils/number-format";
+import { formatNumber } from "@/utils/number-format";
 
-const formatAdaptiveNumber = (value: number | null, locale: "tr" | "en") => {
-  if (value === null || Number.isNaN(value)) return "-";
-  const abs = Math.abs(value);
-  if (abs >= 1000) return formatNumberFixed(value, locale, 2);
-  if (abs >= 1) return formatNumberFixed(value, locale, 4);
-  return formatNumber(value, locale, { notation: "scientific", maximumFractionDigits: 3 });
-};
+/** Eight significant digits: exact enough to check, short enough to read. */
+const show = (value: number | null, locale: "tr" | "en") => formatNumber(value, locale, { maximumSignificantDigits: 8 });
 
 export default function VisualizationSection({ input, result }: ToolVisualizationProps<UnitInput, UnitResult>) {
   const { locale } = useLocale();
   const copy = getMessages(locale).components.unitConverter;
   const category = CATEGORY_MAP[input.category];
-  const inputValue = input.value || "-";
-  const baseValue = formatAdaptiveNumber(result.baseValue, locale);
-  const outputValue = formatAdaptiveNumber(result.output, locale);
+  const inputValue = show(result.inputValue, locale);
+  const baseValue = show(result.baseValue, locale);
+  const outputValue = show(result.output, locale);
   const svgRef = useRef<SVGSVGElement | null>(null);
   const [previewUrl, setPreviewUrl] = useState("");
 
   useEffect(() => {
     setPreviewUrl(getSvgPreview(svgRef.current));
-  }, [inputValue, baseValue, outputValue, category.baseUnit, input.fromUnit, input.toUnit]);
+  }, [inputValue, baseValue, outputValue, category.baseUnit, result.fromLabel, result.toLabel]);
 
   return (
     <div className="space-y-4">
@@ -52,7 +47,7 @@ export default function VisualizationSection({ input, result }: ToolVisualizatio
         <div className="grid gap-3 sm:grid-cols-1">
           <div className="rounded-xl border border-slate-200 bg-white px-4 py-3">
             <p className="text-[11px] font-medium text-slate-500">
-              {copy.visual.inputLabel} ({input.fromUnit})
+              {copy.visual.inputLabel} ({result.fromLabel})
             </p>
             <p className="mt-1 text-sm font-semibold text-slate-900">{inputValue}</p>
           </div>
@@ -64,7 +59,7 @@ export default function VisualizationSection({ input, result }: ToolVisualizatio
           </div>
           <div className="rounded-xl border border-slate-200 bg-white px-4 py-3">
             <p className="text-[11px] font-medium text-slate-500">
-              {copy.visual.outputLabel} ({input.toUnit})
+              {copy.visual.outputLabel} ({result.toLabel})
             </p>
             <p className="mt-1 text-sm font-semibold text-slate-900">{outputValue}</p>
           </div>
@@ -88,7 +83,7 @@ export default function VisualizationSection({ input, result }: ToolVisualizatio
             <polygon points="202,80 194,76 194,84" fill="#94a3b8" />
 
             <text x="50" y="75" textAnchor="middle" fontSize="10" fill="#0f172a">
-              {input.fromUnit}
+              {result.fromLabel}
             </text>
             <text x="50" y="92" textAnchor="middle" fontSize="9" fill="#475569">
               {inputValue}
@@ -102,7 +97,7 @@ export default function VisualizationSection({ input, result }: ToolVisualizatio
             </text>
 
             <text x="230" y="75" textAnchor="middle" fontSize="10" fill="#0f172a">
-              {input.toUnit}
+              {result.toLabel}
             </text>
             <text x="230" y="92" textAnchor="middle" fontSize="9" fill="#475569">
               {outputValue}

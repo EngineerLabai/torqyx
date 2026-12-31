@@ -15,7 +15,8 @@ import { resolveLocalizedValue } from "@/utils/locale-values";
 import { withLocalePrefix } from "@/utils/locale-path";
 import { buildShareUrl, decodeToolState, encodeToolState } from "@/utils/tool-share";
 import { useAnalytics } from "@/hooks/useAnalytics";
-import { getReportTool } from "@/tools/report-tools";
+import { buildOwnPageReport, getReportTool } from "@/tools/report-tools";
+import { useNumberFormat } from "@/hooks/useNumberFormat";
 
 const TOOL_ID = "bending-stress";
 
@@ -56,6 +57,7 @@ type BendingStressClientProps = {
 };
 
 export default function BendingStressPage({ initialDocs }: BendingStressClientProps) {
+  const { num } = useNumberFormat();
   const { locale } = useLocale();
   const messages = getMessages(locale);
   const copy = messages.pages.bendingStress;
@@ -303,7 +305,7 @@ export default function BendingStressPage({ initialDocs }: BendingStressClientPr
                     label={copy.results.maxMoment}
                     value={
                       results.maxMoment !== null
-                        ? `${(results.maxMoment / 1e6).toFixed(3)} kN·m`
+                        ? `${num(results.maxMoment / 1e6, 3)} kN·m`
                         : "—"
                     }
                   />
@@ -311,7 +313,7 @@ export default function BendingStressPage({ initialDocs }: BendingStressClientPr
                     label={copy.results.inertia}
                     value={
                       results.inertia !== null
-                        ? `${results.inertia.toExponential(3)} mm⁴`
+                        ? `${num(results.inertia, 0)} mm⁴`
                         : "—"
                     }
                   />
@@ -319,25 +321,25 @@ export default function BendingStressPage({ initialDocs }: BendingStressClientPr
                     label={copy.results.sectionModulus}
                     value={
                       results.sectionModulus !== null
-                        ? `${results.sectionModulus.toExponential(3)} mm³`
+                        ? `${num(results.sectionModulus, 0)} mm³`
                         : "—"
                     }
                   />
                   <ResultRow
                     label={copy.results.sigma}
-                    value={results.sigma !== null ? `${results.sigma.toFixed(0)} MPa` : "—"}
+                    value={results.sigma !== null ? `${num(results.sigma, 0)} MPa` : "—"}
                   />
                   <ResultRow
                     label={copy.results.deflection}
                     value={
                       results.deflection !== null
-                        ? `${results.deflection.toFixed(2)} mm`
+                        ? `${num(results.deflection, 2)} mm`
                         : "—"
                     }
                   />
                   <ResultRow
                     label={copy.results.safety}
-                    value={results.safety !== null ? results.safety.toFixed(2) : "—"}
+                    value={results.safety !== null ? num(results.safety, 2) : "—"}
                   />
                 </div>
               ) : (
@@ -353,6 +355,7 @@ export default function BendingStressPage({ initialDocs }: BendingStressClientPr
                 toolTitle={copy.header.title}
                 inputs={inputs}
                 outputs={results}
+                rows={(reportTool && buildOwnPageReport(reportTool, inputs, locale)) ?? undefined}
                 reportUrl={reportUrl}
               />
             ) : null}
@@ -446,6 +449,7 @@ function DesignNotes({
     local: string;
   };
 }) {
+  const { num } = useNumberFormat();
   if (!results || results.safety === null || results.sigma === null) {
     return (
       <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-[11px] text-slate-600 shadow-sm">
@@ -481,7 +485,7 @@ function DesignNotes({
   let deflectionText = copy.deflectionMissing;
   if (deflection !== null && beamLengthMm !== null && beamLengthMm > 0) {
     const ratio = deflection > 0 ? beamLengthMm / deflection : Infinity;
-    deflectionText = formatMessage(copy.deflectionBase, { ratio: ratio.toFixed(0) });
+    deflectionText = formatMessage(copy.deflectionBase, { ratio: num(ratio, 0) });
 
     if (ratio < 150) {
       deflectionText += ` ${copy.deflectionLow}`;
@@ -498,11 +502,11 @@ function DesignNotes({
     <div className="rounded-2xl border border-slate-200 bg-white p-4 text-[11px] shadow-sm">
       <h3 className="mb-2 text-sm font-semibold text-slate-900">{copy.title}</h3>
       <div className={`mb-2 inline-flex items-center rounded-full border px-3 py-1 text-[10px] font-semibold ${safetyColor}`}>
-        <span className="mr-1">S ≈ {safety.toFixed(2)}</span>
+        <span className="mr-1">S ≈ {num(safety, 2)}</span>
         <span>— {safetyLabel}</span>
       </div>
       <ul className="list-disc space-y-1 pl-4 text-slate-700">
-        <li>{formatMessage(copy.stress, { sigma: sigma.toFixed(0) })}</li>
+        <li>{formatMessage(copy.stress, { sigma: num(sigma, 0) })}</li>
         <li>{deflectionText}</li>
         <li>{copy.fatigue}</li>
         <li>{copy.local}</li>
@@ -522,6 +526,7 @@ function MomentDiagram({
     description: string;
   };
 }) {
+  const { num } = useNumberFormat();
   const maxMoment = results?.maxMoment ?? null;
 
   if (!maxMoment || maxMoment <= 0) {
@@ -577,7 +582,7 @@ function MomentDiagram({
         />
       </svg>
       <p className="text-slate-600">
-        {formatMessage(copy.description, { value: (maxMoment / 1e6).toFixed(3) })}
+        {formatMessage(copy.description, { value: num(maxMoment / 1e6, 3) })}
       </p>
     </div>
   );

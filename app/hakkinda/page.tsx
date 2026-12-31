@@ -62,8 +62,8 @@ const pageCopy = {
         text: `Kod tabanında hesap motorlarını kontrol eden ${VERIFIED_TEST_COUNT} otomatik test bulunur. Kullanıcılardan gelen hata bildirimleri incelenir; doğrulanan hatalar düzeltilir ve gerektiğinde otomatik test olarak eklenir.`,
       },
       {
-        title: "Çift Yönlü Birim Tutarlılığı",
-        text: "SI (metrik) ve US Customary (inç, pound) birim sistemleri arasındaki dönüşümler ISO standart katsayılarıyla tutarlı ve tekrarlanabilir biçimde yürütülür.",
+        title: "Metrik Birimler",
+        text: "Hesaplayıcılar mm, N, MPa ve bar ile çalışır. İnç, lbf ve psi değerleri için ayrı bir birim dönüştürücü vardır.",
       },
       {
         title: "Sınır Şartları ve Güvenlik Limitleri",
@@ -143,8 +143,8 @@ const pageCopyEn = {
         text: `The codebase includes ${VERIFIED_TEST_COUNT} automated tests that check the calculation engines. Bug reports from users are reviewed; confirmed errors are fixed and, where appropriate, added as automated tests.`,
       },
       {
-        title: "Bidirectional Dimensional Consistency",
-        text: "Unit conversions between SI metric and US Customary systems strictly adhere to ISO conversion factors with validated floating-point precision.",
+        title: "Metric Units",
+        text: "The calculators work in mm, N, MPa, and bar. A separate unit converter handles inches, pounds-force, and psi.",
       },
       {
         title: "Boundary Checks & Safety Alerts",

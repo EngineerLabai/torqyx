@@ -53,7 +53,7 @@ const contentTr = {
       paragraphs: [
         "TORQYX platformundaki hesaplayıcılar deterministik algoritmalarla çalışır: aynı girdi değerleri her zaman aynı sayısal çıktıyı üretir; hesap adımları analitik fizik ve mühendislik mekaniği denklemlerine dayanır.",
         `Araç sayfalarının ${FORMULA_DISPLAY_TOOL_COUNT} tanesinde hesapta kullanılan formüller gösterilir. Formül, varsayım ve doğrulama örneğini birlikte içeren ayrıntılı dokümantasyon şu anda ${DETAILED_TOOL_DOCUMENTATION_COUNT} araçta bulunur.`,
-        "Birim tutarlılığı platform genelinde temel bir kuraldır. SI metrik (mm, N, MPa, m/s, bar) ve US Customary (inç, lbf, psi, gpm) birim sistemleri arasındaki dönüşümler ISO standart dönüşüm katsayılarıyla çift yönlü yürütülür.",
+        "Hesaplayıcılar metrik birimlerle çalışır: mm, N, MPa, bar. İnç, lbf ve psi değerlerini önce birim dönüştürücüde çevirebilirsiniz; orada 1 inç = 25,4 mm ve 1 lbf = 4,4482216 N alınır.",
       ],
     },
     {
@@ -139,7 +139,7 @@ const contentEn = {
       paragraphs: [
         "Calculators on TORQYX run on deterministic algorithms: identical input values produce the same numerical output, based on analytical physics and mechanical engineering equations.",
         `${FORMULA_DISPLAY_TOOL_COUNT} of our calculator pages show the formulas used in the calculation. Detailed documentation combining formulas, assumptions and validation examples is currently available for ${DETAILED_TOOL_DOCUMENTATION_COUNT} calculators.`,
-        "Dimensional consistency is enforced across conversions between SI metric units (mm, N, MPa, m/s, bar) and US Customary units (in, lbf, psi, gpm) using ISO standard conversion factors.",
+        "The calculators work in metric units: mm, N, MPa, bar. Convert inches, pounds-force, or psi with the unit converter first; it uses 1 in = 25.4 mm and 1 lbf = 4.4482216 N.",
       ],
     },
     {

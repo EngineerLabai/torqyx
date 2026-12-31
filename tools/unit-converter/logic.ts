@@ -32,6 +32,7 @@ export const CATEGORY_MAP: Record<UnitCategory, CategoryDefinition> = {
     units: [
       { id: "N", label: "N", toBase: 1 },
       { id: "kN", label: "kN", toBase: 1000 },
+      { id: "kgf", label: "kgf", toBase: 9.80665 },
       { id: "lbf", label: "lbf", toBase: 4.4482216 },
     ],
   },
@@ -43,6 +44,8 @@ export const CATEGORY_MAP: Record<UnitCategory, CategoryDefinition> = {
       { id: "kPa", label: "kPa", toBase: 1000 },
       { id: "MPa", label: "MPa", toBase: 1000000 },
       { id: "bar", label: "bar", toBase: 100000 },
+      { id: "kgfcm2", label: "kgf/cm²", toBase: 98066.5 },
+      { id: "atm", label: "atm", toBase: 101325 },
       { id: "psi", label: "psi", toBase: 6894.757 },
     ],
   },
@@ -56,6 +59,30 @@ export const CATEGORY_MAP: Record<UnitCategory, CategoryDefinition> = {
       { id: "Wh", label: "Wh", toBase: 3600 },
       { id: "kWh", label: "kWh", toBase: 3600000 },
       { id: "cal", label: "cal", toBase: 4.184 },
+    ],
+  },
+  torque: {
+    label: "Tork",
+    baseUnit: "N·m",
+    units: [
+      { id: "Nm", label: "N·m", toBase: 1 },
+      { id: "Nmm", label: "N·mm", toBase: 0.001 },
+      { id: "kNm", label: "kN·m", toBase: 1000 },
+      { id: "kgfm", label: "kgf·m", toBase: 9.80665 },
+      { id: "lbfft", label: "lbf·ft", toBase: 1.3558179 },
+      { id: "lbfin", label: "lbf·in", toBase: 0.11298483 },
+    ],
+  },
+  power: {
+    label: "Güç",
+    baseUnit: "W",
+    units: [
+      { id: "W", label: "W", toBase: 1 },
+      { id: "kW", label: "kW", toBase: 1000 },
+      { id: "MW", label: "MW", toBase: 1000000 },
+      // Metric horsepower (PS, 75 kgf·m/s) and mechanical horsepower (550 lbf·ft/s) differ by 1.4%.
+      { id: "PS", label: "PS (BG)", toBase: 735.49875 },
+      { id: "hp", label: "hp", toBase: 745.69987 },
     ],
   },
 };

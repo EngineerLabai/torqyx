@@ -1,20 +1,33 @@
+import { getLoadedLength, getTorqueCapacity, type KeyForm } from "@/lib/parallel-key-strength";
+import { withLocalePrefix } from "@/utils/locale-path";
+
+/**
+ * Parallel keys, high form, to DIN 6885-1 (same sections as ISO 773).
+ * Checked on 31 Dec 2026 against DIN 6885-1, BS 4235-1 and JIS B 1301 tables.
+ */
 export interface KeyDefinition {
   id: string;
-  dMin: number; // Shaft min diameter (exclusive, except 6)
-  dMax: number; // Shaft max diameter (inclusive)
-  dNominal: number; // Mid/representative diameter for nominal torque calculation
-  b: number; // Key width (mm)
-  h: number; // Key height (mm)
-  t1: number; // Shaft keyway depth (mm)
-  t2: number; // Hub keyway depth (mm)
-  chamfer: string; // r or chamfer (mm)
-  tolWidthKey: string; // Key width tolerance (e.g. h9)
-  tolHeightKey: string; // Key height tolerance (e.g. h9 or h11)
-  tolShaftKeywayP9: string; // Shaft keyway width tolerance P9
-  tolHubKeywayJS9: string; // Hub keyway width tolerance JS9
-  tolDepth: string; // Depth tolerance (+0.1/0 or +0.2/0)
-  standardLengths: number[]; // Available standard lengths in DIN 6885-1
-  defaultLength: number; // Recommended default length (~1.5 x d)
+  /** Shaft diameter range: over dMin, up to and including dMax (6 mm itself belongs to the first row). */
+  dMin: number;
+  dMax: number;
+  /** Shaft diameter used for the torque in the table, mm. */
+  dNominal: number;
+  /** Key width, mm. */
+  b: number;
+  /** Key height, mm. */
+  h: number;
+  /** Depth of the keyway in the shaft, mm. */
+  t1: number;
+  /** Depth of the keyway in the hub, mm. Includes the clearance above the key. */
+  t2: number;
+  /** Corner radius at the bottom of the keyway, mm. */
+  cornerRadius: string;
+  /** Tolerance of t1 and t2, mm. */
+  tolDepth: string;
+  /** Standard key lengths, mm. */
+  standardLengths: number[];
+  /** Length used for the torque in the table, mm. */
+  defaultLength: number;
 }
 
 export const PARALLEL_KEY_DEFINITIONS: KeyDefinition[] = [
@@ -27,11 +40,7 @@ export const PARALLEL_KEY_DEFINITIONS: KeyDefinition[] = [
     h: 2,
     t1: 1.2,
     t2: 1.0,
-    chamfer: "0.08–0.16",
-    tolWidthKey: "-0.025 / 0",
-    tolHeightKey: "-0.025 / 0",
-    tolShaftKeywayP9: "-0.006 / -0.031",
-    tolHubKeywayJS9: "±0.012",
+    cornerRadius: "0.08–0.16",
     tolDepth: "+0.1 / 0",
     standardLengths: [6, 8, 10, 12, 14, 16, 18, 20],
     defaultLength: 12,
@@ -45,11 +54,7 @@ export const PARALLEL_KEY_DEFINITIONS: KeyDefinition[] = [
     h: 3,
     t1: 1.8,
     t2: 1.4,
-    chamfer: "0.08–0.16",
-    tolWidthKey: "-0.025 / 0",
-    tolHeightKey: "-0.025 / 0",
-    tolShaftKeywayP9: "-0.006 / -0.031",
-    tolHubKeywayJS9: "±0.012",
+    cornerRadius: "0.08–0.16",
     tolDepth: "+0.1 / 0",
     standardLengths: [6, 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32, 36],
     defaultLength: 16,
@@ -63,14 +68,10 @@ export const PARALLEL_KEY_DEFINITIONS: KeyDefinition[] = [
     h: 4,
     t1: 2.5,
     t2: 1.8,
-    chamfer: "0.08–0.16",
-    tolWidthKey: "-0.030 / 0",
-    tolHeightKey: "-0.030 / 0",
-    tolShaftKeywayP9: "-0.012 / -0.042",
-    tolHubKeywayJS9: "±0.015",
+    cornerRadius: "0.08–0.16",
     tolDepth: "+0.1 / 0",
     standardLengths: [8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32, 36, 40, 45],
-    defaultLength: 20,
+    defaultLength: 18,
   },
   {
     id: "d12-17",
@@ -81,11 +82,7 @@ export const PARALLEL_KEY_DEFINITIONS: KeyDefinition[] = [
     h: 5,
     t1: 3.0,
     t2: 2.3,
-    chamfer: "0.16–0.25",
-    tolWidthKey: "-0.030 / 0",
-    tolHeightKey: "-0.030 / 0",
-    tolShaftKeywayP9: "-0.012 / -0.042",
-    tolHubKeywayJS9: "±0.015",
+    cornerRadius: "0.16–0.25",
     tolDepth: "+0.1 / 0",
     standardLengths: [10, 12, 14, 16, 18, 20, 22, 25, 28, 32, 36, 40, 45, 50, 56],
     defaultLength: 25,
@@ -99,11 +96,7 @@ export const PARALLEL_KEY_DEFINITIONS: KeyDefinition[] = [
     h: 6,
     t1: 3.5,
     t2: 2.8,
-    chamfer: "0.16–0.25",
-    tolWidthKey: "-0.030 / 0",
-    tolHeightKey: "-0.030 / 0",
-    tolShaftKeywayP9: "-0.012 / -0.042",
-    tolHubKeywayJS9: "±0.015",
+    cornerRadius: "0.16–0.25",
     tolDepth: "+0.1 / 0",
     standardLengths: [14, 16, 18, 20, 22, 25, 28, 32, 36, 40, 45, 50, 56, 63, 70],
     defaultLength: 32,
@@ -117,11 +110,7 @@ export const PARALLEL_KEY_DEFINITIONS: KeyDefinition[] = [
     h: 7,
     t1: 4.0,
     t2: 3.3,
-    chamfer: "0.16–0.25",
-    tolWidthKey: "-0.036 / 0",
-    tolHeightKey: "-0.090 / 0",
-    tolShaftKeywayP9: "-0.015 / -0.051",
-    tolHubKeywayJS9: "±0.018",
+    cornerRadius: "0.16–0.25",
     tolDepth: "+0.2 / 0",
     standardLengths: [18, 20, 22, 25, 28, 32, 36, 40, 45, 50, 56, 63, 70, 80, 90],
     defaultLength: 40,
@@ -135,11 +124,7 @@ export const PARALLEL_KEY_DEFINITIONS: KeyDefinition[] = [
     h: 8,
     t1: 5.0,
     t2: 3.3,
-    chamfer: "0.25–0.40",
-    tolWidthKey: "-0.036 / 0",
-    tolHeightKey: "-0.090 / 0",
-    tolShaftKeywayP9: "-0.015 / -0.051",
-    tolHubKeywayJS9: "±0.018",
+    cornerRadius: "0.25–0.40",
     tolDepth: "+0.2 / 0",
     standardLengths: [22, 25, 28, 32, 36, 40, 45, 50, 56, 63, 70, 80, 90, 100, 110],
     defaultLength: 50,
@@ -153,11 +138,7 @@ export const PARALLEL_KEY_DEFINITIONS: KeyDefinition[] = [
     h: 8,
     t1: 5.0,
     t2: 3.3,
-    chamfer: "0.25–0.40",
-    tolWidthKey: "-0.043 / 0",
-    tolHeightKey: "-0.090 / 0",
-    tolShaftKeywayP9: "-0.018 / -0.061",
-    tolHubKeywayJS9: "±0.021",
+    cornerRadius: "0.25–0.40",
     tolDepth: "+0.2 / 0",
     standardLengths: [28, 32, 36, 40, 45, 50, 56, 63, 70, 80, 90, 100, 110, 125, 140],
     defaultLength: 56,
@@ -171,11 +152,7 @@ export const PARALLEL_KEY_DEFINITIONS: KeyDefinition[] = [
     h: 9,
     t1: 5.5,
     t2: 3.8,
-    chamfer: "0.25–0.40",
-    tolWidthKey: "-0.043 / 0",
-    tolHeightKey: "-0.090 / 0",
-    tolShaftKeywayP9: "-0.018 / -0.061",
-    tolHubKeywayJS9: "±0.021",
+    cornerRadius: "0.25–0.40",
     tolDepth: "+0.2 / 0",
     standardLengths: [36, 40, 45, 50, 56, 63, 70, 80, 90, 100, 110, 125, 140, 160],
     defaultLength: 70,
@@ -189,11 +166,7 @@ export const PARALLEL_KEY_DEFINITIONS: KeyDefinition[] = [
     h: 10,
     t1: 6.0,
     t2: 4.3,
-    chamfer: "0.25–0.40",
-    tolWidthKey: "-0.043 / 0",
-    tolHeightKey: "-0.090 / 0",
-    tolShaftKeywayP9: "-0.018 / -0.061",
-    tolHubKeywayJS9: "±0.021",
+    cornerRadius: "0.25–0.40",
     tolDepth: "+0.2 / 0",
     standardLengths: [45, 50, 56, 63, 70, 80, 90, 100, 110, 125, 140, 160, 180],
     defaultLength: 80,
@@ -207,11 +180,7 @@ export const PARALLEL_KEY_DEFINITIONS: KeyDefinition[] = [
     h: 11,
     t1: 7.0,
     t2: 4.4,
-    chamfer: "0.25–0.40",
-    tolWidthKey: "-0.043 / 0",
-    tolHeightKey: "-0.110 / 0",
-    tolShaftKeywayP9: "-0.018 / -0.061",
-    tolHubKeywayJS9: "±0.021",
+    cornerRadius: "0.25–0.40",
     tolDepth: "+0.2 / 0",
     standardLengths: [50, 56, 63, 70, 80, 90, 100, 110, 125, 140, 160, 180, 200],
     defaultLength: 90,
@@ -225,11 +194,7 @@ export const PARALLEL_KEY_DEFINITIONS: KeyDefinition[] = [
     h: 12,
     t1: 7.5,
     t2: 4.9,
-    chamfer: "0.40–0.60",
-    tolWidthKey: "-0.052 / 0",
-    tolHeightKey: "-0.110 / 0",
-    tolShaftKeywayP9: "-0.022 / -0.074",
-    tolHubKeywayJS9: "±0.026",
+    cornerRadius: "0.40–0.60",
     tolDepth: "+0.2 / 0",
     standardLengths: [56, 63, 70, 80, 90, 100, 110, 125, 140, 160, 180, 200, 220],
     defaultLength: 100,
@@ -243,11 +208,7 @@ export const PARALLEL_KEY_DEFINITIONS: KeyDefinition[] = [
     h: 14,
     t1: 9.0,
     t2: 5.4,
-    chamfer: "0.40–0.60",
-    tolWidthKey: "-0.052 / 0",
-    tolHeightKey: "-0.110 / 0",
-    tolShaftKeywayP9: "-0.022 / -0.074",
-    tolHubKeywayJS9: "±0.026",
+    cornerRadius: "0.40–0.60",
     tolDepth: "+0.2 / 0",
     standardLengths: [63, 70, 80, 90, 100, 110, 125, 140, 160, 180, 200, 220, 250],
     defaultLength: 110,
@@ -261,11 +222,7 @@ export const PARALLEL_KEY_DEFINITIONS: KeyDefinition[] = [
     h: 14,
     t1: 9.0,
     t2: 5.4,
-    chamfer: "0.40–0.60",
-    tolWidthKey: "-0.052 / 0",
-    tolHeightKey: "-0.110 / 0",
-    tolShaftKeywayP9: "-0.022 / -0.074",
-    tolHubKeywayJS9: "±0.026",
+    cornerRadius: "0.40–0.60",
     tolDepth: "+0.2 / 0",
     standardLengths: [70, 80, 90, 100, 110, 125, 140, 160, 180, 200, 220, 250, 280],
     defaultLength: 125,
@@ -279,11 +236,7 @@ export const PARALLEL_KEY_DEFINITIONS: KeyDefinition[] = [
     h: 16,
     t1: 10.0,
     t2: 6.4,
-    chamfer: "0.40–0.60",
-    tolWidthKey: "-0.052 / 0",
-    tolHeightKey: "-0.110 / 0",
-    tolShaftKeywayP9: "-0.022 / -0.074",
-    tolHubKeywayJS9: "±0.026",
+    cornerRadius: "0.40–0.60",
     tolDepth: "+0.2 / 0",
     standardLengths: [80, 90, 100, 110, 125, 140, 160, 180, 200, 220, 250, 280, 320],
     defaultLength: 140,
@@ -297,11 +250,7 @@ export const PARALLEL_KEY_DEFINITIONS: KeyDefinition[] = [
     h: 18,
     t1: 11.0,
     t2: 7.4,
-    chamfer: "0.40–0.60",
-    tolWidthKey: "-0.062 / 0",
-    tolHeightKey: "-0.110 / 0",
-    tolShaftKeywayP9: "-0.026 / -0.088",
-    tolHubKeywayJS9: "±0.031",
+    cornerRadius: "0.40–0.60",
     tolDepth: "+0.2 / 0",
     standardLengths: [90, 100, 110, 125, 140, 160, 180, 200, 220, 250, 280, 320, 360],
     defaultLength: 160,
@@ -315,12 +264,8 @@ export const PARALLEL_KEY_DEFINITIONS: KeyDefinition[] = [
     h: 20,
     t1: 12.0,
     t2: 8.4,
-    chamfer: "0.70–1.00",
-    tolWidthKey: "-0.062 / 0",
-    tolHeightKey: "-0.130 / 0",
-    tolShaftKeywayP9: "-0.026 / -0.088",
-    tolHubKeywayJS9: "±0.031",
-    tolDepth: "+0.2 / 0",
+    cornerRadius: "0.70–1.00",
+    tolDepth: "+0.3 / 0",
     standardLengths: [100, 110, 125, 140, 160, 180, 200, 220, 250, 280, 320, 360, 400],
     defaultLength: 180,
   },
@@ -333,12 +278,8 @@ export const PARALLEL_KEY_DEFINITIONS: KeyDefinition[] = [
     h: 22,
     t1: 13.0,
     t2: 9.4,
-    chamfer: "0.70–1.00",
-    tolWidthKey: "-0.062 / 0",
-    tolHeightKey: "-0.130 / 0",
-    tolShaftKeywayP9: "-0.026 / -0.088",
-    tolHubKeywayJS9: "±0.031",
-    tolDepth: "+0.2 / 0",
+    cornerRadius: "0.70–1.00",
+    tolDepth: "+0.3 / 0",
     standardLengths: [110, 125, 140, 160, 180, 200, 220, 250, 280, 320, 360, 400],
     defaultLength: 200,
   },
@@ -351,12 +292,8 @@ export const PARALLEL_KEY_DEFINITIONS: KeyDefinition[] = [
     h: 25,
     t1: 15.0,
     t2: 10.4,
-    chamfer: "0.70–1.00",
-    tolWidthKey: "-0.062 / 0",
-    tolHeightKey: "-0.130 / 0",
-    tolShaftKeywayP9: "-0.026 / -0.088",
-    tolHubKeywayJS9: "±0.031",
-    tolDepth: "+0.2 / 0",
+    cornerRadius: "0.70–1.00",
+    tolDepth: "+0.3 / 0",
     standardLengths: [125, 140, 160, 180, 200, 220, 250, 280, 320, 360, 400],
     defaultLength: 220,
   },
@@ -369,12 +306,8 @@ export const PARALLEL_KEY_DEFINITIONS: KeyDefinition[] = [
     h: 28,
     t1: 17.0,
     t2: 11.4,
-    chamfer: "0.70–1.00",
-    tolWidthKey: "-0.062 / 0",
-    tolHeightKey: "-0.130 / 0",
-    tolShaftKeywayP9: "-0.026 / -0.088",
-    tolHubKeywayJS9: "±0.031",
-    tolDepth: "+0.2 / 0",
+    cornerRadius: "0.70–1.00",
+    tolDepth: "+0.3 / 0",
     standardLengths: [140, 160, 180, 200, 220, 250, 280, 320, 360, 400],
     defaultLength: 250,
   },
@@ -387,11 +320,7 @@ export const PARALLEL_KEY_DEFINITIONS: KeyDefinition[] = [
     h: 32,
     t1: 20.0,
     t2: 12.4,
-    chamfer: "1.00–1.20",
-    tolWidthKey: "-0.074 / 0",
-    tolHeightKey: "-0.160 / 0",
-    tolShaftKeywayP9: "-0.030 / -0.104",
-    tolHubKeywayJS9: "±0.037",
+    cornerRadius: "1.20–1.60",
     tolDepth: "+0.3 / 0",
     standardLengths: [160, 180, 200, 220, 250, 280, 320, 360, 400],
     defaultLength: 280,
@@ -405,11 +334,7 @@ export const PARALLEL_KEY_DEFINITIONS: KeyDefinition[] = [
     h: 32,
     t1: 20.0,
     t2: 12.4,
-    chamfer: "1.00–1.20",
-    tolWidthKey: "-0.074 / 0",
-    tolHeightKey: "-0.160 / 0",
-    tolShaftKeywayP9: "-0.030 / -0.104",
-    tolHubKeywayJS9: "±0.037",
+    cornerRadius: "1.20–1.60",
     tolDepth: "+0.3 / 0",
     standardLengths: [180, 200, 220, 250, 280, 320, 360, 400],
     defaultLength: 320,
@@ -423,11 +348,7 @@ export const PARALLEL_KEY_DEFINITIONS: KeyDefinition[] = [
     h: 36,
     t1: 22.0,
     t2: 14.4,
-    chamfer: "1.00–1.20",
-    tolWidthKey: "-0.074 / 0",
-    tolHeightKey: "-0.160 / 0",
-    tolShaftKeywayP9: "-0.030 / -0.104",
-    tolHubKeywayJS9: "±0.037",
+    cornerRadius: "1.20–1.60",
     tolDepth: "+0.3 / 0",
     standardLengths: [200, 220, 250, 280, 320, 360, 400],
     defaultLength: 360,
@@ -441,11 +362,7 @@ export const PARALLEL_KEY_DEFINITIONS: KeyDefinition[] = [
     h: 40,
     t1: 25.0,
     t2: 15.4,
-    chamfer: "1.20–1.50",
-    tolWidthKey: "-0.074 / 0",
-    tolHeightKey: "-0.160 / 0",
-    tolShaftKeywayP9: "-0.030 / -0.104",
-    tolHubKeywayJS9: "±0.037",
+    cornerRadius: "2.00–2.50",
     tolDepth: "+0.3 / 0",
     standardLengths: [220, 250, 280, 320, 360, 400],
     defaultLength: 400,
@@ -459,11 +376,7 @@ export const PARALLEL_KEY_DEFINITIONS: KeyDefinition[] = [
     h: 45,
     t1: 28.0,
     t2: 17.4,
-    chamfer: "1.50–2.00",
-    tolWidthKey: "-0.087 / 0",
-    tolHeightKey: "-0.160 / 0",
-    tolShaftKeywayP9: "-0.036 / -0.123",
-    tolHubKeywayJS9: "±0.043",
+    cornerRadius: "2.00–2.50",
     tolDepth: "+0.3 / 0",
     standardLengths: [250, 280, 320, 360, 400],
     defaultLength: 400,
@@ -476,17 +389,55 @@ export const PARALLEL_KEY_DEFINITIONS: KeyDefinition[] = [
     b: 100,
     h: 50,
     t1: 31.0,
-    t2: 19.4,
-    chamfer: "1.50–2.00",
-    tolWidthKey: "-0.087 / 0",
-    tolHeightKey: "-0.160 / 0",
-    tolShaftKeywayP9: "-0.036 / -0.123",
-    tolHubKeywayJS9: "±0.043",
+    t2: 19.5,
+    cornerRadius: "2.00–2.50",
     tolDepth: "+0.3 / 0",
-    standardLengths: [250, 280, 320, 360, 400, 450, 500],
+    standardLengths: [280, 320, 360, 400],
     defaultLength: 400,
   },
 ];
+
+/** Limit deviations in mm, upper / lower, from ISO 286-2. */
+export interface KeywayToleranceBand {
+  id: string;
+  /** Key widths covered by the band, mm. */
+  widths: string;
+  maxWidth: number;
+  /** Key width h9. */
+  h9: string;
+  /** Shaft keyway, sliding hub. */
+  H9: string;
+  /** Hub keyway, sliding hub. */
+  D10: string;
+  /** Shaft keyway, normal fit. */
+  N9: string;
+  /** Hub keyway, normal fit. */
+  JS9: string;
+  /** Shaft and hub keyway, tight fit. */
+  P9: string;
+}
+
+export const KEYWAY_TOLERANCE_BANDS: readonly KeywayToleranceBand[] = [
+  { id: "b2-3", widths: "2–3", maxWidth: 3, h9: "0 / −0.025", H9: "+0.025 / 0", D10: "+0.060 / +0.020", N9: "−0.004 / −0.029", JS9: "±0.0125", P9: "−0.006 / −0.031" },
+  { id: "b4-6", widths: "4–6", maxWidth: 6, h9: "0 / −0.030", H9: "+0.030 / 0", D10: "+0.078 / +0.030", N9: "0 / −0.030", JS9: "±0.015", P9: "−0.012 / −0.042" },
+  { id: "b8-10", widths: "8–10", maxWidth: 10, h9: "0 / −0.036", H9: "+0.036 / 0", D10: "+0.098 / +0.040", N9: "0 / −0.036", JS9: "±0.018", P9: "−0.015 / −0.051" },
+  { id: "b12-18", widths: "12–18", maxWidth: 18, h9: "0 / −0.043", H9: "+0.043 / 0", D10: "+0.120 / +0.050", N9: "0 / −0.043", JS9: "±0.0215", P9: "−0.018 / −0.061" },
+  { id: "b20-28", widths: "20–28", maxWidth: 30, h9: "0 / −0.052", H9: "+0.052 / 0", D10: "+0.149 / +0.065", N9: "0 / −0.052", JS9: "±0.026", P9: "−0.022 / −0.074" },
+  { id: "b32-50", widths: "32–50", maxWidth: 50, h9: "0 / −0.062", H9: "+0.062 / 0", D10: "+0.180 / +0.080", N9: "0 / −0.062", JS9: "±0.031", P9: "−0.026 / −0.088" },
+  { id: "b56-80", widths: "56–80", maxWidth: 80, h9: "0 / −0.074", H9: "+0.074 / 0", D10: "+0.220 / +0.100", N9: "0 / −0.074", JS9: "±0.037", P9: "−0.032 / −0.106" },
+  { id: "b90-100", widths: "90–100", maxWidth: 120, h9: "0 / −0.087", H9: "+0.087 / 0", D10: "+0.260 / +0.120", N9: "0 / −0.087", JS9: "±0.0435", P9: "−0.037 / −0.124" },
+];
+
+/** The key section that DIN 6885-1 gives for a shaft, or null outside 6–500 mm. */
+export const findKeyForShaft = (shaftDiameter: number): KeyDefinition | null =>
+  PARALLEL_KEY_DEFINITIONS.find(
+    (def, index) => shaftDiameter <= def.dMax && (index === 0 ? shaftDiameter >= def.dMin : shaftDiameter > def.dMin),
+  ) ?? null;
+
+/** Cautious permissible pressures on the hub flank, MPa. */
+export const PERMISSIBLE_PRESSURE = { steel: 100, castIron: 60 } as const;
+/** 0.4 × 370 MPa, the yield strength of C45 key steel. */
+export const PERMISSIBLE_KEY_SHEAR = 148;
 
 export interface KeyCapacityParams {
   shaftDiameter: number; // mm
@@ -494,22 +445,20 @@ export interface KeyCapacityParams {
   keyHeight: number; // mm (h)
   t1: number; // mm (shaft keyway depth)
   length: number; // mm (L)
-  shape?: "A" | "B"; // Form A (round ends) or Form B (square ends)
-  pemSteel?: number; // Permissible pressure for steel hub (default: 100 MPa)
-  pemCastIron?: number; // Permissible pressure for cast iron hub (default: 60 MPa)
+  shape?: KeyForm;
+  pemSteel?: number; // Permissible pressure for a steel hub, MPa
+  pemCastIron?: number; // Permissible pressure for a cast iron hub, MPa
 }
 
 export interface KeyCapacityResult {
-  leff: number; // Effective length (mm)
-  torqueSteelNm: number; // Max allowable torque with steel hub (N*m)
-  torqueCastIronNm: number; // Max allowable torque with cast iron hub (N*m)
-  shearCapacityNm: number; // Key material shear capacity (N*m, assuming C45E tau_em=148 MPa)
+  leff: number; // Loaded length (mm), at most 1.3 × shaft diameter
+  torqueSteelNm: number; // Max torque with a steel hub (N·m)
+  torqueCastIronNm: number; // Max torque with a cast iron hub (N·m)
+  shearCapacityNm: number; // Torque at which the key reaches its shear limit (N·m)
   limitingFactorSteel: "surface_pressure" | "key_shear";
 }
 
-/**
- * Calculates torque capacity deterministically according to DIN 6885-1 / Niemann machine elements.
- */
+/** Torque capacity of one key after method C of DIN 6892, without an application factor. */
 export function calculateKeyCapacity({
   shaftDiameter,
   keyWidth,
@@ -517,116 +466,68 @@ export function calculateKeyCapacity({
   t1,
   length,
   shape = "A",
-  pemSteel = 100,
-  pemCastIron = 60,
+  pemSteel = PERMISSIBLE_PRESSURE.steel,
+  pemCastIron = PERMISSIBLE_PRESSURE.castIron,
 }: KeyCapacityParams): KeyCapacityResult {
-  // Form A keys have semicircular rounded ends of radius b/2 on both sides.
-  // Effective length is L - b. Form B has square flat ends, so leff = L.
-  const leff = shape === "A" ? Math.max(1, length - keyWidth) : length;
+  const { loaded } = getLoadedLength({ length, keyWidth, shaftDiameter, form: shape });
+  const capacity = (allowable: number, faceWidth: number) =>
+    Number(getTorqueCapacity({ allowable, faceWidth, loadedLength: loaded, shaftDiameter, keyCount: 1 }).toFixed(2));
 
-  // Height of the key flank inside the hub. The hub keyway (t2) is deeper than this,
-  // because it also contains the clearance above the key.
-  const bearingHeight = keyHeight - t1;
-
-  // Tangential force limit by hub surface pressure:
-  // p = Ft / ((h - t1) * leff) <= pem  =>  Ft_max = pem * (h - t1) * leff  [N]
-  // T_max = (Ft_max * d) / (2 * 1000)  [N*m]
-  const torqueSteelNm = Number(((pemSteel * bearingHeight * leff * shaftDiameter) / 2000).toFixed(2));
-  const torqueCastIronNm = Number(((pemCastIron * bearingHeight * leff * shaftDiameter) / 2000).toFixed(2));
-
-  // Shear capacity of key:
-  // tau = Ft / (b * leff) <= tau_em  (tau_em ~ 148 MPa for standard C45E key steel)
-  const tauEm = 148; // MPa
-  const shearCapacityNm = Number(((tauEm * keyWidth * leff * shaftDiameter) / 2000).toFixed(2));
-
-  const limitingFactorSteel = torqueSteelNm <= shearCapacityNm ? "surface_pressure" : "key_shear";
+  const torqueSteelNm = capacity(pemSteel, keyHeight - t1);
+  const torqueCastIronNm = capacity(pemCastIron, keyHeight - t1);
+  const shearCapacityNm = capacity(PERMISSIBLE_KEY_SHEAR, keyWidth);
 
   return {
-    leff,
+    leff: Number(loaded.toFixed(1)),
     torqueSteelNm,
     torqueCastIronNm,
     shearCapacityNm,
-    limitingFactorSteel,
+    limitingFactorSteel: torqueSteelNm <= shearCapacityNm ? "surface_pressure" : "key_shear",
   };
 }
 
-export interface ParallelKeyRow {
-  id: string;
+export interface ParallelKeyRow extends KeyDefinition {
   shaftRange: string;
-  dMin: number;
-  dMax: number;
-  dNominal: number;
-  crossSection: string; // "12 x 8"
-  b: number;
-  h: number;
-  t1: number;
-  t2: number;
-  chamfer: string;
-  tolWidthKey: string;
-  tolHeightKey: string;
-  tolShaftKeywayP9: string;
-  tolHubKeywayJS9: string;
-  tolDepth: string;
-  defaultLength: number;
+  crossSection: string; // "12 × 8"
   leffA: number;
   leffB: number;
-  torqueSteelDefaultNm: number; // at defaultLength, Form A, steel hub
-  torqueCastIronDefaultNm: number; // at defaultLength, Form A, cast iron hub
-  lengthsList: number[];
+  torqueSteelDefaultNm: number; // at defaultLength, form A, steel hub
+  torqueCastIronDefaultNm: number; // at defaultLength, form A, cast iron hub
   calculatorUrlTr: string;
   calculatorUrlEn: string;
 }
 
+/** Address of the key calculator with this shaft and key filled in. */
+export const getKeyCalculatorUrl = (locale: "tr" | "en", params: { shaftDiameter: number; keyLength: number; torque: number }) =>
+  `${withLocalePrefix("/tools/parallel-key", locale)}#shaftDiameter=${params.shaftDiameter}&keyLength=${params.keyLength}&torque=${params.torque}&applicationFactor=1`;
+
 export function generateParallelKeyTable(): ParallelKeyRow[] {
   return PARALLEL_KEY_DEFINITIONS.map((def) => {
-    const capA = calculateKeyCapacity({
+    const base = {
       shaftDiameter: def.dNominal,
       keyWidth: def.b,
       keyHeight: def.h,
       t1: def.t1,
       length: def.defaultLength,
-      shape: "A",
-    });
-
-    const capB = calculateKeyCapacity({
+    };
+    const capA = calculateKeyCapacity({ ...base, shape: "A" });
+    const capB = calculateKeyCapacity({ ...base, shape: "B" });
+    const prefill = {
       shaftDiameter: def.dNominal,
-      keyWidth: def.b,
-      keyHeight: def.h,
-      t1: def.t1,
-      length: def.defaultLength,
-      shape: "B",
-    });
-
-    const params = new URLSearchParams({
-      diameter: String(def.dNominal),
-      torque: String(Math.round(capA.torqueSteelNm)),
-    });
+      keyLength: def.defaultLength,
+      torque: Math.floor(capA.torqueSteelNm),
+    };
 
     return {
-      id: def.id,
+      ...def,
       shaftRange: `${def.dMin} – ${def.dMax} mm`,
-      dMin: def.dMin,
-      dMax: def.dMax,
-      dNominal: def.dNominal,
       crossSection: `${def.b} × ${def.h}`,
-      b: def.b,
-      h: def.h,
-      t1: def.t1,
-      t2: def.t2,
-      chamfer: def.chamfer,
-      tolWidthKey: def.tolWidthKey,
-      tolHeightKey: def.tolHeightKey,
-      tolShaftKeywayP9: def.tolShaftKeywayP9,
-      tolHubKeywayJS9: def.tolHubKeywayJS9,
-      tolDepth: def.tolDepth,
-      defaultLength: def.defaultLength,
       leffA: capA.leff,
       leffB: capB.leff,
       torqueSteelDefaultNm: capA.torqueSteelNm,
       torqueCastIronDefaultNm: capA.torqueCastIronNm,
-      lengthsList: def.standardLengths,
-      calculatorUrlTr: `/tr/tools/shaft-torsion#${params.toString()}`,
-      calculatorUrlEn: `/en/tools/shaft-torsion#${params.toString()}`,
+      calculatorUrlTr: getKeyCalculatorUrl("tr", prefill),
+      calculatorUrlEn: getKeyCalculatorUrl("en", prefill),
     };
   });
 }

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { formatMessage, getMessages } from "@/utils/messages";
 import { withLocalePrefix } from "@/utils/locale-path";
+import { plainLabel, type ReportRow, type ToolReport } from "@/tools/_shared/report";
 import { buildProjectItem, readProjects, saveProjectItem, type Project } from "@/lib/projects/storage";
 
 type ToolDataActionsProps = {
@@ -12,10 +13,10 @@ type ToolDataActionsProps = {
   toolTitle: string;
   inputs: Record<string, unknown>;
   outputs: Record<string, unknown> | null;
+  /** The lines of the report, with names and units; the CSV file holds the same lines. */
+  rows?: Pick<ToolReport, "inputs" | "results">;
   reportUrl?: string;
 };
-
-type ExportRow = { section: string; key: string; value: string };
 
 const isPrimitive = (value: unknown) =>
   value === null ||
@@ -50,16 +51,19 @@ const downloadBlob = (filename: string, content: string, type: string) => {
   URL.revokeObjectURL(url);
 };
 
-const escapeCsv = (value: string) => {
-  if (value.includes("\"") || value.includes(",") || value.includes("\n")) {
-    return `"${value.replace(/"/g, '""')}"`;
-  }
-  return value;
-};
+const toCsv = (lines: string[][], separator: string) =>
+  lines
+    .map((cells) =>
+      cells.map((cell) => (/["\n]/.test(cell) || cell.includes(separator) ? `"${cell.replace(/"/g, '""')}"` : cell)).join(separator),
+    )
+    .join("\r\n");
+
+const toRows = (record: Record<string, unknown>): ReportRow[] =>
+  Object.entries(record).map(([key, value]) => ({ key, label: key, value: formatValue(value), unit: "" }));
 
 const getDefaultProjectTitle = (value?: string) => value?.trim() || "My Project";
 
-export default function ToolDataActions({ toolSlug, toolTitle, inputs, outputs, reportUrl }: ToolDataActionsProps) {
+export default function ToolDataActions({ toolSlug, toolTitle, inputs, outputs, rows, reportUrl }: ToolDataActionsProps) {
   const { locale } = useLocale();
   const messages = getMessages(locale);
   const copy = messages.components.toolDataActions;
@@ -115,18 +119,16 @@ export default function ToolDataActions({ toolSlug, toolTitle, inputs, outputs, 
 
   const handleExportCsv = () => {
     if (!safeOutputs) return;
-    const rows: ExportRow[] = [];
-    Object.entries(safeInputs).forEach(([key, value]) => {
-      rows.push({ section: copy.sections.inputs, key, value: formatValue(value) });
-    });
-    Object.entries(safeOutputs).forEach(([key, value]) => {
-      rows.push({ section: copy.sections.outputs, key, value: formatValue(value) });
-    });
-    const header = [copy.csvHeaders.section, copy.csvHeaders.key, copy.csvHeaders.value].map(escapeCsv).join(",");
-    const lines = rows.map((row) =>
-      [row.section, row.key, row.value].map((value) => escapeCsv(value)).join(","),
-    );
-    const csv = [header, ...lines].join("\n");
+    const { section, key, value, unit } = copy.csvHeaders;
+    const toLines = (name: string, list: ReportRow[]) =>
+      list.map((row) => [name, plainLabel(row.label), row.value, row.unit]);
+    const lines = [
+      [section, key, value, unit],
+      ...toLines(copy.sections.inputs, rows?.inputs ?? toRows(safeInputs)),
+      ...toLines(copy.sections.outputs, rows?.results ?? toRows(safeOutputs)),
+    ];
+    // Turkish Excel splits columns at ";" because "," is the decimal sign; the mark at the start keeps ş, ğ and ı.
+    const csv = `\uFEFF${toCsv(lines, locale === "tr" ? ";" : ",")}`;
     const filename = `${toolSlug.replace(/\//g, "-")}-export.csv`;
     downloadBlob(filename, csv, "text/csv;charset=utf-8");
   };
@@ -157,7 +159,7 @@ export default function ToolDataActions({ toolSlug, toolTitle, inputs, outputs, 
               value={selectedProjectId}
               onChange={(event) => setSelectedProjectId(event.target.value)}
               className="min-w-[180px] rounded-lg border border-slate-300 px-2 py-1.5 text-[11px] text-slate-700"
-             aria-label="Select field">
+              aria-label={copy.projectLabel}>
               {projects.map((project) => (
                 <option key={project.id} value={project.id}>
                   {project.title}

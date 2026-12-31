@@ -29,9 +29,9 @@ describe("tool and category render tests", () => {
           expect(docs.tool).toBeDefined();
           expect(docs.tool?.id).toBe(tool.id);
           expect(typeof docs.hasDocs).toBe("boolean");
-          // If docs are present and not draft, explanation or examples or standard must be available
+          // If docs are present and not draft, at least one kind of text must be available
           if (docs.hasDocs && !docs.isDraft) {
-            expect(docs.explanation !== null || docs.examples !== null || docs.standard !== null).toBe(true);
+            expect(Boolean(docs.explanation || docs.examples || docs.standard || docs.deepContent)).toBe(true);
           }
         });
       }

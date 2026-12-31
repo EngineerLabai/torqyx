@@ -81,9 +81,9 @@ describe("fillet weld calculator", () => {
   });
 
   it("handles locale thousands grouping when locale is provided", () => {
-    // TR: '.' is thousands, ',' is decimal
+    // TR: '.' groups thousands when a decimal comma follows; a single '.' is the decimal point of a number box
     const trRes = calculateFilletWeld({
-      load: "15.000",
+      load: "15.000,0",
       length: "120",
       allowable: "140",
       fillet: "0",

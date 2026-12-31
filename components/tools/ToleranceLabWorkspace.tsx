@@ -10,6 +10,7 @@ import {
   type ToleranceUnit,
 } from "@/lib/engineering/tolerance/stack";
 import type { Locale } from "@/utils/locale";
+import { formatNumber } from "@/utils/number-format";
 
 type Tab = "stack" | "gdt" | "report";
 
@@ -202,8 +203,14 @@ const getInitialWorkspaceState = () => {
     : { unit: "mm" as ToleranceUnit, dimensions: initialDimensions() };
 };
 
-const number = (value: number, locale: Locale) =>
-  value.toLocaleString(locale === "tr" ? "tr-TR" : "en-US", { maximumFractionDigits: 5 });
+/** Microns are enough in mm; an inch needs one digit more. */
+const number = (value: number, locale: Locale, unit: ToleranceUnit) =>
+  formatNumber(value, locale, { maximumFractionDigits: unit === "mm" ? 3 : 4 });
+
+const percent = (value: number, locale: Locale) => {
+  const text = formatNumber(value, locale, { maximumFractionDigits: 1 });
+  return locale === "tr" ? `%${text}` : `${text}%`;
+};
 
 export default function ToleranceLabWorkspace({ locale }: { locale: Locale }) {
   const text = copy[locale];
@@ -258,7 +265,7 @@ export default function ToleranceLabWorkspace({ locale }: { locale: Locale }) {
     }
   };
 
-  const display = (value: number) => `${number(value, locale)} ${unit}`;
+  const display = (value: number) => `${number(value, locale, unit)} ${unit}`;
 
   return (
     <div className="min-w-0 max-w-full space-y-6 overflow-x-hidden">
@@ -358,7 +365,7 @@ export default function ToleranceLabWorkspace({ locale }: { locale: Locale }) {
             {result.error ? <p className="mt-3 rounded-lg bg-rose-50 p-3 text-xs text-rose-700">{text.invalid} {result.error}</p> : null}
           </section>
 
-          {result.value ? <ToleranceResults result={result.value} dimensions={dimensions} unit={unit} text={text} display={display} /> : <p className="rounded-2xl border border-dashed border-slate-300 p-6 text-sm text-slate-500">{text.empty}</p>}
+          {result.value ? <ToleranceResults result={result.value} dimensions={dimensions} unit={unit} locale={locale} text={text} display={display} /> : <p className="rounded-2xl border border-dashed border-slate-300 p-6 text-sm text-slate-500">{text.empty}</p>}
         </>
       ) : null}
 
@@ -387,7 +394,7 @@ export default function ToleranceLabWorkspace({ locale }: { locale: Locale }) {
               <button type="button" onClick={() => window.print()} className="rounded-lg bg-slate-900 px-3 py-2 text-xs font-semibold text-white hover:bg-slate-800">{text.print}</button>
             </div>
           </div>
-          {result.value ? <ToleranceResults result={result.value} dimensions={dimensions} unit={unit} text={text} display={display} compact /> : <p className="mt-4 text-sm text-rose-700">{text.invalid}</p>}
+          {result.value ? <ToleranceResults result={result.value} dimensions={dimensions} unit={unit} locale={locale} text={text} display={display} compact /> : <p className="mt-4 text-sm text-rose-700">{text.invalid}</p>}
           <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-900">{text.disclaimer}</div>
           <div className="mt-6">
             <h3 className="font-semibold text-slate-900">{text.references}</h3>
@@ -407,6 +414,7 @@ function ToleranceResults({
   result,
   dimensions,
   unit,
+  locale,
   text,
   display,
   compact = false,
@@ -414,6 +422,7 @@ function ToleranceResults({
   result: ReturnType<typeof calculateToleranceStack>;
   dimensions: ToleranceDimension[];
   unit: ToleranceUnit;
+  locale: Locale;
   text: Copy;
   display: (value: number) => string;
   compact?: boolean;
@@ -434,7 +443,7 @@ function ToleranceResults({
           [text.range, display(result.rssHalfRange * 2)],
         ]} />
       </section>
-      {!compact ? <ToleranceDiagram result={result} dimensions={dimensions} unit={unit} text={text} /> : null}
+      {!compact ? <ToleranceDiagram result={result} dimensions={dimensions} unit={unit} locale={locale} text={text} /> : null}
       <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
         <h2 className="text-lg font-semibold text-slate-900">{text.equation}</h2>
         <p className="mt-3 rounded-xl bg-slate-900 px-4 py-3 font-mono text-sm text-white">{formatToleranceEquation(dimensions)}</p>
@@ -445,7 +454,7 @@ function ToleranceResults({
         <div className="mt-4 space-y-3">
           {result.sensitivity.map((item) => (
             <div key={item.id}>
-              <div className="flex justify-between gap-3 text-xs text-slate-600"><span>{item.label} ({display(item.halfRange)})</span><span className="font-semibold text-slate-900">{number(item.contributionPercent, "en")} %</span></div>
+              <div className="flex justify-between gap-3 text-xs text-slate-600"><span>{item.label} ({display(item.halfRange)})</span><span className="font-semibold text-slate-900">{percent(item.contributionPercent, locale)}</span></div>
               <div className="mt-1 h-2 overflow-hidden rounded-full bg-slate-100"><div className="h-full rounded-full bg-sky-600" style={{ width: `${Math.min(100, item.contributionPercent)}%` }} /></div>
             </div>
           ))}
@@ -467,7 +476,7 @@ function ResultCard({ title, values }: { title: string; values: Array<[string, s
   );
 }
 
-function ToleranceDiagram({ result, dimensions, unit, text }: { result: ReturnType<typeof calculateToleranceStack>; dimensions: ToleranceDimension[]; unit: ToleranceUnit; text: Copy }) {
+function ToleranceDiagram({ result, dimensions, unit, locale, text }: { result: ReturnType<typeof calculateToleranceStack>; dimensions: ToleranceDimension[]; unit: ToleranceUnit; locale: Locale; text: Copy }) {
   const width = 760;
   const height = 220;
   const maxNominal = Math.max(...dimensions.map((item) => Math.abs(item.nominal)), 1);
@@ -498,8 +507,8 @@ function ToleranceDiagram({ result, dimensions, unit, text }: { result: ReturnTy
             </g>
           );
         })}
-        <text x="380" y="170" textAnchor="middle" fontSize="13" fill="#0f172a">X = {number(result.nominalResult, "en")} {unit}</text>
-        <text x="380" y="192" textAnchor="middle" fontSize="11" fill="#64748b">{number(result.worstCaseMin, "en")} … {number(result.worstCaseMax, "en")} {unit}</text>
+        <text x="380" y="170" textAnchor="middle" fontSize="13" fill="#0f172a">X = {number(result.nominalResult, locale, unit)} {unit}</text>
+        <text x="380" y="192" textAnchor="middle" fontSize="11" fill="#64748b">{number(result.worstCaseMin, locale, unit)} … {number(result.worstCaseMax, locale, unit)} {unit}</text>
         <text x={maxNominal * 0 + 60} y="35" fontSize="11" fill="#0284c7">+ {text.plus}</text>
         <text x={maxNominal * 0 + 650} y="35" fontSize="11" textAnchor="end" fill="#e11d48">− {text.minus}</text>
       </svg>

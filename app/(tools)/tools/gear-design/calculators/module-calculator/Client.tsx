@@ -11,6 +11,8 @@ import EngineeringDiagram from "@/src/components/visuals/EngineeringDiagram";
 import { exportSvgToPng, getSvgPreview } from "@/utils/export";
 import { withLocalePrefix } from "@/utils/locale-path";
 import { calculateGearModule, STANDARD_MODULES } from "@/tools/gear-module/logic";
+import { useNumberFormat } from "@/hooks/useNumberFormat";
+import FormulaText from "@/components/tools/FormulaText";
 
 type ModuleCalculatorClientProps = {
   initialDocs?: ToolDocsResponse | null;
@@ -38,6 +40,7 @@ export default function ModuleCalculatorPage({ initialDocs }: ModuleCalculatorCl
 }
 
 function ModuleCalculator() {
+  const { num, percent } = useNumberFormat();
   const { locale } = useLocale();
   const [inputs, setInputs] = useState({ diameter: "200", teeth: "40" });
   const svgRef = useRef<SVGSVGElement | null>(null);
@@ -88,11 +91,11 @@ function ModuleCalculator() {
 
       {result ? (
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          <Result label={t(locale, "Ham modül m", "Raw module m")} value={`${result.mRaw.toFixed(3)} mm`} />
-          <Result label={t(locale, "Hatve (π·m)", "Pitch (π·m)")} value={`${result.circularPitch.toFixed(3)} mm`} />
-          <Result label={t(locale, "Önerilen standart m", "Suggested standard m")} value={`${result.suggestedM.toFixed(3)} mm`} />
-          <Result label={t(locale, "Önerilen çap (m_std·z)", "Suggested diameter (m_std·z)")} value={`${result.suggestedDiameter.toFixed(2)} mm`} />
-          <Result label={t(locale, "Standart sapma", "Standard deviation")} value={`${result.diffPercent >= 0 ? "+" : ""}${result.diffPercent.toFixed(1)} %`} />
+          <Result label={t(locale, "Ham modül m", "Raw module m")} value={`${num(result.mRaw, 3)} mm`} />
+          <Result label={t(locale, "Hatve (π·m)", "Pitch (π·m)")} value={`${num(result.circularPitch, 3)} mm`} />
+          <Result label={t(locale, "Önerilen standart m", "Suggested standard m")} value={`${num(result.suggestedM, 3)} mm`} />
+          <Result label={t(locale, "Önerilen çap (m_std·z)", "Suggested diameter (m_std·z)")} value={`${num(result.suggestedDiameter, 2)} mm`} />
+          <Result label={t(locale, "Standart modülün ham modülden farkı", "Standard module against the raw module")} value={`${result.diffPercent >= 0 ? "+" : ""}${percent(result.diffPercent, 1)}`} />
           <Result
             label={t(locale, "Yaklaşık undercut ön kontrolü", "Approximate undercut pre-check")}
             value={result.approximateUndercutRisk ? t(locale, `Risk: z < ${result.approximateMinimumTeeth}`, `Risk: z < ${result.approximateMinimumTeeth}`) : t(locale, "Eşik üstünde", "Above threshold")}
@@ -190,7 +193,9 @@ function Field({
 }) {
   return (
     <label className="space-y-1">
-      <span className="block text-[11px] font-medium text-slate-700">{label}</span>
+      <span className="block text-[11px] font-medium text-slate-700">
+        <FormulaText text={label} prose />
+      </span>
       <input
         type="number"
         min="0"
@@ -213,7 +218,9 @@ function Result({ label, value, tone = "neutral" }: { label: string; value: stri
 
   return (
     <div className={`flex items-center justify-between rounded-lg px-3 py-2 text-xs ${toneClass}`}>
-      <span className="text-slate-600">{label}</span>
+      <span className="text-slate-600">
+        <FormulaText text={label} prose />
+      </span>
       <span className="font-mono text-[12px] font-semibold">{value}</span>
     </div>
   );

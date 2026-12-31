@@ -58,6 +58,9 @@ export const TOOL_RELATED_CONTENT: Record<string, ToolRelatedMapping> = {
   "shaft-torsion": {
     guideSlugs: ["kama-tasarimi-101", "makine-ogesi-omru-yorulma-rehberi"],
   },
+  "parallel-key": {
+    guideSlugs: ["kama-tasarimi-101", "press-fit-baglantilari-tolerans-secimi", "makine-ogesi-omru-yorulma-rehberi"],
+  },
   "fillet-weld": {
     guideSlugs: ["kaynakli-tasarim-guvenlik-maliyet"],
   },

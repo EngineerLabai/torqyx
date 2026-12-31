@@ -12,26 +12,27 @@ export const TOOL_VERIFIED_AT = "2026-12-06";
  * (excluding badge-only commits).
  */
 export const TOOL_LAST_UPDATED_BY_ID: Record<string, string> = {
-  "bolt-calculator": "2026-12-13",
-  "unit-converter": "2026-11-30",
+  "bolt-calculator": "2026-12-31",
+  "unit-converter": "2026-12-31",
   "sanity-check": "2026-12-13",
-  "basic-engineering": "2026-12-13",
-  "tolerance-lab": "2026-12-13",
-  "param-chart": "2026-12-13",
+  "basic-engineering": "2026-12-31",
+  "tolerance-lab": "2026-12-31",
+  "param-chart": "2026-12-31",
   "simple-stress": "2026-12-26",
-  "bending-stress": "2026-12-13",
+  "bending-stress": "2026-12-31",
   "bolt-database": "2026-12-26",
-  "compressor-cc": "2026-12-13",
-  "belt-length": "2026-11-30",
-  "torque-power": "2026-12-13",
-  "bearing-life": "2026-12-13",
-  "shaft-torsion": "2026-12-13",
-  "fillet-weld": "2026-12-13",
-  "pipe-pressure-loss": "2026-11-14",
-  "hydraulic-cylinder": "2026-12-13",
+  "compressor-cc": "2026-12-31",
+  "belt-length": "2026-12-31",
+  "torque-power": "2026-12-31",
+  "bearing-life": "2026-12-31",
+  "shaft-torsion": "2026-12-31",
+  "parallel-key": "2026-12-31",
+  "fillet-weld": "2026-12-31",
+  "pipe-pressure-loss": "2026-12-31",
+  "hydraulic-cylinder": "2026-12-31",
   "strength-statics": "2026-12-26",
-  "machine-elements": "2026-12-26",
-  "fluids-hvac": "2026-12-26",
+  "machine-elements": "2026-12-31",
+  "fluids-hvac": "2026-12-31",
   "heat-energy": "2026-12-26",
   "materials-manufacturing": "2026-12-26",
   "production-project": "2026-12-26",
@@ -40,8 +41,8 @@ export const TOOL_LAST_UPDATED_BY_ID: Record<string, string> = {
   "gear-contact-ratio": "2026-12-26",
   "gear-force-torque": "2026-12-26",
   "gear-helix-axial": "2026-12-26",
-  "gear-module": "2026-12-26",
-  "gear-ratio": "2026-12-26",
+  "gear-module": "2026-12-31",
+  "gear-ratio": "2026-12-31",
   "gear-viscosity": "2026-12-26",
   "gear-weight": "2026-12-26",
   "gear-simulations": "2026-12-13",
@@ -415,10 +416,61 @@ export const toolDocumentationById: Partial<Record<string, ToolDocumentationEntr
     verifiedAt: TOOL_LAST_UPDATED_BY_ID["shaft-torsion"],
     lastUpdated: TOOL_LAST_UPDATED_BY_ID["shaft-torsion"],
   },
+  "parallel-key": {
+    scope: {
+      tr: "Mil çapı, tork ve kama boyundan göbekteki yüzey basıncını, kamadaki kesme gerilmesini, gereken en kısa standart boyu ve taşınabilen torku hesaplar.",
+      en: "Calculates the pressure on the hub, the shear stress in the key, the shortest standard length that works, and the torque capacity from shaft diameter, torque, and key length.",
+    },
+    assumptionsAndUnits: {
+      tr: [
+        "Uzunluklar mm, tork N·m, gerilme MPa girilir.",
+        "Basınç, kamanın göbekte kalan yüksekliği (h − t₁) ve taşıyan boyu üzerinde eşit dağılır.",
+        "Taşıyan boy en çok 1,3 · d alınır. İki kama, tek kamanın 1,5 katını taşır.",
+      ],
+      en: [
+        "Lengths are in mm, torque in N·m, and stress in MPa.",
+        "The pressure is even over the key height in the hub (h − t₁) and the loaded length.",
+        "At most 1.3 · d counts as loaded length. Two keys carry 1.5 times as much as one.",
+      ],
+    },
+    limits: {
+      tr: [
+        "Yönü sürekli değişen tork, sürtünme korozyonu ve göbeğin et kalınlığı hesaba girmez.",
+        "Milin kama kanalındaki yorulma dayanımı ayrıca kontrol edilmelidir (DIN 743).",
+      ],
+      en: [
+        "Constantly reversing torque, fretting, and the wall thickness of the hub are not covered.",
+        "Check the fatigue strength of the shaft at the keyway separately (DIN 743).",
+      ],
+    },
+    referenceStandards: {
+      tr: ["DIN 6892:2025-10, C yöntemi", "DIN 6885-1:2021-11", "ISO 773"],
+      en: ["DIN 6892:2025-10, method C", "DIN 6885-1:2021-11", "ISO 773"],
+    },
+    validationExamples: {
+      tr: [
+        {
+          title: "40 mm mil, 12 × 8 × 56 mm A tipi kama",
+          rows: [{ input: "T = 200 N·m, K_A = 1,25, çelik göbek 100 MPa", expectedOutput: "p = 94,7 MPa; τ = 23,7 MPa; taşınabilen tork 211 N·m" }],
+          note: "Elle: 12.500 N / (3 mm · 44 mm) = 94,7 MPa.",
+        },
+      ],
+      en: [
+        {
+          title: "40 mm shaft, 12 × 8 × 56 mm form A key",
+          rows: [{ input: "T = 200 N·m, K_A = 1.25, steel hub 100 MPa", expectedOutput: "p = 94.7 MPa; τ = 23.7 MPa; torque capacity 211 N·m" }],
+          note: "By hand: 12,500 N / (3 mm · 44 mm) = 94.7 MPa.",
+        },
+      ],
+    },
+    version: TOOL_RELEASE_VERSION,
+    verifiedAt: TOOL_LAST_UPDATED_BY_ID["parallel-key"],
+    lastUpdated: TOOL_LAST_UPDATED_BY_ID["parallel-key"],
+  },
   "unit-converter": {
     scope: {
-      tr: "Uzunluk, kuvvet, basınç, enerji ve benzeri birim dönüşümlerini sabit katsayılarla hesaplar.",
-      en: "Converts units such as length, force, pressure, and energy using fixed conversion factors.",
+      tr: "Uzunluk, kuvvet, basınç, enerji, tork ve güç değerlerini sabit katsayılarla çevirir.",
+      en: "Converts length, force, pressure, energy, torque, and power with fixed factors.",
     },
     assumptionsAndUnits: {
       tr: [
@@ -434,11 +486,11 @@ export const toolDocumentationById: Partial<Record<string, ToolDocumentationEntr
     },
     limits: {
       tr: [
-        "Sıcaklık gibi ofsetli dönüşümlerde seçilen formata göre sonuç değişimi kontrol edilmelidir.",
+        "Sıcaklık birimleri yoktur: °C, °F ve K arasında yalnız çarpan değil, kayma da vardır.",
         "Standart dışı birimler veya proje için özel katsayılar bu araç kapsamında değildir.",
       ],
       en: [
-        "Offset-based conversions (such as temperature) must be checked against the selected formula.",
+        "There are no temperature units: °C, °F, and K differ by an offset, not only by a factor.",
         "Non-standard or project-specific conversion factors are out of scope for this tool.",
       ],
     },

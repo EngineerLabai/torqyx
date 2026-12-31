@@ -1,11 +1,15 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import PageShell from "@/components/layout/PageShell";
 import ToolDocTabs from "@/components/tools/ToolDocTabs";
 import type { ToolDocsResponse } from "@/lib/toolDocs/types";
 import { useLocale } from "@/components/i18n/LocaleProvider";
+import { getKeyStress, getLoadedLength, getTangentialForce } from "@/lib/parallel-key-strength";
+import { withLocalePrefix } from "@/utils/locale-path";
+import { formatNumberFixed } from "@/utils/number-format";
 
 type BearingInputs = {
   C: string; // kN
@@ -18,6 +22,7 @@ type KeyInputs = {
   shaftDia: string; // mm
   keyWidth: string; // mm
   keyHeight: string; // mm
+  shaftDepth: string; // mm, keyway depth in the shaft
   keyLength: string; // mm
   shearAllow: string; // MPa
   bearingAllow: string; // MPa
@@ -43,9 +48,10 @@ const KEY_INIT: KeyInputs = {
   shaftDia: "40",
   keyWidth: "12",
   keyHeight: "8",
+  shaftDepth: "5",
   keyLength: "50",
-  shearAllow: "100",
-  bearingAllow: "200",
+  shearAllow: "148",
+  bearingAllow: "100",
 };
 
 const GEAR_INIT: GearInputs = {
@@ -77,6 +83,7 @@ const COPY = {
     shaftDiaLabel: "Şaft çapı d [mm]",
     keyWidthLabel: "Kama genişliği b [mm]",
     keyHeightLabel: "Kama yüksekliği h [mm]",
+    shaftDepthLabel: "Mil kanalı derinliği t₁ [mm]",
     keyLengthLabel: "Kama boyu L [mm]",
     shearAllowLabel: "İzinli kesme τallow [MPa]",
     bearingAllowLabel: "İzinli ezilme σallow [MPa]",
@@ -85,7 +92,8 @@ const COPY = {
     crushStressLabel: "Ezilme gerilmesi σ",
     safetyFactorLabel: "Emniyet (kesme / ezilme)",
     keyNote:
-      "Not: Basit bir kesme/ezilme kontrolüdür. Gerilme yoğunlaşmaları, yüzey durumu ve darbe/yük spektrumu için güvenlik katsayısı eklenmelidir.",
+      "A tipi kama için: göbekte taşıyan yükseklik h − t₁, taşıyan boy L − b ve en çok 1,3 · d. Darbeli yük, iki kama ve gereken boy için ayrıntılı hesabı kullanın.",
+    keyLink: "Kama hesabı: gereken boy ve taşınabilen tork",
     gearTitle: "3) Basit Dişli Yükleri (düz dişli)",
     powerLabel: "Giriş güç P [kW]",
     inRpmLabel: "Giriş devir n1 [rpm]",
@@ -158,6 +166,7 @@ const COPY = {
     shaftDiaLabel: "Shaft diameter d [mm]",
     keyWidthLabel: "Key width b [mm]",
     keyHeightLabel: "Key height h [mm]",
+    shaftDepthLabel: "Shaft keyway depth t₁ [mm]",
     keyLengthLabel: "Key length L [mm]",
     shearAllowLabel: "Allowable shear τallow [MPa]",
     bearingAllowLabel: "Allowable bearing σallow [MPa]",
@@ -166,7 +175,8 @@ const COPY = {
     crushStressLabel: "Crushing stress σ",
     safetyFactorLabel: "Safety factor (shear / bearing)",
     keyNote:
-      "Note: Simplified check according to DIN 6885. Include service factor (Ka) and chamfer allowance for real hub and keyway fits.",
+      "For a form A key: the loaded height in the hub is h − t₁, and the loaded length is L − b, at most 1.3 · d. For shocks, two keys, and the length you need, use the full calculator.",
+    keyLink: "Parallel key calculator: required length and torque capacity",
     gearTitle: "3) Spur Gear Pitchline Forces (Ft, Fr)",
     powerLabel: "Input power P [kW]",
     inRpmLabel: "Pinion speed n1 [rpm]",
@@ -247,16 +257,16 @@ export default function MachineElementsPage({ initialDocs }: MachineElementsClie
           <p className="mt-2 text-xs text-slate-600">{t.desc}</p>
         </section>
 
-        <BearingBlock t={t} />
-        <KeyBlock t={t} />
-        <GearBlock t={t} />
+        <BearingBlock t={t} locale={locale} />
+        <KeyBlock t={t} locale={locale} />
+        <GearBlock t={t} locale={locale} />
         <ComponentGallery t={t} />
       </ToolDocTabs>
     </PageShell>
   );
 }
 
-function BearingBlock({ t }: { t: (typeof COPY)["tr"] | (typeof COPY)["en"] }) {
+function BearingBlock({ t, locale }: { t: (typeof COPY)["tr"] | (typeof COPY)["en"]; locale: "tr" | "en" }) {
   const [inp, setInp] = useState<BearingInputs>(BEARING_INIT);
 
   const res = useMemo(() => {
@@ -279,8 +289,8 @@ function BearingBlock({ t }: { t: (typeof COPY)["tr"] | (typeof COPY)["en"] }) {
       </div>
       {res ? (
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
-          <ResultRow label={t.lifeRevLabel} value={`${res.life_rev.toFixed(0)} rev`} />
-          <ResultRow label={t.lifeHoursLabel} value={`${res.life_h.toFixed(1)} h`} />
+          <ResultRow label={t.lifeRevLabel} value={`${formatNumberFixed(res.life_rev, locale, 0)} ${locale === "tr" ? "devir" : "rev"}`} />
+          <ResultRow label={t.lifeHoursLabel} value={`${formatNumberFixed(res.life_h, locale, 0)} ${locale === "tr" ? "saat" : "h"}`} />
         </div>
       ) : (
         <p className="mt-2 text-[11px] text-red-600">{t.positivePrompt}</p>
@@ -290,86 +300,66 @@ function BearingBlock({ t }: { t: (typeof COPY)["tr"] | (typeof COPY)["en"] }) {
   );
 }
 
-function KeyBlock({ t }: { t: (typeof COPY)["tr"] | (typeof COPY)["en"] }) {
+function KeyBlock({ t, locale }: { t: (typeof COPY)["tr"] | (typeof COPY)["en"]; locale: "tr" | "en" }) {
   const [inp, setInp] = useState<KeyInputs>(KEY_INIT);
+  const show = (value: number, digits: number) => formatNumberFixed(value, locale, digits);
 
   const res = useMemo(() => {
-    const T = Number(inp.torque) * 1000;
-    const d = Number(inp.shaftDia);
-    const b = Number(inp.keyWidth);
-    const h = Number(inp.keyHeight);
-    const L = Number(inp.keyLength);
-    const tauAllow = Number(inp.shearAllow);
-    const sigAllow = Number(inp.bearingAllow);
-    const ok = T > 0 && d > 0 && b > 0 && h > 0 && L > 0 && tauAllow > 0 && sigAllow > 0;
-    if (!ok) return null;
-    const F = (2 * T) / d;
-    const tau = F / (b * L);
-    const sigma = F / ((h / 2) * L);
-    const n_shear = tauAllow / tau;
-    const n_bearing = sigAllow / sigma;
-    return { tau, sigma, n_shear, n_bearing, F };
+    const [torque, shaftDiameter, keyWidth, keyHeight, t1, length, shearAllow, bearingAllow] = [
+      inp.torque,
+      inp.shaftDia,
+      inp.keyWidth,
+      inp.keyHeight,
+      inp.shaftDepth,
+      inp.keyLength,
+      inp.shearAllow,
+      inp.bearingAllow,
+    ].map(Number);
+    const allPositive = [torque, shaftDiameter, keyWidth, keyHeight, t1, length, shearAllow, bearingAllow].every(
+      (value) => value > 0,
+    );
+    if (!allPositive || t1 >= keyHeight || length <= keyWidth) return null;
+    const force = getTangentialForce(torque, shaftDiameter);
+    const { loaded } = getLoadedLength({ length, keyWidth, shaftDiameter, form: "A" });
+    const { pressure, shear } = getKeyStress({ keyWidth, keyHeight, t1, force, loadedLength: loaded, keyCount: 1 });
+    return { force, pressure, shear, shearSafety: shearAllow / shear, bearingSafety: bearingAllow / pressure };
   }, [inp]);
 
   return (
     <section className="rounded-2xl border border-slate-200 bg-white p-5 text-xs shadow-sm">
       <h2 className="mb-3 text-sm font-semibold text-slate-900">{t.keyTitle}</h2>
       <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-4">
-        <Field
-          label={t.torqueLabel}
-          value={inp.torque}
-          onChange={(v) => setInp({ ...inp, torque: v })}
-        />
-        <Field
-          label={t.shaftDiaLabel}
-          value={inp.shaftDia}
-          onChange={(v) => setInp({ ...inp, shaftDia: v })}
-        />
-        <Field
-          label={t.keyWidthLabel}
-          value={inp.keyWidth}
-          onChange={(v) => setInp({ ...inp, keyWidth: v })}
-        />
-        <Field
-          label={t.keyHeightLabel}
-          value={inp.keyHeight}
-          onChange={(v) => setInp({ ...inp, keyHeight: v })}
-        />
-        <Field
-          label={t.keyLengthLabel}
-          value={inp.keyLength}
-          onChange={(v) => setInp({ ...inp, keyLength: v })}
-        />
-        <Field
-          label={t.shearAllowLabel}
-          value={inp.shearAllow}
-          onChange={(v) => setInp({ ...inp, shearAllow: v })}
-        />
-        <Field
-          label={t.bearingAllowLabel}
-          value={inp.bearingAllow}
-          onChange={(v) => setInp({ ...inp, bearingAllow: v })}
-        />
+        <Field label={t.torqueLabel} value={inp.torque} onChange={(v) => setInp({ ...inp, torque: v })} />
+        <Field label={t.shaftDiaLabel} value={inp.shaftDia} onChange={(v) => setInp({ ...inp, shaftDia: v })} />
+        <Field label={t.keyWidthLabel} value={inp.keyWidth} onChange={(v) => setInp({ ...inp, keyWidth: v })} />
+        <Field label={t.keyHeightLabel} value={inp.keyHeight} onChange={(v) => setInp({ ...inp, keyHeight: v })} />
+        <Field label={t.shaftDepthLabel} value={inp.shaftDepth} onChange={(v) => setInp({ ...inp, shaftDepth: v })} />
+        <Field label={t.keyLengthLabel} value={inp.keyLength} onChange={(v) => setInp({ ...inp, keyLength: v })} />
+        <Field label={t.shearAllowLabel} value={inp.shearAllow} onChange={(v) => setInp({ ...inp, shearAllow: v })} />
+        <Field label={t.bearingAllowLabel} value={inp.bearingAllow} onChange={(v) => setInp({ ...inp, bearingAllow: v })} />
       </div>
       {res ? (
         <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-          <ResultRow label={t.forceLabel} value={`${res.F.toFixed(0)} N`} />
-          <ResultRow label={t.shearStressLabel} value={`${res.tau.toFixed(1)} MPa`} />
-          <ResultRow label={t.crushStressLabel} value={`${res.sigma.toFixed(1)} MPa`} />
-          <ResultRow
-            label={t.safetyFactorLabel}
-            value={`${res.n_shear.toFixed(2)} / ${res.n_bearing.toFixed(2)}`}
-          />
+          <ResultRow label={t.forceLabel} value={`${show(res.force, 0)} N`} />
+          <ResultRow label={t.shearStressLabel} value={`${show(res.shear, 1)} MPa`} />
+          <ResultRow label={t.crushStressLabel} value={`${show(res.pressure, 1)} MPa`} />
+          <ResultRow label={t.safetyFactorLabel} value={`${show(res.shearSafety, 2)} / ${show(res.bearingSafety, 2)}`} />
         </div>
       ) : (
         <p className="mt-2 text-[11px] text-red-600">{t.positivePrompt}</p>
       )}
-      <p className="mt-2 text-[11px] text-slate-600">{t.keyNote}</p>
+      <p className="mt-3 text-sm text-slate-600">{t.keyNote}</p>
+      <Link
+        href={withLocalePrefix("/tools/parallel-key", locale)}
+        className="mt-2 inline-block text-sm font-semibold text-emerald-700 underline decoration-emerald-300 underline-offset-4 hover:decoration-emerald-700"
+      >
+        {t.keyLink}
+      </Link>
     </section>
   );
 }
 
-function GearBlock({ t }: { t: (typeof COPY)["tr"] | (typeof COPY)["en"] }) {
+function GearBlock({ t, locale }: { t: (typeof COPY)["tr"] | (typeof COPY)["en"]; locale: "tr" | "en" }) {
   const [inp, setInp] = useState<GearInputs>(GEAR_INIT);
 
   const res = useMemo(() => {
@@ -425,10 +415,10 @@ function GearBlock({ t }: { t: (typeof COPY)["tr"] | (typeof COPY)["en"] }) {
       </div>
       {res ? (
         <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-          <ResultRow label={t.torque1Label} value={`${res.torque1.toFixed(1)} Nm`} />
-          <ResultRow label={t.ftLabel} value={`${res.Ft.toFixed(0)} N`} />
-          <ResultRow label={t.frLabel} value={`${res.Fr.toFixed(0)} N`} />
-          <ResultRow label={t.outRpmLabel} value={`${res.n2.toFixed(0)} rpm`} />
+          <ResultRow label={t.torque1Label} value={`${formatNumberFixed(res.torque1, locale, 1)} N·m`} />
+          <ResultRow label={t.ftLabel} value={`${formatNumberFixed(res.Ft, locale, 0)} N`} />
+          <ResultRow label={t.frLabel} value={`${formatNumberFixed(res.Fr, locale, 0)} N`} />
+          <ResultRow label={t.outRpmLabel} value={`${formatNumberFixed(res.n2, locale, 0)} ${locale === "tr" ? "d/dak" : "rpm"}`} />
         </div>
       ) : (
         <p className="mt-2 text-[11px] text-red-600">{t.positivePrompt}</p>

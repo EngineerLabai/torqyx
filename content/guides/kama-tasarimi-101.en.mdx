@@ -1,160 +1,150 @@
-﻿---
-title: 'Key design 101: parallel keys and mechanical wedges'
-description: >-
-  DIN 6885 shaft-hub parallel keys, shear and bearing crushing stress
-  verification, wedge mechanics, and self-locking conditions.
-date: '2026-05-09'
-dateModified: "2026-12-27"
+---
+title: "What Is a Shaft Key? Choosing and Designing Parallel Keys"
+description: "Types of shaft keys, choosing a key from the shaft diameter, length and material, what the keyway does to the shaft, and fitting. With a worked pulley example."
+date: "2026-05-09"
+dateModified: "2026-12-31"
 tags:
   - keys
+  - feather key
   - DIN 6885
   - shaft-hub
-  - friction
-  - shear stress
-  - crushing
+  - keyway
 category: Machine Elements
 draft: false
-readingTime: 9
+readingTime: 7
 ---
 
-<Callout type="info" title="Engineering Usage Note">
-This guide details the strength verification of parallel shaft keys in accordance with DIN 6885-1 and ISO 773, as well as mechanical friction wedge locking mechanisms. For severe reversing torque or high-impact drives, interference press-fits, taper bushes, or involute splines are recommended.
-</Callout>
-
-## Problem / Objective
-
-DIN 6885 parallel keys (feather keys) are the most prevalent mechanical coupling elements used to transmit torque between rotating shafts and gears, pulleys, or couplings. Likewise, taper wedges in tooling provide high clamping forces. Inadequate key sizing leads to:
-- Excessive compressive surface pressure resulting in plastic crushing (bearing failure) and rotational backlash,
-- Direct key shear failure along the shaft-hub interface under shock loads,
-- Backwards slipping (loss of self-locking) in mechanical wedge clamps under dynamic vibration.
-
-## Assumptions
-
-- The key is made of ordinary engineering steel such as C45 and is not harder than shaft and hub. Under overload the key should give way first, because it is the easiest part to replace.
-- Tangential force is uniformly distributed along the effective key engagement length (shaft torsional twist distortion is neglected).
-- In round-ended keys (DIN 6885 Form A), the semicircular ends do not bear load; effective length is $l_k = l - b$.
-- The friction coefficient ($\mu$) between steel wedge surfaces is assumed constant for dry or lubricated contact.
-
-## Step by step method
+A key is a small piece of steel that makes a gear, pulley, or coupling turn with its shaft. It sits in matching keyways cut into the shaft and the hub and passes the torque through its sides. The parallel key, also called a feather key, is by far the most common type in machinery.
 
 <GuideDiagram variant="keyway-shear-bearing" />
 
-1. **Calculate Transmitted Tangential Force ($F_t$):**
-   From shaft diameter $d$ [$\text{m}$] and nominal operating torque $T$ [$\text{Nm}$]:
-   
-   $$F_t = \frac{2 \cdot T}{d}$$
+## Types of keys
 
+| Key | Standard | How it carries torque | Where it is used |
+|---|---|---|---|
+| Parallel key (feather key) | DIN 6885 | Through its sides | Gears, pulleys, couplings |
+| Woodruff key | DIN 6888 | Through its sides | Small torque, tapered shaft ends |
+| Taper key | DIN 6886 | Wedged between top and bottom | Heavy, slow machines |
+| Spline | DIN 5480, ISO 14 | Through many teeth | High torque, sliding hubs |
 
-2. **Select Standard Key Cross-Section (DIN 6885-1 / ISO 773):**
-   Standard dimensions for key width ($b$), height ($h$), and shaft seat depth ($t_1$) are selected based on shaft diameter ($d$):
-   - For `d = 38–44 mm`: `b = 12 mm`, `h = 8 mm`, `t_1 = 5.0 mm`, and hub depth `t_2 = 3.3 mm`.
+- **A parallel key** keeps the hub centered and comes apart easily. It does not stop the hub from sliding along the shaft.
+- **A Woodruff key** can rock in its slot, so it aligns itself with a tapered shaft. Its slot is deep and weakens the shaft more.
+- **A taper key** is driven in with a slope of 1:100. It turns the hub and also holds it in place. It pushes the hub to one side, so it does not suit fast shafts.
 
-3. **Verify Hub Surface Bearing/Crushing Stress ($\sigma_p$):**
-   Because the hub is usually the softer material, check the compressive stress over the effective engagement length $l_k$:
-   
-`σ_p = F_t / (l_k × (h − t_1)) ≤ σ_p,allow`
-   
-   The height that carries the load in the hub is `h − t_1`. The depth of the hub keyway `t_2` includes the clearance above the key, so it is not used here.
+## How do you choose a key?
 
-   *(Permissible crushing limits: Gray Cast Iron GG-25: `60–80 MPa`; Cast Steel GS-45: `90–120 MPa`; Quenched & Tempered C45: `120–150 MPa`)*
+1. **Take the section from the shaft diameter.** DIN 6885-1 gives one section for each diameter range. The table below shows the common ones.
+2. **Get the length from the torque.** The pressure on the hub must stay below the limit of the material. The [parallel key calculator](/en/tools/parallel-key-calculator) gives the shortest length that works.
+3. **Match the form to the keyway.** Form A with two round ends fits a closed keyway; form B with square ends fits an open keyway at the shaft end.
+4. **Keep the key 5–10 mm shorter than the hub.** Any part outside the hub carries nothing.
+5. **Set the tolerance.** For torque in one direction, use N9 in the shaft and JS9 in the hub. For reversing torque, use P9 in both.
 
-4. **Verify Key Shear Stress ($\tau_k$):**
-   Check shear across the transverse cross-section:
-   
-`τ_k = F_t / (b × l_k) ≤ τ_allow ≈ 0.6 × R_e / S_f`
-
-
-5. **Verify Wedge Clamping Angle and Self-Locking Condition:**
-   In inclined mechanical clamping wedges, self-locking occurs when the wedge taper angle $\alpha$ satisfies:
-   
-`tan(α) ≤ μ ⇒ α ≤ arctan(μ)`
-
-   *(Lubricated steel: `μ ≈ 0.10 ⇒ α ≤ 5.7°`; Dry clean steel: `μ ≈ 0.15 ⇒ α ≤ 8.5°`)*
-
-6. **Industrial Worked Example:**
-   A drive shaft with `d = 40 mm` transmits nominal torque `T_nom = 240 N·m` to a cast steel GS-45 hub, with a light-shock application factor `K_A = 1.25`. A DIN 6885 Form A key is specified (`b = 12 mm`, `h = 8 mm`, `t_1 = 5 mm`, total length `l = 56 mm`):
-   - Design peak torque: `T_d = K_A × T_nom = 1.25 × 240 = 300 N·m`
-   - Tangential force: `F_t = (2 × 300) / 0.040 = 15,000 N`
-   - Effective contact length: `l_k = 56 − 12 = 44 mm`, load-carrying height `8 − 5 = 3 mm`
-   - Compressive bearing stress:
-     
-`σ_p = 15,000 / (44 × 3) = 113.6 MPa ≤ σ_p,allow ≈ 120 MPa (acceptable)`
-
-   With a 50 mm key the same calculation gives 131.6 MPa, which is over the limit.
-
-   - Key shear stress:
-     
-`τ_k = 15,000 / (12 × 44) = 28.4 MPa ≪ τ_allow ≈ 75 MPa`
-
-
-## Common mistakes
-
-- **Using Total Length for Rounded-End Form A Keys:** Semicircular ends do not carry tangential load; using $l$ instead of $l_k = l - b$ underestimates bearing stress by 20% to 30%.
-- **Ignoring Application Peak Torque ($K_A$):** In reciprocating compressors or press drives, dynamic shock multipliers range from 1.5 to 2.5; calculations must evaluate peak torque.
-- **Overlooking Keyway Stress Concentration:** Machining a keyseat into a rotating shaft introduces a severe stress concentration factor ($K_t \approx 2.5 - 3.0$) in fatigue bending/torsion.
-- **Insufficient Hub Wall Thickness:** The radial wall thickness of the hub above the keyway must be at least $1.5 \times h$ to avoid fatigue bursting.
-
-## Related calculators
-
-- [Shaft Sizing and Torsion Stress](/en/tools/shaft-torsion)
-- [Power - Torque - Speed Calculator](/en/tools/torque-power)
-- [Tensile Stress and Safety Factor](/en/tools/simple-stress)
-
-
-## Spline, Taper Key, and Polygon Alternatives
-
-Parallel keys are limited in torque capacity by the shear area of the key and the bearing stress on the keyway walls. For higher torques, the following alternatives should be evaluated:
-
-**Involute Splines (DIN 5480 / ANSI B92.1):** Multiple teeth distribute the load across a large contact area. Torque capacity is 3–5× higher than a single key of equivalent shaft diameter. Used in gearboxes, automotive driveshafts, and machine tool spindles. Requires precise hobbing or broaching — not suitable for job-shop machining.
-
-**Taper Key and Gib Head Key (DIN 6886/6887):** The taper creates a friction-based clamp between hub and shaft. Self-locking under torque reversal — no fastener required. Limited to low-speed, moderate-torque applications. Difficult to achieve repeatable assembly position.
-
-**Polygon Profiles (P3G, DIN 32711):** Three-lobe polygon shafts use geometric interference to transmit torque without any separate key. Zero keyway stress concentration. Used in wood-working machinery, hydraulic pump drives, and high-speed spindles. Requires a specialized grinding process; not interchangeable with standard round bores.
-
-| Feature | Parallel Key | Involute Spline | Taper Key | Polygon P3G |
+| Shaft diameter | Key b × h | Shaft keyway t₁ | Hub keyway t₂ | Standard lengths |
 |---|---|---|---|---|
-| Torque capacity | Moderate | High | Moderate | High |
-| Axial positioning | Via retaining ring | Via snap ring/nut | Fixed | Via clamp nut |
-| Keyway stress conc. | High (Kt ≈ 1.8–4) | Low | Low | Negligible |
-| Machining complexity | Low | High | Low | Very High |
+| 17–22 mm | 6 × 6 | 3.5 mm | 2.8 mm | 14–70 mm |
+| 22–30 mm | 8 × 7 | 4 mm | 3.3 mm | 18–90 mm |
+| 30–38 mm | 10 × 8 | 5 mm | 3.3 mm | 22–110 mm |
+| 38–44 mm | 12 × 8 | 5 mm | 3.3 mm | 28–140 mm |
+| 44–50 mm | 14 × 9 | 5.5 mm | 3.8 mm | 36–160 mm |
+| 50–58 mm | 16 × 10 | 6 mm | 4.3 mm | 45–180 mm |
 
-## Stress Concentration and Fatigue Factor
+Other diameters and the tolerance values are in the [parallel key size table](/en/reference/parallel-key-size-and-tolerance-table).
+
+## Example: a pulley on a 30 mm shaft
+
+The pulley transmits 60 N·m with light shocks (K_A = 1.25). The hub is steel, and 100 MPa is allowed.
+
+1. A 30 mm shaft takes an 8 × 7 mm key. The shaft keyway is 4 mm deep, which leaves a height of 3 mm in the hub.
+2. Force on the key: 2000 · 1.25 · 60 / 30 = 5000 N
+3. Loaded length needed: 5000 / (100 · 3) = 16.7 mm
+4. The round ends of a form A key carry nothing: 16.7 + 8 = 24.7 mm. The next standard length is 25 mm.
+
+On paper 25 mm is enough, but it leaves no margin. A longer key lowers the pressure:
+
+| Key length | Loaded length | Pressure |
+|---|---|---|
+| 25 mm | 17 mm | 98 MPa |
+| 28 mm | 20 mm | 83 MPa |
+| **32 mm** | **24 mm** | **69 MPa** |
+| 36 mm | 28 mm | 60 MPa |
+
+If the hub is 40 mm long, a 32 mm key is a good choice: it stays inside the hub and keeps a third of the limit in reserve.
+
+## What are keys made of?
+
+A standard key is cold-drawn C45 steel (C45+C). It is not chosen harder than the shaft and hub. Under overload, the cheap part that is easy to replace should give way, not the shaft.
+
+Food and chemical machinery uses stainless keys. Their yield strength is often lower, so calculate the length again if you change the material.
+
+## How much does a keyway weaken the shaft?
 
 <GuideDiagram variant="keyway-notch-concentration" />
 
-The keyway creates a significant stress concentration at the shaft surface. The theoretical stress concentration factor Kt depends on the ratio of keyway radius to shaft diameter:
+The corner at the bottom of the keyway raises the stress. How much depends on the ratio of the corner radius r to the shaft diameter d:
 
-| r/d Ratio | Kt (Bending) | Kt (Torsion) |
+| r/d | K_t in bending | K_t in torsion |
 |---|---|---|
 | 0.005 | 4.0 | 4.0 |
 | 0.010 | 2.9 | 3.2 |
 | 0.020 | 2.2 | 2.6 |
 | 0.040 | 1.8 | 2.3 |
 
-Values for an end-milled keyway in a solid shaft, without the key, calculated from the equations in Peterson's Stress Concentration Factors.
+For the 12 mm keyway in a 40 mm shaft, DIN 6885-1 gives r = 0.25–0.40 mm. That makes r/d = 0.006–0.010, so the stress in the corner is about **3 to 3.7 times** the stress in a plain shaft.
 
-The fatigue notch factor Kf accounts for material notch sensitivity:
+- Machine the corner at the upper end of the tolerance, here 0.40 mm. A larger radius would hit the chamfer of the key.
+- Keep the keyway away from a change in diameter, so that two notches do not add up.
+- Place the keyway where bending is low.
 
-`Kf = 1 + q * (Kt - 1)`
+A fatigue calculation uses K_f = 1 + q · (K_t − 1) instead of K_t. The notch sensitivity q is about 0.6 for soft steel and 0.9 for hardened steel.
 
-Where q is the notch sensitivity index (0 to 1), dependent on material ultimate tensile strength and notch radius. For hardened steel (Su > 900 MPa), q ≈ 0.9, meaning the full Kt value must be considered. For mild steel (Su < 500 MPa), q ≈ 0.6 — the actual notch effect is reduced because the material redistributes stress locally.
+## How do you fit a key?
 
-**Practical implication:** A machined keyway reduces the shaft fatigue life by a factor of 2–4 compared to a plain shaft under reversed bending. If the shaft experiences combined bending and torsion at the keyway location, use the von Mises equivalent stress criterion with full Kf applied to both components.
+1. Deburr the keyways and seat the key in the shaft with a plastic hammer.
+2. Check that 0.2–0.5 mm of clearance is left between the top of the key and the hub. If the key is squeezed from above, the hub runs off center.
+3. Fit the hub with assembly paste. It delays fretting between the surfaces.
+4. Hold the hub in place with a retaining ring, a shoulder, or an end screw.
+5. If you use a set screw, place it directly above the key.
 
-## Frequently Asked Questions
+## Why does a taper key not work loose?
 
-**Does a key alone transmit torque, or does the shaft-hub interference fit also contribute?**
-In practice, both contribute. For a standard H7/k6 (transition fit) or H7/m6 assembly, the friction between shaft and hub transfers a portion of the torque — reducing the key's load. However, design codes (DIN 6885, ISO 773) treat the key as carrying 100 % of the torque, with the interference fit providing only axial retention. This conservative approach accounts for fretting wear and fit relaxation over time.
+A wedge locks itself when its angle is smaller than the friction angle: α ≤ arctan(μ).
 
-**What keyway tolerance class should I specify for CNC machining?**
-DIN 6885 specifies keyway width tolerances as JS9 (symmetric, ±IT9/2) for loose-fit keys and P9 for interference-fit keys. For general shaft-hub assemblies, use: shaft keyway = N9, hub keyway = JS9. Where the torque reverses and the key must not move, use P9 in both shaft and hub.
+| Surface | Friction coefficient μ | Largest angle |
+|---|---|---|
+| Oiled steel | 0.10 | 5.7° |
+| Dry steel | 0.15 | 8.5° |
 
-**What causes fretting corrosion at key-keyway interfaces and how can it be prevented?**
-Fretting occurs when micro-slip (< 0.1 mm) takes place under cyclic loading between mating surfaces. The slip causes oxidation debris (brown powder, Fe2O3) and surface pitting, which initiates fatigue cracks. Prevention: use anti-fretting paste (molybdenum disulfide or copper-based), apply interference press fit alongside the key, minimize clearance in key-keyway fit, or switch to an involute spline.
+The 1:100 slope of a DIN 6886 key is 0.6°, far below the limit. That is why it stays where it was driven in; for frequent removal, choose the gib-head type (DIN 6887). The same rule applies to wedges in tools and fixtures. Vibration lowers the friction, so keep the angle well below the limit.
 
-## Related standards
+## When should you not use a key?
 
-- **[DIN 6885-1 Parallel Key Size & Tolerance Table](/en/reference/parallel-key-size-and-tolerance-table):** Standard dimensions, keyway depths, tolerances, and torque capacities for 6–500 mm shaft diameters.
-- **DIN 6885-1:** Drive Type Fasteners without Taper Action - Parallel Keys (Form A, Form B).
-- **ISO 773:** Rectangular or Square Parallel Keys and Their Corresponding Keyways.
-- **ASME B17.1:** Keys and Keyseats Standard.
+- **The torque keeps changing direction.** The key moves in its slot and widens it. An interference fit or a clamping sleeve works better.
+- **The speed is very high.** The keyway upsets the balance of the shaft.
+- **Even two keys are not enough.** Change to a spline.
+- **The hub is thin.** The keyway weakens it, and a crack starts at the corner.
+
+To compare the options on the same shaft, see [key, flange, and interference fit](/en/blog/shaft-hub-connections-keyed-flanged-shrink).
+
+## Frequently asked questions
+
+**Is a feather key the same as a parallel key?** Yes. Its faces are parallel, and it carries load only on its sides. A taper key is different: it is wedged between the top and the bottom of the keyway.
+
+**Can a thick shaft take a smaller key?** Yes, if the key carries the torque. The reverse does not work: the keyway for a larger key would weaken a thin shaft too much.
+
+**Do two keys carry twice the torque?** No, the calculation uses 1.5 times. Small machining errors keep the keys from sharing the load equally.
+
+**How is a keyway cut?** With an end mill or a side milling cutter in the shaft, and with a broach or a slotting machine in the hub.
+
+## Related pages
+
+- [Parallel key calculator](/en/tools/parallel-key-calculator): bearing pressure, shear, and the length you need
+- [Parallel key sizes and tolerances](/en/reference/parallel-key-size-and-tolerance-table)
+- [Shaft torsion calculator](/en/tools/shaft-torsion)
+- [Press-fit joints](/en/guides/press-fit-joints-tolerance-selection)
+
+## Sources
+
+- DIN 6885-1:2021-11, Parallel keys: dimensions and tolerances
+- DIN 6886, DIN 6887, and DIN 6888: taper, gib-head, and Woodruff keys
+- DIN 6892:2025-10, Parallel keys: calculation and design
+- Pilkey and Bi, Peterson's Stress Concentration Factors: equations for an end-milled keyway

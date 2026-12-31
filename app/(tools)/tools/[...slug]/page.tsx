@@ -8,6 +8,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import MDXRenderer from "@/components/mdx/MDXRenderer";
 import ReportPageShell from "@/components/tools/ReportPageShell";
 import ToolTrustPanel from "@/components/tools/ToolTrustPanel";
+import CalculationSteps from "@/components/tools/CalculationSteps";
 import ReportActions from "@/components/tools/report/ReportActions";
 import AuthorByline from "@/components/content/AuthorByline";
 import { getAuthorJsonLdRef, getPublisherJsonLdRef } from "@/config/author";
@@ -24,19 +25,21 @@ import { resolveLocalizedValue } from "@/utils/locale-values";
 import { withLocalePrefix } from "@/utils/locale-path";
 import { NOINDEX_FOLLOW_ROBOTS, NOINDEX_NOFOLLOW_ROBOTS, buildPageMetadata } from "@/utils/metadata";
 import { buildLanguageAlternates, buildLocalizedCanonical, CANONICAL_SITE_URL, clampSchemaHeadline, resolveArticleSchemaImageUrl } from "@/utils/seo";
-import { toolRegistry, type ToolChartConfig } from "@/tools/registry";
+import { buildGenericReport, toolRegistry, type ToolChartConfig } from "@/tools/registry";
 import { toolCatalog, getToolCopy } from "@/tools/_shared/catalog";
 import { getToolPageTool } from "@/tools/tool-page-tools";
-import { getReportTool } from "@/tools/report-tools";
+import { buildOwnPageReport, getReportTool } from "@/tools/report-tools";
+import { createReportData } from "@/lib/pdf/reportData";
+import { buildToolReport, withUnit, type ReportRow, type ToolReport, type ToolReportFields } from "@/tools/_shared/report";
 import type { ToolReference } from "@/tools/_shared/types";
 
 const DATE_FORMAT: Intl.DateTimeFormatOptions = {
   year: "numeric",
   month: "long",
   day: "numeric",
+  timeZone: "Europe/Istanbul",
 };
 
-type ReportRow = { label: string; value: string };
 type ReportDiagram =
   | { type: "bolt"; params: BoltDiagramParams }
   | { type: "pipe"; params: PipeDiagramParams }
@@ -45,8 +48,8 @@ type ReportDiagram =
 type ReportData = {
   title: string;
   description?: string;
-  inputs: ReportRow[];
-  results: ReportRow[];
+  /** Null when the values in the link do not make a valid calculation. */
+  report: ToolReport | null;
   formula?: string;
   assumptions?: string[];
   references?: ToolReference[];
@@ -222,7 +225,6 @@ export default async function ToolReportRoute({ params, searchParams }: PageProp
   const locale = await getLocaleFromCookies();
   const messages = getMessages(locale);
   const copy = messages.components.toolReport;
-  const common = messages.common;
   const { slug } = await params;
   const resolvedSearchParams = (await searchParams) ?? {};
   const slugParts = Array.isArray(slug) ? slug : slug ? [slug] : [];
@@ -402,14 +404,25 @@ export default async function ToolReportRoute({ params, searchParams }: PageProp
   }
 
   const shared = decodeToolState<Record<string, string | number>>(getParam(resolvedSearchParams.input) || null);
-  const reportData = isReportRoute && toolSlug ? buildReportData(toolSlug, shared ?? {}, locale, common) : null;
+  const reportData = isReportRoute && toolSlug ? buildReportData(toolSlug, shared ?? {}, locale) : null;
 
   if (!reportData) {
     notFound();
   }
 
   const today = new Date().toLocaleDateString(locale === "tr" ? "tr-TR" : "en-US", DATE_FORMAT);
-  const pdfTitle = `${reportData.title} - ${copy.title}`;
+  const { report } = reportData;
+  const pdfData = report
+    ? createReportData({
+        report,
+        locale,
+        toolName: reportData.title,
+        path: reportData.toolHref,
+        formula: reportData.formula,
+        assumptions: reportData.assumptions,
+        references: reportData.references,
+      })
+    : null;
   const diagramTitle = locale === "tr" ? "Teknik Diyagram" : "Engineering Diagram";
 
   return (
@@ -432,35 +445,21 @@ export default async function ToolReportRoute({ params, searchParams }: PageProp
             </div>
           </header>
 
-          <section className="grid gap-4 lg:grid-cols-2">
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 text-xs shadow-sm">
-              <h2 className="mb-3 text-sm font-semibold text-slate-900">{copy.inputs}</h2>
-              <div className="space-y-2">
-                {reportData.inputs.map((row) => (
-                  <div key={row.label} className="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2">
-                    <span className="text-[11px] text-slate-600">{row.label}</span>
-                    <span className="font-mono text-[11px] font-semibold text-slate-900">{row.value}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 text-xs shadow-sm">
-              <h2 className="mb-3 text-sm font-semibold text-slate-900">{copy.results}</h2>
-              {reportData.results.length > 0 ? (
-                <div className="space-y-2">
-                  {reportData.results.map((row) => (
-                    <div key={row.label} className="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2">
-                      <span className="text-[11px] text-slate-600">{row.label}</span>
-                      <span className="font-mono text-[11px] font-semibold text-slate-900">{row.value}</span>
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <p className="text-[11px] text-slate-500">{copy.missing}</p>
-              )}
-            </div>
-          </section>
+          {report ? (
+            <>
+              <section className="grid gap-4 lg:grid-cols-2">
+                <ReportTable title={copy.inputs} rows={report.inputs} />
+                <ReportTable title={copy.results} rows={report.results} />
+              </section>
+              {report.steps.length > 0 ? (
+                <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                  <CalculationSteps steps={report.steps} />
+                </section>
+              ) : null}
+            </>
+          ) : (
+            <p className="rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-700 shadow-sm">{copy.missing}</p>
+          )}
 
           {reportData.diagram ? (
             <section className="rounded-2xl border border-slate-200 bg-white p-5 text-xs shadow-sm">
@@ -489,10 +488,10 @@ export default async function ToolReportRoute({ params, searchParams }: PageProp
 
           <ReportActions
             printLabel={copy.print}
-            downloadPdfLabel={copy.downloadPdf}
             backLabel={copy.back}
             toolHref={reportData.toolHref}
-            pdfTitle={pdfTitle}
+            toolId={toolSlug}
+            reportData={pdfData}
           />
         </section>
       </ReportPageShell>
@@ -504,7 +503,6 @@ function buildReportData(
   slug: string,
   shared: Record<string, string | number>,
   locale: "tr" | "en",
-  common: { yes: string; no: string },
 ): ReportData | null {
   const normalized = slug.replace(/^\/+|\/+$/g, "");
   if (!normalized) return null;
@@ -522,14 +520,6 @@ function buildReportData(
     }, {});
     const merged = mergeSharedValues(defaults, shared);
 
-    const inputs = genericTool.inputs.map((input) => {
-      const raw = merged[input.key];
-      const localizedLabel = locale === "en" && input.labelEn ? input.labelEn : input.label;
-      const label = input.unit ? `${localizedLabel} (${input.unit})` : localizedLabel;
-      const value = formatValue(raw, locale, common, input.unit);
-      return { label, value };
-    });
-
     const calcInputs = genericTool.inputs.reduce<Record<string, unknown>>((acc, input) => {
       const raw = merged[input.key];
       if (input.type === "select") {
@@ -543,7 +533,6 @@ function buildReportData(
     }, {});
 
     const results = safeCalculate(() => genericTool.calculate(calcInputs as never, locale));
-    const resultRows = buildResultRows(results, locale, common);
     const chartConfig = genericTool.chartConfig
       ? safeCalculate(() => genericTool.chartConfig?.(results as never, calcInputs as never, locale))
       : null;
@@ -551,8 +540,7 @@ function buildReportData(
     return {
       title: catalogCopy?.title ?? genericTool.title,
       description: catalogCopy?.description ?? genericTool.description,
-      inputs,
-      results: resultRows,
+      report: results && !results.error ? buildGenericReport(genericTool as never, calcInputs, results, locale) : null,
       formula: resolveLocalizedValue(genericTool.formula, locale) ?? genericTool.formulaDisplay,
       assumptions: resolveLocalizedValue(genericTool.assumptions, locale),
       references: resolveLocalizedValue(genericTool.references, locale),
@@ -565,26 +553,16 @@ function buildReportData(
   if (pageTool) {
     const initial = pageTool.initialInput as Record<string, unknown>;
     const merged = mergeSharedValues(initial, shared);
-    const inputs = pageTool.inputMeta
-      ? pageTool.inputMeta.map((meta) => {
-          const raw = merged[meta.key];
-          const label = meta.unit ? `${meta.label} (${meta.unit})` : meta.label;
-          return { label, value: formatValue(raw, locale, common, meta.unit) };
-        })
-      : Object.entries(merged).map(([key, value]) => ({
-          label: formatKey(key),
-          value: formatValue(value, locale, common),
-        }));
-
-    const results = safeCalculate(() => pageTool.calculate(merged as never));
-    const resultRows = buildResultRows(results, locale, common);
+    const results = safeCalculate(() => pageTool.calculate({ ...merged, locale } as never)) as Record<string, unknown> | null;
     const diagram = buildDiagramConfig(normalized, merged);
 
     return {
       title: catalogCopy?.title ?? pageTool.title,
       description: catalogCopy?.description ?? pageTool.description,
-      inputs,
-      results: resultRows,
+      report:
+        results && !results.error && !results.errorKey
+          ? buildToolReport(pageTool.report as ToolReportFields<unknown, unknown>, merged, results, locale)
+          : null,
       formula: resolveLocalizedValue(pageTool.formula, locale),
       assumptions: resolveLocalizedValue(pageTool.assumptions, locale),
       references: resolveLocalizedValue(pageTool.references, locale),
@@ -601,20 +579,10 @@ function buildReportData(
     }, {});
     const merged = mergeSharedValues(defaults, shared, true);
 
-    const inputs = reportTool.inputs.map((input) => {
-      const label = resolveLocalizedValue(input.label, locale) ?? input.key;
-      const value = formatValue(merged[input.key], locale, common, input.unit);
-      return { label: input.unit ? `${label} (${input.unit})` : label, value };
-    });
-
-    const results = safeCalculate(() => reportTool.calculate(merged));
-    const resultRows = buildResultRows(results, locale, common);
-
     return {
       title: resolveLocalizedValue(reportTool.title, locale) ?? catalogCopy?.title ?? normalized,
       description: resolveLocalizedValue(reportTool.description, locale) ?? catalogCopy?.description,
-      inputs,
-      results: resultRows,
+      report: safeCalculate(() => buildOwnPageReport(reportTool, merged, locale)),
       formula: resolveLocalizedValue(reportTool.formula, locale),
       assumptions: resolveLocalizedValue(reportTool.assumptions, locale),
       references: resolveLocalizedValue(reportTool.references, locale),
@@ -675,13 +643,6 @@ function mergeSharedValues<T extends Record<string, unknown>>(
   return next as T;
 }
 
-function buildResultRows(results: unknown, locale: "tr" | "en", common: { yes: string; no: string }) {
-  if (!results || typeof results !== "object") return [] as ReportRow[];
-  return Object.entries(results)
-    .filter(([, value]) => isPrimitive(value))
-    .map(([key, value]) => ({ label: formatKey(key), value: formatValue(value, locale, common) }));
-}
-
 function safeCalculate<T>(fn: () => T) {
   try {
     return fn();
@@ -690,49 +651,20 @@ function safeCalculate<T>(fn: () => T) {
   }
 }
 
-function isPrimitive(value: unknown) {
+function ReportTable({ title, rows }: { title: string; rows: ReportRow[] }) {
   return (
-    value === null ||
-    value === undefined ||
-    typeof value === "string" ||
-    typeof value === "number" ||
-    typeof value === "boolean"
+    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <h2 className="mb-2 text-base font-semibold text-slate-900">{title}</h2>
+      <dl className="divide-y divide-slate-100 text-sm">
+        {rows.map((row) => (
+          <div key={row.key} className="flex items-baseline justify-between gap-4 py-2">
+            <dt className="text-slate-600">
+              <FormulaText text={row.label} prose />
+            </dt>
+            <dd className="text-right font-semibold text-slate-900">{withUnit(row)}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
   );
-}
-
-function formatKey(value: string) {
-  return value
-    .replace(/[_-]+/g, " ")
-    .replace(/([a-z])([A-Z])/g, "$1 $2")
-    .replace(/\s+/g, " ")
-    .trim()
-    .replace(/^./, (char) => char.toUpperCase());
-}
-
-function formatValue(value: unknown, locale: "tr" | "en", common: { yes: string; no: string }, unit?: string) {
-  if (value === null || value === undefined || value === "") return "-";
-  if (typeof value === "boolean") return value ? common.yes : common.no;
-
-  if (typeof value === "number") {
-    if (!Number.isFinite(value)) return "-";
-    return `${formatNumber(value, locale)}${unit ? ` ${unit}` : ""}`;
-  }
-
-  if (typeof value === "string") {
-    const trimmed = value.trim();
-    if (trimmed === "") return "-";
-    const parsed = Number(trimmed);
-    if (Number.isFinite(parsed)) {
-      return `${formatNumber(parsed, locale)}${unit ? ` ${unit}` : ""}`;
-    }
-    return `${value}${unit ? ` ${unit}` : ""}`;
-  }
-
-  return String(value);
-}
-
-function formatNumber(value: number, locale: "tr" | "en") {
-  return value.toLocaleString(locale === "tr" ? "tr-TR" : "en-US", {
-    maximumFractionDigits: 4,
-  });
 }

@@ -29,6 +29,10 @@ type TabId = (typeof TAB_IDS)[number];
 const DOC_CLASS =
   "mdx-content space-y-5 [&_h2]:mt-7 [&_h2]:text-xl [&_h3]:mt-5 [&_h3]:text-base [&>h2:first-child]:mt-0";
 
+/** The long text under a calculator: same spacing as an article, with headings one size smaller. */
+const LONG_TEXT_CLASS =
+  "mdx-content space-y-5 text-slate-700 [&_h2]:mt-10 [&_h2]:text-2xl [&_h3]:mt-7 [&_h3]:text-lg [&>h2:first-child]:mt-0";
+
 type ToolDocTabsProps = {
   slug: string;
   children: ReactNode;
@@ -240,9 +244,14 @@ export default function ToolDocTabs({ slug, children, initialDocs = null }: Tool
     );
   };
 
+  const favoriteButton = resolvedTool?.id ? (
+    <ToolFavoriteButton toolId={resolvedTool.id} toolTitle={resolvedTool.title} size="sm" />
+  ) : null;
+
   return (
     <ToolDateContext.Provider value={documentation.lastUpdated}>
     <div className="space-y-6">
+      {availableTabs.length > 1 ? (
       <div className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-2">
           <div className="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-500">{copy.tabsTitle}</div>
@@ -263,13 +272,13 @@ export default function ToolDocTabs({ slug, children, initialDocs = null }: Tool
             ))}
           </div>
         </div>
-        {resolvedTool?.id ? (
-          <ToolFavoriteButton toolId={resolvedTool.id} toolTitle={resolvedTool.title} size="sm" />
-        ) : null}
+        {favoriteButton}
       </div>
+      ) : null}
 
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
         <AuthorByline locale={locale} />
+        {availableTabs.length > 1 ? null : favoriteButton}
         {docsMetaLine ? (
           <Link href={changelogHref} className="underline decoration-slate-300 underline-offset-2 hover:text-slate-700">
             {docsMetaLine}
@@ -280,8 +289,8 @@ export default function ToolDocTabs({ slug, children, initialDocs = null }: Tool
       <div className={activeTab === "calculator" ? "space-y-6" : "hidden"}>
         {children}
         {docs.deepContent ? (
-          <article className="rounded-3xl border border-slate-200 bg-white p-6 md:p-8 shadow-sm">
-            <div className="prose prose-slate max-w-none text-slate-700">
+          <article className="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6 md:p-8">
+            <div className={LONG_TEXT_CLASS}>
               <MDXClient source={docs.deepContent} />
             </div>
           </article>

@@ -20,16 +20,16 @@ Burada ömür üssü $p$:
 Mil çapı $d$ [mm] üzerinden aktarılan tork $T$ [N·m] iken kamaya etki eden teğetsel çevresel kuvvet:
 
 <Formula label="Çevresel Kuvvet ve Kesme Gerilmesi">
-F_t = (2000 · T) / d [N] | τ = F_t / (b · L) ≤ τ_em
+F_t = (2000 · T) / d [N] | τ = F_t / (b · l_tr) ≤ τ_em
 </Formula>
 
 Kama yan yüzeyinde mil veya göbek faturasına binen ezilme (yüzey basıncı) gerilmesi:
 
 <Formula label="Kama Yüzey Ezilme Basıncı">
-p = F_t / ( (h / 2) · L ) ≤ p_em
+p = F_t / ((h − t₁) · l_tr) ≤ p_em
 </Formula>
 
-Burada $b$ kama genişliği, $h$ kama yüksekliği, $L$ kama boyudur. Çelik göbekler için tipik izin verilen ezilme basıncı $p_{em} \approx 100-150\text{ MPa}$, dökme demir için $p_{em} \approx 50-80\text{ MPa}$'dır.
+Burada b kama genişliği, h kama yüksekliği, t₁ mildeki kanal derinliğidir. A tipi kamada taşıyan boy l_tr = L − b alınır ve 1,3 · d'yi geçemez. Çelik göbekte 100 MPa, pik döküm göbekte 60 MPa temkinli sınırdır. Ayrıntısı [kama hesabı](/tr/tools/kama-hesabi) sayfasında.
 
 ### 3. Düz Dişli Kuvvet ve Diş Dibi Gerilmesi
 Pinyon dişlinin aktardığı güç ($P$ [kW]) ve devir ($n$ [rpm]) ile oluşan taksimat çapı $d_1$ üzerindeki kuvvetler:

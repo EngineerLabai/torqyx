@@ -1,0 +1,105 @@
+Paralel kama (feder, uygu kaması) iki şekilde hasar görür: kama ile göbeğin yan yüzü **ezilir** ya da kama ortasından **kesilir**. DIN 6885 ölçülerinde sınırı neredeyse her zaman ezilme koyar. Yukarıdaki hesaplayıcı ikisini de kontrol eder ve gereken en kısa standart boyu verir.
+
+## Kama nasıl hesaplanır?
+
+Tork, kamaya milin yüzeyinde bir teğetsel kuvvet olarak gelir. Kuvveti taşıyan alana bölünce basınç ve kesme gerilmesi çıkar:
+
+$$F_t = \frac{2000 \cdot K_A \cdot T}{d}$$
+
+$$p = \frac{F_t}{(h - t_1) \cdot l_{tr}} \le p_{em} \qquad \tau = \frac{F_t}{b \cdot l_{tr}} \le \tau_{em}$$
+
+| Sembol | Anlamı | Birim |
+|---|---|---|
+| T | Milin ilettiği tork | N·m |
+| K_A | Yük katsayısı, darbeyi karşılar | – |
+| d | Mil çapı | mm |
+| b, h | Kama genişliği ve yüksekliği | mm |
+| t₁ | Mildeki kanal derinliği | mm |
+| l_tr | Taşıyan boy | mm |
+
+**Yükseklik neden h − t₁?** Kama mile t₁ kadar gömülüdür, göbeğe kalan kısmı girer. 12 × 8 kamada t₁ = 5 mm'dir ve göbekteki yüz yalnızca 3 mm yüksektir. Bazı ders notları bunun yerine h/2, yani 4 mm alır; bu kamada basıncı %25 düşük gösterir. Göbek kanalının derinliği t₂ de kullanılmaz, çünkü kamanın üstündeki boşluğu içerir.
+
+**Taşıyan boy.** A tipi kamanın yuvarlak uçları yük taşımaz: l_tr = L − b. B tipinde bütün boy taşır. İki durumda da hesaba en çok 1,3 · d katılır, çünkü yük torkun girdiği uçta toplanır ve uzun kamanın arka tarafı boşta kalır.
+
+## İzin verilen basınç kaç alınır?
+
+Kaynaklarda aynı çelik göbek için hem 100 hem 250 MPa görürsünüz. İkisi farklı sorunun cevabıdır.
+
+| Göbek | Temkinli değer | DIN 6892, C yöntemi |
+|---|---|---|
+| Yapı çeliği | 100 MPa | S355 için 250 MPa |
+| Islah çeliği | 150 MPa | 0,9 · R_e |
+| Pik döküm (GJL-250) | 60 MPa | 225 MPa |
+| Alüminyum | 40 MPa | alaşıma göre 110–200 MPa |
+
+- **DIN 6892 değeri** malzemenin ezilmeye başladığı yerdir: mil, göbek ve kama içindeki en düşük akma dayanımının 0,9 katı. Yükü iyi biliyorsanız ve K_A katsayısını ona göre seçtiyseniz kullanılır.
+- **Temkinli değer** deneyimden gelir. Yükün kama boyunca eşit dağılmamasına ve hesaba katılmayan küçük darbelere pay bırakır. Yük tam bilinmiyorsa bununla başlayın.
+
+Tork sürekli yön değiştiriyorsa izin verilen basıncı yarıya indirin ya da kamasız bir bağlantı seçin.
+
+## Yük katsayısı K_A
+
+Motor plakasındaki tork, makinenin gördüğü en yüksek tork değildir. K_A aradaki farkı kapatır (DIN 3990-1):
+
+| Döndüren makine | Düzgün: fan, santrifüj pompa | Hafif darbe: dengesiz yüklü bant, asansör | Orta darbe: ekstruder, bilyalı değirmen | Ağır darbe: kırıcı, pres |
+|---|---|---|---|---|
+| Elektrik motoru | 1,00 | 1,25 | 1,50 | 1,75 |
+| Çok silindirli motor | 1,25 | 1,50 | 1,75 | 2,00 |
+| Tek silindirli motor | 1,50 | 1,75 | 2,00 | 2,25 |
+
+## Çözümlü örnek: redüktör çıkış mili
+
+5,5 kW motor, redüktör çıkışı 250 d/dak, mil 40 mm, çelik göbek (100 MPa), hafif darbeli konveyör.
+
+1. **Tork:** T = 9550 · 5,5 / 250 = 210 N·m. Katsayıyla 1,25 · 210 = 263 N·m.
+2. **Kuvvet:** F_t = 2000 · 262,6 / 40 = 13.131 N
+3. **Kama:** 40 mm mile DIN 6885-1'e göre 12 × 8 mm kama girer, t₁ = 5 mm.
+4. **56 mm boy:** l_tr = 56 − 12 = 44 mm, p = 13.131 / (3 · 44) = 99,5 MPa. Sınırın altında ama pay yok.
+5. **63 mm boy:** l_tr = 51 mm, p = **85,8 MPa**. Bu boyu seçin; 51 mm, 1,3 · 40 = 52 mm sınırının da içinde.
+6. **Kesme:** τ = 13.131 / (12 · 51) = 21,5 MPa. İzin verilen 148 MPa'nın çok altında.
+
+Göbek pik döküm olsaydı 60 MPa ile 73 mm taşıyan boy gerekirdi. Tek kama bunu karşılamaz.
+
+## Kama yetmezse ne yapılır?
+
+Aynı kamayı uzatmak her zaman çözüm değildir. 50 mm mil, T = 600 N·m ve K_A = 1,25 için 100 MPa sınırında 86 mm taşıyan boy gerekir; hesaba en çok 65 mm katılır. Dört çıkış yolu:
+
+| Çözüm | Kama | Basınç | Sınır |
+|---|---|---|---|
+| Karşılıklı iki kama | 2 adet 14 × 9 × 80 | 88 MPa | 100 MPa |
+| Mili 60 mm yapmak | 18 × 11 × 90 | 87 MPa | 100 MPa |
+| Islah çeliği göbek | 14 × 9 × 80 | 132 MPa | 150 MPa |
+| DIN 6892 sınırı, en düşük R_e 305 MPa | 14 × 9 × 50 | 238 MPa | 275 MPa |
+
+İki kama iki kat değil, 1,5 kat yük taşır; imalat hatası yüzünden yük eşit bölünmez. Üç kamaya çıkmayın, onun yerine [kamalı mil, sıkı geçme ya da konik burç](/tr/blog/mil-gobek-baglantisi-kamali-flansli-gecme-cakma) kullanın.
+
+## Kesme neden nadiren belirler?
+
+Kesmeyi taşıyan genişlik b, ezilmeyi taşıyan yüksekliğin (h − t₁) en az 2,4 katıdır. 12 × 8 kamada oran 4'tür. Bu yüzden kesme gerilmesi basıncın dörtte biri kadar kalır. Kesme en erken 355 MPa basınçta öne geçer; o noktada göbek çoktan ezilmiştir.
+
+## Bu hesabın kapsamadıkları
+
+- **Milin yorulması.** Kama kanalı mili zayıflatır. Kanal dibindeki gerilme yığılması için [kama tasarımı rehberine](/tr/guides/kama-tasarimi-101), burulma için [mil burulma hesabına](/tr/tools/shaft-torsion) bakın.
+- **Aşınma.** Yön değiştiren torkta kama kanalda oynar ve yuvayı genişletir. Basınç düşük olsa da bu durum sürer.
+- **İnce göbek.** Kanalın üstünde kalan et azsa göbek köşeden çatlar.
+
+## Sık yapılan hatalar
+
+- **A tipi kamada bütün boyu saymak.** 12 × 8 × 32 kamada gerçek taşıyan boy 20 mm'dir. 32 mm alınırsa basınç %37 düşük çıkar.
+- **Motor torkunu redüktör çıkışında kullanmak.** Tork, çevrim oranı kadar büyür.
+- **Kamayı göbekten uzun seçmek.** Kama göbekten 5–10 mm kısa olmalı ki tam otursun.
+- **Kamayı eksenel tutucu sanmak.** Paralel kama göbeğin kaymasını önlemez; segman, fatura veya uç cıvatası gerekir.
+
+## İlgili sayfalar
+
+- [Kama ölçüleri ve tolerans tablosu (DIN 6885-1)](/tr/referans/kama-olculeri-ve-tolerans-tablosu): 6–500 mm miller için kesit, kanal derinliği ve P9, N9, JS9 değerleri
+- [Kama tasarımı rehberi](/tr/guides/kama-tasarimi-101): tip seçimi, kanal, çentik etkisi
+- [Güç, tork ve devir hesabı](/tr/tools/torque-power): kamaya gelen torku bulmak için
+
+## Kaynaklar
+
+- DIN 6892:2025-10, Paralel kamalar: hesap ve tasarım (C yöntemi)
+- DIN 6885-1:2021-11, Paralel kamalar, yüksek biçim: ölçüler ve toleranslar
+- DIN 3990-1, Uygulama katsayısı K_A
+- KTR, [ROTEX kaplin kataloğu](https://www.ktr.com/fileadmin/ktr/media/Tools_Downloads/kataloge/ROFLEX_ROTEX-ZS-DKM-SH_EN.pdf): DIN 6892 C yöntemi için izin verilen basınçlar
+- DS-Werk, [Passfeder berechnen](https://dswerk.de/passfeder-berechnung-din-6892/): temkinli basınç değerleri

@@ -1,382 +1,221 @@
-"use server";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import { jsPDF } from "jspdf";
+import { formatFormula, formatProse, type FormulaPart } from "@/lib/formula-text";
+import type { DatedReport } from "@/lib/pdf/types";
+import { withUnit, type ReportRow } from "@/tools/_shared/report";
+import type { Locale } from "@/utils/locale";
 
-import jsPDF from "jspdf";
-import type { ReportData, User } from "./types";
-import { formatValueWithUnit } from "@/utils/units";
-import { SITE_URL } from "@/utils/seo";
+const SITE = "https://torqyx.com";
 
-const SITE_HOST = (() => {
-  try {
-    return new URL(SITE_URL).host;
-  } catch {
-    return "torqyx.com";
-  }
-})();
-
-const SITE_CONFIG = {
-  name: "TORQYX",
-  url: SITE_HOST,
-  logo: "TORQYX", // Text-based logo for now
+const COPY: Record<Locale, Record<"inputs" | "results" | "steps" | "formulas" | "assumptions" | "references" | "notice", string>> = {
+  tr: {
+    inputs: "Girdiler",
+    results: "Sonuçlar",
+    steps: "Hesap adımları",
+    formulas: "Formüller",
+    assumptions: "Kabuller",
+    references: "Kaynaklar",
+    notice:
+      "Bu rapor girdiğiniz değerlerle hesaplandı. Uygulamadan önce sonucu kendi koşullarınızla ve geçerli standartla doğrulayın.",
+  },
+  en: {
+    inputs: "Inputs",
+    results: "Results",
+    steps: "Calculation steps",
+    formulas: "Formulas",
+    assumptions: "Assumptions",
+    references: "References",
+    notice:
+      "This report was calculated from the values you entered. Check the result against your own conditions and the standard in force before you use it.",
+  },
 };
 
-export async function generatePdfReport(
-  toolId: string,
-  reportData: ReportData,
-  user: User
-): Promise<Buffer> {
-  const doc = new jsPDF();
-  const pageWidth = doc.internal.pageSize.getWidth();
-  const pageHeight = doc.internal.pageSize.getHeight();
-  const margin = 20;
-  let yPosition = margin;
+type Color = [number, number, number];
+const INK: Color = [15, 23, 42];
+const MUTED: Color = [71, 85, 105];
+const LINE: Color = [226, 232, 240];
+const ACCENT: Color = [4, 120, 87];
 
-  // Font ayarları
-  doc.setFont("helvetica", "normal");
+const PAGE = { width: 210, height: 297, margin: 20, bottom: 22 };
+const CONTENT_WIDTH = PAGE.width - 2 * PAGE.margin;
+const VALUE_X = PAGE.margin + 92;
+const MM_PER_POINT = 0.3528;
 
-  // Başlık bloğu
-  await addHeader(doc, reportData, user, margin, pageWidth);
-  yPosition = 60;
+/**
+ * Inter with the Latin, Turkish and Greek letters and the signs our formulas use. The fonts built into PDF
+ * readers have no ğ, ş, ı or τ, so without these files such letters come out as other characters.
+ */
+const loadFonts = async (doc: jsPDF) => {
+  const folder = path.join(process.cwd(), "lib/pdf/fonts");
+  const [regular, bold] = await Promise.all([
+    readFile(path.join(folder, "Inter-Regular.ttf"), "base64"),
+    readFile(path.join(folder, "Inter-SemiBold.ttf"), "base64"),
+  ]);
+  doc.addFileToVFS("Inter-Regular.ttf", regular);
+  doc.addFont("Inter-Regular.ttf", "Inter", "normal");
+  doc.addFileToVFS("Inter-SemiBold.ttf", bold);
+  doc.addFont("Inter-SemiBold.ttf", "Inter", "bold");
+};
 
-  // Unit system bilgisi
-  yPosition = addUnitSystemInfo(doc, reportData.unitSystem, yPosition, margin);
+type Run = { text: string; shift?: "sub" | "sup" };
+type TextStyle = { size: number; color: Color; bold?: boolean; x?: number; width?: number };
 
-  // Giriş parametreleri
-  if (reportData.parameters.length > 0) {
-    yPosition = addParametersSection(doc, reportData.parameters, reportData.unitSystem, yPosition, pageWidth, margin);
+/** Splits at spaces; a subscript stays with the letter in front of it. */
+const toWords = (parts: FormulaPart[]): Run[][] => {
+  const words: Run[][] = [[]];
+  for (const part of parts) {
+    if (typeof part !== "string") {
+      words[words.length - 1].push({ text: part.text, shift: part.tag });
+      continue;
+    }
+    part.split(" ").forEach((piece, index) => {
+      if (index > 0) words.push([]);
+      if (piece) words[words.length - 1].push({ text: piece });
+    });
+  }
+  return words.filter((word) => word.length > 0);
+};
+
+export async function generatePdfReport(report: DatedReport): Promise<Buffer> {
+  const doc = new jsPDF({ compress: true });
+  await loadFonts(doc);
+  const copy = COPY[report.locale];
+  doc.setLanguage(report.locale === "tr" ? "tr" : "en-US");
+  doc.setProperties({ title: report.toolName, author: "TORQYX", creator: "torqyx.com" });
+
+  let y = PAGE.margin;
+
+  const lineHeight = (size: number) => size * MM_PER_POINT * 1.45;
+  const setStyle = ({ size, color, bold }: TextStyle, scale = 1) => {
+    doc.setFont("Inter", bold ? "bold" : "normal");
+    doc.setFontSize(size * scale);
+    doc.setTextColor(...color);
+  };
+  const runWidth = (run: Run, style: TextStyle) => {
+    setStyle(style, run.shift ? 0.72 : 1);
+    return doc.getTextWidth(run.text);
+  };
+
+  const breakLines = (parts: FormulaPart[], style: TextStyle): Run[][][] => {
+    const limit = style.width ?? CONTENT_WIDTH;
+    setStyle(style);
+    const space = doc.getTextWidth(" ");
+    const lines: Run[][][] = [[]];
+    let used = 0;
+    for (const word of toWords(parts)) {
+      const width = word.reduce((sum, run) => sum + runWidth(run, style), 0);
+      if (used > 0 && used + space + width > limit) {
+        lines.push([]);
+        used = 0;
+      }
+      lines[lines.length - 1].push(word);
+      used += (used > 0 ? space : 0) + width;
+    }
+    return lines;
+  };
+
+  /** Writes a text with its first line at `top` and returns its height. */
+  const drawText = (lines: Run[][][], style: TextStyle, top: number) => {
+    const height = lineHeight(style.size);
+    lines.forEach((line, index) => {
+      let x = style.x ?? PAGE.margin;
+      const baseline = top + index * height + height * 0.72;
+      line.forEach((word, position) => {
+        setStyle(style);
+        if (position > 0) x += doc.getTextWidth(" ");
+        for (const run of word) {
+          const width = runWidth(run, style);
+          const shift = run.shift === "sub" ? 0.16 : run.shift === "sup" ? -0.34 : 0;
+          doc.text(run.text, x, baseline + shift * style.size * MM_PER_POINT);
+          x += width;
+        }
+      });
+    });
+    return lines.length * height;
+  };
+
+  const reserve = (height: number) => {
+    if (y + height <= PAGE.height - PAGE.bottom) return;
+    doc.addPage();
+    y = PAGE.margin;
+  };
+
+  const write = (parts: FormulaPart[], style: TextStyle, gap = 0) => {
+    const lines = breakLines(parts, style);
+    reserve(lines.length * lineHeight(style.size));
+    y += drawText(lines, style, y) + gap;
+  };
+
+  const heading = (text: string) => {
+    y += 5;
+    reserve(24);
+    write([text], { size: 12.5, color: INK, bold: true }, 1.5);
+  };
+
+  const table = (rows: ReportRow[]) => {
+    const labelStyle: TextStyle = { size: 10, color: MUTED, width: VALUE_X - PAGE.margin - 5 };
+    const valueStyle: TextStyle = { size: 10, color: INK, bold: true, x: VALUE_X, width: PAGE.width - PAGE.margin - VALUE_X };
+    for (const row of rows) {
+      const label = breakLines(formatProse(row.label), labelStyle);
+      const value = breakLines(formatProse(withUnit(row)), valueStyle);
+      const height = Math.max(label.length, value.length) * lineHeight(10) + 2.6;
+      reserve(height);
+      drawText(label, labelStyle, y + 1.3);
+      drawText(value, valueStyle, y + 1.3);
+      y += height;
+      doc.setDrawColor(...LINE);
+      doc.setLineWidth(0.2);
+      doc.line(PAGE.margin, y, PAGE.width - PAGE.margin, y);
+    }
+  };
+
+  // Head
+  const small: TextStyle = { size: 9.5, color: MUTED };
+  drawText(breakLines(["TORQYX"], { size: 11, color: INK, bold: true }), { size: 11, color: INK, bold: true }, y);
+  setStyle(small);
+  doc.text(report.date, PAGE.width - PAGE.margin, y + lineHeight(11) * 0.72, { align: "right" });
+  y += 11;
+  write([report.toolName], { size: 18, color: INK, bold: true }, 0.5);
+  const address = `${SITE}${report.path}`;
+  const linkStyle: TextStyle = { size: 9.5, color: ACCENT };
+  setStyle(linkStyle);
+  doc.link(PAGE.margin, y, doc.getTextWidth(address), lineHeight(9.5), { url: address });
+  write([address], linkStyle, 1);
+
+  heading(copy.inputs);
+  table(report.inputs);
+  heading(copy.results);
+  table(report.results);
+
+  if (report.steps.length > 0) {
+    heading(copy.steps);
+    for (const step of report.steps) {
+      reserve(12);
+      write(formatProse(step.label), small);
+      write(formatFormula(step.text), { size: 10.5, color: INK }, 2);
+    }
+  } else if (report.formulas.length > 0) {
+    heading(copy.formulas);
+    for (const formula of report.formulas) write(formatFormula(formula), { size: 10.5, color: INK }, 1);
   }
 
-  // Hesaplama formülleri
-  if (reportData.formulas.length > 0) {
-    yPosition = addFormulasSection(doc, reportData.formulas, yPosition, margin);
+  for (const key of ["assumptions", "references"] as const) {
+    if (report[key].length === 0) continue;
+    heading(copy[key]);
+    for (const text of report[key]) write(formatProse(`• ${text}`), { size: 10, color: MUTED }, 0.8);
   }
 
-  // Sonuçlar
-  if (reportData.results.length > 0) {
-    yPosition = addResultsSection(doc, reportData.results, reportData.unitSystem, yPosition, pageWidth, margin);
-  }
+  y += 6;
+  write([copy.notice], { size: 9, color: MUTED });
 
-  // Hesaplama adımları
-  if (reportData.calculationSteps && reportData.calculationSteps.length > 0) {
-    yPosition = addCalculationStepsSection(doc, reportData.calculationSteps, yPosition, margin);
+  const pages = doc.getNumberOfPages();
+  for (let page = 1; page <= pages; page += 1) {
+    doc.setPage(page);
+    setStyle({ size: 8.5, color: MUTED });
+    doc.text("torqyx.com", PAGE.margin, PAGE.height - 12);
+    doc.text(`${page} / ${pages}`, PAGE.width - PAGE.margin, PAGE.height - 12, { align: "right" });
   }
-
-  // Referans standartları
-  if (reportData.standards.length > 0) {
-    addStandardsSection(doc, reportData.standards, yPosition, margin);
-  }
-
-  // Footer
-  addFooter(doc, pageWidth, pageHeight);
 
   return Buffer.from(doc.output("arraybuffer"));
-}
-
-async function addHeader(
-  doc: jsPDF,
-  reportData: ReportData,
-  user: User,
-  margin: number,
-  pageWidth: number
-) {
-  // Logo ve başlık
-  doc.setFontSize(20);
-  doc.setFont("helvetica", "bold");
-  doc.text(SITE_CONFIG.logo, margin, 30);
-
-  doc.setFontSize(16);
-  doc.text(reportData.toolName, margin, 45);
-
-  // Kullanıcı ve tarih bilgileri
-  doc.setFontSize(10);
-  doc.setFont("helvetica", "normal");
-  const userName = user.name || user.email || "Kullanıcı";
-  doc.text(`Kullanıcı: ${userName}`, pageWidth - margin, 30, { align: "right" });
-  doc.text(`Tarih: ${new Date(reportData.calculationDate).toLocaleDateString("tr-TR")}`, pageWidth - margin, 40, { align: "right" });
-  doc.text(`Araç ID: ${reportData.toolId}`, pageWidth - margin, 50, { align: "right" });
-}
-
-function addUnitSystemInfo(
-  doc: jsPDF,
-  unitSystem: ReportData["unitSystem"],
-  yPosition: number,
-  margin: number
-): number {
-  doc.setFontSize(10);
-  doc.setFont("helvetica", "italic");
-  const systemText = unitSystem === 'SI' ? 'SI Birimleri (mm, N, MPa)' :
-                    unitSystem === 'Imperial' ? 'Imperial Birimler (in, lbf, psi)' :
-                    'Karma Birimler';
-  doc.text(`Birim Sistemi: ${systemText}`, margin, yPosition);
-  yPosition += 8;
-
-  return yPosition;
-}
-
-function addParametersSection(
-  doc: jsPDF,
-  parameters: ReportData["parameters"],
-  unitSystem: ReportData["unitSystem"],
-  yPosition: number,
-  pageWidth: number,
-  margin: number
-): number {
-  // Başlık
-  doc.setFontSize(14);
-  doc.setFont("helvetica", "bold");
-  doc.text("Giriş Parametreleri", margin, yPosition);
-  yPosition += 10;
-
-  // Tablo başlıkları
-  doc.setFontSize(10);
-  doc.setFont("helvetica", "bold");
-  doc.text("Parametre", margin, yPosition);
-  doc.text("Değer", pageWidth / 2, yPosition);
-  doc.text("Birim", pageWidth - margin - 30, yPosition);
-  yPosition += 5;
-
-  // Çizgi
-  doc.line(margin, yPosition, pageWidth - margin, yPosition);
-  yPosition += 5;
-
-  // Parametreler
-  doc.setFont("helvetica", "normal");
-  parameters.forEach((param) => {
-    if (yPosition > 250) {
-      doc.addPage();
-      yPosition = margin;
-    }
-
-    doc.text(param.label, margin, yPosition);
-    doc.text(String(param.value), pageWidth / 2, yPosition);
-    doc.text(param.unit || "-", pageWidth - margin - 30, yPosition);
-    yPosition += 8;
-  });
-
-  return yPosition + 10;
-}
-
-function addFormulasSection(
-  doc: jsPDF,
-  formulas: ReportData["formulas"],
-  yPosition: number,
-  margin: number
-): number {
-  // Başlık
-  doc.setFontSize(14);
-  doc.setFont("helvetica", "bold");
-  doc.text("Hesaplama Formülleri", margin, yPosition);
-  yPosition += 10;
-
-  // Formüller
-  doc.setFontSize(10);
-  doc.setFont("helvetica", "normal");
-  formulas.forEach((formula) => {
-    if (yPosition > 250) {
-      doc.addPage();
-      yPosition = margin;
-    }
-
-    doc.setFont("helvetica", "bold");
-    doc.text(formula.label, margin, yPosition);
-    yPosition += 8;
-
-    doc.setFont("helvetica", "normal");
-    // LaTeX benzeri gösterim için basit text kullan
-    doc.text(formula.latex, margin + 10, yPosition);
-    yPosition += 8;
-
-    if (formula.description) {
-      doc.setFontSize(8);
-      doc.text(formula.description, margin + 10, yPosition);
-      yPosition += 6;
-    }
-
-    yPosition += 5;
-  });
-
-  return yPosition + 10;
-}
-
-function addResultsSection(
-  doc: jsPDF,
-  results: ReportData["results"],
-  unitSystem: ReportData["unitSystem"],
-  yPosition: number,
-  pageWidth: number,
-  margin: number
-): number {
-  // Başlık
-  doc.setFontSize(14);
-  doc.setFont("helvetica", "bold");
-  doc.text("Hesaplama Sonuçları", margin, yPosition);
-  yPosition += 10;
-
-  // Tablo başlıkları
-  doc.setFontSize(10);
-  doc.setFont("helvetica", "bold");
-  doc.text("Parametre", margin, yPosition);
-  doc.text("Sonuç", pageWidth / 3, yPosition);
-  doc.text("Birim", (pageWidth * 2) / 3, yPosition);
-  doc.text("Durum", pageWidth - margin - 40, yPosition);
-  yPosition += 5;
-
-  // Çizgi
-  doc.line(margin, yPosition, pageWidth - margin, yPosition);
-  yPosition += 5;
-
-  // Sonuçlar
-  doc.setFont("helvetica", "normal");
-  results.forEach((result) => {
-    if (yPosition > 250) {
-      doc.addPage();
-      yPosition = margin;
-    }
-
-    // Unit conversion for display
-    let displayValue = String(result.value);
-    let displayUnit = result.unit || "-";
-
-    if (result.unit && typeof result.value === 'number') {
-      const formatted = formatValueWithUnit(result.value, result.unit, unitSystem);
-      displayValue = formatted.value.toFixed(2);
-      displayUnit = formatted.unit;
-    }
-
-    doc.text(result.label, margin, yPosition);
-    doc.text(displayValue, pageWidth / 3, yPosition);
-    doc.text(displayUnit, (pageWidth * 2) / 3, yPosition);
-
-    // Durum göstergesi
-    const statusText = getStatusText(result.status);
-    doc.text(statusText, pageWidth - margin - 40, yPosition);
-    yPosition += 8;
-  });
-
-  return yPosition + 10;
-}
-
-function addCalculationStepsSection(
-  doc: jsPDF,
-  steps: ReportData["calculationSteps"],
-  yPosition: number,
-  margin: number
-): number {
-  doc.setFontSize(14);
-  doc.setFont("helvetica", "bold");
-  doc.text("Hesaplama Adımları", margin, yPosition);
-  yPosition += 10;
-
-  doc.setFontSize(10);
-  doc.setFont("helvetica", "normal");
-
-  steps?.forEach((step) => {
-    if (!step) return;
-    if (yPosition > 240) {
-      doc.addPage();
-      yPosition = margin;
-    }
-
-    doc.setFont("helvetica", "bold");
-    doc.text(step.name, margin, yPosition);
-    yPosition += 8;
-
-    doc.setFont("helvetica", "italic");
-    doc.setFontSize(9);
-    doc.text(step.standard ?? "", margin, yPosition);
-    yPosition += 7;
-
-    doc.setFont("helvetica", "normal");
-    doc.setFontSize(10);
-    doc.text(step.formula, margin, yPosition);
-    yPosition += 8;
-
-    step.variables.forEach((variable) => {
-      if (yPosition > 240) {
-        doc.addPage();
-        yPosition = margin;
-      }
-      doc.text(`• ${variable.label}: ${variable.value}${variable.unit ? ` ${variable.unit}` : ""}` , margin + 8, yPosition);
-      yPosition += 7;
-    });
-
-    if (yPosition > 240) {
-      doc.addPage();
-      yPosition = margin;
-    }
-
-    doc.setFont("helvetica", "bold");
-    doc.text(`${step.result} ${step.unit}`, margin + 8, yPosition);
-    yPosition += 10;
-  });
-
-  return yPosition + 5;
-}
-
-function addStandardsSection(
-  doc: jsPDF,
-  standards: ReportData["standards"],
-  yPosition: number,
-  margin: number
-): number {
-  // Başlık
-  doc.setFontSize(14);
-  doc.setFont("helvetica", "bold");
-  doc.text("Referans Standartları", margin, yPosition);
-  yPosition += 10;
-
-  // Standartlar
-  doc.setFontSize(10);
-  doc.setFont("helvetica", "normal");
-  standards.forEach((standard) => {
-    if (yPosition > 250) {
-      doc.addPage();
-      yPosition = margin;
-    }
-
-    doc.setFont("helvetica", "bold");
-    doc.text(standard.code, margin, yPosition);
-    yPosition += 8;
-
-    doc.setFont("helvetica", "normal");
-    doc.text(standard.title, margin + 10, yPosition);
-    yPosition += 8;
-
-    if (standard.url) {
-      doc.setFontSize(8);
-      doc.text(standard.url, margin + 10, yPosition);
-      yPosition += 6;
-    }
-
-    yPosition += 5;
-  });
-
-  return yPosition + 10;
-}
-
-function addFooter(doc: jsPDF, pageWidth: number, pageHeight: number) {
-  const footerY = pageHeight - 20;
-
-  doc.setFontSize(8);
-  doc.setFont("helvetica", "italic");
-  doc.text(
-    `Bu rapor ${SITE_CONFIG.url} tarafından oluşturulmuştur — sonuçlar standart tabanlıdır`,
-    pageWidth / 2,
-    footerY,
-    { align: "center" }
-  );
-}
-
-function getStatusText(status: ReportData["results"][0]["status"]): string {
-  switch (status) {
-    case "pass":
-      return "✓ Kabul";
-    case "fail":
-      return "✗ Red";
-    case "warning":
-      return "⚠ Uyarı";
-    case "info":
-      return "ℹ Bilgi";
-    default:
-      return "-";
-  }
 }

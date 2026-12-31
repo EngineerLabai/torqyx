@@ -5,6 +5,7 @@ import PageShell from "@/components/layout/PageShell";
 import ToolDocTabs from "@/components/tools/ToolDocTabs";
 import type { ToolDocsResponse } from "@/lib/toolDocs/types";
 import { useLocale } from "@/components/i18n/LocaleProvider";
+import { useNumberFormat } from "@/hooks/useNumberFormat";
 
 type HxInputs = {
   q: string; // kW
@@ -183,6 +184,7 @@ export default function HeatEnergyPage({ initialDocs }: HeatEnergyClientProps) {
 }
 
 function HxBlock({ t }: { t: (typeof COPY)["tr"] | (typeof COPY)["en"] }) {
+  const { num } = useNumberFormat();
   const [inp, setInp] = useState<HxInputs>(HX_INIT);
 
   const res = useMemo(() => {
@@ -239,14 +241,14 @@ function HxBlock({ t }: { t: (typeof COPY)["tr"] | (typeof COPY)["en"] }) {
         <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           <ResultRow
             label="ΔT1 = Th,in - Tc,out"
-            value={`${(Number(inp.tHotIn) - Number(inp.tColdOut)).toFixed(1)} K`}
+            value={`${num(Number(inp.tHotIn) - Number(inp.tColdOut), 1)} K`}
           />
           <ResultRow
             label="ΔT2 = Th,out - Tc,in"
-            value={`${(Number(inp.tHotOut) - Number(inp.tColdIn)).toFixed(1)} K`}
+            value={`${num(Number(inp.tHotOut) - Number(inp.tColdIn), 1)} K`}
           />
-          <ResultRow label="LMTD" value={`${res.lmtd.toFixed(2)} K`} />
-          <ResultRow label={t.hxArea} value={`${res.A.toFixed(2)} m²`} />
+          <ResultRow label="LMTD" value={`${num(res.lmtd, 2)} K`} />
+          <ResultRow label={t.hxArea} value={`${num(res.A, 2)} m²`} />
         </div>
       ) : (
         <p className="mt-2 text-[11px] text-red-600">{t.hxInvalid}</p>
@@ -257,6 +259,7 @@ function HxBlock({ t }: { t: (typeof COPY)["tr"] | (typeof COPY)["en"] }) {
 }
 
 function ConductionBlock({ t }: { t: (typeof COPY)["tr"] | (typeof COPY)["en"] }) {
+  const { num } = useNumberFormat();
   const [inp, setInp] = useState<ConductionInputs>(COND_INIT);
 
   const res = useMemo(() => {
@@ -294,12 +297,12 @@ function ConductionBlock({ t }: { t: (typeof COPY)["tr"] | (typeof COPY)["en"] }
       </div>
       {res ? (
         <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-          <ResultRow label="Rtotal" value={`${res.R_total.toFixed(4)} K/W`} />
-          <ResultRow label={t.heatLossLabel} value={`${res.q.toFixed(1)} W`} />
-          <ResultRow label={t.rCondLabel} value={`${res.R_cond.toFixed(4)} K/W`} />
+          <ResultRow label="Rtotal" value={`${num(res.R_total, 4)} K/W`} />
+          <ResultRow label={t.heatLossLabel} value={`${num(res.q, 1)} W`} />
+          <ResultRow label={t.rCondLabel} value={`${num(res.R_cond, 4)} K/W`} />
           <ResultRow
             label={t.rConvLabel}
-            value={`${res.R_conv_in.toFixed(4)} / ${res.R_conv_out.toFixed(4)} K/W`}
+            value={`${num(res.R_conv_in, 4)} / ${num(res.R_conv_out, 4)} K/W`}
           />
         </div>
       ) : (
@@ -311,6 +314,7 @@ function ConductionBlock({ t }: { t: (typeof COPY)["tr"] | (typeof COPY)["en"] }
 }
 
 function PvBlock({ t }: { t: (typeof COPY)["tr"] | (typeof COPY)["en"] }) {
+  const { num, percent } = useNumberFormat();
   const [inp, setInp] = useState<PvInputs>(PV_INIT);
 
   const res = useMemo(() => {
@@ -354,8 +358,8 @@ function PvBlock({ t }: { t: (typeof COPY)["tr"] | (typeof COPY)["en"] }) {
       </div>
       {res ? (
         <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-          <ResultRow label={t.deratedEffLabel} value={`${(res.eta_temp * 100).toFixed(2)} %`} />
-          <ResultRow label={t.powerLabel} value={`${(res.P / 1000).toFixed(2)} kW`} />
+          <ResultRow label={t.deratedEffLabel} value={percent(res.eta_temp * 100, 2)} />
+          <ResultRow label={t.powerLabel} value={`${num(res.P / 1000, 2)} kW`} />
         </div>
       ) : (
         <p className="mt-2 text-[11px] text-red-600">{t.positivePrompt}</p>

@@ -148,7 +148,7 @@ export const toolMethodNotes: Record<string, ToolMethodNotesByLocale> = {
       inputs: [
         {
           name: "Kategori",
-          range: "Uzunluk / Kuvvet / Basınç / Enerji",
+          range: "Uzunluk, kuvvet, basınç, enerji, tork, güç",
           impact: "Seçilen kategori, kullanılabilir birim listesini ve katsayıları belirler.",
         },
         {

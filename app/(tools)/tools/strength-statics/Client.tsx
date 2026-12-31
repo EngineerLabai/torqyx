@@ -5,6 +5,7 @@ import PageShell from "@/components/layout/PageShell";
 import ToolDocTabs from "@/components/tools/ToolDocTabs";
 import type { ToolDocsResponse } from "@/lib/toolDocs/types";
 import { useLocale } from "@/components/i18n/LocaleProvider";
+import { useNumberFormat } from "@/hooks/useNumberFormat";
 
 type CombinedInputs = {
   axial: string; // N
@@ -149,6 +150,7 @@ export default function StrengthStaticsPage({ initialDocs }: StrengthStaticsClie
 }
 
 function CombinedBlock({ t }: { t: (typeof COPY)["tr"] | (typeof COPY)["en"] }) {
+  const { num } = useNumberFormat();
   const [inp, setInp] = useState<CombinedInputs>(COMBINED_INIT);
 
   const res = useMemo(() => {
@@ -192,10 +194,10 @@ function CombinedBlock({ t }: { t: (typeof COPY)["tr"] | (typeof COPY)["en"] }) 
       </div>
       {res ? (
         <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-          <ResultRow label="σ = N/A" value={`${res.sigma.toFixed(2)} MPa`} />
-          <ResultRow label="τ = V/A" value={`${res.tau.toFixed(2)} MPa`} />
-          <ResultRow label="σvm" value={`${res.mises.toFixed(2)} MPa`} />
-          <ResultRow label={t.safetyFactor} value={`${res.n.toFixed(2)}`} />
+          <ResultRow label="σ = N/A" value={`${num(res.sigma, 2)} MPa`} />
+          <ResultRow label="τ = V/A" value={`${num(res.tau, 2)} MPa`} />
+          <ResultRow label="σvm" value={`${num(res.mises, 2)} MPa`} />
+          <ResultRow label={t.safetyFactor} value={`${num(res.n, 2)}`} />
         </div>
       ) : (
         <p className="mt-2 text-[11px] text-red-600">{t.positivePrompt}</p>
@@ -205,6 +207,7 @@ function CombinedBlock({ t }: { t: (typeof COPY)["tr"] | (typeof COPY)["en"] }) 
 }
 
 function BucklingBlock({ t }: { t: (typeof COPY)["tr"] | (typeof COPY)["en"] }) {
+  const { num } = useNumberFormat();
   const [inp, setInp] = useState<BucklingInputs>(BUCKLING_INIT);
 
   const res = useMemo(() => {
@@ -252,10 +255,10 @@ function BucklingBlock({ t }: { t: (typeof COPY)["tr"] | (typeof COPY)["en"] }) 
       </div>
       {res ? (
         <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-          <ResultRow label="Leff = K·L" value={`${res.L_eff.toFixed(0)} mm`} />
-          <ResultRow label="Pcr (Euler)" value={`${res.Pcr.toFixed(0)} N`} />
+          <ResultRow label="Leff = K·L" value={`${num(res.L_eff, 0)} mm`} />
+          <ResultRow label="Pcr (Euler)" value={`${num(res.Pcr, 0)} N`} />
           {res.slender !== null && (
-            <ResultRow label={t.slendernessLabel} value={`${res.slender.toFixed(0)}`} />
+            <ResultRow label={t.slendernessLabel} value={`${num(res.slender, 0)}`} />
           )}
           <div className="rounded-lg bg-slate-50 px-3 py-2 text-[11px] text-slate-700 sm:col-span-2 lg:col-span-2">
             {t.bucklingNote}
@@ -269,6 +272,7 @@ function BucklingBlock({ t }: { t: (typeof COPY)["tr"] | (typeof COPY)["en"] }) 
 }
 
 function ShaftBlock({ t }: { t: (typeof COPY)["tr"] | (typeof COPY)["en"] }) {
+  const { num } = useNumberFormat();
   const [inp, setInp] = useState<ShaftInputs>(SHAFT_INIT);
 
   const res = useMemo(() => {
@@ -315,10 +319,10 @@ function ShaftBlock({ t }: { t: (typeof COPY)["tr"] | (typeof COPY)["en"] }) {
       </div>
       {res ? (
         <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-          <ResultRow label="σb" value={`${res.sigma_b.toFixed(1)} MPa`} />
-          <ResultRow label="τt" value={`${res.tau_t.toFixed(1)} MPa`} />
-          <ResultRow label="σvm" value={`${res.mises.toFixed(1)} MPa`} />
-          <ResultRow label={t.safetyFactor} value={`${res.n.toFixed(2)}`} />
+          <ResultRow label="σb" value={`${num(res.sigma_b, 1)} MPa`} />
+          <ResultRow label="τt" value={`${num(res.tau_t, 1)} MPa`} />
+          <ResultRow label="σvm" value={`${num(res.mises, 1)} MPa`} />
+          <ResultRow label={t.safetyFactor} value={`${num(res.n, 2)}`} />
         </div>
       ) : (
         <p className="mt-2 text-[11px] text-red-600">{t.positivePrompt}</p>

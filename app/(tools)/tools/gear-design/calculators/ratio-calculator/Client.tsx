@@ -15,7 +15,7 @@ import { formatMessage, getMessages } from "@/utils/messages";
 import { resolveLocalizedValue } from "@/utils/locale-values";
 import { withLocalePrefix } from "@/utils/locale-path";
 import { buildShareUrl, decodeToolState, encodeToolState } from "@/utils/tool-share";
-import { getReportTool } from "@/tools/report-tools";
+import { buildOwnPageReport, getReportTool } from "@/tools/report-tools";
 
 const TOOL_ID = "gear-design/calculators/ratio-calculator";
 
@@ -188,6 +188,7 @@ export default function RatioCalculatorPage({ initialDocs }: RatioCalculatorClie
             toolTitle={copy.header.title}
             inputs={inputs}
             outputs={results}
+            rows={(reportTool && buildOwnPageReport(reportTool, inputs, locale)) ?? undefined}
             reportUrl={reportUrl}
           />
         ) : null}

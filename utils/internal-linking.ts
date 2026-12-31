@@ -47,7 +47,8 @@ const toolRelationships: Record<string, string[]> = {
   "bolt-database": ["bolt-calculator"],
 
   // Mil tasarımı zinciri
-  "shaft-torsion": ["bearing-life", "gear-force-torque", "torque-power"],
+  "shaft-torsion": ["parallel-key", "bearing-life", "gear-force-torque", "torque-power"],
+  "parallel-key": ["shaft-torsion", "torque-power", "gear-force-torque"],
   "bearing-life": ["shaft-torsion", "rulman-secimi-icin-hizli-rehber"],
 
   // Kaynak tasarımı zinciri
@@ -103,6 +104,10 @@ const anchorTextSuggestions: Record<string, string[]> = {
     "torsiyon gerilmesi hesaplayın",
     "mil tasarımı için",
     "burulma açısı bulun"
+  ],
+  "parallel-key": [
+    "kama hesabı yapın",
+    "kama boyunu bulun",
   ],
   "bearing-life": [
     "rulman ömrü hesaplayın",

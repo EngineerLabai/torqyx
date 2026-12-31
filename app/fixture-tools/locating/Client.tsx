@@ -7,6 +7,7 @@ import { useLocale } from "@/components/i18n/LocaleProvider";
 import { qualityReportActionsCopy } from "@/data/quality-tools/report-actions";
 import { useAutosaveDraft } from "@/hooks/useAutosaveDraft";
 import { assertNoTurkish } from "@/utils/i18n-assert";
+import { useNumberFormat } from "@/hooks/useNumberFormat";
 
 type DatumId = "bottom" | "left" | "front" | "right" | "top" | "back";
 type PinRole = "fixed" | "floating";
@@ -506,6 +507,7 @@ function normalizeChecklist(source: unknown): ChecklistState {
 }
 
 export default function LocatingCardClient() {
+  const { num } = useNumberFormat();
   const { locale } = useLocale();
   const copy = locatingCopy[locale];
   const actionsCopy = qualityReportActionsCopy[locale];
@@ -783,7 +785,7 @@ export default function LocatingCardClient() {
             <div className="space-y-3">
               <ResultRow
                 label={copy.resultLabels.edgeDistance}
-                value={`${computed.edgeMin.toFixed(1)} - ${computed.edgePreferred.toFixed(1)} mm (1.5-2.0 x Ø${form.pinDiameter})`}
+                value={`${num(computed.edgeMin, 1)} - ${num(computed.edgePreferred, 1)} mm (1.5-2.0 x Ø${form.pinDiameter})`}
               />
               <ResultRow
                 label={copy.resultLabels.pinStrategy}
@@ -804,15 +806,15 @@ export default function LocatingCardClient() {
                   <div className="mt-1 space-y-1">
                     <p>
                       {locale === "tr" ? "Parça uzun eksende tahmini genleşme" : "Estimated part thermal growth on long axis"}: {" "}
-                      {computed.thermalGrowthPart !== null ? `${computed.thermalGrowthPart.toFixed(3)} mm` : "-"}
+                      {computed.thermalGrowthPart !== null ? `${num(computed.thermalGrowthPart, 3)} mm` : "-"}
                     </p>
                     <p>
                       {locale === "tr" ? "Parça-fikstür diferansiyel genleşme" : "Part-fixture differential growth"}: {" "}
-                      {computed.differentialGrowth !== null ? `${computed.differentialGrowth.toFixed(3)} mm` : "-"}
+                      {computed.differentialGrowth !== null ? `${num(computed.differentialGrowth, 3)} mm` : "-"}
                     </p>
                     <p>
                       {copy.resultLabels.slotHint}: {" "}
-                      {computed.slotExtra !== null ? `${computed.slotExtra.toFixed(3)} mm` : "-"}
+                      {computed.slotExtra !== null ? `${num(computed.slotExtra, 3)} mm` : "-"}
                     </p>
                   </div>
                 ) : (
@@ -825,8 +827,8 @@ export default function LocatingCardClient() {
                 value={
                   computed.mass !== null
                     ? locale === "tr"
-                      ? `${computed.mass.toFixed(2)} kg - düşük ezilme riski için yeterli temas alanı kontrol edin.`
-                      : `${computed.mass.toFixed(2)} kg - verify contact area to avoid local crushing.`
+                      ? `${num(computed.mass, 2)} kg - düşük ezilme riski için yeterli temas alanı kontrol edin.`
+                      : `${num(computed.mass, 2)} kg - verify contact area to avoid local crushing.`
                     : "-"
                 }
               />

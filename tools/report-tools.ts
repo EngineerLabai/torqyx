@@ -1,24 +1,39 @@
-import type { LocalizedValue } from "@/utils/locale-values";
+import { buildReportRows, type ReportField, type ToolReport } from "@/tools/_shared/report";
 import type { ToolReference } from "@/tools/_shared/types";
+import type { Locale } from "@/utils/locale";
+import type { LocalizedValue } from "@/utils/locale-values";
 
-export type ReportToolInput = {
-  key: string;
-  label: LocalizedValue<string>;
-  unit?: string;
-  default: string;
-  min?: number;
-  max?: number;
-};
+type ReportInputs = Record<string, string>;
+type ReportResults = Record<string, number | null>;
 
+/** Calculators with a page of their own; this is what their report, CSV file and formula panel show. */
 export type ReportTool = {
   id: string;
   title: LocalizedValue<string>;
   description?: LocalizedValue<string>;
-  inputs: ReportToolInput[];
-  calculate: (inputs: Record<string, string>) => Record<string, unknown> | null;
+  /** `default` fills in for a value that is missing from a shared link. */
+  inputs: (ReportField<ReportInputs> & { default: string })[];
+  results: ReportField<ReportResults>[];
+  calculate: (inputs: ReportInputs) => ReportResults | null;
   formula?: LocalizedValue<string>;
   assumptions?: LocalizedValue<string[]>;
   references?: LocalizedValue<ToolReference[]>;
+};
+
+/** Page inputs and their report use the same names, so a shared link opens the visitor's own values. */
+export const buildOwnPageReport = (tool: ReportTool, inputs: ReportInputs, locale: Locale): ToolReport | null => {
+  const results = tool.calculate(inputs);
+  if (!results) return null;
+  return {
+    inputs: buildReportRows(tool.inputs, inputs, locale),
+    results: buildReportRows(tool.results, results, locale),
+    steps: [],
+  };
+};
+
+const scaled = (key: string, factor: number) => (results: ReportResults) => {
+  const value = results[key];
+  return value === null || value === undefined ? null : value * factor;
 };
 
 const gearRatioTool: ReportTool = {
@@ -29,11 +44,16 @@ const gearRatioTool: ReportTool = {
     en: "Calculate ratio, output speed, and torque from tooth counts and input speed.",
   },
   inputs: [
-    { key: "z1", label: { tr: "Giriş diş sayısı z1", en: "Input tooth count z1" }, default: "20", min: 1 },
-    { key: "z2", label: { tr: "Çıkış diş sayısı z2", en: "Output tooth count z2" }, default: "60", min: 1 },
-    { key: "rpm1", label: { tr: "Giriş devri n1", en: "Input speed n1" }, unit: "rpm", default: "1500", min: 0 },
-    { key: "torque1", label: { tr: "Giriş torku T1", en: "Input torque T1" }, unit: "Nm", default: "50", min: 0 },
-    { key: "efficiency", label: { tr: "Verim η", en: "Efficiency η" }, default: "0.97", min: 0, max: 1 },
+    { key: "z1", label: { tr: "Giriş diş sayısı z_1", en: "Input tooth count z_1" }, default: "20" },
+    { key: "z2", label: { tr: "Çıkış diş sayısı z_2", en: "Output tooth count z_2" }, default: "60" },
+    { key: "rpm1", label: { tr: "Giriş devri n_1", en: "Input speed n_1" }, unit: { tr: "d/dak", en: "rpm" }, default: "1500" },
+    { key: "torque1", label: { tr: "Giriş torku T_1", en: "Input torque T_1" }, unit: "N·m", default: "50" },
+    { key: "efficiency", label: { tr: "Verim η", en: "Efficiency η" }, default: "0.97" },
+  ],
+  results: [
+    { key: "ratio", label: { tr: "Çevrim oranı i", en: "Gear ratio i" }, digits: 3 },
+    { key: "rpm2", label: { tr: "Çıkış devri n_2", en: "Output speed n_2" }, unit: { tr: "d/dak", en: "rpm" }, digits: 1 },
+    { key: "torque2", label: { tr: "Çıkış torku T_2", en: "Output torque T_2" }, unit: "N·m", digits: 1 },
   ],
   calculate: (inputs) => {
     const z1 = Number(inputs.z1);
@@ -46,7 +66,7 @@ const gearRatioTool: ReportTool = {
     const ratio = z2 / z1;
     const rpm2 = Number.isFinite(rpm1) && rpm1 > 0 ? rpm1 / ratio : null;
     const torque2 = Number.isFinite(torque1) && torque1 > 0 ? torque1 * ratio * eta : null;
-    return { ratio, rpm2, torque2, efficiency: eta };
+    return { ratio, rpm2, torque2 };
   },
   formula: {
     tr: "i = z2 / z1 | n2 = n1 / i | T2 = T1 * i * η",
@@ -70,13 +90,38 @@ const bendingStressTool: ReportTool = {
     en: "Bending stress and deflection for a simply supported beam.",
   },
   inputs: [
-    { key: "beamLengthMm", label: { tr: "Kiriş boyu L", en: "Beam length L" }, unit: "mm", default: "500", min: 1 },
-    { key: "forcekN", label: { tr: "Orta yük F", en: "Center load F" }, unit: "kN", default: "2", min: 0.1 },
-    { key: "sectionType", label: { tr: "Kesit tipi", en: "Section type" }, default: "rect" },
-    { key: "widthMm", label: { tr: "Genişlik b / Çap d", en: "Width b / Diameter d" }, unit: "mm", default: "40", min: 0.1 },
-    { key: "heightMm", label: { tr: "Yükseklik h", en: "Height h" }, unit: "mm", default: "8", min: 0.1 },
-    { key: "youngModulus", label: { tr: "Elastisite modülü E", en: "Young's modulus E" }, unit: "MPa", default: "210000", min: 1 },
-    { key: "yieldStrength", label: { tr: "Akma dayanımı Re", en: "Yield strength Re" }, unit: "MPa", default: "355", min: 1 },
+    { key: "beamLengthMm", label: { tr: "Kiriş boyu L", en: "Beam length L" }, unit: "mm", default: "500" },
+    { key: "forcekN", label: { tr: "Orta yük F", en: "Center load F" }, unit: "kN", default: "2" },
+    {
+      key: "sectionType",
+      label: { tr: "Kesit", en: "Section" },
+      options: { rect: { tr: "Dikdörtgen", en: "Rectangle" }, circle: { tr: "Daire", en: "Circle" } },
+      default: "rect",
+    },
+    { key: "widthMm", label: { tr: "Genişlik b (dairede çap d)", en: "Width b (diameter d of a circle)" }, unit: "mm", default: "40" },
+    {
+      key: "heightMm",
+      label: { tr: "Yükseklik h", en: "Height h" },
+      unit: "mm",
+      when: (inputs) => inputs.sectionType !== "circle",
+      default: "8",
+    },
+    { key: "youngModulus", label: { tr: "Elastisite modülü E", en: "Young's modulus E" }, unit: "MPa", default: "210000" },
+    { key: "yieldStrength", label: { tr: "Akma dayanımı R_e", en: "Yield strength R_e" }, unit: "MPa", default: "355" },
+  ],
+  results: [
+    { key: "sigma", label: { tr: "En büyük eğilme gerilmesi σ", en: "Maximum bending stress σ" }, unit: "MPa", digits: 1 },
+    { key: "deflection", label: { tr: "Ortadaki sehim δ", en: "Deflection at the center δ" }, unit: "mm", digits: 3 },
+    { key: "safety", label: { tr: "Akmaya karşı emniyet", en: "Safety against yield" }, digits: 2 },
+    {
+      key: "maxMoment",
+      label: { tr: "En büyük eğilme momenti M", en: "Maximum bending moment M" },
+      unit: "N·m",
+      digits: 1,
+      read: scaled("maxMoment", 0.001),
+    },
+    { key: "sectionModulus", label: { tr: "Mukavemet momenti W", en: "Section modulus W" }, unit: "mm³", digits: 0 },
+    { key: "inertia", label: { tr: "Atalet momenti I", en: "Second moment of area I" }, unit: "mm⁴", digits: 0 },
   ],
   calculate: (inputs) => {
     const L = Number(inputs.beamLengthMm);
@@ -143,26 +188,48 @@ const fluidsHvacTool: ReportTool = {
     en: "Quick checks for Reynolds, pressure drop, and duct velocity.",
   },
   inputs: [
-    { key: "pipe_flow", label: { tr: "Debi Q", en: "Flow Q" }, unit: "m3/h", default: "12", min: 0.1 },
-    { key: "pipe_diameter", label: { tr: "Çap D", en: "Diameter D" }, unit: "mm", default: "40", min: 0.1 },
-    { key: "pipe_length", label: { tr: "Boru boyu L", en: "Pipe length L" }, unit: "m", default: "50", min: 0.1 },
-    { key: "pipe_roughness", label: { tr: "Pürüzlülük ε", en: "Roughness ε" }, unit: "mm", default: "0.05", min: 0 },
-    { key: "duct_flow", label: { tr: "Hava debisi Q", en: "Air flow Q" }, unit: "m3/h", default: "1800", min: 0.1 },
-    { key: "duct_velocity", label: { tr: "Hedef hız v", en: "Target velocity v" }, unit: "m/s", default: "6", min: 0.1 },
-    { key: "ach_volume", label: { tr: "Hacim V", en: "Volume V" }, unit: "m3", default: "150", min: 0.1 },
-    { key: "ach_rate", label: { tr: "ACH", en: "ACH" }, unit: "1/h", default: "8", min: 0.1 },
+    { key: "pipeFlow", label: { tr: "Borudaki debi Q", en: "Pipe flow rate Q" }, unit: "m³/h", default: "12" },
+    { key: "pipeDiameter", label: { tr: "Boru iç çapı D", en: "Pipe internal diameter D" }, unit: "mm", default: "40" },
+    { key: "pipeLength", label: { tr: "Boru boyu L", en: "Pipe length L" }, unit: "m", default: "50" },
+    { key: "pipeRoughness", label: { tr: "Pürüzlülük ε", en: "Roughness ε" }, unit: "mm", default: "0.05" },
+    { key: "ductFlow", label: { tr: "Kanaldaki hava debisi Q", en: "Air flow rate in the duct Q" }, unit: "m³/h", default: "1800" },
+    { key: "ductVelocity", label: { tr: "Kanalda hedef hız v", en: "Target velocity in the duct v" }, unit: "m/s", default: "6" },
+    { key: "achVolume", label: { tr: "Oda hacmi V", en: "Room volume V" }, unit: "m³", default: "150" },
+    { key: "achRate", label: { tr: "Saatte hava değişimi", en: "Air changes per hour" }, default: "8" },
+  ],
+  results: [
+    { key: "pipeVelocity", label: { tr: "Borudaki hız v", en: "Pipe velocity v" }, unit: "m/s", digits: 2 },
+    { key: "pipeRe", label: { tr: "Reynolds sayısı Re", en: "Reynolds number Re" }, digits: 0 },
+    { key: "pipeF", label: { tr: "Sürtünme katsayısı f", en: "Friction factor f" }, digits: 4 },
+    {
+      key: "pipeDp",
+      label: { tr: "Borudaki basınç kaybı Δp", en: "Pressure loss in the pipe Δp" },
+      unit: "kPa",
+      digits: 1,
+      read: scaled("pipeDp", 0.001),
+    },
+    { key: "ductArea", label: { tr: "Gereken kanal kesiti", en: "Required duct area" }, unit: "m²", digits: 4 },
+    {
+      key: "ductDiameter",
+      label: { tr: "Yuvarlak kanal çapı", en: "Round duct diameter" },
+      unit: "mm",
+      digits: 0,
+      read: scaled("ductDiameter", 1000),
+    },
+    { key: "ductDynamicPressure", label: { tr: "Kanaldaki dinamik basınç", en: "Dynamic pressure in the duct" }, unit: "Pa", digits: 1 },
+    { key: "achFlowM3h", label: { tr: "Oda için hava debisi", en: "Air flow rate for the room" }, unit: "m³/h", digits: 0 },
   ],
   calculate: (inputs) => {
-    const Q_m3h = Number(inputs.pipe_flow);
-    const D_mm = Number(inputs.pipe_diameter);
-    const L_m = Number(inputs.pipe_length);
-    const eps_mm = Number(inputs.pipe_roughness);
-    const ductQ = Number(inputs.duct_flow);
-    const ductV = Number(inputs.duct_velocity);
-    const volume = Number(inputs.ach_volume);
-    const ach = Number(inputs.ach_rate);
+    const Q_m3h = Number(inputs.pipeFlow);
+    const D_mm = Number(inputs.pipeDiameter);
+    const L_m = Number(inputs.pipeLength);
+    const eps_mm = Number(inputs.pipeRoughness);
+    const ductQ = Number(inputs.ductFlow);
+    const ductV = Number(inputs.ductVelocity);
+    const volume = Number(inputs.achVolume);
+    const ach = Number(inputs.achRate);
 
-    const results: Record<string, unknown> = {};
+    const results: ReportResults = {};
 
     if (Q_m3h > 0 && D_mm > 0 && L_m > 0 && eps_mm >= 0) {
       const rho = 1000;
@@ -201,7 +268,6 @@ const fluidsHvacTool: ReportTool = {
     if (volume > 0 && ach > 0) {
       const flow = volume * ach;
       results.achFlowM3h = flow;
-      results.achFlowM3s = flow / 3600;
     }
 
     return Object.keys(results).length > 0 ? results : null;

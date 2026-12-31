@@ -11,7 +11,7 @@
 ### When Not to Use
 
 - **Complex 2D and 3D Vector Loops:** When assemblies involve angular tilt, perpendicularity errors, flatness waviness, or rotational degrees of freedom, 1D scalar addition is insufficient; 3D kinematic vector loop simulation or Monte Carlo modeling is required.
-- **Low-Volume Production with Unvalidated Process Capability:** If the manufacturing process is not under statistical process control (Cp less than 1.33) and parts do not exhibit normal (Gaussian) distributions, the RSS method produces overly optimistic results; low-volume custom work should rely exclusively on worst-case analysis.
+- **Low-Volume Production with Unvalidated Process Capability:** If the manufacturing process is not under statistical process control (Cp &lt; 1.33) and parts do not exhibit normal (Gaussian) distributions, the RSS method produces overly optimistic results; low-volume custom work should rely exclusively on worst-case analysis.
 - **Dominant Thermal Expansion and Elastic Compliance:** When components operate at elevated temperatures or experience significant mechanical deflection under clamping loads, thermal elongation and strain must be superimposed onto the geometric tolerance loop.
 - **Features Requiring Material Condition Modifiers (MMC / LMC Bonus Tolerance):** When size tolerances interact with geometric position callouts under Maximum Material Condition (MMC) per ASME Y14.5 or ISO 1101, bonus tolerance expands allowable variation; direct 1D linear addition does not capture this dynamic boundary.
 - **Wear Allowances and Dynamic Backlash Over Time:** Mechanical wear occurring in journal bearings, gear teeth, or slideways is a time-dependent tribological degradation, not a static dimensional manufacturing tolerance.

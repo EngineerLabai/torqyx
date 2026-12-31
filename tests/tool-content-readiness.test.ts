@@ -16,6 +16,7 @@ const READY_EN_TOOL_IDS = [
   "compressor-cc",
   "fillet-weld",
   "hydraulic-cylinder",
+  "parallel-key",
   "param-chart",
   "pipe-pressure-loss",
   "sanity-check",

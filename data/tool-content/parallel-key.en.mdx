@@ -1,0 +1,105 @@
+A parallel key fails in one of two ways: the side of the key and the hub is **crushed**, or the key is **sheared** through the middle. With DIN 6885 sizes, crushing almost always sets the limit. The calculator above checks both and gives the shortest standard length that works.
+
+## How is a key calculated?
+
+The torque reaches the key as a tangential force at the shaft surface. Divide that force by the loaded area to get the pressure and the shear stress:
+
+$$F_t = \frac{2000 \cdot K_A \cdot T}{d}$$
+
+$$p = \frac{F_t}{(h - t_1) \cdot l_{tr}} \le p_{allow} \qquad \tau = \frac{F_t}{b \cdot l_{tr}} \le \tau_{allow}$$
+
+| Symbol | Meaning | Unit |
+|---|---|---|
+| T | Torque carried by the shaft | N·m |
+| K_A | Application factor, covers shocks | – |
+| d | Shaft diameter | mm |
+| b, h | Key width and height | mm |
+| t₁ | Keyway depth in the shaft | mm |
+| l_tr | Loaded length | mm |
+
+**Why h − t₁?** The key sits t₁ deep in the shaft, and only the rest reaches into the hub. For a 12 × 8 key, t₁ is 5 mm, so the face in the hub is only 3 mm high. Some course notes use h/2 instead, which is 4 mm; for this key it makes the pressure look 25% too low. The hub keyway depth t₂ is not used either, because it includes the clearance above the key.
+
+**Loaded length.** The round ends of a form A key carry nothing: l_tr = L − b. A form B key is loaded over its full length. In both cases at most 1.3 · d counts, because the load concentrates at the end where the torque enters and the far end of a long key does little.
+
+## Which permissible pressure should you use?
+
+For the same steel hub you will find both 100 and 250 MPa in the literature. They answer different questions.
+
+| Hub | Cautious value | DIN 6892, method C |
+|---|---|---|
+| Structural steel | 100 MPa | 250 MPa for S355 |
+| Quenched and tempered steel | 150 MPa | 0.9 · R_e |
+| Gray cast iron (GJL-250) | 60 MPa | 225 MPa |
+| Aluminum | 40 MPa | 110–200 MPa, by alloy |
+
+- **The DIN 6892 value** is where the material starts to yield: 0.9 times the lowest yield strength of shaft, hub, and key. Use it when you know the load well and have chosen K_A to match.
+- **The cautious value** comes from experience. It leaves room for uneven load along the key and for small shocks that the calculation does not include. Start here when the load is not fully known.
+
+If the torque keeps changing direction, halve the permissible pressure or choose a joint without a key.
+
+## Application factor K_A
+
+The torque on the motor plate is not the highest torque the machine sees. K_A covers the difference (DIN 3990-1):
+
+| Driving machine | Uniform: fan, centrifugal pump | Light shock: unevenly loaded belt, elevator | Moderate shock: extruder, ball mill | Heavy shock: crusher, press |
+|---|---|---|---|---|
+| Electric motor | 1.00 | 1.25 | 1.50 | 1.75 |
+| Multi-cylinder engine | 1.25 | 1.50 | 1.75 | 2.00 |
+| Single-cylinder engine | 1.50 | 1.75 | 2.00 | 2.25 |
+
+## Worked example: gearbox output shaft
+
+5.5 kW motor, gearbox output 250 rpm, 40 mm shaft, steel hub (100 MPa), conveyor with light shocks.
+
+1. **Torque:** T = 9550 · 5.5 / 250 = 210 N·m. With the factor, 1.25 · 210 = 263 N·m.
+2. **Force:** F_t = 2000 · 262.6 / 40 = 13,131 N
+3. **Key:** DIN 6885-1 gives a 12 × 8 mm key for a 40 mm shaft, with t₁ = 5 mm.
+4. **Length 56 mm:** l_tr = 56 − 12 = 44 mm, p = 13,131 / (3 · 44) = 99.5 MPa. Below the limit, but with no margin.
+5. **Length 63 mm:** l_tr = 51 mm, p = **85.8 MPa**. Choose this one; 51 mm is also within 1.3 · 40 = 52 mm.
+6. **Shear:** τ = 13,131 / (12 · 51) = 21.5 MPa, far below the 148 MPa allowed.
+
+With a gray cast iron hub at 60 MPa, the joint would need 73 mm of loaded length. A single key cannot provide that.
+
+## What if the key is not enough?
+
+A longer key is not always the answer. For a 50 mm shaft, T = 600 N·m, and K_A = 1.25, a limit of 100 MPa needs 86 mm of loaded length, but at most 65 mm counts. Four ways out:
+
+| Solution | Key | Pressure | Limit |
+|---|---|---|---|
+| Two keys, opposite each other | two 14 × 9 × 80 | 88 MPa | 100 MPa |
+| Shaft of 60 mm | 18 × 11 × 90 | 87 MPa | 100 MPa |
+| Quenched and tempered hub | 14 × 9 × 80 | 132 MPa | 150 MPa |
+| DIN 6892 limit, lowest R_e 305 MPa | 14 × 9 × 50 | 238 MPa | 275 MPa |
+
+Two keys carry 1.5 times the load, not twice, because small machining errors keep them from sharing it equally. Do not go to three keys; use a [spline, an interference fit, or a taper bush](/en/blog/shaft-hub-connections-keyed-flanged-shrink) instead.
+
+## Why does shear rarely decide?
+
+The width b that carries shear is at least 2.4 times the height h − t₁ that carries the pressure. For a 12 × 8 key the ratio is 4, so the shear stress is only a quarter of the pressure. Shear cannot take over before the pressure passes 355 MPa, and by then the hub is already crushed.
+
+## What this calculation leaves out
+
+- **Fatigue of the shaft.** A keyway weakens the shaft. See the [key design guide](/en/guides/parallel-key-design-101) for the stress concentration at the bottom of the keyway and the [shaft torsion calculator](/en/tools/shaft-torsion) for torsion.
+- **Wear.** When the torque reverses, the key moves in its slot and widens it, even at a low pressure.
+- **A thin hub.** If little material is left above the keyway, the hub cracks at the corner.
+
+## Common mistakes
+
+- **Counting the full length of a form A key.** A 12 × 8 × 32 key has 20 mm of loaded length. With 32 mm the pressure comes out 37% too low.
+- **Using the motor torque at the gearbox output.** The torque grows with the gear ratio.
+- **Choosing a key longer than the hub.** Keep it 5–10 mm shorter so that it sits fully inside.
+- **Relying on the key to hold the hub axially.** A parallel key does not stop the hub from sliding; use a retaining ring, a shoulder, or an end screw.
+
+## Related pages
+
+- [Parallel key sizes and tolerances (DIN 6885-1)](/en/reference/parallel-key-size-and-tolerance-table): sections, keyway depths, and P9, N9, and JS9 values for 6–500 mm shafts
+- [Key design guide](/en/guides/parallel-key-design-101): choosing the form, the keyway, and the notch effect
+- [Power, torque, and speed calculator](/en/tools/torque-power): to find the torque on the key
+
+## Sources
+
+- DIN 6892:2025-10, Parallel keys: calculation and design (method C)
+- DIN 6885-1:2021-11, Parallel keys, deep pattern: dimensions and tolerances
+- DIN 3990-1, Application factor K_A
+- KTR, [ROTEX coupling catalog](https://www.ktr.com/fileadmin/ktr/media/Tools_Downloads/kataloge/ROFLEX_ROTEX-ZS-DKM-SH_EN.pdf): permissible pressures for DIN 6892 method C
+- DS-Werk, [Passfeder berechnen](https://dswerk.de/passfeder-berechnung-din-6892/) (in German): cautious pressure values

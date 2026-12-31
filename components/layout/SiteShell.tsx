@@ -10,7 +10,6 @@ import LanguageSwitcher from "@/components/i18n/LanguageSwitcher";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import useDevRenderLogger from "@/components/monitoring/useDevRenderLogger";
 import { openCommandPalette } from "@/components/search/commandPaletteEvents";
-import { UnitSystemSwitcher } from "@/components/units/UnitSystemSwitcher";
 import { getBrandCopy } from "@/config/brand";
 import { getRoute } from "@/config/routes";
 import { navConfig, type NavLinkConfig } from "@/config/nav";
@@ -316,7 +315,6 @@ export default function SiteShell({ children, messages }: { children: ReactNode;
                 copy={messages.languageSwitcher}
                 onLocaleChange={() => setMobileMenuOpen(false)}
               />
-              <UnitSystemSwitcher />
             </form>
 
             <button
@@ -348,7 +346,6 @@ export default function SiteShell({ children, messages }: { children: ReactNode;
                     copy={messages.languageSwitcher}
                     onLocaleChange={() => setMobileMenuOpen(false)}
                   />
-                  <UnitSystemSwitcher />
                 </div>
 
                 <div className="space-y-2 px-4 pt-1">

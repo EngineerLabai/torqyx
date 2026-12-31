@@ -262,8 +262,8 @@
       "cta": "See all guides",
       "items": [
         {
-          "title": "Key Design 101",
-          "description": "Shaft–hub key sizing, shear and compressive stress checks, and standard key selection steps."
+          "title": "Choosing and Designing Keys",
+          "description": "Types of shaft keys, selection by shaft diameter, key length, and what the keyway does to the shaft."
         },
         {
           "title": "Beam Bending & Deflection",
@@ -1349,7 +1349,7 @@
       "reset": "Reset",
       "share": "Share Link",
       "tableTitle": "Comparison table",
-      "metricLabel": "Metric",
+      "metricLabel": "Value",
       "emptyMetrics": "No comparable metrics available.",
       "shareSuccess": "Link copied.",
       "shareFail": "Copy failed. You can copy the link manually.",
@@ -1365,7 +1365,7 @@
     },
     "toolDataActions": {
       "title": "Projects & Export",
-      "description": "Save this calculation to a local project or export inputs/outputs.",
+      "description": "Save this calculation to a project on this device or download the values as a file.",
       "openProjects": "Open projects",
       "projectLabel": "Save to project",
       "newProject": "New project",
@@ -1373,18 +1373,19 @@
       "defaultProject": "My Project",
       "save": "Save to Project",
       "savedMessage": "Saved to {project}.",
-      "exportLabel": "Export data",
-      "exportJson": "Export JSON",
-      "exportCsv": "Export CSV",
-      "exportHint": "Exports inputs and outputs only.",
+      "exportLabel": "Download the values",
+      "exportJson": "Download JSON",
+      "exportCsv": "Download CSV (Excel)",
+      "exportHint": "The file holds the inputs and results.",
       "sections": {
         "inputs": "Input",
-        "outputs": "Output"
+        "outputs": "Result"
       },
       "csvHeaders": {
         "section": "Section",
-        "key": "Key",
-        "value": "Value"
+        "key": "Name",
+        "value": "Value",
+        "unit": "Unit"
       }
     },
     "toolTrustPanel": {
@@ -1526,77 +1527,66 @@
     },
     "unitConverter": {
       "input": {
-        "title": "What conversion do you need?",
-        "description": "Pick the category first, then select source and target units. Results update automatically.",
-        "categoryLabel": "Which category are you working on?",
-        "fromLabel": "Which unit are you starting from?",
-        "toLabel": "Which unit should it convert to?",
-        "valueLabel": "How many units?",
+        "title": "Unit conversion",
+        "description": "Choose the quantity and the units, then enter a value. The result updates at once.",
+        "categoryLabel": "Quantity",
+        "fromLabel": "From",
+        "toLabel": "To",
+        "valueLabel": "Value",
         "valuePlaceholder": "e.g. 100",
         "swapLabel": "Swap",
         "categories": {
           "length": "Length",
           "force": "Force",
           "pressure": "Pressure",
-          "energy": "Energy"
+          "energy": "Energy",
+          "torque": "Torque",
+          "power": "Power"
         }
       },
       "result": {
-        "title": "Result Flow",
-        "description": "See what we did, how we calculated, and what it means.",
-        "step1Title": "1. What did we do?",
-        "step1Body": "We first converted the input to the base unit, then to the target unit.",
-        "step2Title": "2. How did we calculate?",
-        "formulaLabel": "Formula",
-        "step3Title": "3. What does the result mean?",
-        "step3Body": "This value is the equivalent in the target unit. Base unit: {baseValue} {baseUnit}"
+        "title": "Result",
+        "description": "The value is converted to the base unit first and then to the target unit."
       },
       "visual": {
-        "title": "Visual Flow",
-        "description": "Shows the conversion path at a glance.",
-        "downloadLabel": "Download visual",
+        "title": "Conversion path",
+        "description": "Input, base unit, and result side by side.",
+        "downloadLabel": "Download image",
         "previewAlt": "Conversion preview",
-        "helperText": "PNG is crisp; SVG is ideal for vector output.",
+        "helperText": "PNG for sharing, SVG for editing in a drawing.",
         "downloadPng": "conversion.png",
         "downloadSvg": "conversion.svg",
         "inputLabel": "Input",
-        "baseLabel": "Base",
-        "outputLabel": "Output",
-        "diagramLabel": "Conversion flow"
+        "baseLabel": "Base unit",
+        "outputLabel": "Result",
+        "diagramLabel": "Conversion path"
       },
       "errors": {
-        "missingUnits": "Selected units were not found.",
-        "invalidNumber": "Please enter a valid value."
-      },
-      "steps": {
-        "input": "Input: {value} {unit}",
-        "toBase": "Convert to base unit: {input} * {factor} = {value} {unit}",
-        "toOutput": "Convert to output unit: {base} / {factor} = {value} {unit}"
+        "missingUnits": "The selected units were not found.",
+        "invalidNumber": "Enter a valid number."
       },
       "explanation": {
         "title": "Formula and variables",
         "variables": [
           {
-            "symbol": "V_in",
-            "description": "The input value."
+            "symbol": "V_1",
+            "description": "The value you entered."
           },
           {
-            "symbol": "V_out",
+            "symbol": "V_2",
             "description": "The result in the target unit."
           },
           {
-            "symbol": "factor_from",
-            "description": "Conversion factor from the source unit to the base unit."
+            "symbol": "c_1",
+            "description": "The source unit expressed in the base unit."
           },
           {
-            "symbol": "factor_to",
-            "description": "Conversion factor from the target unit to the base unit."
+            "symbol": "c_2",
+            "description": "The target unit expressed in the base unit."
           }
         ],
         "notes": [
-          "Conversions are based on the selected category's base unit.",
-          "Useful for reporting and quick checks.",
-          "Rounding is for display only; raw values are used in calculations."
+          "Only the display is rounded; the calculation uses the full value."
         ]
       }
     },

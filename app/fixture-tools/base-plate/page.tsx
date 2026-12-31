@@ -7,6 +7,8 @@ import { useLocale } from "@/components/i18n/LocaleProvider";
 import { qualityReportActionsCopy } from "@/data/quality-tools/report-actions";
 import { useAutosaveDraft } from "@/hooks/useAutosaveDraft";
 import { assertNoTurkish } from "@/utils/i18n-assert";
+import { UnitSystemSwitcher } from "@/components/units/UnitSystemSwitcher";
+import { UnitSystemProvider } from "@/contexts/UnitSystemContext";
 import { UnitInput } from "@/components/units/UnitInput";
 import { UnitDisplay } from "@/components/units/UnitDisplay";
 
@@ -120,7 +122,7 @@ const basePlateCopy: Record<"tr" | "en", BasePlateCopy> = {
       spanLmm: "Plaka açıklığı L [mm]",
       widthBmm: "Plaka genişliği b [mm]",
       equivalentLoadN: "Eşdeğer yük F [N]",
-      allowableDeflectionMm: "İzin verilebilir sehim ? [mm]",
+      allowableDeflectionMm: "İzin verilen sehim δ [mm]",
       material: "Malzeme (E ve yoğunluk)",
     },
     materialLabels: {
@@ -151,7 +153,7 @@ const basePlateCopy: Record<"tr" | "en", BasePlateCopy> = {
     addNoteRow: "Not satırı ekle",
     remove: "Sil",
     references: [
-      "Yaklaşım: ? = F*L^3 / (4*E*b*t^3), t için çözülür.",
+      "Yaklaşım: δ = F·L³ / (4·E·b·t³), t için çözülür.",
       "E birimi N/mm² (Çelik 210000, Alüminyum 70000).",
       "Standart kalınlık seçimi üretim ve tedarik kolaylığı sağlar.",
       "Nihai tasarımda FEA ve makina tabla verisiyle doğrulama yapın.",
@@ -176,7 +178,7 @@ const basePlateCopy: Record<"tr" | "en", BasePlateCopy> = {
       spanLmm: "Plate span L [mm]",
       widthBmm: "Plate width b [mm]",
       equivalentLoadN: "Equivalent load F [N]",
-      allowableDeflectionMm: "Allowable deflection ? [mm]",
+      allowableDeflectionMm: "Allowable deflection δ [mm]",
       material: "Material (E and density)",
     },
     materialLabels: {
@@ -207,7 +209,7 @@ const basePlateCopy: Record<"tr" | "en", BasePlateCopy> = {
     addNoteRow: "Add Note Row",
     remove: "Remove",
     references: [
-      "Model: ? = F*L^3 / (4*E*b*t^3), solved for t.",
+      "Model: δ = F·L³ / (4·E·b·t³), solved for t.",
       "Use E in N/mm² (Steel 210000, Aluminum 70000).",
       "Standard thickness selection improves sourcing and manufacturing consistency.",
       "Validate final design with FEA and machine-table constraints.",
@@ -289,7 +291,7 @@ function pickStandardThickness(value: number): number {
   return Math.ceil(value / 10) * 10;
 }
 
-export default function BasePlatePage() {
+function BasePlateTool() {
   const { locale } = useLocale();
   const copy = basePlateCopy[locale];
   const actionsCopy = qualityReportActionsCopy[locale];
@@ -444,7 +446,10 @@ export default function BasePlatePage() {
         </section>
 
         <section className="rounded-2xl border border-slate-200 bg-white p-5 text-xs shadow-sm">
-          <h2 className="mb-3 text-sm font-semibold text-slate-900">{copy.sections.inputs}</h2>
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <h2 className="text-sm font-semibold text-slate-900">{copy.sections.inputs}</h2>
+            <UnitSystemSwitcher />
+          </div>
           <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-5">
             <label className="space-y-1">
               <span className="block text-[11px] font-medium text-slate-700">{copy.fields.spanLmm}</span>
@@ -485,7 +490,7 @@ export default function BasePlatePage() {
               <ResultRow label={copy.results.deflectionAtRounded} value={<UnitDisplay value={calculated.deflectionAtRounded} unit="mm" />} />
               <div className="rounded-lg bg-slate-50 p-3 text-[11px] text-slate-700">
                 <p className="font-semibold text-slate-900">{copy.results.formula}</p>
-                <p className="mt-1">? = F*L^3 / (4*E*b*t^3)</p>
+                <p className="mt-1">δ = F·L³ / (4·E·b·t³)</p>
                 <p className="mt-1">{`E = ${calculated.eValue.toFixed(0)} N/mm²`}</p>
               </div>
             </div>
@@ -578,5 +583,14 @@ function ResultRow({ label, value }: { label: string; value: React.ReactNode }) 
       <span className="text-[11px] text-slate-600">{label}</span>
       <span className="font-mono text-[11px] font-semibold text-slate-900">{value}</span>
     </div>
+  );
+}
+
+/** The only calculator that can show inches and pounds, so the unit switch lives here. */
+export default function BasePlatePage() {
+  return (
+    <UnitSystemProvider>
+      <BasePlateTool />
+    </UnitSystemProvider>
   );
 }

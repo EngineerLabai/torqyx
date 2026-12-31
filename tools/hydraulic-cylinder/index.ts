@@ -1,15 +1,16 @@
-import type { ToolCompareMetric, ToolDefinition, ToolInputMeta } from "@/tools/_shared/types";
+import type { ToolDefinition, ToolInputMeta } from "@/tools/_shared/types";
 import type { HydraulicCylinderInput, HydraulicCylinderResult } from "./types";
 import { calculateHydraulicCylinder, DEFAULT_INPUT } from "./logic";
 import InputSection from "./InputSection";
 import ResultSection from "./ResultSection";
 import VisualizationSection from "./VisualizationSection";
+import { hydraulicCylinderReport } from "./report";
 
 const INPUT_META: ToolInputMeta[] = [
-  { key: "pressure", label: "Basınç", unit: "bar", min: 0.1 },
-  { key: "bore", label: "Silindir çapı", unit: "mm", min: 1 },
-  { key: "rod", label: "Mil çapı", unit: "mm", min: 0 },
-  { key: "flow", label: "Debi", unit: "L/dk", min: 0.1 },
+  { key: "pressure", min: 0.1 },
+  { key: "bore", min: 1 },
+  { key: "rod", min: 0 },
+  { key: "flow", min: 0.1 },
 ];
 
 export const hydraulicCylinderTool: ToolDefinition<HydraulicCylinderInput, HydraulicCylinderResult> = {
@@ -34,21 +35,5 @@ export const hydraulicCylinderTool: ToolDefinition<HydraulicCylinderInput, Hydra
     tr: [{ title: "ISO 6020 (Hidrolik silindirler)" }],
     en: [{ title: "ISO 6020 (Hydraulic cylinders)" }],
   },
-  compareMetrics: [
-    {
-      key: "forceExtend",
-      label: "İleri kuvvet (kN)",
-      getValue: (result) => (result.forceExtend === null ? null : Number(result.forceExtend.toFixed(1))),
-    },
-    {
-      key: "forceRetract",
-      label: "Geri kuvvet (kN)",
-      getValue: (result) => (result.forceRetract === null ? null : Number(result.forceRetract.toFixed(1))),
-    },
-    {
-      key: "speedExtend",
-      label: "İleri hız (mm/s)",
-      getValue: (result) => (result.speedExtend === null ? null : Number(result.speedExtend.toFixed(1))),
-    },
-  ] satisfies ToolCompareMetric<HydraulicCylinderInput, HydraulicCylinderResult>[],
+  report: hydraulicCylinderReport,
 };

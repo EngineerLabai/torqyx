@@ -7,6 +7,8 @@ import ToolDocTabs from "@/components/tools/ToolDocTabs";
 import type { ToolDocsResponse } from "@/lib/toolDocs/types";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { withLocalePrefix } from "@/utils/locale-path";
+import { useNumberFormat } from "@/hooks/useNumberFormat";
+import FormulaText from "@/components/tools/FormulaText";
 
 type ContactRatioCalculatorClientProps = {
   initialDocs?: ToolDocsResponse | null;
@@ -16,11 +18,11 @@ const t = (locale: "tr" | "en", tr: string, en: string) => (locale === "tr" ? tr
 
 export default function ContactRatioCalculatorPage({ initialDocs }: ContactRatioCalculatorClientProps) {
   const { locale } = useLocale();
-  const title = t(locale, "Kontak Oranı Hesaplayıcı", "Contact Ratio Calculator");
+  const title = t(locale, "Kavrama Oranı Hesabı", "Contact Ratio Calculator");
   const description = t(
     locale,
-    "ISO/DIN full-depth varsayımlarıyla e_alpha (profil) ve e_beta (overlap) hesaplar, toplam temas oranını verir.",
-    "Calculates e_alpha (profile) and e_beta (overlap) with ISO/DIN full-depth assumptions and returns total contact ratio.",
+    "Dişli çiftinde ortalama kaç diş aynı anda yük taşıyor? Profil ve örtme oranını, bunlardan da toplam kavrama oranını bulun.",
+    "How many tooth pairs carry the load at the same time, on average? Find the profile and overlap ratios and the total contact ratio.",
   );
 
   return (
@@ -34,6 +36,7 @@ export default function ContactRatioCalculatorPage({ initialDocs }: ContactRatio
 }
 
 function ContactRatioCalculator() {
+  const { num } = useNumberFormat();
   const { locale } = useLocale();
   const [inp, setInp] = useState({
     module: "2",
@@ -90,12 +93,12 @@ function ContactRatioCalculator() {
     <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
       <header className="mb-3 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-base font-semibold text-slate-900">{t(locale, "Kontak Oranı Hesaplayıcı", "Contact Ratio Calculator")}</h2>
+          <h2 className="text-base font-semibold text-slate-900">{t(locale, "Kavrama Oranı Hesabı", "Contact Ratio Calculator")}</h2>
           <p className="text-sm text-slate-700">
             {t(
               locale,
-              "ISO/DIN standart full-depth (ha* ~ 1, hf* ~ 1,25) için e_alpha (profil) ve e_beta (overlap) hesaplar. Beta = 0 için helis katkısı 0 olur.",
-              "Computes e_alpha (profile) and e_beta (overlap) for ISO/DIN standard full-depth (ha* ~ 1, hf* ~ 1.25). For beta = 0, helix contribution is zero.",
+              "Düz ve helis dişliler içindir. Düz dişlide (β = 0) örtme oranı sıfırdır.",
+              "For spur and helical gears. In a spur gear (β = 0) the overlap ratio is zero.",
             )}
           </p>
         </div>
@@ -103,13 +106,13 @@ function ContactRatioCalculator() {
       </header>
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        <Field label={t(locale, "Modül mn [mm]", "Module mn [mm]")} value={inp.module} onChange={(v) => setInp({ ...inp, module: v })} />
+        <Field label={t(locale, "Normal modül m_n [mm]", "Normal module m_n [mm]")} value={inp.module} onChange={(v) => setInp({ ...inp, module: v })} />
         <Field label={t(locale, "Pinyon diş sayısı z1", "Pinion tooth count z1")} value={inp.z1} onChange={(v) => setInp({ ...inp, z1: v })} />
         <Field label={t(locale, "Çark diş sayısı z2", "Gear tooth count z2")} value={inp.z2} onChange={(v) => setInp({ ...inp, z2: v })} />
-        <Field label={t(locale, "Normal basınç açısı α_n [deg]", "Normal pressure angle α_n [deg]")} value={inp.alpha} onChange={(v) => setInp({ ...inp, alpha: v })} />
-        <Field label={t(locale, "Helis açısı β [deg]", "Helix angle β [deg]")} value={inp.beta} onChange={(v) => setInp({ ...inp, beta: v })} />
+        <Field label={t(locale, "Normal basınç açısı α_n [°]", "Normal pressure angle α_n [°]")} value={inp.alpha} onChange={(v) => setInp({ ...inp, alpha: v })} />
+        <Field label={t(locale, "Helis açısı β [°]", "Helix angle β [°]")} value={inp.beta} onChange={(v) => setInp({ ...inp, beta: v })} />
         <Field label={t(locale, "Diş genişliği b [mm]", "Face width b [mm]")} value={inp.faceWidth} onChange={(v) => setInp({ ...inp, faceWidth: v })} />
-        <Field label={t(locale, "Addendum katsayısı ha*", "Addendum coefficient ha*")} value={inp.addendum} onChange={(v) => setInp({ ...inp, addendum: v })} />
+        <Field label={t(locale, "Diş başı katsayısı h_a*", "Addendum coefficient h_a*")} value={inp.addendum} onChange={(v) => setInp({ ...inp, addendum: v })} />
         <div className="flex items-end">
           <button
             type="button"
@@ -123,27 +126,30 @@ function ContactRatioCalculator() {
 
       {res ? (
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          <Result label={t(locale, "Profil kontak oranı e_alpha", "Profile contact ratio e_alpha")} value={res.eAlpha.toFixed(3)} />
-          <Result label={t(locale, "Overlap oranı e_beta", "Overlap ratio e_beta")} value={res.eBeta.toFixed(3)} />
+          <Result label={t(locale, "Profil kavrama oranı ε_α", "Profile contact ratio ε_α")} value={num(res.eAlpha, 3)} />
+          <Result label={t(locale, "Örtme oranı ε_β", "Overlap ratio ε_β")} value={num(res.eBeta, 3)} />
           <Result
-            label={t(locale, "Toplam kontak oranı e", "Total contact ratio e")}
-            value={res.eTotal.toFixed(3)}
+            label={t(locale, "Toplam kavrama oranı ε_γ", "Total contact ratio ε_γ")}
+            value={num(res.eTotal, 3)}
             tone={res.eTotal >= 1.2 ? "ok" : res.eTotal >= 1 ? "neutral" : "warn"}
           />
-          <Result label={t(locale, "Transvers modül m_t [mm]", "Transverse module m_t [mm]")} value={res.mTrans.toFixed(3)} />
-          <Result label={t(locale, "Transvers basınç açısı α_t [deg]", "Transverse pressure angle α_t [deg]")} value={((res.alphaT * 180) / Math.PI).toFixed(2)} />
-          <Result label={t(locale, "Eksen mesafesi a [mm]", "Center distance a [mm]")} value={res.centerDistance.toFixed(2)} />
+          <Result label={t(locale, "Alın modülü m_t [mm]", "Transverse module m_t [mm]")} value={num(res.mTrans, 3)} />
+          <Result label={t(locale, "Alın basınç açısı α_t [°]", "Transverse pressure angle α_t [°]")} value={num((res.alphaT * 180) / Math.PI, 2)} />
+          <Result label={t(locale, "Eksen mesafesi a [mm]", "Center distance a [mm]")} value={num(res.centerDistance, 2)} />
         </div>
       ) : (
         <p className="mt-3 text-xs text-red-600">{t(locale, "Pozitif ve geçerli standart değerler giriniz.", "Enter positive and valid standard values.")}</p>
       )}
 
       <p className="mt-3 text-[11px] text-slate-600">
-        {t(
-          locale,
-          "e_alpha formülünde baz hatvesi p_b = π·m_t·cos(α_t) kullanıldı. e_beta = b*sin(β)/(π·mn); beta = 0 için e_beta = 0. ha* = 1 (standart addendum). hf* ~ 1,25 için dip emniyeti kontrolü ayrıca yapılmalıdır.",
-          "In the e_alpha formula, base pitch p_b = π·m_t·cos(α_t) is used. e_beta = b*sin(β)/(π·mn); for beta = 0, e_beta = 0. ha* = 1 (standard addendum). Root safety should be checked separately for hf* ~ 1.25.",
-        )}
+        <FormulaText
+          prose
+          text={t(
+            locale,
+            "ε_α, kavrama boyunun temel daire hatvesine (p_b = π · m_t · cos α_t) oranıdır; ε_β = b · sin β / (π · m_n). Standart dişte diş başı katsayısı 1 alınır. Diş dibi dayanımı burada kontrol edilmez.",
+            "ε_α is the length of contact divided by the base pitch (p_b = π · m_t · cos α_t); ε_β = b · sin β / (π · m_n). A standard tooth has an addendum coefficient of 1. The strength of the tooth root is not checked here.",
+          )}
+        />
       </p>
     </section>
   );
@@ -164,7 +170,7 @@ function Header({ title, description }: { title: string; description: string }) 
             {t(locale, "← Tüm hesaplayıcılar", "← All calculators")}
           </Link>
           <span className="rounded-full bg-sky-50 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-sky-700">
-            {t(locale, "Kontak Oranı", "Contact Ratio")}
+            {t(locale, "Kavrama Oranı", "Contact Ratio")}
           </span>
         </div>
         <h1 className="text-balance text-2xl font-semibold leading-snug text-slate-900 md:text-3xl">{title}</h1>
@@ -185,7 +191,9 @@ function Field({
 }) {
   return (
     <label className="space-y-1">
-      <span className="block text-[11px] font-medium text-slate-700">{label}</span>
+      <span className="block text-[11px] font-medium text-slate-700">
+        <FormulaText text={label} prose />
+      </span>
       <input
         type="number"
         min="0"
@@ -207,7 +215,9 @@ function Result({ label, value, tone = "neutral" }: { label: string; value: stri
 
   return (
     <div className={`flex items-center justify-between rounded-lg px-3 py-2 text-xs ${toneClass}`}>
-      <span className="text-slate-600">{label}</span>
+      <span className="text-slate-600">
+        <FormulaText text={label} prose />
+      </span>
       <span className="font-mono text-[12px] font-semibold">{value}</span>
     </div>
   );

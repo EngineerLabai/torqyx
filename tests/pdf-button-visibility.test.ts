@@ -2,7 +2,6 @@ import { createElement, type ComponentType, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { LocaleProvider } from "@/components/i18n/LocaleProvider";
-import { UnitSystemProvider } from "@/contexts/UnitSystemContext";
 import ToolPage from "@/components/tools/ToolPage";
 import GenericToolPage from "@/components/tools/GenericToolPage";
 import { boltCalculatorTool } from "@/tools/bolt-calculator";
@@ -36,16 +35,8 @@ describe("Tool page PDF button visibility outside folded panel", () => {
       initialLocale?: "tr" | "en";
       children?: ReactNode;
     }>;
-    const UnitWrapper = UnitSystemProvider as unknown as ComponentType<{
-      defaultSystem?: "SI" | "Imperial" | "Mixed";
-      children?: ReactNode;
-    }>;
     return renderToStaticMarkup(
-      createElement(
-        LocaleWrapper,
-        { initialLocale: locale },
-        createElement(UnitWrapper, { defaultSystem: "SI" }, node),
-      ),
+      createElement(LocaleWrapper, { initialLocale: locale }, node),
     );
   };
 

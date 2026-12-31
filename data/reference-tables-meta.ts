@@ -28,14 +28,14 @@ export const REFERENCE_TABLE_METADATA: readonly ReferenceTableMeta[] = [
   {
     path: "/reference/kama-olculeri-ve-tolerans-tablosu",
     datePublished: "2026-05-15",
-    dateModified: "2026-12-13",
+    dateModified: "2026-12-31",
     title: {
       tr: "Paralel Kama Ölçüleri ve Tolerans Tablosu (DIN 6885-1)",
       en: "Parallel Key Size & Tolerance Table (DIN 6885-1)",
     },
     description: {
-      tr: "6–500 mm mil çapları için DIN 6885-1 / ISO 773 kama b×h ölçüleri, t1/t2 kanal derinlikleri, P9/JS9 toleransları ve tork kapasitesi.",
-      en: "DIN 6885-1 and ISO 773 parallel key table for 6–500 mm shafts: b×h sections, t1/t2 keyway depths, P9/JS9 tolerances, and torque capacity.",
+      tr: "6–500 mm miller için DIN 6885-1 kama ölçüleri: b×h kesiti, t1 ve t2 kanal derinliği, N9, JS9 ve P9 toleransları, standart boylar ve tork.",
+      en: "DIN 6885-1 parallel key sizes for 6–500 mm shafts: b×h section, t1 and t2 keyway depth, N9, JS9, and P9 tolerances, standard lengths, and torque.",
     },
   },
   {

@@ -80,9 +80,13 @@ const InlineCode = ({ className, ...props }: HTMLAttributes<HTMLElement>) => {
   return <code className={mergeClassName(baseClass, className)} {...props} />;
 };
 
+/** Text blocks on this site hold calculation steps, not program code, so they read like the rest of the text. */
 const Pre = ({ className, ...props }: HTMLAttributes<HTMLPreElement>) => (
   <pre
-    className={mergeClassName("overflow-x-auto rounded-2xl bg-slate-950 p-4 text-[13px] text-slate-100 md:text-sm", className)}
+    className={mergeClassName(
+      "whitespace-pre-wrap break-words rounded-r-xl border-l-4 border-slate-300 bg-slate-50 px-4 py-3 font-sans text-base leading-8 text-slate-900 [&>code]:bg-transparent [&>code]:p-0 [&>code]:font-sans [&>code]:text-base [&>code]:text-slate-900",
+      className,
+    )}
     {...props}
   />
 );

@@ -5,7 +5,6 @@ import matter from "gray-matter";
 import GithubSlugger from "github-slugger";
 import type { Locale } from "@/utils/locale";
 import { isContentIndexable } from "@/utils/content-quality";
-import { getContentSupplement } from "@/utils/content-supplements";
 
 const CONTENT_ROOT = path.join(process.cwd(), "content");
 
@@ -131,16 +130,6 @@ const stripMarkdown = (value: string) => {
     .trim();
 };
 
-const normalizeText = (value: string) =>
-  value
-    .toLowerCase()
-    .replace(/ı/g, "i")
-    .normalize("NFKD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9\s-]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-
 export const extractToc = (content: string, minLevel = 2, maxLevel = 4): TocItem[] => {
   const slugger = new GithubSlugger();
   const items: TocItem[] = [];
@@ -172,43 +161,6 @@ export const extractToc = (content: string, minLevel = 2, maxLevel = 4): TocItem
   }
 
   return items;
-};
-
-const GUIDE_REQUIRED_SECTION_GROUPS = [
-  {
-    label: "Problem / Amaç",
-    alternatives: ["Problem / Amaç", "Problem / Objective"],
-  },
-  {
-    label: "Varsayımlar",
-    alternatives: ["Varsayımlar", "Assumptions"],
-  },
-  {
-    label: "Adım adım yöntem",
-    alternatives: ["Adım adım yöntem", "Step by step method"],
-  },
-  {
-    label: "Sık hatalar",
-    alternatives: ["Sık hatalar", "Common mistakes"],
-  },
-  {
-    label: "İlgili hesaplayıcılar",
-    alternatives: ["İlgili hesaplayıcılar", "Related calculators"],
-  },
-] as const;
-
-const ensureGuideSections = (content: string, sourcePath: string) => {
-  const toc = extractToc(content, 2, 4);
-  const headings = new Set(toc.map((item) => normalizeText(item.text)));
-  const missing = GUIDE_REQUIRED_SECTION_GROUPS.filter(
-    (group) => !group.alternatives.some((section) => headings.has(normalizeText(section))),
-  ).map((group) => group.label);
-
-  if (missing.length > 0) {
-    throw new Error(
-      `[content] Guides must include sections (${missing.join(", ")}) in ${sourcePath}`,
-    );
-  }
 };
 
 const validateFrontmatter = (data: Record<string, unknown>, sourcePath: string): ContentFrontmatter => {
@@ -333,17 +285,13 @@ const ensureUniqueSlugs = (items: ParsedContentItem[], type: ContentType, locale
   }
 };
 
-const parseContentFile = async (sourcePath: string, type: ContentType, slug: string, locale: Locale): Promise<ParsedContentItem> => {
+const parseContentFile = async (sourcePath: string, type: ContentType, slug: string): Promise<ParsedContentItem> => {
   const raw = await fs.readFile(sourcePath, "utf8");
   const { data, content } = matter(raw);
   const frontmatter = validateFrontmatter(data as Record<string, unknown>, sourcePath);
 
-  if (type === "guides") {
-    ensureGuideSections(content, sourcePath);
-  }
-
-  const enrichedContent = `${content.trim()}\n${getContentSupplement(type, slug, locale)}`.trim();
-  const readingTimeMinutes = normalizeReadingTime(frontmatter.readingTime, enrichedContent);
+  const body = content.trim();
+  const readingTimeMinutes = normalizeReadingTime(frontmatter.readingTime, body);
 
   return {
     slug,
@@ -363,7 +311,7 @@ const parseContentFile = async (sourcePath: string, type: ContentType, slug: str
     image: frontmatter.image,
     cover: frontmatter.cover,
     og: frontmatter.og,
-    content: enrichedContent,
+    content: body,
     sourcePath,
   };
 };
@@ -386,7 +334,7 @@ export const getContentItems = async (type: ContentType, options: ContentQueryOp
   const locale = options.locale ?? "tr";
   const files = await readContentFiles(type, locale);
   const items = await Promise.all(
-    files.map((file) => parseContentFile(file.path, type, file.slug, file.locale)),
+    files.map((file) => parseContentFile(file.path, type, file.slug)),
   );
   ensureUniqueSlugs(items, type, locale);
 
@@ -464,7 +412,7 @@ export const getContentBySlug = async (type: ContentType, slug: string, options:
   const resolvedPath = await resolveContentPath(type, slug, locale);
   if (!resolvedPath) return null;
 
-  const item = await parseContentFile(resolvedPath, type, slug, locale);
+  const item = await parseContentFile(resolvedPath, type, slug);
   if (!includeDrafts && item.draft) return null;
   return item;
 };

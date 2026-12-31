@@ -1,54 +1,16 @@
-export interface ReportParameter {
-  label: string;
-  value: string | number;
-  unit?: string;
-}
+import type { ToolReport } from "@/tools/_shared/report";
+import type { Locale } from "@/utils/locale";
 
-export interface ReportFormula {
-  label: string;
-  latex: string;
-  description?: string;
-}
-
-export interface ReportResult {
-  label: string;
-  value: string | number;
-  unit?: string;
-  status: "pass" | "fail" | "warning" | "info";
-}
-
-export interface ReportCalculationStep {
-  id: string;
-  name: string;
-  formula: string;
-  variables: ReportParameter[];
-  result: string | number;
-  unit: string;
-  standard?: string;
-  status: ReportResult["status"];
-}
-
-export interface ReportStandard {
-  code: string;
-  title: string;
-  url?: string;
-}
-
-export interface ReportData {
+/** What the browser sends to `/api/generate-pdf`: texts and numbers are already written in the page language. */
+export type ReportData = ToolReport & {
+  locale: Locale;
   toolName: string;
-  toolId: string;
-  parameters: ReportParameter[];
-  formulas: ReportFormula[];
-  results: ReportResult[];
-  standards: ReportStandard[];
-  calculationSteps?: ReportCalculationStep[];
-  calculationDate: string;
-  unitSystem: 'SI' | 'Imperial' | 'Mixed'; // Unit system used for the report
-  notes?: string;
-}
+  /** Path of the calculator, for the link in the report: `/tr/tools/kama-hesabi`. */
+  path: string;
+  formulas: string[];
+  assumptions: string[];
+  references: string[];
+};
 
-export interface User {
-  id: string;
-  name?: string | null;
-  email?: string | null;
-}
+/** The date is added when the button is pressed, so it is right in the visitor's time zone. */
+export type DatedReport = ReportData & { date: string };

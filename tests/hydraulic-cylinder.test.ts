@@ -85,10 +85,10 @@ describe("hydraulic cylinder calculator", () => {
   });
 
   it("handles locale thousands grouping when locale is provided", () => {
-    // TR: '.' is thousands, ',' is decimal
+    // TR: '.' groups thousands when a decimal comma follows; a single '.' is the decimal point of a number box
     const trRes = calculateHydraulicCylinder({
       pressure: "160",
-      bore: "1.000",
+      bore: "1.000,0",
       rod: "500",
       flow: "25",
       efficiency: "90",

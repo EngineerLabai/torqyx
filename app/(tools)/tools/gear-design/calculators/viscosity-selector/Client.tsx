@@ -7,6 +7,7 @@ import ToolDocTabs from "@/components/tools/ToolDocTabs";
 import type { ToolDocsResponse } from "@/lib/toolDocs/types";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { withLocalePrefix } from "@/utils/locale-path";
+import { useNumberFormat } from "@/hooks/useNumberFormat";
 
 type ViscositySelectorClientProps = {
   initialDocs?: ToolDocsResponse | null;
@@ -34,6 +35,7 @@ export default function ViscositySelectorPage({ initialDocs }: ViscositySelector
 }
 
 function ViscositySelector() {
+  const { num } = useNumberFormat();
   const { locale } = useLocale();
   const [inp, setInp] = useState({
     ks: "25",
@@ -124,7 +126,7 @@ function ViscositySelector() {
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <Result label={t(locale, "Önerilen ISO VG", "Recommended ISO VG")} value={`VG ${res.grade}`} />
           <Result label={t(locale, "Alternatif aralık", "Alternative range")} value={`VG ${res.lower} - VG ${res.upper}`} />
-          <Result label={t(locale, "ks/v faktörü", "ks/v factor")} value={res.factor.toFixed(2)} />
+          <Result label={t(locale, "ks/v faktörü", "ks/v factor")} value={num(res.factor, 2)} />
           <Result
             label={t(locale, "Yöntem", "Method")}
             value={
@@ -135,8 +137,8 @@ function ViscositySelector() {
                   : t(locale, "Sıçratmalı", "Splash")
             }
           />
-          <Result label={t(locale, "Hız v [m/s]", "Speed v [m/s]")} value={res.v.toFixed(2)} />
-          <Result label={t(locale, "Hedef yağ T [°C]", "Target oil T [°C]")} value={res.temp.toFixed(1)} />
+          <Result label={t(locale, "Hız v [m/s]", "Speed v [m/s]")} value={num(res.v, 2)} />
+          <Result label={t(locale, "Hedef yağ T [°C]", "Target oil T [°C]")} value={num(res.temp, 1)} />
         </div>
       ) : (
         <p className="mt-3 text-xs text-red-600">

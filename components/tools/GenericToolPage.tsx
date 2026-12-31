@@ -6,6 +6,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 import PageShell from "@/components/layout/PageShell";
 import ToolDocTabs from "@/components/tools/ToolDocTabs";
 import ToolActions from "@/components/tools/ToolActions";
+import CalculationSteps from "@/components/tools/CalculationSteps";
 import ToolDataActions from "@/components/tools/ToolDataActions";
 import ToolTrustPanel from "@/components/tools/ToolTrustPanel";
 import ToolMethodNotes from "@/components/tools/ToolMethodNotes";
@@ -16,15 +17,14 @@ import { useLocale } from "@/components/i18n/LocaleProvider";
 import AdvisorPanel from "@/src/components/tools/AdvisorPanel";
 import { getAdvisorInsights } from "@/src/lib/advisor/engine";
 import { useFeatureGate } from "@/hooks/useFeatureGate";
-import { useUnitSystem } from "@/contexts/UnitSystemContext";
-import { getToolPdfConverter } from "@/lib/pdf/reportConverters";
-import type { ReportData } from "@/lib/pdf/types";
+import { createReportData } from "@/lib/pdf/reportData";
 import { formatMessage, getMessages } from "@/utils/messages";
 import { resolveLocalizedValue } from "@/utils/locale-values";
 import { withLocalePrefix } from "@/utils/locale-path";
 import { buildShareUrl, decodeToolState, encodeToolState } from "@/utils/tool-share";
 import { warnIfEnglishLabelsInTurkish } from "@/utils/ui-labels";
-import { getToolById, type ToolDefinition, type ToolInputDefinition, type ToolInputOption } from "@/tools/registry";
+import { withUnit } from "@/tools/_shared/report";
+import { buildGenericReport, getToolById, type ToolDefinition, type ToolInputDefinition, type ToolInputOption } from "@/tools/registry";
 import { getToolMethodNotes } from "@/lib/tool-method-notes";
 import { toolCatalog, getToolCopy } from "@/tools/_shared/catalog";
 import { categoryLabels } from "@/src/lib/i18n/categoryLabels";
@@ -36,22 +36,6 @@ type GenericToolPageProps = {
   toolId: string;
   initialDocs?: ComponentProps<typeof ToolDocTabs>["initialDocs"];
 };
-
-function buildGenericPdfReportData(
-  tool: ToolDefinition<GenericToolInputs, Record<string, unknown>> | null,
-  normalizedInputs: Record<string, unknown> | null,
-  gatedResults: Record<string, unknown> | null,
-  localizedTitle: string,
-  unitSystem: "SI" | "Imperial" | "Mixed",
-): ReportData | null {
-  if (!tool || !normalizedInputs || !gatedResults) return null;
-  try {
-    const converter = getToolPdfConverter<Record<string, unknown>, Record<string, unknown>>(tool.id);
-    return converter(normalizedInputs, gatedResults, tool.id, localizedTitle, unitSystem);
-  } catch {
-    return null;
-  }
-}
 
 type ChartModule = typeof import("chart.js");
 type ChartInstance = import("chart.js").Chart;
@@ -119,13 +103,11 @@ function SearchParamsLoader({
 
 export default function GenericToolPage({ toolId, initialDocs }: GenericToolPageProps) {
   const { locale } = useLocale();
-  const { system } = useUnitSystem();
   const messages = getMessages(locale);
   const copy = messages.components.genericToolPage;
   const toolPageCopy = messages.components.toolPage;
   const validationCopy = messages.components.toolValidation;
   const calcFailedCopy = copy.calcFailed;
-  const common = messages.common;
   const tool = getToolById(toolId) as ToolDefinition<GenericToolInputs, Record<string, unknown>> | null;
   const catalogEntry = tool ? toolCatalog.find((item) => item.id === tool.id) ?? null : null;
   const catalogCopy = catalogEntry ? getToolCopy(catalogEntry, locale) : null;
@@ -194,13 +176,14 @@ export default function GenericToolPage({ toolId, initialDocs }: GenericToolPage
   }, [pathname, values]);
   const reportBase = tool ? withLocalePrefix(`/tools/${tool.id}/report`, locale) : "";
   const reportUrl = encodedState ? `${reportBase}?input=${encodedState}` : reportBase;
-  const pdfReportData = buildGenericPdfReportData(
-    tool,
-    normalizedInputs,
-    gatedResults,
-    localizedTitle,
-    system,
-  );
+  const report =
+    tool && normalizedInputs && gatedResults && !gatedResults.error
+      ? buildGenericReport(tool, normalizedInputs, gatedResults, locale)
+      : null;
+  const pdfReportData =
+    report && pathname
+      ? createReportData({ report, locale, toolName: localizedTitle, path: pathname, formula, assumptions, references })
+      : null;
 
   const showAdvisor = tool?.id === "torque-power";
   const advisorInsights =
@@ -387,13 +370,10 @@ export default function GenericToolPage({ toolId, initialDocs }: GenericToolPage
                 {typeof gatedResults.error === "string" ? (
                   <p className="text-[11px] text-red-600">{gatedResults.error}</p>
                 ) : null}
-                {Object.entries(tool.resultLabels).map(([key, meta]) => (
-                  <ResultRow
-                    key={key}
-                    label={meta[locale]}
-                    value={formatValue(gatedResults[key], locale, common, meta.unit)}
-                  />
+                {report?.results.map((row) => (
+                  <ResultRow key={row.key} label={row.label} value={withUnit(row)} />
                 ))}
+                {report ? <CalculationSteps steps={report.steps} /> : null}
               </div>
             ) : dailyLimitReached ? (
               <p className="text-[11px] text-red-600">
@@ -408,7 +388,7 @@ export default function GenericToolPage({ toolId, initialDocs }: GenericToolPage
               data-testid="tool-result-pdf-actions"
               className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3"
             >
-              <PdfExportButton toolId={tool?.id ?? toolId} reportData={pdfReportData} variant="default" size="sm" />
+              <PdfExportButton toolId={tool?.id ?? toolId} reportData={pdfReportData} />
             </div>
           </div>
         </section>
@@ -419,6 +399,7 @@ export default function GenericToolPage({ toolId, initialDocs }: GenericToolPage
             toolTitle={localizedTitle}
             inputs={values}
             outputs={gatedResults}
+            rows={report ?? undefined}
             reportUrl={reportUrl}
           />
         ) : null}
@@ -620,26 +601,9 @@ function InputField({
 function ResultRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex min-w-0 items-center justify-between gap-3 rounded-lg bg-slate-50 px-3 py-1.5">
-      <span className="min-w-0 text-[11px] text-slate-600">{label}</span>
-      <span className="min-w-0 break-all text-right font-mono text-[11px] font-semibold text-slate-900">{value}</span>
+      <span className="min-w-0 text-sm text-slate-600">{label}</span>
+      <span className="min-w-0 break-all text-right text-sm font-semibold text-slate-900">{value}</span>
     </div>
   );
 }
 
-function formatValue(
-  value: unknown,
-  locale: "tr" | "en",
-  common: { yes: string; no: string },
-  unit?: string,
-) {
-  if (value === null || value === undefined || value === "") return "-";
-  if (typeof value === "boolean") {
-    return value ? common.yes : common.no;
-  }
-  if (typeof value === "number") {
-    if (!Number.isFinite(value)) return "-";
-    const formatted = value.toLocaleString(locale === "en" ? "en-US" : "tr-TR", { maximumFractionDigits: 2 });
-    return unit ? `${formatted} ${unit}` : formatted;
-  }
-  return String(value);
-}

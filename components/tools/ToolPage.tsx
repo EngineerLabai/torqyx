@@ -9,13 +9,15 @@ import ToolDocTabs from "@/components/tools/ToolDocTabs";
 import ToolActions from "@/components/tools/ToolActions";
 import AccessBadge from "@/components/tools/AccessBadge";
 import ToolBadge from "@/components/tools/ToolBadge";
+import CalculationSteps from "@/components/tools/CalculationSteps";
 import InfoTooltip from "@/components/ui/InfoTooltip";
 import { ShareButton } from "@/components/share/ShareButton";
 import PdfExportButton from "@/components/pdf/PdfExportButton";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import type { ToolDefinition, ToolInputMeta } from "@/tools/_shared/types";
-import type { ReportData } from "@/lib/pdf/types";
-import { getToolPdfConverter } from "@/lib/pdf/reportConverters";
+import { createReportData } from "@/lib/pdf/reportData";
+import { buildToolReport, plainLabel, withUnit, type ReportField } from "@/tools/_shared/report";
+import { formatNumber } from "@/utils/number-format";
 import { getAdvisorInsights } from "@/src/lib/advisor/engine";
 import { useAnalytics } from "@/hooks/useAnalytics";
 import { useFeatureGate } from "@/hooks/useFeatureGate";
@@ -25,8 +27,6 @@ import { buildShareUrl, decodeToolState, encodeToolState, decodeToolStateShort }
 import { formatMessage, getMessages } from "@/utils/messages";
 import { getToolMethodNotes } from "@/lib/tool-method-notes";
 import { getToolCopy, toolCatalog } from "@/tools/_shared/catalog";
-import { useUnitSystem } from "@/contexts/UnitSystemContext";
-import type { TraceSource } from "@/hooks/useCalculationTrace";
 import { parseEngineeringNumber } from "@/utils/number-parser";
 import { readHashParams } from "@/utils/prefill-params";
 import type { Locale } from "@/utils/locale";
@@ -58,12 +58,6 @@ const ToolMethodNotes = dynamic(() => import("@/components/tools/ToolMethodNotes
 const AdvisorPanel = dynamic(() => import("@/src/components/tools/AdvisorPanel"), {
   loading: () => <AdvancedLoading />,
 });
-const CalculationAuditPanel = dynamic(() => import("@/components/tools/CalculationAuditPanel"), {
-  loading: () => <AdvancedLoading />,
-});
-const PdfPreviewModal = dynamic(() => import("@/components/pdf/PdfPreviewModal"), {
-  loading: () => <AdvancedLoading />,
-});
 
 export default function ToolPage<TInput extends ToolInputRecord, TResult extends ToolResultRecord>({
   tool,
@@ -75,7 +69,6 @@ export default function ToolPage<TInput extends ToolInputRecord, TResult extends
   hideIntro?: boolean;
 }) {
   const { locale } = useLocale();
-  const { system } = useUnitSystem();
   const messages = getMessages(locale);
   const copy = messages.components.toolActions;
   const toolPageCopy = messages.components.toolPage;
@@ -175,10 +168,10 @@ export default function ToolPage<TInput extends ToolInputRecord, TResult extends
     if (!resolvedInputMeta) return null;
     const shape: Record<string, z.ZodTypeAny> = {};
     resolvedInputMeta.forEach((meta) => {
-      shape[meta.key] = buildToolFieldSchema(meta, validationCopy, locale);
+      shape[meta.key] = buildToolFieldSchema(meta, getInputLabel(tool.report.inputs, meta.key, locale), validationCopy, locale);
     });
     return z.object(shape);
-  }, [resolvedInputMeta, validationCopy, locale]);
+  }, [resolvedInputMeta, tool, validationCopy, locale]);
 
   const validation = useMemo(() => {
     if (!schema) return { success: true, data: input } as const;
@@ -216,18 +209,30 @@ export default function ToolPage<TInput extends ToolInputRecord, TResult extends
   const dailyLimitReached = !dailyCalculationGate.isLoading && !dailyCalculationGate.hasAccess;
   const gatedResult = dailyLimitReached ? null : result;
 
-  const reportData = useMemo((): ReportData | null => {
-    if (!gatedResult || !validation.success) return null;
+  const formula = resolveLocalizedValue(tool.formula, locale);
+  const assumptions = resolveLocalizedValue(tool.assumptions, locale);
+  const references = resolveLocalizedValue(tool.references, locale);
 
-    try {
-      // Tool-specific converter kullan
-      const converter = getToolPdfConverter(tool.id);
-      return converter(validation.data as TInput, gatedResult, tool.id, toolTitle, system);
-    } catch (error) {
-      console.error("PDF report data generation error:", error);
-      return null;
-    }
-  }, [gatedResult, validation.success, validation.data, tool.id, toolTitle, system]);
+  const report = useMemo(() => {
+    if (!gatedResult || gatedResult.error || gatedResult.errorKey) return null;
+    return buildToolReport(tool.report, input, gatedResult, locale);
+  }, [gatedResult, input, tool.report, locale]);
+
+  const reportData = useMemo(
+    () =>
+      report && pathname
+        ? createReportData({
+            report,
+            locale,
+            toolName: toolTitle,
+            path: pathname,
+            formula,
+            assumptions,
+            references,
+          })
+        : null,
+    [report, locale, toolTitle, pathname, formula, assumptions, references],
+  );
 
   useEffect(() => {
     if (!hasTrackedInitial.current) {
@@ -261,9 +266,6 @@ export default function ToolPage<TInput extends ToolInputRecord, TResult extends
   const reportBase = withLocalePrefix(`/tools/${tool.id}/report`, locale);
   const reportUrl = encodedState ? `${reportBase}?input=${encodedState}` : reportBase;
 
-  const formula = resolveLocalizedValue(tool.formula, locale);
-  const assumptions = resolveLocalizedValue(tool.assumptions, locale);
-  const references = resolveLocalizedValue(tool.references, locale);
   const methodNotes = getToolMethodNotes(tool.id, locale);
   const showAdvisor = tool.id === "bolt-calculator" || tool.id === "pipe-pressure-loss";
   const advisorInsights = useMemo(() => {
@@ -278,7 +280,6 @@ export default function ToolPage<TInput extends ToolInputRecord, TResult extends
   const ResultSection = tool.ResultSection;
   const VisualizationSection = tool.VisualizationSection;
   const CompareVisualizationSection = tool.CompareVisualizationSection;
-  const resolvedCompareMetrics = useMemo(() => tool.compareMetrics ?? undefined, [tool.compareMetrics]);
   const advancedCtaLabel =
     locale === "tr"
       ? "Rapor, grafik ve karşılaştırma araçlarını göster"
@@ -326,10 +327,18 @@ export default function ToolPage<TInput extends ToolInputRecord, TResult extends
         <section className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
           <div className="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <InputSection input={input} onChange={setInput} errors={errors} />
+            {tool.drawingBelowInputs && report && gatedResult ? (
+              <div className="mt-6 border-t border-slate-100 pt-5">
+                <VisualizationSection input={input} result={gatedResult} />
+              </div>
+            ) : null}
           </div>
           <div className="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             {gatedResult ? (
-              <ResultSection result={gatedResult} />
+              <div className="space-y-4">
+                <ResultSection result={gatedResult} />
+                {report ? <CalculationSteps steps={report.steps} /> : null}
+              </div>
             ) : dailyLimitReached ? (
               <p className="text-xs text-red-600">
                 {locale === "tr"
@@ -343,7 +352,7 @@ export default function ToolPage<TInput extends ToolInputRecord, TResult extends
               data-testid="tool-result-pdf-actions"
               className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3"
             >
-              <PdfExportButton toolId={tool.id} reportData={reportData} variant="default" size="sm" />
+              <PdfExportButton toolId={tool.id} reportData={reportData} />
               {gatedResult ? (
                 <ShareButton
                   toolId={tool.id}
@@ -377,51 +386,22 @@ export default function ToolPage<TInput extends ToolInputRecord, TResult extends
 
         {gatedResult && showAdvanced ? (
           <>
-            <CalculationAuditPanel
-              locale={locale}
-              toolId={tool.id}
-              toolName={toolTitle}
-              inputs={validation.success ? (validation.data as ToolInputRecord) : (input as ToolInputRecord)}
-              outputs={gatedResult as ToolResultRecord}
-              traceSource={gatedResult as TraceSource}
-            />
-
-            {reportData ? (
-              <section className="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-                <div className="flex flex-wrap gap-2">
-                  <PdfPreviewModal
-                    toolId={tool.id}
-                    reportData={reportData}
-                    trigger={
-                      <button className="rounded-md border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">
-                        {locale === "tr" ? "Önizleme" : "Preview"}
-                      </button>
-                    }
-                  />
-                  <ShareButton
-                    toolId={tool.id}
-                    currentInput={input}
-                    currentResult={gatedResult}
-                    variant="outline"
-                    size="sm"
-                  />
-                </div>
-              </section>
-            ) : null}
-
             <ToolDataActions
               toolSlug={tool.id}
               toolTitle={toolTitle}
               inputs={input as ToolInputRecord}
               outputs={gatedResult as ToolResultRecord}
+              rows={report ?? undefined}
               reportUrl={reportUrl}
             />
 
             {showAdvisor ? <AdvisorPanel insights={advisorInsights} /> : null}
 
-            <section className="min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-              <VisualizationSection input={input} result={gatedResult} />
-            </section>
+            {tool.drawingBelowInputs ? null : (
+              <section className="min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                <VisualizationSection input={input} result={gatedResult} />
+              </section>
+            )}
 
             <section className="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
               <div className="space-y-2">
@@ -443,7 +423,7 @@ export default function ToolPage<TInput extends ToolInputRecord, TResult extends
                 baseInput={input}
                 calculate={tool.calculate}
                 InputSection={InputSection}
-                compareMetrics={resolvedCompareMetrics}
+                fields={tool.report.results}
                 CompareVisualizationSection={CompareVisualizationSection}
               />
             ) : null}
@@ -458,8 +438,18 @@ export default function ToolPage<TInput extends ToolInputRecord, TResult extends
   );
 }
 
-function buildToolFieldSchema(meta: ToolInputMeta, copy: Record<string, string>, locale?: Locale) {
-  const label = meta.unit ? `${meta.label} (${meta.unit})` : meta.label;
+type InputLabel = { label: string; unit: string };
+
+function getInputLabel<TInput>(fields: ReportField<TInput>[], key: string, locale: Locale): InputLabel {
+  const field = fields.find((item) => item.key === key);
+  const unit = field?.unit;
+  return {
+    label: plainLabel(field?.label[locale] ?? key),
+    unit: typeof unit === "string" ? unit : typeof unit === "object" ? unit[locale] : "",
+  };
+}
+
+function buildToolFieldSchema(meta: ToolInputMeta, { label, unit }: InputLabel, copy: Record<string, string>, locale: Locale) {
   const fieldType = meta.type ?? "number";
 
   if (fieldType === "select") {
@@ -479,7 +469,7 @@ function buildToolFieldSchema(meta: ToolInputMeta, copy: Record<string, string>,
   if (typeof minValue === "number") {
     const minLabel = formatMessage(copy.min, {
       field: label,
-      min: meta.unit ? `${minValue} ${meta.unit}` : minValue,
+      min: withUnit({ value: formatNumber(minValue, locale, { maximumFractionDigits: 6 }), unit }),
     });
     schema = schema.refine((value) => {
       const parsed = parseEngineeringNumber(value, { locale });
@@ -491,7 +481,7 @@ function buildToolFieldSchema(meta: ToolInputMeta, copy: Record<string, string>,
   if (typeof maxValue === "number") {
     const maxLabel = formatMessage(copy.max, {
       field: label,
-      max: meta.unit ? `${maxValue} ${meta.unit}` : maxValue,
+      max: withUnit({ value: formatNumber(maxValue, locale, { maximumFractionDigits: 6 }), unit }),
     });
     schema = schema.refine((value) => {
       const parsed = parseEngineeringNumber(value, { locale });

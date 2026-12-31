@@ -6,6 +6,7 @@ import ToolDocTabs from "@/components/tools/ToolDocTabs";
 import type { ToolDocsResponse } from "@/lib/toolDocs/types";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { calculateOpenBelt } from "@/tools/belt-length/logic";
+import { useNumberFormat } from "@/hooks/useNumberFormat";
 
 type Inputs = {
   d1: string;
@@ -26,6 +27,7 @@ type BeltLengthClientProps = {
 };
 
 export default function BeltLengthPage({ initialDocs }: BeltLengthClientProps) {
+  const { num } = useNumberFormat();
   const { locale } = useLocale();
   const [inputs, setInputs] = useState<Inputs>(INITIAL);
 
@@ -94,23 +96,23 @@ export default function BeltLengthPage({ initialDocs }: BeltLengthClientProps) {
               <div className="space-y-2">
                 <ResultRow
                   label={t(locale, "Yaklaşık kayış uzunluğu (L)", "Approximate belt length (L)")}
-                  value={`${results.length.toFixed(1)} mm`}
+                  value={`${num(results.length, 1)} mm`}
                 />
                 <ResultRow
                   label={t(locale, "Küçük kasnak sarma açısı", "Small pulley wrap angle")}
-                  value={`${results.betaSmallDeg.toFixed(1)}°`}
+                  value={`${num(results.betaSmallDeg, 1)}°`}
                 />
                 <ResultRow
                   label={t(locale, "Büyük kasnak sarma açısı", "Large pulley wrap angle")}
-                  value={`${results.betaBigDeg.toFixed(1)}°`}
+                  value={`${num(results.betaBigDeg, 1)}°`}
                 />
                 <ResultRow
                   label={t(locale, "Küçük kabul edilen kasnak", "Pulley treated as small")}
-                  value={`${results.dSmall.toFixed(1)} mm (${results.smallPulleySource})`}
+                  value={`${num(results.dSmall, 1)} mm (${results.smallPulleySource})`}
                 />
                 <ResultRow
                   label={t(locale, "Büyük kabul edilen kasnak", "Pulley treated as large")}
-                  value={`${results.dBig.toFixed(1)} mm (${results.bigPulleySource})`}
+                  value={`${num(results.dBig, 1)} mm (${results.bigPulleySource})`}
                 />
                 <div className="rounded-lg bg-slate-50 px-3 py-2 text-[11px] text-slate-700">
                   {t(

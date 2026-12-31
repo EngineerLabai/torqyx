@@ -51,17 +51,17 @@ Re = (rho * v * D) / mu   [boyutsuz]
 </Formula>
 
 Burada rho akışkan yoğunluğu (kg/m³), v hız (m/s), D boru iç çapı (m) ve μ dinamik viskozitedir (Pa·s = N·s/m²). Dairesel borularda akış rejimi şu eşiklerle sınıflandırılır:
-- Re küçüktür 2300: **Laminar akış** (parabolik hız profili, pürüzlülükten bağımsız)
-- 2300 küçük veya eşittir Re küçüktür 4000: **Geçiş bölgesi (Transition)**
-- Re büyük veya eşittir 4000: **Tam gelişmiş türbülanslı akış**
+- Re &lt; 2300: **Laminar akış** (parabolik hız profili, pürüzlülükten bağımsız)
+- 2300 ≤ Re &lt; 4000: **Geçiş bölgesi (Transition)**
+- Re ≥ 4000: **Tam gelişmiş türbülanslı akış**
 
 ### 3. Darcy Sürtünme Faktörü (f)
 
-- **Laminar Akışta (Re küçüktür 2300):** Hagen-Poiseuille analitik çözümünden doğrudan elde edilir:
+- **Laminar Akışta (Re &lt; 2300):** Hagen-Poiseuille analitik çözümünden doğrudan elde edilir:
   ```
   f = 64 / Re
   ```
-- **Türbülanslı Akışta (Re büyüktür 4000):** Colebrook-White örtük denklemi endüstriyel referanstır:
+- **Türbülanslı Akışta (Re &gt; 4000):** Colebrook-White örtük denklemi endüstriyel referanstır:
   ```
   1 / sqrt(f) = -2 * log10[ (epsilon / (3,7 * D)) + (2,51 / (Re * sqrt(f))) ]
   ```
@@ -123,7 +123,7 @@ Re = (rho * v * D) / mu = (998 * 5,09296 * 0,050) / 0,001
 Re = 254.138,6 ≈ 254.139
 ```
 
-Re büyük veya eşittir 4000 olduğundan akış **tam türbülanslı rejimdedir (turbulent)**.
+Re ≥ 4000 olduğundan akış **tam türbülanslı rejimdedir (turbulent)**.
 
 ### Adım 3 — Bağıl Pürüzlülük ve Darcy Sürtünme Faktörü (f):
 

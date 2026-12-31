@@ -7,8 +7,10 @@ import PdfExportButton from "@/components/pdf/PdfExportButton";
 import { PAID_PLANS_ENABLED } from "@/config/features";
 import { PLAN_DEFINITIONS, resolveEffectivePlanLimits } from "@/constants/plans";
 import { buildBillingStatus } from "@/lib/billing";
-import { getToolPdfConverter } from "@/lib/pdf/reportConverters";
-import { calculateBolt, DEFAULT_INPUT } from "@/tools/bolt-calculator/logic";
+import { createReportData, getReportFilename, withToday } from "@/lib/pdf/reportData";
+import { buildToolReport } from "@/tools/_shared/report";
+import { boltCalculatorTool } from "@/tools/bolt-calculator";
+import { DEFAULT_INPUT } from "@/tools/bolt-calculator/logic";
 
 const localeMock = vi.fn(async () => "tr" as "tr" | "en");
 
@@ -19,6 +21,29 @@ vi.mock("@/auth", () => ({
 vi.mock("@/utils/locale-server", () => ({
   getLocaleFromCookies: localeMock,
 }));
+
+const boltReportData = (locale: "tr" | "en") => {
+  const result = boltCalculatorTool.calculate({ ...DEFAULT_INPUT, locale });
+  return createReportData({
+    report: buildToolReport(boltCalculatorTool.report, DEFAULT_INPUT, result, locale),
+    locale,
+    toolName: locale === "tr" ? "Cıvata Ön Yük ve Sıkma Torku Hesaplayıcı" : "Bolt Torque Calculator",
+    path: `/${locale}/tools/bolt-calculator`,
+    assumptions: ["K_A"],
+    references: [{ title: "ISO 898-1", note: "S_p" }],
+  });
+};
+
+const postReport = async (body: unknown) => {
+  const { POST } = await import("@/app/api/generate-pdf/route");
+  return POST(
+    new NextRequest("https://torqyx.com/api/generate-pdf", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    }),
+  );
+};
 
 describe("Public PDF export access when PAID_PLANS_ENABLED is false", () => {
   it("opens pdfExport gate for free/guest users without deleting paid plan definitions", () => {
@@ -41,15 +66,7 @@ describe("Public PDF export access when PAID_PLANS_ENABLED is false", () => {
   });
 
   it("renders enabled PdfExportButton for unauthenticated guests in TR and EN", () => {
-    const boltResult = calculateBolt(DEFAULT_INPUT);
-    const reportData = getToolPdfConverter("bolt-calculator")(
-      DEFAULT_INPUT,
-      boltResult,
-      "bolt-calculator",
-      "Bolt Calculator",
-      "SI",
-    );
-
+    const reportData = boltReportData("tr");
     const Provider = LocaleProvider as unknown as ComponentType<{ initialLocale?: "tr" | "en" }>;
     const wrap = (locale: "tr" | "en", node: ReactNode) =>
       renderToStaticMarkup(createElement(Provider, { initialLocale: locale }, node));
@@ -63,29 +80,29 @@ describe("Public PDF export access when PAID_PLANS_ENABLED is false", () => {
     expect(enHtml).not.toContain('disabled=""');
   });
 
-  it("generates a real PDF buffer from POST /api/generate-pdf without authentication", async () => {
-    const { POST } = await import("@/app/api/generate-pdf/route");
-    const boltResult = calculateBolt(DEFAULT_INPUT);
-    const reportData = getToolPdfConverter("bolt-calculator")(
-      DEFAULT_INPUT,
-      boltResult,
-      "bolt-calculator",
-      "Cıvata Tork ve Ön Yük Hesaplayıcı",
-      "SI",
-    );
+  it("generates a real PDF from POST /api/generate-pdf without authentication", async () => {
+    for (const locale of ["tr", "en"] as const) {
+      const res = await postReport(withToday(boltReportData(locale)));
+      expect(res.status).toBe(200);
+      expect(res.headers.get("Content-Type")).toBe("application/pdf");
+      expect(res.headers.get("Content-Disposition")).toMatch(/filename="bolt-calculator-\d{4}-\d{2}-\d{2}\.pdf"/);
+      const file = Buffer.from(await res.arrayBuffer()).toString("latin1");
+      expect(file.startsWith("%PDF-")).toBe(true);
+      // The built-in fonts of a PDF have no ğ, ş or ı: the report must bring its own.
+      expect(file).toContain("/BaseFont /Inter");
+      expect(file).toContain(locale === "tr" ? "/Lang (tr)" : "/Lang (en-US)");
+    }
+  });
 
-    const req = new NextRequest("https://torqyx.com/api/generate-pdf", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ toolId: "bolt-calculator", reportData }),
-    });
+  it("rejects payloads that are not a report of this site", async () => {
+    const report = withToday(boltReportData("tr"));
+    for (const broken of [{}, { ...report, path: "https://example.com" }, { ...report, locale: "de" }, { ...report, inputs: "x" }]) {
+      expect((await postReport(broken)).status).toBe(400);
+    }
+  });
 
-    const res = await POST(req);
-    expect(res.status).toBe(200);
-    expect(res.headers.get("Content-Type")).toBe("application/pdf");
-    const bytes = new Uint8Array(await res.arrayBuffer());
-    expect(bytes.byteLength).toBeGreaterThan(500);
-    expect(Buffer.from(bytes.slice(0, 5)).toString("ascii")).toBe("%PDF-");
+  it("names the file after the address of the calculator", () => {
+    expect(getReportFilename("/tr/tools/kama-hesabi", new Date(2026, 11, 31))).toBe("kama-hesabi-2026-12-31.pdf");
   });
 
   it("discloses server-side PDF report processing in Privacy Policy (TR/EN)", async () => {

@@ -11,7 +11,7 @@
 ### Ne Zaman Kullanılmamalıdır?
 
 - **2 Boyutlu ve 3 Boyutlu Karmaşık Mekanizmalar:** Parçalar açısal eğrilik, düzlemsizlik veya silindirik dönme serbestliğine sahipse 1D doğrusal yığma yetersiz kalır; vektörel tolerans analizi veya kinematik 3D yazılımlar (monte carlo simülasyonları) gereklidir.
-- **Proses Yeteneği Doğrulanmamış Küçük Partili İmalat:** İmalat prosesinin istatistiksel olarak kontrol altında olduğu (Cp büyük veya eşittir 1,33) ve ölçülerin normal (Gauss) dağıldığı kanıtlanmamışsa RSS yöntemi yanıltıcı olabilir; prototip veya az adetli üretimde sadece worst-case esas alınmalıdır.
+- **Proses Yeteneği Doğrulanmamış Küçük Partili İmalat:** İmalat prosesinin istatistiksel olarak kontrol altında olduğu (Cp ≥ 1,33) ve ölçülerin normal (Gauss) dağıldığı kanıtlanmamışsa RSS yöntemi yanıltıcı olabilir; prototip veya az adetli üretimde sadece worst-case esas alınmalıdır.
 - **Termal Genleşme ve Elastik Deformasyonun Baskın Olduğu Koşullar:** Çalışma sıcaklığı ortam sıcaklığından belirgin farklıysa farklı genleşme katsayılarına sahip malzemelerin uzamaları tolerans zincirine eklenmelidir; bu araç yalnızca geometrik imalat sapmalarını çözer.
 - **Bonus Tolerans ve Malzeme Koşulu (MMC / LMC) Gerektiren Durumlar:** Boyut ölçüsü ile geometrik konum toleransının birbirini etkilediği durumlarda (ASME Y14.5 veya ISO 1101 sanal durum sınırları) doğrudan 1D doğrusal toplama yapılamaz, sanal mastar analizi yapılmalıdır.
 - **Aşınma ve Zamanla Değişen Boşluklar:** Rulman ve kızak boşluklarında zamanla oluşan mekanik aşınma payı imalat toleransı değildir; ömür hesabı ile birlikte ayrı ele alınmalıdır.
@@ -211,7 +211,7 @@ Worst-case yöntemi deterministiktir ve imal edilen tüm parçaların toleransla
 
 ### 2. Hangi durumlarda RSS yerine Worst-case tercih edilmelidir?
 
-Uçak iniş takımları, nükleer santral valfleri veya fren mekanizmaları gibi sıkışma durumunda can güvenliğini doğrudan tehlikeye atacak mekanizmalarda risk alınamaz ve worst-case uygulanır. Ayrıca üretim adedinin çok düşük olduğu özel imalatlarda veya proses yetenek indeksi (Cpk küçüktür 1,33) yetersiz tezgahlarda mutlaka worst-case kullanılmalıdır.
+Uçak iniş takımları, nükleer santral valfleri veya fren mekanizmaları gibi sıkışma durumunda can güvenliğini doğrudan tehlikeye atacak mekanizmalarda risk alınamaz ve worst-case uygulanır. Ayrıca üretim adedinin çok düşük olduğu özel imalatlarda veya proses yetenek indeksi (Cpk &lt; 1,33) yetersiz tezgahlarda mutlaka worst-case kullanılmalıdır.
 
 ### 3. Hassasiyet analizi tasarımcıya pratikte ne kazandırır?
 

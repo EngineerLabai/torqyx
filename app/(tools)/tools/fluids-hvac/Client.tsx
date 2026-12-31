@@ -14,7 +14,7 @@ import { formatMessage, getMessages } from "@/utils/messages";
 import { resolveLocalizedValue } from "@/utils/locale-values";
 import { withLocalePrefix } from "@/utils/locale-path";
 import { buildShareUrl, decodeToolState, encodeToolState } from "@/utils/tool-share";
-import { getReportTool } from "@/tools/report-tools";
+import { buildOwnPageReport, getReportTool } from "@/tools/report-tools";
 
 const TOOL_ID = "fluids-hvac";
 
@@ -339,6 +339,7 @@ export default function FluidsHvacPage({ initialDocs }: FluidsHvacClientProps) {
             toolTitle={copy.header.title}
             inputs={inputs}
             outputs={combinedOutputs}
+            rows={(reportTool && buildOwnPageReport(reportTool, inputs, locale)) ?? undefined}
             reportUrl={reportUrl}
           />
         ) : null}

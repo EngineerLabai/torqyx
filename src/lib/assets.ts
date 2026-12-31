@@ -89,6 +89,7 @@ const TOOL_HERO_ASSETS: Record<string, string> = {
   "bending-stress": "/images/beam-section.webp",
   "bearing-life": "/images/rulman-blueprint.webp",
   "shaft-torsion": "/images/shaft.webp",
+  "parallel-key": "/images/shaft.webp",
   "fillet-weld": "/images/weld-joint-diagram.webp",
   "pipe-pressure-loss": "/images/pump-diagram.webp",
   "hydraulic-cylinder": "/images/pump-diagram.webp",

@@ -88,8 +88,8 @@ describe("open-belt calculator", () => {
   });
 
   it("handles locale-formatted inputs when locale is provided", () => {
-    // Turkish locale: '.' is thousands separator
-    const trRes = calculateOpenBelt({ d1: "1.200", d2: "800", center: "4.000", locale: "tr" });
+    // Turkish locale: '.' groups thousands when a decimal comma follows
+    const trRes = calculateOpenBelt({ d1: "1.200,0", d2: "800", center: "4.000,0", locale: "tr" });
     expect(trRes.ok).toBe(true);
     if (trRes.ok) {
       expect(trRes.dBig).toBe(1200);

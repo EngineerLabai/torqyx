@@ -517,6 +517,12 @@ header.site-header {
   overflow-wrap: break-word;
 }
 
+/* Blocks in the texts hold formulas and calculation steps, so they use the text font */
+.mdx-content :is(pre, pre code),
+figure > pre {
+  font-family: var(--font-sans), "Inter", system-ui, -apple-system, sans-serif;
+}
+
 /* A formula on its own line; a long one scrolls inside its box instead of widening the page */
 .block-formula {
   display: inline-block;

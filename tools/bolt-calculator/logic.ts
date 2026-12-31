@@ -1,5 +1,4 @@
 import type { BoltInput, BoltResult, GradeKey, NutFactorPresetKey } from "./types";
-import type { CalculationStep, CalculationStepStatus } from "@/tools/_shared/types";
 import { parseEngineeringNumber } from "@/utils/number-parser";
 import {
   BOLT_DIAMETER_PRESETS,
@@ -92,96 +91,25 @@ function resolveNutFactor(input: BoltInput): number | null {
   return preset ? preset.K : null;
 }
 
-function getStepStatusForSafety(safety: number | null): "pass" | "warning" | "fail" | "info" {
-  if (safety === null) return "info";
-  if (safety >= 1.2) return "pass";
-  if (safety >= 1.0) return "warning";
-  return "fail";
-}
-
-function buildBoltAuditTrail(
-  input: BoltInput,
-  As: number,
-  Sp: number,
-  c: number,
-  K: number,
-  Fi_N: number,
-  T_Nm: number,
-  sigma: number,
-  safety: number,
-): CalculationStep[] {
-  return [
-    {
-      id: "as",
-      name: "Etkin Kesit Alanı A_s",
-      formula: String.raw`A_s = \frac{\pi}{4} \times (d - 0.9382 \times P)^2`,
-      variables: [
-        { key: "d", label: "Nominal çap d", value: input.d, unit: "mm" },
-        { key: "P", label: "Diş adımı P", value: input.P, unit: "mm" },
-      ],
-      result: As.toFixed(2),
-      unit: "mm²",
-      standard: "ISO 898-1",
-      status: "pass" as CalculationStepStatus,
-    },
-    {
-      id: "fi",
-      name: "Montaj Ön Yükü F_i",
-      formula: String.raw`F_i = c \times A_s \times S_p`,
-      variables: [
-        { key: "c", label: "Ön yük oranı c", value: c.toFixed(2), unit: "-" },
-        { key: "Sp", label: "Proof gerilmesi S_p", value: Sp, unit: "MPa" },
-        { key: "As", label: "Kesit alanı A_s", value: As.toFixed(2), unit: "mm²" },
-      ],
-      result: (Fi_N / 1000).toFixed(2),
-      unit: "kN",
-      standard: "Shigley / ISO 898-1",
-      status: "pass" as CalculationStepStatus,
-    },
-    {
-      id: "sigma",
-      name: "Çekme Gerilmesi σ",
-      formula: String.raw`\sigma = \frac{F_i}{A_s}`,
-      variables: [
-        { key: "Fi", label: "Ön yük F_i", value: (Fi_N / 1000).toFixed(2), unit: "kN" },
-        { key: "As", label: "Kesit alanı A_s", value: As.toFixed(2), unit: "mm²" },
-      ],
-      result: sigma.toFixed(1),
-      unit: "MPa",
-      standard: "ISO 898-1",
-      status: getStepStatusForSafety(safety) as CalculationStepStatus,
-    },
-    {
-      id: "torque",
-      name: "Sıkma Torku T",
-      formula: String.raw`T = K \times F_i \times d`,
-      variables: [
-        { key: "K", label: "Tork katsayısı K", value: K.toFixed(2), unit: "-" },
-        { key: "Fi", label: "Ön yük F_i", value: (Fi_N / 1000).toFixed(2), unit: "kN" },
-        { key: "d", label: "Nominal çap d", value: input.d, unit: "mm" },
-      ],
-      result: T_Nm.toFixed(2),
-      unit: "N·m",
-      standard: "Shigley / Machinery's Handbook (Nut Factor)",
-      status: "info" as CalculationStepStatus,
-    },
-    {
-      id: "safety",
-      name: "Proof Yük Emniyet Oranı S_p / σ",
-      formula: String.raw`S = \frac{S_p}{\sigma}`,
-      variables: [
-        { key: "Sp", label: "Proof gerilmesi S_p", value: Sp, unit: "MPa" },
-        { key: "sigma", label: "Gerilme σ", value: sigma.toFixed(1), unit: "MPa" },
-      ],
-      result: safety.toFixed(2),
-      unit: "-",
-      standard: "ISO 898-1",
-      status: getStepStatusForSafety(safety) as CalculationStepStatus,
-    },
-  ];
-}
+const MESSAGES = {
+  tr: {
+    size: "Anma çapı ve diş adımı için sıfırdan büyük değer girin.",
+    preload: "Ön yük oranı c için 0,75 veya 0,90 seçin.",
+    grade: "Listeden bir kalite sınıfı seçin.",
+    factor: "Listeden bir yüzey seçin ya da K için 0 ile 1,5 arasında bir değer girin.",
+    torque: "Tork bu değerlerle hesaplanamıyor.",
+  },
+  en: {
+    size: "Enter values above zero for the nominal diameter and the thread pitch.",
+    preload: "Choose 0.75 or 0.90 for the preload factor c.",
+    grade: "Choose a property class from the list.",
+    factor: "Choose a surface from the list or enter a K between 0 and 1.5.",
+    torque: "The torque cannot be calculated from these values.",
+  },
+} as const;
 
 export function calculateBolt(input: BoltInput): BoltResult {
+  const messages = MESSAGES[input.locale ?? "tr"];
   const emptyError = (error: string): BoltResult => ({
     As: null,
     Fv: null,
@@ -202,19 +130,19 @@ export function calculateBolt(input: BoltInput): BoltResult {
   const K = resolveNutFactor(input);
 
   if (!d || d <= 0 || !P || P <= 0) {
-    return emptyError("d ve P değerlerini pozitif sayı olarak girin.");
+    return emptyError(messages.size);
   }
 
   if (c === null) {
-    return emptyError("Geçerli bir ön yük oranı c seçin (0,75 veya 0,90).");
+    return emptyError(messages.preload);
   }
 
   if (!ISO_898_1_GRADE_SPECS[input.grade]) {
-    return emptyError("Geçerli bir ISO 898-1 kalite sınıfı seçin.");
+    return emptyError(messages.grade);
   }
 
   if (K === null) {
-    return emptyError("Geçerli bir K tork katsayısı veya yüzey ön ayarı girin.");
+    return emptyError(messages.factor);
   }
 
   const Sp = getIsoProofStrength(input.grade, d);
@@ -231,7 +159,7 @@ export function calculateBolt(input: BoltInput): BoltResult {
 
   if (T_Nm === null) {
     return {
-      ...emptyError("Tork hesabı için geçerli K, ön yük ve nominal çap değerleri gerekir."),
+      ...emptyError(messages.torque),
       yieldStrength: Re,
       proofStrength: Sp,
     };
@@ -251,6 +179,5 @@ export function calculateBolt(input: BoltInput): BoltResult {
     proofLoad: Fp_N / 1000,
     sigma,
     safety,
-    auditTrail: () => buildBoltAuditTrail(input, As, Sp, c, K, Fi_N, T_Nm, sigma, safety),
   };
 }

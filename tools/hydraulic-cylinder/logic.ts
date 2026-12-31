@@ -9,6 +9,19 @@ export const DEFAULT_INPUT: HydraulicCylinderInput = {
   efficiency: "90",
 };
 
+const MESSAGES = {
+  tr: {
+    invalid: "Basınç, silindir çapı ve debi için sıfırdan büyük değer girin.",
+    rod: "Mil çapı silindir çapından küçük olmalıdır.",
+    range: "Girdiler hesap aralığının dışında.",
+  },
+  en: {
+    invalid: "Enter values above zero for pressure, bore diameter, and flow rate.",
+    rod: "The rod diameter must be smaller than the bore diameter.",
+    range: "The inputs are outside the calculation range.",
+  },
+} as const;
+
 const toNumber = (value: string, locale?: "tr" | "en"): number =>
   parseEngineeringNumber(value, { locale }) ?? Number.NaN;
 
@@ -33,6 +46,7 @@ const emptyResult = (
 });
 
 export const calculateHydraulicCylinder = (input: HydraulicCylinderInput): HydraulicCylinderResult => {
+  const messages = MESSAGES[input.locale ?? "tr"];
   const pressureBar = toNumber(input.pressure, input.locale);
   const boreMm = toNumber(input.bore, input.locale);
   const rodMm = toNumber(input.rod, input.locale);
@@ -54,7 +68,7 @@ export const calculateHydraulicCylinder = (input: HydraulicCylinderInput): Hydra
     efficiencyPercent <= 0 ||
     efficiencyPercent > 100
   ) {
-    return emptyResult("Pozitif ve sonlu değerler girin; verim %0 ile %100 arasında olmalıdır.");
+    return emptyResult(messages.invalid);
   }
 
   const pressure = pressureBar * 100000;
@@ -65,7 +79,7 @@ export const calculateHydraulicCylinder = (input: HydraulicCylinderInput): Hydra
   const areaAnnulus = areaBore - areaRod;
 
   if (areaAnnulus <= 0) {
-    return emptyResult("Mil çapı silindir çapından küçük olmalıdır.", {
+    return emptyResult(messages.rod, {
       areaBore,
       areaAnnulus: null,
     });
@@ -93,7 +107,7 @@ export const calculateHydraulicCylinder = (input: HydraulicCylinderInput): Hydra
     areaAnnulus,
   ];
   if (values.some((value) => !Number.isFinite(value))) {
-    return emptyResult("Girdiler hesaplama aralığının dışında.");
+    return emptyResult(messages.range);
   }
 
   return {

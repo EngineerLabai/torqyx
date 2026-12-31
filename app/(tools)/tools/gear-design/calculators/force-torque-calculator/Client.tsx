@@ -8,6 +8,7 @@ import type { ToolDocsResponse } from "@/lib/toolDocs/types";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { withLocalePrefix } from "@/utils/locale-path";
 import { calculateGearForces } from "@/lib/gears/forces";
+import { useNumberFormat } from "@/hooks/useNumberFormat";
 
 type ForceTorqueCalculatorClientProps = {
   initialDocs?: ToolDocsResponse | null;
@@ -35,6 +36,7 @@ export default function ForceTorqueCalculatorPage({ initialDocs }: ForceTorqueCa
 }
 
 function ForceTorqueCalculator() {
+  const { num } = useNumberFormat();
   const { locale } = useLocale();
   const [inp, setInp] = useState({
     power: "5",
@@ -111,10 +113,10 @@ function ForceTorqueCalculator() {
 
       {res ? (
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <Result label={t(locale, "Tork T [Nm]", "Torque T [Nm]")} value={`${res.T.toFixed(2)} Nm`} />
-          <Result label="Ft [N]" value={`${res.Ft.toFixed(1)} N`} />
-          <Result label="Fr [N]" value={`${res.Fr.toFixed(1)} N`} />
-          <Result label="Fa [N]" value={`${res.Fa.toFixed(1)} N`} />
+          <Result label={t(locale, "Tork T [Nm]", "Torque T [Nm]")} value={`${num(res.T, 2)} Nm`} />
+          <Result label="Ft [N]" value={`${num(res.Ft, 1)} N`} />
+          <Result label="Fr [N]" value={`${num(res.Fr, 1)} N`} />
+          <Result label="Fa [N]" value={`${num(res.Fa, 1)} N`} />
         </div>
       ) : (
         <p className="mt-3 text-xs text-red-600">

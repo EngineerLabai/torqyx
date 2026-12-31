@@ -48,8 +48,8 @@ describe("param chart spring force calculator", () => {
   });
 
   it("handles locale thousands grouping when locale is provided", () => {
-    // TR: '.' is thousands, ',' is decimal
-    const trRes = calculateChart({ stiffness: "1.500", maxDisplacement: "20", steps: "5", locale: "tr" });
+    // TR: '.' groups thousands when a decimal comma follows; a single '.' is the decimal point of a number box
+    const trRes = calculateChart({ stiffness: "1.500,0", maxDisplacement: "20", steps: "5", locale: "tr" });
     expect(trRes.error).toBeUndefined();
     expect(trRes.maxForce).toBe(30);
 

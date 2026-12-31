@@ -68,11 +68,11 @@ describe("shaft torsion calculator", () => {
   });
 
   it("handles locale thousands grouping when locale is provided", () => {
-    // TR: '.' is thousands, ',' is decimal
+    // TR: '.' groups thousands when a decimal comma follows; a single '.' is the decimal point of a number box
     const trRes = calculateShaftTorsion({
-      torque: "1.250",
+      torque: "1.250,0",
       diameter: "30",
-      length: "1.000",
+      length: "1.000,0",
       shearModulus: "80",
       allowableShear: "100",
       locale: "tr",

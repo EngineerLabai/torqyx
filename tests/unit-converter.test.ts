@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { calculateUnit } from "@/tools/unit-converter/logic";
+import type { UnitInput } from "@/tools/unit-converter/types";
 
 describe("unit-converter calculator", () => {
   it("converts length units with dot decimal", () => {
@@ -132,5 +133,17 @@ describe("unit-converter calculator", () => {
     });
     expect(trMismatch.output).toBeNull();
     expect(trMismatch.errorKey).toBe("invalidNumber");
+  });
+
+  it("converts torque, power, and technical units", () => {
+    const convert = (category: UnitInput["category"], value: string, fromUnit: string, toUnit: string) =>
+      calculateUnit({ category, value, fromUnit, toUnit }).output;
+    expect(convert("torque", "100", "lbfft", "Nm")).toBeCloseTo(135.582, 3);
+    expect(convert("torque", "10", "kgfm", "Nm")).toBeCloseTo(98.0665, 4);
+    expect(convert("power", "100", "kW", "PS")).toBeCloseTo(135.962, 3);
+    expect(convert("power", "100", "kW", "hp")).toBeCloseTo(134.102, 3);
+    expect(convert("pressure", "10", "kgfcm2", "bar")).toBeCloseTo(9.80665, 5);
+    expect(convert("pressure", "1", "atm", "bar")).toBeCloseTo(1.01325, 5);
+    expect(convert("force", "1", "kgf", "N")).toBeCloseTo(9.80665, 5);
   });
 });

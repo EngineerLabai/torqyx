@@ -38,6 +38,7 @@ const LOCALE_PUBLIC_ALIASES = {
     "/reference/celik-mekanik-ozellikleri-tablosu": "/referans/celik-mekanik-ozellikleri-tablosu",
     "/reference/metrik-dis-olculeri-tablosu": "/referans/metrik-dis-olculeri-tablosu",
     "/reference/iso-vg-viskozite-siniflari-tablosu": "/referans/iso-vg-viskozite-siniflari-tablosu",
+    "/tools/parallel-key": "/tools/kama-hesabi",
   },
   en: {
     "/hakkinda": "/about",
@@ -56,6 +57,7 @@ const LOCALE_PUBLIC_ALIASES = {
     "/reference/celik-mekanik-ozellikleri-tablosu": "/reference/steel-mechanical-properties-table",
     "/reference/metrik-dis-olculeri-tablosu": "/reference/metric-thread-dimensions-table",
     "/reference/iso-vg-viskozite-siniflari-tablosu": "/reference/iso-vg-viscosity-grades-table",
+    "/tools/parallel-key": "/tools/parallel-key-calculator",
     "/guides/akiskan-dinamigi-temelleri-boru-kanal-akisi": "/guides/fluid-dynamics-pipe-duct-flow",
     "/guides/civata-basi-sekilleri-ve-turleri": "/guides/bolt-head-styles-and-types",
     "/guides/cnc-makineleme-malzeme-secimi": "/guides/cnc-machining-material-selection",

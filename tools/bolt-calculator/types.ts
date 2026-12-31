@@ -1,4 +1,3 @@
-import type { CalculationStep } from "@/tools/_shared/types";
 import type {
   BoltPreset,
   BoltPresetId,
@@ -37,5 +36,4 @@ export type BoltResult = {
   sigma: number | null;
   safety: number | null;
   error?: string;
-  auditTrail?: CalculationStep[] | (() => CalculationStep[] | null);
 };

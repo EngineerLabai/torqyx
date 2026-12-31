@@ -5,6 +5,7 @@ import PageShell from "@/components/layout/PageShell";
 import ToolDocTabs from "@/components/tools/ToolDocTabs";
 import type { ToolDocsResponse } from "@/lib/toolDocs/types";
 import { useLocale } from "@/components/i18n/LocaleProvider";
+import { useNumberFormat } from "@/hooks/useNumberFormat";
 
 type TaktInputs = {
   netTime: string; // available time per shift (min)
@@ -272,6 +273,7 @@ function ProductionGraphic({
 }
 
 function TaktBlock({ t }: { t: (typeof COPY)["tr"] | (typeof COPY)["en"] }) {
+  const { num } = useNumberFormat();
   const [inp, setInp] = useState<TaktInputs>(TAKT_INIT);
 
   const res = useMemo(() => {
@@ -300,8 +302,8 @@ function TaktBlock({ t }: { t: (typeof COPY)["tr"] | (typeof COPY)["en"] }) {
       </div>
       {res ? (
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
-          <ResultRow label={t.taktMin} value={res.taktMin.toFixed(3)} />
-          <ResultRow label={t.taktSec} value={res.taktSec.toFixed(1)} />
+          <ResultRow label={t.taktMin} value={num(res.taktMin, 3)} />
+          <ResultRow label={t.taktSec} value={num(res.taktSec, 1)} />
         </div>
       ) : (
         <p className="mt-2 text-[11px] text-red-600">{t.positivePrompt}</p>
@@ -311,6 +313,7 @@ function TaktBlock({ t }: { t: (typeof COPY)["tr"] | (typeof COPY)["en"] }) {
 }
 
 function OeeBlock({ t }: { t: (typeof COPY)["tr"] | (typeof COPY)["en"] }) {
+  const { percent } = useNumberFormat();
   const [inp, setInp] = useState<OeeInputs>(OEE_INIT);
 
   const res = useMemo(() => {
@@ -344,7 +347,7 @@ function OeeBlock({ t }: { t: (typeof COPY)["tr"] | (typeof COPY)["en"] }) {
       </div>
       {res ? (
         <div className="mt-3">
-          <ResultRow label="OEE" value={`${(res.oee * 100).toFixed(2)} %`} />
+          <ResultRow label="OEE" value={percent(res.oee * 100, 2)} />
           <p className="mt-1 text-[11px] text-slate-600">{t.oeeNote}</p>
         </div>
       ) : (
@@ -355,6 +358,7 @@ function OeeBlock({ t }: { t: (typeof COPY)["tr"] | (typeof COPY)["en"] }) {
 }
 
 function PressForceBlock({ t }: { t: (typeof COPY)["tr"] | (typeof COPY)["en"] }) {
+  const { num } = useNumberFormat();
   const [inp, setInp] = useState<PressInputs>(PRESS_INIT);
 
   const res = useMemo(() => {
@@ -396,9 +400,9 @@ function PressForceBlock({ t }: { t: (typeof COPY)["tr"] | (typeof COPY)["en"] }
       </div>
       {res ? (
         <div className="mt-3 grid gap-2 sm:grid-cols-3">
-          <ResultRow label="F (kN)" value={res.forcekN.toFixed(1)} />
-          <ResultRow label="F (tonf)" value={res.tonf.toFixed(2)} />
-          <ResultRow label="F (N)" value={res.forceN.toFixed(0)} />
+          <ResultRow label="F (kN)" value={num(res.forcekN, 1)} />
+          <ResultRow label="F (tonf)" value={num(res.tonf, 2)} />
+          <ResultRow label="F (N)" value={num(res.forceN, 0)} />
         </div>
       ) : (
         <p className="mt-2 text-[11px] text-red-600">{t.positivePrompt}</p>
@@ -409,6 +413,7 @@ function PressForceBlock({ t }: { t: (typeof COPY)["tr"] | (typeof COPY)["en"] }
 }
 
 function MotorPowerBlock({ t }: { t: (typeof COPY)["tr"] | (typeof COPY)["en"] }) {
+  const { num } = useNumberFormat();
   const [inp, setInp] = useState<PowerInputs>(POWER_INIT);
 
   const res = useMemo(() => {
@@ -445,9 +450,9 @@ function MotorPowerBlock({ t }: { t: (typeof COPY)["tr"] | (typeof COPY)["en"] }
       </div>
       {res ? (
         <div className="mt-3 grid gap-2 sm:grid-cols-3">
-          <ResultRow label="P (kW)" value={res.p_kw.toFixed(2)} />
-          <ResultRow label={t.powerLoaded} value={res.p_loaded.toFixed(2)} />
-          <ResultRow label="omega (rad/s)" value={res.omega.toFixed(1)} />
+          <ResultRow label="P (kW)" value={num(res.p_kw, 2)} />
+          <ResultRow label={t.powerLoaded} value={num(res.p_loaded, 2)} />
+          <ResultRow label="ω (rad/s)" value={num(res.omega, 1)} />
         </div>
       ) : (
         <p className="mt-2 text-[11px] text-red-600">{t.positivePrompt}</p>

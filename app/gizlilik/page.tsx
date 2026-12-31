@@ -192,9 +192,9 @@ const PrivacyContentTr = () => (
         </li>
         <li>
           <strong>Sunucu Tarafı PDF Rapor Üretimi (<code>/api/generate-pdf</code>):</strong> Amaç: hesaplama sonuçları için
-          indirilebilir PDF raporu oluşturmak. Gönderilen veri: araç kimliği/adı, hesaplama girdileri, çıktılar, formüller,
-          birim sistemi ve standart referansları (yanıt oluşturulduktan sonra sunucuda kalıcı olarak saklanmaz). Çağrı
-          zamanı: yalnızca kullanıcı &quot;PDF Rapor İndir&quot; düğmesine tıkladığında. Rızaya bağlılık: hayır —
+          indirilebilir PDF raporu oluşturmak. Gönderilen veri: hesaplayıcının adı ve adresi, dil, tarih, girdiğiniz
+          değerler, sonuçlar, hesap adımları, formüller, kabuller ve kaynaklar (yanıt oluşturulduktan sonra sunucuda
+          kalıcı olarak saklanmaz). Çağrı zamanı: yalnızca kullanıcı &quot;PDF Rapor İndir&quot; düğmesine tıkladığında. Rızaya bağlılık: hayır —
           kullanıcının başlattığı PDF indirme işlemiyle tetiklenir.
         </li>
         {AI_FEATURES_ENABLED ? (
@@ -265,7 +265,7 @@ const PrivacyContentTr = () => (
       </p>
     </section>
 
-    <p className="text-xs text-slate-500">Son güncelleme: 2026-12-07</p>
+    <p className="text-xs text-slate-500">Son güncelleme: 2026-12-31</p>
   </>
 );
 
@@ -419,8 +419,8 @@ const PrivacyContentEn = () => (
         </li>
         <li>
           <strong>Server-Side PDF Report Generation (<code>/api/generate-pdf</code>):</strong> Purpose: generate a
-          downloadable PDF calculation report. Data sent: tool ID/name, calculation inputs, outputs, formulas, unit
-          system, and reference standards (processed transiently to build the PDF and not stored on the server after the
+          downloadable PDF calculation report. Data sent: name and address of the calculator, language, date, the values
+          you entered, results, calculation steps, formulas, assumptions, and references (processed transiently to build the PDF and not stored on the server after the
           response). When called: only when clicking &quot;Download PDF Report&quot;. Consent-dependent: no — triggered
           by your explicit PDF export action.
         </li>
@@ -491,7 +491,7 @@ const PrivacyContentEn = () => (
       </p>
     </section>
 
-    <p className="text-xs text-slate-500">Last updated: 2026-12-07</p>
+    <p className="text-xs text-slate-500">Last updated: 2026-12-31</p>
   </>
 );
 

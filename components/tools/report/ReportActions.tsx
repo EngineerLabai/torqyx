@@ -1,45 +1,28 @@
 "use client";
 
 import Link from "next/link";
-import { downloadReportPdf } from "@/utils/report-export";
+import PdfExportButton from "@/components/pdf/PdfExportButton";
+import type { ReportData } from "@/lib/pdf/types";
 
 type ReportActionsProps = {
   printLabel: string;
-  downloadPdfLabel: string;
   backLabel: string;
   toolHref: string;
-  pdfTitle: string;
-  reportAreaId?: string;
+  toolId: string;
+  reportData: ReportData | null;
 };
 
-export default function ReportActions({
-  printLabel,
-  downloadPdfLabel,
-  backLabel,
-  toolHref,
-  pdfTitle,
-  reportAreaId = "report-area",
-}: ReportActionsProps) {
+const SECONDARY =
+  "inline-flex h-9 items-center rounded-md border border-slate-300 bg-white px-3 text-sm font-medium text-slate-700 transition hover:border-slate-400";
+
+export default function ReportActions({ printLabel, backLabel, toolHref, toolId, reportData }: ReportActionsProps) {
   return (
     <div className="no-print flex flex-wrap items-center gap-3 print:hidden">
-      <button
-        type="button"
-        onClick={() => window.print()}
-        className="rounded-full bg-slate-900 px-4 py-2 text-[11px] font-semibold text-white transition hover:bg-slate-800"
-      >
+      {reportData ? <PdfExportButton toolId={toolId} reportData={reportData} /> : null}
+      <button type="button" onClick={() => window.print()} className={SECONDARY}>
         {printLabel}
       </button>
-      <button
-        type="button"
-        onClick={() => downloadReportPdf(reportAreaId, pdfTitle)}
-        className="rounded-full border border-slate-300 bg-white px-4 py-2 text-[11px] font-semibold text-slate-700 transition hover:border-slate-400"
-      >
-        {downloadPdfLabel}
-      </button>
-      <Link
-        href={toolHref}
-        className="rounded-full border border-slate-300 bg-white px-4 py-2 text-[11px] font-semibold text-slate-700 transition hover:border-slate-400"
-      >
+      <Link href={toolHref} className={SECONDARY}>
         {backLabel}
       </Link>
     </div>

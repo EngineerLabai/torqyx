@@ -18,6 +18,7 @@ const ENGLISH_INDEX_READY_TOOL_IDS = new Set([
   "compressor-cc",
   "fillet-weld",
   "hydraulic-cylinder",
+  "parallel-key",
   "param-chart",
   "pipe-pressure-loss",
   "sanity-check",

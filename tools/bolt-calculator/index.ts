@@ -1,9 +1,10 @@
-import type { ToolCompareMetric, ToolDefinition, ToolInputMeta } from "@/tools/_shared/types";
+import type { ToolDefinition, ToolInputMeta } from "@/tools/_shared/types";
 import type { BoltInput, BoltResult } from "./types";
 import { BOLT_PRESETS, calculateBolt, DEFAULT_INPUT } from "./logic";
 import InputSection from "./InputSection";
 import ResultSection from "./ResultSection";
 import VisualizationSection from "./VisualizationSection";
+import { boltReport } from "./report";
 import {
   ALL_BOLT_GRADES,
   BOLT_POLICY_REFERENCES,
@@ -15,31 +16,27 @@ import {
 const INPUT_META: ToolInputMeta[] = [
   {
     key: "presetId",
-    label: "Standart cıvata",
     type: "select",
     options: ["custom", ...BOLT_PRESETS.map((item) => item.id)],
   },
-  { key: "d", label: "Nominal çap", unit: "mm", min: 0.1 },
-  { key: "P", label: "Diş adımı", unit: "mm", min: 0.01 },
+  { key: "d", min: 0.1 },
+  { key: "P", min: 0.01 },
   {
     key: "grade",
-    label: "Kalite sınıfı",
     type: "select",
     options: [...ALL_BOLT_GRADES],
   },
   {
     key: "preloadFactor",
-    label: "Ön yük kullanım oranı c",
     type: "select",
     options: PRELOAD_FACTOR_OPTIONS.map((item) => item.value),
   },
   {
     key: "nutFactorPreset",
-    label: "Yüzey / yağlama durumu (K)",
     type: "select",
     options: [...NUT_FACTOR_PRESETS.map((item) => item.key), "custom"],
   },
-  { key: "customK", label: "Özel K katsayısı", min: 0.01, max: 1.5 },
+  { key: "customK", min: 0.01, max: 1.5 },
 ];
 
 export const boltCalculatorTool: ToolDefinition<BoltInput, BoltResult> = {
@@ -72,36 +69,5 @@ export const boltCalculatorTool: ToolDefinition<BoltInput, BoltResult> = {
     tr: [...BOLT_POLICY_REFERENCES.tr],
     en: [...BOLT_POLICY_REFERENCES.en],
   },
-  compareMetrics: [
-    {
-      key: "error",
-      label: "Hata",
-      getValue: (result) => result.error,
-    },
-    {
-      key: "As",
-      label: "Gerilme alanı As (mm^2)",
-      getValue: (result) => (result.As === null ? null : Number(result.As.toFixed(1))),
-    },
-    {
-      key: "Fv",
-      label: "Ön yük Fv (kN)",
-      getValue: (result) => (result.Fv === null ? null : Number(result.Fv.toFixed(2))),
-    },
-    {
-      key: "torque",
-      label: "Önerilen tork T (Nm)",
-      getValue: (result) => (result.torque === null ? null : Number(result.torque.toFixed(1))),
-    },
-    {
-      key: "sigma",
-      label: "Çekme gerilmesi sigma (MPa)",
-      getValue: (result) => (result.sigma === null ? null : Number(result.sigma.toFixed(0))),
-    },
-    {
-      key: "safety",
-      label: "Güvenlik katsayısı S",
-      getValue: (result) => (result.safety === null ? null : Number(result.safety.toFixed(2))),
-    },
-  ] satisfies ToolCompareMetric<BoltInput, BoltResult>[],
+  report: boltReport,
 };

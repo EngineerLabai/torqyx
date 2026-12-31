@@ -1,3 +1,5 @@
+import { buildReportRows, stepTools, type ReportStep, type ToolReport } from "@/tools/_shared/report";
+import type { Locale } from "@/utils/locale";
 import type { LocalizedValue } from "@/utils/locale-values";
 import { getToolLastUpdated } from "@/data/tool-documentation";
 
@@ -55,7 +57,8 @@ export type ToolDefinition<TInputs extends Record<string, unknown>, TResult> = {
   inputs: ToolInputDefinition[];
   calculate: (inputs: TInputs, locale?: "tr" | "en") => TResult;
   /** Only results listed here are shown; without a label a raw key such as `torqueNmEff` would reach the page. */
-  resultLabels: Record<string, { tr: string; en: string; unit?: string }>;
+  resultLabels: Record<string, { tr: string; en: string; unit?: string; digits?: number }>;
+  steps?: (inputs: TInputs, results: TResult, locale: Locale) => ReportStep[];
   chartConfig?: (results: TResult, inputs: TInputs, locale?: "tr" | "en") => ToolChartConfig | null;
   formulaDisplay?: string;
   formula?: LocalizedValue<string>;
@@ -170,12 +173,32 @@ export const torquePowerTool: ToolDefinition<TorquePowerInputs, TorquePowerResul
     };
   },
   resultLabels: {
-    torqueNm: { tr: "Giriş torku", en: "Input torque", unit: "N·m" },
-    torqueNmEff: { tr: "Çıkış torku (verim dahil)", en: "Output torque (with efficiency)", unit: "N·m" },
+    torqueNm: { tr: "Giriş torku", en: "Input torque", unit: "N·m", digits: 2 },
+    torqueNmEff: { tr: "Çıkış torku (verim dahil)", en: "Output torque (with efficiency)", unit: "N·m", digits: 2 },
     inputPowerKw: { tr: "Giriş gücü", en: "Input power", unit: "kW" },
-    outputPowerKw: { tr: "Çıkış gücü", en: "Output power", unit: "kW" },
-    powerHp: { tr: "Giriş gücü", en: "Input power", unit: "hp" },
+    outputPowerKw: { tr: "Çıkış gücü", en: "Output power", unit: "kW", digits: 2 },
+    powerHp: { tr: "Giriş gücü", en: "Input power", unit: "hp", digits: 2 },
     efficiency: { tr: "Verim (η)", en: "Efficiency (η)" },
+  },
+  steps: (inputs, results, locale) => {
+    if (results.torqueNm === null || results.efficiency === null) return [];
+    const { show } = stepTools(locale);
+    const tr = locale === "tr";
+    const [torque, power, eta] = [show(results.torqueNm), show(inputs.powerKw), show(results.efficiency)];
+    return [
+      {
+        label: tr ? "Giriş torku" : "Input torque",
+        text: `T = 9550 · P / n = 9550 · ${power} / ${show(inputs.rpm)} = ${torque} N·m`,
+      },
+      {
+        label: tr ? "Çıkış torku" : "Output torque",
+        text: `T_${tr ? "çıkış" : "out"} = η · T = ${eta} · ${torque} = ${show(results.torqueNmEff)} N·m`,
+      },
+      {
+        label: tr ? "Çıkış gücü" : "Output power",
+        text: `P_${tr ? "çıkış" : "out"} = η · P = ${eta} · ${power} = ${show(results.outputPowerKw)} kW`,
+      },
+    ];
   },
   chartConfig: (results, _inputs, locale = "tr") => ({
     type: "bar",
@@ -215,3 +238,24 @@ export const torquePowerTool: ToolDefinition<TorquePowerInputs, TorquePowerResul
 export const toolRegistry = [torquePowerTool] as const;
 
 export const getToolById = (id: string) => toolRegistry.find((tool) => tool.id === id) ?? null;
+
+type AnyRecord = Record<string, unknown>;
+
+export const buildGenericReport = (
+  tool: ToolDefinition<AnyRecord, AnyRecord>,
+  inputs: AnyRecord,
+  results: AnyRecord,
+  locale: Locale,
+): ToolReport => ({
+  inputs: buildReportRows(
+    tool.inputs.map(({ key, label, labelEn, unit }) => ({ key, label: { tr: label, en: labelEn ?? label }, unit })),
+    inputs,
+    locale,
+  ),
+  results: buildReportRows(
+    Object.entries(tool.resultLabels).map(([key, { unit, digits, ...label }]) => ({ key, label, unit, digits })),
+    results,
+    locale,
+  ),
+  steps: tool.steps?.(inputs, results, locale) ?? [],
+});

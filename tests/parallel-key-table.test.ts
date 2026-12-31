@@ -1,4 +1,7 @@
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import KeyTableContent from "@/components/reference/KeyTableContent";
 import {
   PARALLEL_KEY_DEFINITIONS,
   PARALLEL_KEY_TABLE_DATA,
@@ -36,14 +39,13 @@ describe("DIN 6885-1 Parallel Key Reference Table", () => {
       expect(def.dNominal).toBeGreaterThanOrEqual(def.dMin);
       expect(def.dNominal).toBeLessThanOrEqual(def.dMax);
 
-      // Available standard lengths
-      expect(def.standardLengths.length).toBeGreaterThanOrEqual(5);
+      // Available standard lengths, in rising order (the 100 × 50 key has only four)
+      expect(def.standardLengths.length).toBeGreaterThanOrEqual(4);
+      expect([...def.standardLengths].sort((a, b) => a - b)).toEqual(def.standardLengths);
       expect(def.standardLengths).toContain(def.defaultLength);
 
-      // Standard tolerances specified
-      expect(def.tolShaftKeywayP9).toBeDefined();
-      expect(def.tolHubKeywayJS9).toBeDefined();
       expect(def.tolDepth).toBeDefined();
+      expect(def.cornerRadius).toMatch(/^\d\.\d{2}–\d\.\d{2}$/);
     }
   });
 
@@ -75,9 +77,9 @@ describe("DIN 6885-1 Parallel Key Reference Table", () => {
         pemCastIron: 60,
       });
 
-      // Effective length check
+      // Loaded length: without the round ends, and at most 1.3 × shaft diameter
       expect(row.leffA).toBe(row.defaultLength - row.b);
-      expect(row.leffB).toBe(row.defaultLength);
+      expect(row.leffB).toBeCloseTo(Math.min(row.defaultLength, 1.3 * row.dNominal), 6);
       expect(independentCapA.leff).toBe(row.leffA);
       expect(independentCapB.leff).toBe(row.leffB);
 
@@ -89,12 +91,9 @@ describe("DIN 6885-1 Parallel Key Reference Table", () => {
       expect(row.torqueSteelDefaultNm).toBeCloseTo(row.torqueCastIronDefaultNm * (100 / 60), 1);
 
       // Verify prefilled calculator URLs
-      expect(row.calculatorUrlTr).toContain(
-        `/tr/tools/shaft-torsion#diameter=${row.dNominal}&torque=${Math.round(row.torqueSteelDefaultNm)}`,
-      );
-      expect(row.calculatorUrlEn).toContain(
-        `/en/tools/shaft-torsion#diameter=${row.dNominal}&torque=${Math.round(row.torqueSteelDefaultNm)}`,
-      );
+      const prefill = `#shaftDiameter=${row.dNominal}&keyLength=${row.defaultLength}&torque=${Math.floor(row.torqueSteelDefaultNm)}&applicationFactor=1`;
+      expect(row.calculatorUrlTr).toBe(`/tr/tools/kama-hesabi${prefill}`);
+      expect(row.calculatorUrlEn).toBe(`/en/tools/parallel-key-calculator${prefill}`);
     }
   });
 
@@ -130,65 +129,42 @@ describe("DIN 6885-1 Parallel Key Reference Table", () => {
     expect(resolveInternalPath("/reference/parallel-key-size-and-tolerance-table")).toBe(internal);
   });
 
-  it("provides 500+ words technical explanation with worked example and 5 pitfalls in TR and EN", () => {
-    const contentFilePath = path.join(process.cwd(), "components/reference/KeyTableContent.tsx");
-    const fileContent = fs.readFileSync(contentFilePath, "utf8");
+  it("explains the fits, the measured depths, and the torque in both languages", () => {
+    const text = (locale: "tr" | "en") =>
+      renderToStaticMarkup(createElement(KeyTableContent, { locale }))
+        .replace(/<\/(?:p|li|td|th|h2)>/g, "\n")
+        .replace(/<[^>]*>/g, "")
+        .replace(/&#x27;/g, "'");
+    const tr = text("tr");
+    const en = text("en");
 
-    // Extract TR and EN blocks
-    const trIndex = fileContent.indexOf('if (locale === "tr")');
-    const enIndex = fileContent.indexOf("// English version");
+    for (const [content, decimal] of [
+      [tr, ","],
+      [en, "."],
+    ] as const) {
+      expect(content.split(/\s+/).length).toBeGreaterThanOrEqual(500);
+      // DIN 6885-1: normal fit N9/JS9, tight fit P9/P9, sliding fit H9/D10
+      expect(content).toMatch(/Normal\nN9\nJS9/);
+      expect(content).toMatch(/(?:Sıkı|Tight)\nP9\nP9/);
+      expect(content).toMatch(/(?:Kayar|Sliding)\nH9\nD10/);
+      expect(content).toContain(`±0${decimal}0215`);
+      expect(content).toContain(`43${decimal}3 mm`);
+      expect(content).toContain("264 N·m");
+      expect(content).toContain("312 N·m");
+    }
 
-    const trBlock = fileContent.slice(trIndex, enIndex);
-    const enBlock = fileContent.slice(enIndex);
-
-    // Strip HTML/JSX tags
-    const trText = trBlock.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ");
-    const enText = enBlock.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ");
-
-    const trWords = trText.split(" ").filter((w) => w.length > 1).length;
-    const enWords = enText.split(" ").filter((w) => w.length > 1).length;
-
-    expect(trWords).toBeGreaterThanOrEqual(500);
-    expect(enWords).toBeGreaterThanOrEqual(500);
-
-    // Verify worked example values
-    expect(fileContent).toContain("264 N·m");
-    expect(fileContent).toContain("1562.88");
-    expect(fileContent).toContain("44");
-
-    // Verify 5 pitfalls in TR and EN
-    expect(fileContent).toContain("1. Hata");
-    expect(fileContent).toContain("2. Hata");
-    expect(fileContent).toContain("3. Hata");
-    expect(fileContent).toContain("4. Hata");
-    expect(fileContent).toContain("5. Hata");
-
-    expect(fileContent).toContain("1. Pitfall");
-    expect(fileContent).toContain("2. Pitfall");
-    expect(fileContent).toContain("3. Pitfall");
-    expect(fileContent).toContain("4. Pitfall");
-    expect(fileContent).toContain("5. Pitfall");
-
-    // Verify internal links to tools, guides, and blog
-    expect(fileContent).toContain("/guides/kama-tasarimi-101");
-    expect(fileContent).toContain("/tools/shaft-torsion");
-    expect(fileContent).toContain("/tools/torque-power");
-    expect(fileContent).toContain("/blog/mil-gobek-baglantisi-kamali-flansli-gecme-cakma");
+    const html = renderToStaticMarkup(createElement(KeyTableContent, { locale: "tr" }));
+    for (const href of [
+      "/tr/tools/kama-hesabi",
+      "/tr/guides/kama-tasarimi-101",
+      "/tr/tools/shaft-torsion",
+      "/tr/blog/mil-gobek-baglantisi-kamali-flansli-gecme-cakma",
+    ]) {
+      expect(html).toContain(`href="${href}"`);
+    }
   });
 
-  it("avoids Turkish leakage in EN KeyTableClient JSX and prevents SEO title truncation", () => {
-    const clientPath = path.join(process.cwd(), "components/reference/KeyTableClient.tsx");
-    const clientSrc = fs.readFileSync(clientPath, "utf8");
-    const jsxPart = clientSrc.slice(clientSrc.indexOf("export default function KeyTableClient"));
-
-    expect(jsxPart).toContain("/tools/shaft-torsion#diameter=");
-    expect(jsxPart).not.toContain("(anma:");
-    expect(jsxPart).not.toContain("pah:");
-    expect(jsxPart).not.toContain("Çelik pem");
-    expect(jsxPart).not.toContain("Döküm pem");
-    expect(jsxPart).not.toContain("Aramayı temizle");
-    expect(jsxPart).not.toContain(">Hesapla<");
-
+  it("keeps the search titles of the page", () => {
     const pagePath = path.join(process.cwd(), "app/reference/kama-olculeri-ve-tolerans-tablosu/page.tsx");
     const pageSrc = fs.readFileSync(pagePath, "utf8");
     expect(pageSrc).toContain('"Paralel Kama ve Tolerans Tablosu (DIN 6885-1)"');

@@ -1,4 +1,4 @@
-export type UnitCategory = "length" | "force" | "pressure" | "energy";
+export type UnitCategory = "length" | "force" | "pressure" | "energy" | "torque" | "power";
 
 export type UnitInput = {
   category: UnitCategory;

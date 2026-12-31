@@ -1,0 +1,58 @@
+[
+  {
+    "version": "2026.12.31",
+    "date": "2026-12-31",
+    "tool": "Türkçe hesaplayıcılar",
+    "badge": "fixed",
+    "description": "- Tam üç ondalıklı girdiler (0,001 veya 12,345 gibi) binlik sanılıyor ve 1000 kat büyük hesaba giriyordu. Bütün hesaplayıcılarda düzeltildi.\n- En çok boru basınç kaybı sayfası etkileniyordu: açılıştaki örneğin doğru sonucu 19,6 bar değil 1,59 bar."
+  },
+  {
+    "version": "2026.12.31",
+    "date": "2026-12-31",
+    "tool": "Kama hesabı",
+    "badge": "new",
+    "description": "- Yeni hesaplayıcı: mil çapı ve torktan DIN 6885-1 kaması, göbekteki basınç, kesme gerilmesi, gereken en kısa boy ve taşınabilen tork.\n- İki kama, güç ve devirden tork, dört göbek malzemesi ve DIN 6892'nin akma dayanımına dayalı sınırı seçilebilir."
+  },
+  {
+    "version": "2026.12.31",
+    "date": "2026-12-31",
+    "tool": "Kama ölçüleri tablosu",
+    "badge": "fixed",
+    "description": "- Normal geçmede mil kanalı P9 yazıyordu; doğrusu N9. Bütün kanal eni toleransları (N9, JS9, P9, H9, D10) eklendi.\n- 100 × 50 kamanın göbek kanalı 19,5 mm (19,4 değil), boyları 280–400 mm.\n- 56 mm ve üstü kamalarda P9 değerleri ve kanal köşesi yarıçapı, 36 mm ve üstünde kanal derinliğinin toleransı düzeltildi.\n- Taşıyan boy artık en çok 1,3 · d alınıyor."
+  },
+  {
+    "version": "2026.12.31",
+    "date": "2026-12-31",
+    "tool": "Makine elemanları",
+    "badge": "fixed",
+    "description": "- Kama kontrolü taşıyan yüksekliği h/2, boyu ise yuvarlak uçlarla birlikte alıyordu ve basıncı düşük gösteriyordu. 12 × 8 × 50 kamada 180 N·m için doğru değer 45 değil 79 MPa."
+  },
+  {
+    "version": "2026.12.31",
+    "date": "2026-12-31",
+    "tool": "PDF ve rapor",
+    "badge": "fixed",
+    "description": "- PDF raporunda Türkçe harfler, birimler ve formüller artık doğru yazılıyor; hesap adımları sayılarla veriliyor.\n- CSV dosyası Excel'de sütunlara ayrılıyor ve değerlerin adı ile birimi yazıyor.\n- Akışkanlar ve HVAC raporu örnek değerler yerine girdiğiniz değerleri gösteriyor."
+  },
+  {
+    "version": "2026.12.31",
+    "date": "2026-12-31",
+    "tool": "Hesap adımları",
+    "badge": "new",
+    "description": "- Cıvata, rulman, mil, kama, kaynak, boru, silindir, ısı, yay, güç-tork ve birim hesaplarında sonucun altında adımlar sayılarla gösteriliyor."
+  },
+  {
+    "version": "2026.12.31",
+    "date": "2026-12-31",
+    "tool": "Köşe kaynak",
+    "badge": "fixed",
+    "description": "- Kenar boyu artık z, boğaz kalınlığı a ile gösteriliyor; Avrupa çizimlerindeki gösterimle aynı.\n- Kaynağın kesit çizimi eklendi. En küçük kaynak boyları düzeltildi."
+  },
+  {
+    "version": "2026.12.31",
+    "date": "2026-12-31",
+    "tool": "Birim dönüştürücü",
+    "badge": "new",
+    "description": "- Tork ve güç birimleri, kgf, kgf/cm² ve atm eklendi."
+  }
+]

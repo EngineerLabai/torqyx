@@ -5,6 +5,7 @@ import PageShell from "@/components/layout/PageShell";
 import ToolDocTabs from "@/components/tools/ToolDocTabs";
 import type { ToolDocsResponse } from "@/lib/toolDocs/types";
 import { useLocale } from "@/components/i18n/LocaleProvider";
+import { useNumberFormat } from "@/hooks/useNumberFormat";
 
 type MachiningInputs = {
   material: string;
@@ -215,6 +216,7 @@ function MachiningBlock({
   t: (typeof COPY)["tr"] | (typeof COPY)["en"];
   isEn: boolean;
 }) {
+  const { num } = useNumberFormat();
   const [inp, setInp] = useState<MachiningInputs>(isEn ? MACHINING_INIT.en : MACHINING_INIT.tr);
 
   const res = useMemo(() => {
@@ -257,8 +259,8 @@ function MachiningBlock({
       </div>
       {res ? (
         <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-          <ResultRow label={t.rpmLabel} value={`${res.n.toFixed(0)} rpm`} />
-          <ResultRow label={t.feedLabel} value={`${res.f.toFixed(0)} mm/min`} />
+          <ResultRow label={t.rpmLabel} value={`${num(res.n, 0)} rpm`} />
+          <ResultRow label={t.feedLabel} value={`${num(res.f, 0)} mm/min`} />
           <ResultRow label="ap x ae" value={`${res.ap} x ${res.ae} mm`} />
         </div>
       ) : (
@@ -314,6 +316,7 @@ function FitBlock({ t }: { t: (typeof COPY)["tr"] | (typeof COPY)["en"] }) {
 }
 
 function WeldBlock({ t }: { t: (typeof COPY)["tr"] | (typeof COPY)["en"] }) {
+  const { num } = useNumberFormat();
   const [inp, setInp] = useState<WeldInputs>(WELD_INIT);
 
   const res = useMemo(() => {
@@ -351,9 +354,9 @@ function WeldBlock({ t }: { t: (typeof COPY)["tr"] | (typeof COPY)["en"] }) {
       </div>
       {res ? (
         <div className="mt-3 grid gap-2 sm:grid-cols-3">
-          <ResultRow label={t.effAreaLabel} value={`${res.A.toFixed(0)} mm²`} />
-          <ResultRow label={t.stressLabel} value={`${res.stress.toFixed(2)} MPa`} />
-          <ResultRow label={t.safetyLabel} value={`${res.n.toFixed(2)}`} />
+          <ResultRow label={t.effAreaLabel} value={`${num(res.A, 0)} mm²`} />
+          <ResultRow label={t.stressLabel} value={`${num(res.stress, 2)} MPa`} />
+          <ResultRow label={t.safetyLabel} value={`${num(res.n, 2)}`} />
         </div>
       ) : (
         <p className="mt-2 text-[11px] text-red-600">{t.positivePrompt}</p>

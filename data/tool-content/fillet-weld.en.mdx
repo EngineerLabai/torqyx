@@ -2,11 +2,11 @@
 
 ### When to Use
 
-- **Structural Steel Fillet Weld Preliminary Sizing:** Calculate the minimum required leg size (a) and effective throat thickness for gusset plates, stiffener ribs, column base plates, and angle brackets carrying static shear or tensile forces.
-- **Weld Verification of Existing Shop Drawings:** Evaluate the average shear stress in a specified weld leg size (such as a = 4 mm or a = 6 mm) under service loading to verify that resultant stress remains safely below allowable stress limits.
+- **Structural Steel Fillet Weld Preliminary Sizing:** Calculate the minimum required leg size (z) and effective throat thickness for gusset plates, stiffener ribs, column base plates, and angle brackets carrying static shear or tensile forces.
+- **Weld Verification of Existing Shop Drawings:** Evaluate the average shear stress in a specified weld leg size (such as z = 4 mm or z = 6 mm) under service loading to verify that resultant stress remains safely below allowable stress limits.
 - **Electrode and Base Metal Matching:** Compare design stress margins across structural carbon steels (S235, S275, S355, ASTM A36, A572) paired with corresponding welding consumables (such as E7018, ER70S-6).
 - **Weld Length vs. Leg Size Trade-Off Studies:** Evaluate whether extending weld seam length (L) allows a smaller leg size, thereby reducing total weld volume, heat input, and associated angular distortion.
-- **Welding Engineering and Mechanics Education:** Clarify why the critical failure plane in an equal-leg 45-degree fillet weld is oriented along the throat dimension (0.707·a) rather than along the plate fusion faces.
+- **Welding Engineering and Mechanics Education:** Clarify why the critical failure plane in an equal-leg 45-degree fillet weld is oriented along the throat dimension (0.707·z) rather than along the plate fusion faces.
 
 ### When Not to Use
 
@@ -22,14 +22,14 @@
 
 In a standard 90-degree T-joint or lap joint, an ideal equal-leg fillet weld assumes the profile of an isosceles right triangle (45-45-90 degrees).
 
-### 1. Theoretical Throat Thickness (a_throat)
+### 1. Theoretical Throat Thickness (a)
 
 Under applied shear or tensile loads, shear failure invariably initiates across the minimum cross-sectional path extending from the root of the joint perpendicular to the weld face (hypotenuse). This shortest dimension is termed the "theoretical throat thickness":
 
-By Euclidean trigonometry in an isosceles right triangle with equal leg lengths a:
+By Euclidean trigonometry in an isosceles right triangle with equal leg lengths z:
 
 ```
-a_throat = a * sin(45°) = a * cos(45°) = a / sqrt(2) ≈ 0.7071 * a   [mm]
+a = z * sin(45°) = z * cos(45°) = z / sqrt(2) ≈ 0.7071 * z   [mm]
 ```
 
 This establishes that the minimum load-bearing thickness is approximately 70.7 percent of the visible weld leg size.
@@ -39,7 +39,7 @@ This establishes that the minimum load-bearing thickness is approximately 70.7 p
 For a continuous weld seam of effective length L, the total shear-resisting throat area is:
 
 <Formula label="Effective Throat Area">
-A_eff = a_throat * L = 0.707 * a * L   [mm²]
+A_eff = a * L = 0.707 * z * L   [mm²]
 </Formula>
 
 Where L represents the net effective length after deducting start stops, cold laps, and end crater depressions.
@@ -49,23 +49,23 @@ Where L represents the net effective length after deducting start stops, cold la
 Standard structural welding codes (AWS D1.1, AISC, and classical machine design texts such as Shigley) adopt the conservative simplification that all applied resultant forces (F), whether acting parallel or transverse to the weld axis, are resolved as pure shear stress across the throat plane:
 
 <Formula label="Fillet Weld Average Stress">
-sigma = F / A_eff = F / (0.707 * a * L)   [MPa]
+sigma = F / A_eff = F / (0.707 * z * L)   [MPa]
 </Formula>
 
-Where F is applied force in Newtons (N), a is leg size in millimeters (mm), and L is effective weld length in millimeters (mm).
+Where F is applied force in Newtons (N), z is leg size in millimeters (mm), and L is effective weld length in millimeters (mm).
 
-### 4. Sizing the Minimum Required Leg Size (a_req)
+### 4. Sizing the Minimum Required Leg Size (z_req)
 
 To guarantee that the induced stress does not exceed the material allowable design limit (sigma_allow):
 
 ```
-sigma <= sigma_allow  ==>  F / (0.707 * a * L) <= sigma_allow
+sigma <= sigma_allow  ==>  F / (0.707 * z * L) <= sigma_allow
 ```
 
-Solving algebraically for the required leg size a:
+Solving algebraically for the required leg size z:
 
 <Formula label="Required Leg Size Sizing Formula">
-a_req = F / (0.707 * L * sigma_allow)   [mm]
+z_req = F / (0.707 * L * sigma_allow)   [mm]
 </Formula>
 
 This design equation provides the minimum leg dimension necessary to safely transfer the specified static load.
@@ -82,7 +82,7 @@ The following step-by-step calculation validates the tool using its factory-defa
 - Allowable Shear Stress (sigma_allow): **140 MPa (N/mm²)**
 - Input Fillet Leg Size (fillet): **0 mm (sizing / design mode)**
 
-### Step 1 — Calculating Required Minimum Leg Size (a_req):
+### Step 1 — Calculating Required Minimum Leg Size (z_req):
 
 Applying the sizing equation:
 
@@ -90,7 +90,7 @@ Applying the sizing equation:
 Numerator = F = 15,000 N
 Denominator = 0.707 * L * sigma_allow = 0.707 * 120 mm * 140 N/mm²
 Denominator = 84.84 * 140 = 11,877.6 N/mm
-a_req = 15,000 / 11,877.6 = 1.26288 mm ≈ 1.26 mm
+z_req = 15,000 / 11,877.6 = 1.26288 mm ≈ 1.26 mm
 ```
 
 The minimum theoretical leg size required to transmit 15 kN is **1.26 mm**.
@@ -98,16 +98,16 @@ The minimum theoretical leg size required to transmit 15 kN is **1.26 mm**.
 ### Step 2 — Calculating Corresponding Throat Thickness (throat):
 
 ```
-a_throat = a_req * 0.707 = 1.26288 mm * 0.7071 = 0.8929 mm ≈ 0.89 mm
+a = z_req * 0.707 = 1.26288 mm * 0.7071 = 0.8929 mm ≈ 0.89 mm
 ```
 
 The theoretical throat thickness is **0.89 mm**.
 
 ### Step 3 — Practical Workshop Sizing and Code Compliance Check:
 
-While theoretical statics indicates a 1.26 mm leg suffices, practical welding codes (AWS D1.1 Table 7.7 and EN 1993-1-8 Table 4.1) mandate minimum leg sizes to ensure adequate fusion and avoid rapid quenching in steel plates:
-- For plate thickness t up to 6 mm: minimum practical leg size a_min = 3 mm
-- For plate thickness t between 6 and 12 mm: minimum practical leg size a_min = 4 to 5 mm
+The calculation gives a 1.26 mm leg, but the welding codes ask for more. A very small weld on a thick part cools too fast and can crack. AWS D1.1 sets the smallest leg size by the thickness of the part; EN 1993-1-8 asks for a throat of at least 3 mm:
+- Part up to 6 mm thick: z of at least 3 mm
+- Part 6–12 mm thick: z of at least 5 mm
 
 If the design engineer inputs an actual practical shop size of **fillet = 4 mm**:
 
@@ -121,8 +121,8 @@ Because 44.20 MPa is well below the allowable limit of 140 MPa, the connection i
 
 ## Common Engineering Mistakes
 
-1. **Confusing Leg Size with Throat Thickness:** Leg size (a) is the length of the triangular side fusing against the plate; throat thickness is the perpendicular height (0.707·a). Substituting leg size directly into the stress equation overstates load capacity by 41 percent, resulting in undersized welds.
-2. **Failing to Deduct End Crater Losses from Seam Length:** Weld arc strikes and end craters lack full penetration. Good detailing practices dictate calculating net effective length as L_eff = L_total - 2·a, rather than using the gross drawn seam length.
+1. **Confusing Leg Size with Throat Thickness:** Leg size (z) is the length of the triangular side fusing against the plate; throat thickness is the perpendicular height (0.707·z). Substituting leg size directly into the stress equation overstates load capacity by 41 percent, resulting in undersized welds.
+2. **Failing to Deduct End Crater Losses from Seam Length:** Weld arc strikes and end craters lack full penetration. Good detailing practices dictate calculating net effective length as L_eff = L_total - 2·z, rather than using the gross drawn seam length.
 3. **Over-Welding Thin Sheet Metals:** Depositing an 8 mm fillet on a 3 mm sheet metal bracket delivers excessive heat input, inducing severe angular distortion, grain coarsening in the Heat-Affected Zone (HAZ), and risk of burn-through without increasing joint strength.
 4. **Ignoring Minimum Weld Sizes on Heavy Base Metal:** Depositing a 2 mm fillet on 25 mm thick plates causes rapid heat dissipation into the cold mass. This severe quench effect forms brittle martensite in the weld root, precipitating hydrogen-induced cold cracking.
 5. **Assuming Transverse and Longitudinal Fillets Behave Identically:** Transverse fillet welds (loaded perpendicular to weld axis) are approximately 30 to 45 percent stronger than longitudinal fillet welds (loaded parallel to weld axis) due to triaxial constraint; treating both as identical is safe for sizing but conservative in weight optimization.
@@ -133,7 +133,7 @@ Because 44.20 MPa is well below the allowable limit of 140 MPa, the connection i
 
 ### 1. Where does the factor 0.707 originate in fillet weld equations?
 
-Standard fillet welds in 90-degree corner joints form a 45-45-90 degree right isosceles triangle. The critical shear plane runs from the internal root corner perpendicular to the weld face. Trigonometrically, sin(45°) = cos(45°) = 1 / sqrt(2) ≈ 0.707106. Multiplying leg size a by 0.707 produces the exact throat dimension.
+Standard fillet welds in 90-degree corner joints form a 45-45-90 degree right isosceles triangle. The critical shear plane runs from the internal root corner perpendicular to the weld face. Trigonometrically, sin(45°) = cos(45°) = 1 / sqrt(2) ≈ 0.707106. Multiplying leg size z by 0.707 produces the exact throat dimension.
 
 ### 2. How is the allowable stress (sigma_allow) established?
 
@@ -141,7 +141,7 @@ In structural steelwork designed under AWS D1.1 or AISC, allowable shear stress 
 
 ### 3. Can a fillet weld leg size exceed the plate thickness?
 
-No. General mechanical detailing rules specify that the leg size should not exceed the thickness of the thinner joined component (a less than or equal to t_min). Exceeding plate thickness concentrates excessive thermal energy into the joint without adding usable shear area, creating a metallurgical weak spot in the Heat-Affected Zone.
+No. General mechanical detailing rules specify that the leg size should not exceed the thickness of the thinner joined component (z ≤ t_min). Exceeding plate thickness concentrates excessive thermal energy into the joint without adding usable shear area, creating a metallurgical weak spot in the Heat-Affected Zone.
 
 ### 4. How does a double-sided fillet weld modify the calculation?
 

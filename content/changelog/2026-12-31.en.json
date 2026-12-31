@@ -1,0 +1,58 @@
+[
+  {
+    "version": "2026.12.31",
+    "date": "2026-12-31",
+    "tool": "Turkish calculators",
+    "badge": "fixed",
+    "description": "- On the Turkish pages, inputs with exactly three decimals (such as 0.001 or 12.345) were read as thousands and entered the calculation 1,000 times too large. Fixed in every calculator; the English pages were not affected."
+  },
+  {
+    "version": "2026.12.31",
+    "date": "2026-12-31",
+    "tool": "Parallel key calculator",
+    "badge": "new",
+    "description": "- New calculator: the DIN 6885-1 key for a shaft and torque, the pressure on the hub, the shear stress, the shortest length that works, and the torque it can carry.\n- Covers two keys, torque from power and speed, four hub materials, and the yield-based limit of DIN 6892."
+  },
+  {
+    "version": "2026.12.31",
+    "date": "2026-12-31",
+    "tool": "Parallel key size table",
+    "badge": "fixed",
+    "description": "- The normal fit listed P9 for the shaft keyway; N9 is correct. All keyway width tolerances (N9, JS9, P9, H9, D10) were added.\n- The hub keyway of the 100 × 50 key is 19.5 mm (not 19.4), and its lengths are 280–400 mm.\n- Corrected: P9 values and corner radius for keys from 56 mm, and the depth tolerance from 36 mm.\n- At most 1.3 · d now counts as loaded length."
+  },
+  {
+    "version": "2026.12.31",
+    "date": "2026-12-31",
+    "tool": "Machine elements",
+    "badge": "fixed",
+    "description": "- The key check used h/2 as the loaded height and counted the round ends, so the pressure came out too low. For a 12 × 8 × 50 key at 180 N·m, the correct value is 79 MPa, not 45."
+  },
+  {
+    "version": "2026.12.31",
+    "date": "2026-12-31",
+    "tool": "PDF and report",
+    "badge": "fixed",
+    "description": "- The PDF report now writes names, units, and formulas correctly in both languages and shows the calculation steps with numbers.\n- The CSV file opens in columns in Excel and names every value with its unit.\n- The Fluids and HVAC report shows the values you entered instead of the sample values."
+  },
+  {
+    "version": "2026.12.31",
+    "date": "2026-12-31",
+    "tool": "Calculation steps",
+    "badge": "new",
+    "description": "- The bolt, bearing, shaft, key, weld, pipe, cylinder, heat, spring, power-torque, and unit calculators show the steps with your numbers below the result."
+  },
+  {
+    "version": "2026.12.31",
+    "date": "2026-12-31",
+    "tool": "Fillet weld",
+    "badge": "fixed",
+    "description": "- The leg size is now z and the throat is a, as on European drawings.\n- Added a drawing of the weld section. Corrected the smallest weld sizes."
+  },
+  {
+    "version": "2026.12.31",
+    "date": "2026-12-31",
+    "tool": "Unit converter",
+    "badge": "new",
+    "description": "- Added torque and power units, kgf, kgf/cm², and atm."
+  }
+]

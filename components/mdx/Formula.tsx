@@ -7,15 +7,9 @@ type FormulaProps = {
 
 export default function Formula({ label, children }: FormulaProps) {
   return (
-    <figure className="rounded-2xl border border-slate-200 bg-slate-950 px-4 py-3 shadow-sm">
-      {label ? (
-        <figcaption className="mb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-emerald-300">
-          {label}
-        </figcaption>
-      ) : null}
-      <pre className="overflow-x-auto text-sm text-emerald-100">
-        <code className="font-mono">{children}</code>
-      </pre>
+    <figure className="rounded-r-xl border-l-4 border-emerald-500 bg-slate-50 px-4 py-3">
+      {label ? <figcaption className="mb-1 text-sm font-medium text-slate-600">{label}</figcaption> : null}
+      <pre className="whitespace-pre-wrap break-words font-sans text-base leading-8 text-slate-900">{children}</pre>
     </figure>
   );
 }

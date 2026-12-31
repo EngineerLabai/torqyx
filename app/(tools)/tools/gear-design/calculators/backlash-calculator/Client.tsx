@@ -11,6 +11,8 @@ import AdvisorPanel from "@/src/components/tools/AdvisorPanel";
 import { getAdvisorInsights } from "@/src/lib/advisor/engine";
 import type { Locale } from "@/utils/locale";
 import { estimateBacklash } from "@/lib/gears/forces";
+import { useNumberFormat } from "@/hooks/useNumberFormat";
+import FormulaText from "@/components/tools/FormulaText";
 
 
 type BacklashCalculatorClientProps = {
@@ -103,6 +105,7 @@ export default function BacklashCalculatorPage({ initialDocs }: BacklashCalculat
 }
 
 function BacklashCalculator({ copy, locale }: { copy: BacklashCopy; locale: Locale }) {
+  const { num } = useNumberFormat();
   const [inp, setInp] = useState({
     module: "2",
     faceWidth: "30",
@@ -173,14 +176,14 @@ function BacklashCalculator({ copy, locale }: { copy: BacklashCopy; locale: Loca
 
       {res ? (
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          <Result label={copy.results.min} value={`${res.min.toFixed(3)} mm`} />
-          <Result label={copy.results.nominal} value={`${res.nominal.toFixed(3)} mm`} />
-          <Result label={copy.results.max} value={`${res.max.toFixed(3)} mm`} />
-          <Result label={copy.results.thermal} value={`${res.thermalChange.toFixed(3)} mm`} />
-          <Result label={copy.results.nominalAdj} value={`${res.nominalWarm.toFixed(3)} mm`} />
+          <Result label={copy.results.min} value={`${num(res.min, 3)} mm`} />
+          <Result label={copy.results.nominal} value={`${num(res.nominal, 3)} mm`} />
+          <Result label={copy.results.max} value={`${num(res.max, 3)} mm`} />
+          <Result label={copy.results.thermal} value={`${num(res.thermalChange, 3)} mm`} />
+          <Result label={copy.results.nominalAdj} value={`${num(res.nominalWarm, 3)} mm`} />
           <Result
             label={copy.results.minMaxAdj}
-            value={`${res.minWarm.toFixed(3)} / ${res.maxWarm.toFixed(3)} mm`}
+            value={`${num(res.minWarm, 3)} / ${num(res.maxWarm, 3)} mm`}
           />
         </div>
       ) : (
@@ -232,7 +235,9 @@ function Field({
 }) {
   return (
     <label className="space-y-1">
-      <span className="block text-[11px] font-medium text-slate-700">{label}</span>
+      <span className="block text-[11px] font-medium text-slate-700">
+        <FormulaText text={label} prose />
+      </span>
       <input
         type="number"
         min="0"
@@ -254,7 +259,9 @@ function Result({ label, value, tone = "neutral" }: { label: string; value: stri
 
   return (
     <div className={`flex items-center justify-between rounded-lg px-3 py-2 text-xs ${toneClass}`}>
-      <span className="text-slate-600">{label}</span>
+      <span className="text-slate-600">
+        <FormulaText text={label} prose />
+      </span>
       <span className="font-mono text-[12px] font-semibold">{value}</span>
     </div>
   );

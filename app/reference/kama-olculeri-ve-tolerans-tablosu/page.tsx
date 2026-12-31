@@ -21,8 +21,8 @@ export async function generateMetadata(): Promise<Metadata> {
       ? "Paralel Kama ve Tolerans Tablosu (DIN 6885-1)"
       : "Parallel Key Size & Tolerance Table (DIN 6885-1)",
     description: isTr
-      ? "6–500 mm mil çapları için DIN 6885-1 / ISO 773 kama b×h ölçüleri, t1/t2 kanal derinlikleri, P9/JS9 toleransları ve tork kapasitesi."
-      : "DIN 6885-1 and ISO 773 parallel key table for 6–500 mm shafts: b×h sections, t1/t2 keyway depths, P9/JS9 tolerances, and torque capacity.",
+      ? "6–500 mm miller için DIN 6885-1 kama ölçüleri: b×h kesiti, t1 ve t2 kanal derinliği, N9, JS9 ve P9 toleransları, standart boylar ve tork."
+      : "DIN 6885-1 parallel key sizes for 6–500 mm shafts: b×h section, t1 and t2 keyway depth, N9, JS9, and P9 tolerances, standard lengths, and torque.",
     path: "/reference/kama-olculeri-ve-tolerans-tablosu",
     locale,
   });
@@ -66,8 +66,8 @@ export default async function ParallelKeyTablePage() {
       : "DIN 6885-1 Parallel Key Sizing, Keyway Depths, and Tolerance Table",
   );
   const articleDescription = isTr
-    ? "6–500 mm mil çapları için DIN 6885-1 / ISO 773 kama b×h ölçüleri, t1/t2 kanal derinlikleri, P9/JS9 toleransları ve tork kapasitesi."
-    : "DIN 6885-1 and ISO 773 parallel key table for 6–500 mm shafts: b×h sections, t1/t2 keyway depths, P9/JS9 tolerances, and torque capacity.";
+    ? "6–500 mm miller için DIN 6885-1 kama ölçüleri: b×h kesiti, t1 ve t2 kanal derinliği, N9, JS9 ve P9 toleransları, standart boylar ve tork."
+    : "DIN 6885-1 parallel key sizes for 6–500 mm shafts: b×h section, t1 and t2 keyway depth, N9, JS9, and P9 tolerances, standard lengths, and torque.";
   const articleImage = buildOgImageUrl({
     title: articleHeadline,
     description: articleDescription,
@@ -76,7 +76,7 @@ export default async function ParallelKeyTablePage() {
   });
 
   const tableDates = getReferenceTableDates("/reference/kama-olculeri-ve-tolerans-tablosu");
-  const modifiedIso = tableDates?.dateModified ?? "2026-12-13";
+  const modifiedIso = tableDates?.dateModified ?? "2026-12-31";
   const visibleUpdated = formatVerifiedDate(modifiedIso, locale);
 
   const articleData = {
@@ -127,9 +127,7 @@ export default async function ParallelKeyTablePage() {
         {/* Page Hero Header */}
         <header className="space-y-3 border-b border-slate-200 pb-8">
           <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50/80 px-3 py-1 text-xs font-semibold text-emerald-800">
-            <span>{isTr ? "Mühendislik Referans Tablosu" : "Engineering Reference Table"}</span>
-            <span className="h-1 w-1 rounded-full bg-emerald-600" />
-            <span>DIN 6885-1 &amp; ISO 773</span>
+            <span>DIN 6885-1, ISO 773</span>
           </div>
 
           <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl">
@@ -138,10 +136,10 @@ export default async function ParallelKeyTablePage() {
               : "DIN 6885-1 Parallel Key Size & Tolerance Table"}
           </h1>
 
-          <p className="max-w-4xl text-sm leading-relaxed text-slate-600 sm:text-base">
+          <p className="max-w-4xl leading-relaxed text-slate-700">
             {isTr
-              ? "DIN 6885-1 ve ISO 773 standartlarına göre 6 mm'den 500 mm'ye kadar tüm metrik şaft çapları için paralel kama (feder) kesitleri (b × h), şaft kanalı derinliği (t₁), göbek kanalı derinliği (t₂), ISO geçme toleransları (h9, P9, JS9) ve izin verilen yüzey ezilme torku değerleri. Tüm veriler DIN 6885-1 ve Niemann makine elemanları formülleri ile deterministik olarak hesaplanmıştır."
-              : "Standard metric parallel key (feather key) dimensions per DIN 6885-1 and ISO 773 for shaft diameters from 6 mm to 500 mm. Includes cross-sections (b × h), shaft keyway depth (t₁), hub keyway depth (t₂), ISO tolerance classes (h9, P9, JS9), and allowable torque ratings. All values are deterministically derived from DIN 6885-1 and Niemann machine element standards."}
+              ? "Mil çapını bulun; kama kesitini, mil ve göbek kanalının derinliğini, standart boyları ve kamanın taşıyacağı torku aynı satırda görün. Kanal eninin toleransları tablonun altındadır."
+              : "Find your shaft diameter and read the key section, the keyway depth in shaft and hub, the standard lengths, and the torque the key carries from one row. The width tolerances are below the table."}
           </p>
           <p className="text-xs font-medium text-slate-500">
             {isTr ? `Son güncelleme: ${visibleUpdated}` : `Last updated: ${visibleUpdated}`}
@@ -152,14 +150,14 @@ export default async function ParallelKeyTablePage() {
         <section aria-labelledby="key-table-heading" className="space-y-4">
           <div className="flex items-center justify-between">
             <h2 id="key-table-heading" className="text-lg font-bold text-slate-900 sm:text-xl">
-              {isTr ? "Paralel Kama ve Kanal Boyutları Veri Tablosu" : "Parallel Key & Keyway Dimensions Table"}
+              {isTr ? "Kama ve kanal ölçüleri" : "Key and keyway dimensions"}
             </h2>
           </div>
 
           <KeyTableClient />
         </section>
 
-        {/* Technical Guide, Theory, Worked Example, Pitfalls, and Related Links */}
+        {/* Fits, tolerances, worked example, and sources */}
         <section className="border-t border-slate-200 pt-10">
           <KeyTableContent locale={locale} />
         </section>

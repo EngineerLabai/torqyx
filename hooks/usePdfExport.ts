@@ -3,85 +3,46 @@
 import { useCallback, useState } from "react";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { useFeatureGate } from "@/hooks/useFeatureGate";
+import { getReportFilename, withToday } from "@/lib/pdf/reportData";
 import type { ReportData } from "@/lib/pdf/types";
 import { getMessages } from "@/utils/messages";
 
-type UsePdfExportOptions = {
-  toolId: string;
-  onSuccess?: () => void;
-  onError?: (error: string) => void;
-};
-
-type UsePdfExportResult = {
-  exportPdf: (reportData: ReportData) => Promise<void>;
-  isExporting: boolean;
-  isPdfUnavailable: boolean;
-  canExport: boolean;
-};
-
-export function usePdfExport({
-  toolId,
-  onSuccess,
-  onError,
-}: UsePdfExportOptions): UsePdfExportResult {
+export function usePdfExport(toolId: string) {
   const { locale } = useLocale();
-  const pdfCopy = getMessages(locale).components.pdfReport;
+  const { exportFailed } = getMessages(locale).components.pdfReport;
   const [isExporting, setIsExporting] = useState(false);
-  const { hasAccess: hasPdfAccess, isLoading: isCheckingPdfAccess } = useFeatureGate("pdf_export", {
-    toolId,
-  });
+  const [error, setError] = useState("");
+  const { hasAccess, isLoading } = useFeatureGate("pdf_export", { toolId });
 
   const exportPdf = useCallback(
     async (reportData: ReportData) => {
-      if (!hasPdfAccess) {
-        onError?.(pdfCopy.exportUnavailable);
-        return;
-      }
-
       setIsExporting(true);
-
+      setError("");
       try {
         const response = await fetch("/api/generate-pdf", {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            toolId,
-            reportData,
-          }),
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(withToday(reportData)),
         });
+        if (!response.ok) throw new Error(`PDF request failed: ${response.status}`);
 
-        if (!response.ok) {
-          const errorData = await response.json();
-          throw new Error(errorData.error || pdfCopy.exportFailed);
-        }
-
-        const blob = await response.blob();
-        const url = window.URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = `${toolId}-report-${new Date().toISOString().split("T")[0]}.pdf`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
+        const url = window.URL.createObjectURL(await response.blob());
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = getReportFilename(reportData.path);
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
         window.URL.revokeObjectURL(url);
-
-        onSuccess?.();
-      } catch (error) {
-        console.error("PDF export error:", error);
-        onError?.(error instanceof Error ? error.message : pdfCopy.unknownError);
+      } catch (cause) {
+        console.error("PDF export error:", cause);
+        setError(exportFailed);
       } finally {
         setIsExporting(false);
       }
     },
-    [toolId, hasPdfAccess, onSuccess, onError, pdfCopy]
+    [exportFailed],
   );
 
-  return {
-    exportPdf,
-    isExporting,
-    isPdfUnavailable: !hasPdfAccess,
-    canExport: hasPdfAccess && !isCheckingPdfAccess,
-  };
+  return { exportPdf, isExporting, error, isAvailable: hasAccess, canExport: hasAccess && !isLoading };
 }

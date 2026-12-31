@@ -8,7 +8,7 @@ Bu araç; rulman ömrü (ISO 281), paralel kama mukavemeti (DIN 6885-1) ve düz 
 ## Formüller
 
 <Formula label="Makine Elemanları Bağıntıları">
-L₁₀h = (10⁶ / (60 · n)) · (C / P)^p | F_t = (2000 · T) / d | p = F_t / ((h/2) · L) | σ_F = F_t / (b · m · Y)
+L₁₀h = (10⁶ / (60 · n)) · (C / P)^p | F_t = (2000 · T) / d | p = F_t / ((h − t₁) · l_tr) | σ_F = F_t / (b · m · Y)
 </Formula>
 
 ## Değişken açıklamaları
@@ -66,10 +66,11 @@ Kama kanallarının mil üzerinde yarattığı gerilme yığılması ve yorulma 
 - Tork: 180 N·m
 - Kama Genişliği: 12 mm
 - Kama Yüksekliği: 8 mm
-- Kama Boyu: 50 mm
-- İzin Verilen Ezilme Basıncı: 200 MPa
+- Kama Boyu: 50 mm (A tipi, taşıyan boy 38 mm)
+- Mil Kanalı: 5 mm
+- İzin Verilen Ezilme Basıncı: 100 MPa
 
 **Çıktılar**
-- Teğetsel Kuvvet: 9 000 N
-- Kesme Gerilmesi: 15,0 MPa (Güvenli)
-- Ezilme Basıncı: 45,0 MPa (Güvenli, emniyet katsayısı > 4,4)
+- Teğetsel Kuvvet: 9.000 N
+- Kesme Gerilmesi: 19,7 MPa
+- Ezilme Basıncı: 78,9 MPa (sınırın %79'u)

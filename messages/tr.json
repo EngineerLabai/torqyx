@@ -262,8 +262,8 @@
       "cta": "Tüm rehberleri gör",
       "items": [
         {
-          "title": "Kama Tasarımı 101",
-          "description": "Mil–göbek bağlantısında kama boyutlandırma, gerilme kontrolü ve standart kama seçim adımları."
+          "title": "Kama Seçimi ve Tasarımı",
+          "description": "Kama çeşitleri, mil çapına göre seçim, boy hesabı ve kama kanalının mile etkisi."
         },
         {
           "title": "Kiriş Eğilme ve Sehim Hesabı",
@@ -1349,7 +1349,7 @@
       "reset": "Sıfırla",
       "share": "Linki Paylaş",
       "tableTitle": "Karşılaştırma Tablosu",
-      "metricLabel": "Metrik",
+      "metricLabel": "Değer",
       "emptyMetrics": "Karşılaştırılabilir metrik bulunamadı.",
       "shareSuccess": "Link kopyalandı.",
       "shareFail": "Kopyalama başarısız. Linki manuel kopyalayabilirsiniz.",
@@ -1365,7 +1365,7 @@
     },
     "toolDataActions": {
       "title": "Proje ve Dışa Aktarım",
-      "description": "Hesabı yerel projeye kaydedin veya giriş/çıktıları dışa aktar.",
+      "description": "Hesabı bu cihazdaki bir projeye kaydedin ya da değerleri dosya olarak indirin.",
       "openProjects": "Projeleri aç",
       "projectLabel": "Projeye kaydet",
       "newProject": "Yeni proje",
@@ -1373,18 +1373,19 @@
       "defaultProject": "Projem",
       "save": "Projeye Kaydet",
       "savedMessage": "{project} projesine kaydedildi.",
-      "exportLabel": "Veri dışa aktar",
-      "exportJson": "JSON dışa aktar",
-      "exportCsv": "CSV dışa aktar",
-      "exportHint": "Sadece giriş ve çıktı değerleri aktarılır.",
+      "exportLabel": "Değerleri indir",
+      "exportJson": "JSON indir",
+      "exportCsv": "CSV (Excel) indir",
+      "exportHint": "Dosyada girdiler ve sonuçlar bulunur.",
       "sections": {
-        "inputs": "Giriş",
-        "outputs": "Çıktı"
+        "inputs": "Girdi",
+        "outputs": "Sonuç"
       },
       "csvHeaders": {
         "section": "Bölüm",
-        "key": "Alan",
-        "value": "Değer"
+        "key": "Ad",
+        "value": "Değer",
+        "unit": "Birim"
       }
     },
     "toolTrustPanel": {
@@ -1526,77 +1527,66 @@
     },
     "unitConverter": {
       "input": {
-        "title": "Hangi dönüşümü yapmak istiyorsunuz?",
-        "description": "Önce kategoriyi seçin, sonra kaynak ve hedef birimi belirleyin. Değeri girdiğinde sonuç otomatik güncellenir.",
-        "categoryLabel": "Hangi kategori üzerinde çalışıyorsun?",
-        "fromLabel": "Hangi birimden başlıyorsunuz?",
-        "toLabel": "Hangi birime dönüşecek?",
-        "valueLabel": "Kaç birim?",
+        "title": "Birim dönüştürme",
+        "description": "Büyüklüğü ve birimleri seçin, değeri yazın. Sonuç hemen güncellenir.",
+        "categoryLabel": "Büyüklük",
+        "fromLabel": "Kaynak birim",
+        "toLabel": "Hedef birim",
+        "valueLabel": "Değer",
         "valuePlaceholder": "Örn. 100",
-        "swapLabel": "Değiştir",
+        "swapLabel": "Yer değiştir",
         "categories": {
           "length": "Uzunluk",
           "force": "Kuvvet",
           "pressure": "Basınç",
-          "energy": "Enerji"
+          "energy": "Enerji",
+          "torque": "Tork",
+          "power": "Güç"
         }
       },
       "result": {
-        "title": "Sonuç Akışı",
-        "description": "Sonucu, ne yaptık / nasıl hesapladık / ne anlama geliyor şeklinde aşama aşama görürsünüz.",
-        "step1Title": "1. Ne yaptık?",
-        "step1Body": "Girdiğiniz değeri önce temel birime çevirdik, sonra hedef birime dönüştürdük.",
-        "step2Title": "2. Nasıl hesapladık?",
-        "formulaLabel": "Formül",
-        "step3Title": "3. Sonuç ne anlama geliyor?",
-        "step3Body": "Bu değer, girdiğiniz miktarın hedef birimdeki karşılığıdır. Temel birim: {baseValue} {baseUnit}"
+        "title": "Sonuç",
+        "description": "Değer önce temel birime, sonra hedef birime çevrilir."
       },
       "visual": {
-        "title": "Görsel Akış",
-        "description": "Dönüşüm akışı tek bakışta görünsün diye değerleri yan yana listeler.",
-        "downloadLabel": "Görseli İndir",
-        "previewAlt": "Dönüşüm önizleme",
-        "helperText": "PNG net, SVG ise vektör çıktı için uygundur.",
+        "title": "Dönüşüm yolu",
+        "description": "Girdi, temel birim ve sonuç yan yana.",
+        "downloadLabel": "Görseli indir",
+        "previewAlt": "Dönüşüm önizlemesi",
+        "helperText": "PNG paylaşmak, SVG çizimde düzenlemek içindir.",
         "downloadPng": "donusum.png",
         "downloadSvg": "donusum.svg",
-        "inputLabel": "Giriş",
-        "baseLabel": "Temel",
-        "outputLabel": "Çıkış",
-        "diagramLabel": "Dönüşüm akışı"
+        "inputLabel": "Girdi",
+        "baseLabel": "Temel birim",
+        "outputLabel": "Sonuç",
+        "diagramLabel": "Dönüşüm yolu"
       },
       "errors": {
         "missingUnits": "Seçili birimler bulunamadı.",
-        "invalidNumber": "Lütfen geçerli bir değer girin."
-      },
-      "steps": {
-        "input": "Giriş: {value} {unit}",
-        "toBase": "Temel birime çevir: {input} * {factor} = {value} {unit}",
-        "toOutput": "Çıkış birimine çevir: {base} / {factor} = {value} {unit}"
+        "invalidNumber": "Geçerli bir sayı girin."
       },
       "explanation": {
         "title": "Formül ve değişkenler",
         "variables": [
           {
-            "symbol": "V_in",
+            "symbol": "V_1",
             "description": "Girdiğiniz değer."
           },
           {
-            "symbol": "V_out",
+            "symbol": "V_2",
             "description": "Hedef birimdeki sonuç."
           },
           {
-            "symbol": "factor_from",
-            "description": "Kaynak birimin temel birime çevrim katsayısı."
+            "symbol": "c_1",
+            "description": "Kaynak birimin temel birim cinsinden değeri."
           },
           {
-            "symbol": "factor_to",
-            "description": "Hedef birimin temel birime çevrim katsayısı."
+            "symbol": "c_2",
+            "description": "Hedef birimin temel birim cinsinden değeri."
           }
         ],
         "notes": [
-          "Dönüşümler seçilen kategoriye ait temel birim üzerinden yapılır.",
-          "Raporlama ve hızlı kontrol için kullanılabilir.",
-          "Yuvarlama görünüm içindir; ham değerler hesaplamada kullanılır."
+          "Yuvarlama yalnız gösterimdedir; hesap tam değerle yapılır."
         ]
       }
     },

@@ -6,8 +6,9 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { useAnalytics } from "@/hooks/useAnalytics";
 import { getMessages } from "@/utils/messages";
+import FormulaText from "@/components/tools/FormulaText";
+import { buildReportRows, withUnit, type ReportField } from "@/tools/_shared/report";
 import type {
-  ToolCompareMetric,
   ToolCompareScenario,
   ToolCompareVisualizationProps,
   ToolInputProps,
@@ -26,7 +27,8 @@ type ComparePanelProps<TInput, TResult> = {
   baseInput?: TInput;
   calculate: (input: TInput) => TResult;
   InputSection: ComponentType<ToolInputProps<TInput>>;
-  compareMetrics?: ToolCompareMetric<TInput, TResult>[];
+  /** The result lines of the report; the table compares the same values. */
+  fields: ReportField<TResult>[];
   CompareVisualizationSection?: ComponentType<ToolCompareVisualizationProps<TInput, TResult>>;
 };
 
@@ -41,31 +43,6 @@ const SCENARIO_COLORS: Record<ScenarioState<unknown>["id"], string> = {
   b: "#0ea5e9",
   c: "#f59e0b",
 };
-const METRIC_LABEL_TRANSLATIONS_EN: Record<string, string> = {
-  hata: "Error",
-  sonuc: "Result",
-  "temel birim": "Base unit",
-  "gerilme alani as (mm^2)": "Stress area As (mm^2)",
-  "on yuk fv (kn)": "Preload Fv (kN)",
-  "onerilen tork t (nm)": "Recommended torque T (Nm)",
-  "cekme gerilmesi sigma (mpa)": "Tensile stress sigma (MPa)",
-  "guvenlik katsayisi s": "Safety factor S",
-  "kayma gerilmesi (mpa)": "Shear stress (MPa)",
-  "donme acisi (deg)": "Twist angle (deg)",
-  guvenlik: "Safety",
-  "l10 (milyon devir)": "L10 (million rev)",
-  "isi akisi q (w)": "Heat flow Q (W)",
-  "isil direnc r (k/w)": "Thermal resistance R (K/W)",
-  "maksimum kuvvet (n)": "Maximum force (N)",
-  "adim boyu (mm)": "Step size (mm)",
-  "nokta sayisi": "Point count",
-  "ileri kuvvet (kn)": "Extend force (kN)",
-  "geri kuvvet (kn)": "Retract force (kN)",
-  "ileri hiz (mm/s)": "Extend speed (mm/s)",
-  "gereken a (mm)": "Required a (mm)",
-  "gerilme (mpa)": "Stress (MPa)",
-};
-
 const safeDecode = <TInput,>(value: string | null): TInput | null => {
   if (!value) return null;
   try {
@@ -83,34 +60,9 @@ const safeEncode = <TInput,>(value: TInput) => {
   }
 };
 
-const toLabel = (value: string) =>
-  value
-    .replace(/[_-]+/g, " ")
-    .replace(/([a-z])([A-Z])/g, "$1 $2")
-    .replace(/\s+/g, " ")
-    .trim()
-    .replace(/^./, (char) => char.toUpperCase());
-
-const isPrimitive = (value: unknown) =>
-  value === null ||
-  value === undefined ||
-  typeof value === "string" ||
-  typeof value === "number" ||
-  typeof value === "boolean";
-
-const normalizeMetricLabel = (value: string) =>
-  value
-    .toLowerCase()
-    .replace(/ı/g, "i")
-    .normalize("NFKD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
-
-const translateMetricLabel = (label: string, locale: "tr" | "en") => {
-  if (locale !== "en") return label;
-  const normalized = normalizeMetricLabel(label);
-  return METRIC_LABEL_TRANSLATIONS_EN[normalized] ?? label;
+const getError = (result: unknown) => {
+  const { error } = (result ?? {}) as { error?: string };
+  return error ?? "";
 };
 
 export default function ComparePanel<TInput, TResult>({
@@ -119,13 +71,12 @@ export default function ComparePanel<TInput, TResult>({
   baseInput,
   calculate,
   InputSection,
-  compareMetrics,
+  fields,
   CompareVisualizationSection,
 }: ComparePanelProps<TInput, TResult>) {
   const { locale } = useLocale();
   const messages = getMessages(locale);
   const copy = messages.components.comparePanel;
-  const common = messages.common;
   const searchParams = useSearchParams();
   const pathname = usePathname();
   const { track } = useAnalytics();
@@ -159,79 +110,24 @@ export default function ComparePanel<TInput, TResult>({
     () =>
       scenarios.map<ToolCompareScenario<TInput, TResult>>((scenario) => ({
         ...scenario,
-        result: calculate(scenario.input),
+        result: calculate({ ...scenario.input, locale }),
         color: SCENARIO_COLORS[scenario.id],
       })),
-    [scenarios, calculate],
+    [scenarios, calculate, locale],
   );
 
-  const metrics = useMemo(() => {
-    if (compareMetrics && compareMetrics.length > 0) return compareMetrics;
-    const keys = new Set<string>();
-    const ordered: string[] = [];
-    scenarioResults.forEach((scenario) => {
-      if (!scenario.result || typeof scenario.result !== "object") return;
-      Object.entries(scenario.result as Record<string, unknown>)
-        .filter(([, value]) => isPrimitive(value))
-        .forEach(([key]) => {
-          if (!keys.has(key)) {
-            keys.add(key);
-            ordered.push(key);
-          }
-        });
-    });
-    return ordered.map((key) => ({
-      key,
-      label: toLabel(key),
-      getValue: (result: TResult) => (result as Record<string, unknown>)[key] as string | number | boolean | null,
-    }));
-  }, [compareMetrics, scenarioResults]);
-
-  const normalizedMetrics = useMemo(() => {
-    const errorLabel = locale === "tr" ? "Hata" : "Error";
-    const errorMetric = metrics.find((metric) => metric.key === "error");
-    if (!errorMetric) return metrics;
-
-    const hasError = scenarioResults.some((scenario) => {
-      const value = errorMetric.getValue(scenario.result, scenario.input);
-      if (value === null || value === undefined) return false;
-      if (typeof value === "string") return value.trim().length > 0;
-      return Boolean(value);
-    });
-
-    if (!hasError) {
-      return metrics
-        .filter((metric) => metric.key !== "error")
-        .map((metric) => ({
-          ...metric,
-          label: translateMetricLabel(metric.label, locale),
-        }));
-    }
-
-    return metrics.map((metric) =>
-      metric.key === "error"
-        ? {
-            ...metric,
-            label: errorLabel,
-          }
-        : {
-            ...metric,
-            label: translateMetricLabel(metric.label, locale),
-          },
+  const rows = useMemo(() => {
+    const columns = scenarioResults.map(({ result }) =>
+      getError(result) ? [] : buildReportRows(fields, result, locale),
     );
-  }, [metrics, scenarioResults, locale]);
-
-  const formatValue = (value: string | number | boolean | null | undefined) => {
-    if (value === null || value === undefined || value === "") return "-";
-    if (typeof value === "boolean") {
-      return value ? common.yes : common.no;
-    }
-    if (typeof value === "number") {
-      if (!Number.isFinite(value)) return "-";
-      return value.toLocaleString(locale === "en" ? "en-US" : "tr-TR", { maximumFractionDigits: 4 });
-    }
-    return value;
-  };
+    return fields
+      .map((field) => {
+        const cells = columns.map((column) => column.find((row) => row.key === field.key));
+        return { key: field.key, label: field.label[locale], cells };
+      })
+      .filter((row) => row.cells.some(Boolean));
+  }, [fields, scenarioResults, locale]);
+  const errors = scenarioResults.map(({ result }) => getError(result));
 
   const handleScenarioChange = (id: ScenarioState<TInput>["id"], nextInput: TInput) => {
     setScenarios((prev) =>
@@ -389,11 +285,11 @@ export default function ComparePanel<TInput, TResult>({
 
       <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
         <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">{copy.tableTitle}</h3>
-        {normalizedMetrics.length === 0 ? (
+        {rows.length === 0 ? (
           <p className="mt-2 text-xs text-slate-500">{copy.emptyMetrics}</p>
         ) : (
           <div className="mt-3 overflow-x-auto">
-            <table className="w-full min-w-[520px] text-left text-[11px] text-slate-600">
+            <table className="w-full min-w-[520px] text-left text-sm text-slate-600">
               <thead>
                 <tr>
                   <th className="pb-2 text-slate-500">{copy.metricLabel}</th>
@@ -405,14 +301,29 @@ export default function ComparePanel<TInput, TResult>({
                 </tr>
               </thead>
               <tbody>
-                {normalizedMetrics.map((metric) => (
-                  <tr key={metric.key} className="border-t border-slate-200">
-                    <td className="py-2 font-medium text-slate-600">{metric.label}</td>
-                    {scenarioResults.map((scenario) => (
-                      <td key={scenario.id} className="py-2 font-mono text-slate-900">
-                        {formatValue(metric.getValue(scenario.result, scenario.input))}
+                {errors.some(Boolean) ? (
+                  <tr className="border-t border-slate-200">
+                    <td className="py-2 font-medium text-slate-600">{locale === "tr" ? "Hata" : "Error"}</td>
+                    {scenarioResults.map((scenario, index) => (
+                      <td key={scenario.id} className="py-2 text-red-700">
+                        {errors[index] || "-"}
                       </td>
                     ))}
+                  </tr>
+                ) : null}
+                {rows.map((row) => (
+                  <tr key={row.key} className="border-t border-slate-200">
+                    <td className="py-2 pr-3 font-medium text-slate-600">
+                      <FormulaText text={row.label} prose />
+                    </td>
+                    {scenarioResults.map((scenario, index) => {
+                      const cell = row.cells[index];
+                      return (
+                        <td key={scenario.id} className="py-2 pr-3 font-semibold text-slate-900">
+                          {cell ? withUnit(cell) : "-"}
+                        </td>
+                      );
+                    })}
                   </tr>
                 ))}
               </tbody>

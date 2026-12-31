@@ -41,8 +41,8 @@ describe("gear module calculator", () => {
   });
 
   it("handles locale thousands grouping when locale is provided", () => {
-    // TR: '.' is thousands, ',' is decimal
-    const trRes = calculateGearModule({ diameter: "1.000", teeth: "50", locale: "tr" });
+    // TR: '.' groups thousands when a decimal comma follows; a single '.' is the decimal point of a number box
+    const trRes = calculateGearModule({ diameter: "1.000,0", teeth: "50", locale: "tr" });
     expect(trRes?.mRaw).toBe(20);
 
     // EN: ',' is thousands, '.' is decimal

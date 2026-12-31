@@ -49,6 +49,7 @@ export const TOOL_CATEGORIES: CategoryDefinition[] = [
       "belt-length",
       "bearing-life",
       "shaft-torsion",
+      "parallel-key",
       "gear-design",
       "gear-ratio",
       "gear-module",

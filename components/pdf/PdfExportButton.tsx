@@ -10,55 +10,33 @@ import { getMessages } from "@/utils/messages";
 interface PdfExportButtonProps {
   toolId: string;
   reportData: ReportData | null;
-  disabled?: boolean;
-  variant?: "default" | "outline" | "secondary";
-  size?: "default" | "sm" | "lg";
-  className?: string;
 }
 
-export default function PdfExportButton({
-  toolId,
-  reportData,
-  disabled = false,
-  variant = "outline",
-  size = "default",
-  className,
-}: PdfExportButtonProps) {
+export default function PdfExportButton({ toolId, reportData }: PdfExportButtonProps) {
   const { locale } = useLocale();
   const pdfCopy = getMessages(locale).components.pdfReport;
-  const { exportPdf, isExporting, isPdfUnavailable, canExport } = usePdfExport({
-    toolId,
-    onSuccess: () => {
-      alert(pdfCopy.exportSuccess);
-    },
-    onError: (error) => {
-      alert(`${pdfCopy.exportErrorPrefix}: ${error}`);
-    },
-  });
+  const { exportPdf, isExporting, error, isAvailable, canExport } = usePdfExport(toolId);
 
-  const handleExport = () => {
-    if (!reportData) return;
-    exportPdf(reportData);
-  };
-
-  if (isPdfUnavailable) {
-    return null;
-  }
+  if (!isAvailable) return null;
 
   return (
-    <Button
-      variant={variant}
-      size={size}
-      onClick={handleExport}
-      disabled={disabled || !reportData || isExporting || !canExport}
-      className={className}
-    >
-      {isExporting ? (
-        <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-      ) : (
-        <FileText className="w-4 h-4 mr-2" />
-      )}
-      {isExporting ? pdfCopy.preparingButton : pdfCopy.downloadButton}
-    </Button>
+    <>
+      <Button
+        size="sm"
+        variant="outline"
+        onClick={() => {
+          if (reportData) void exportPdf(reportData);
+        }}
+        disabled={!reportData || isExporting || !canExport}
+      >
+        {isExporting ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <FileText className="mr-2 h-4 w-4" />}
+        {isExporting ? pdfCopy.preparingButton : pdfCopy.downloadButton}
+      </Button>
+      {error ? (
+        <p role="alert" className="text-sm text-red-700">
+          {error}
+        </p>
+      ) : null}
+    </>
   );
 }

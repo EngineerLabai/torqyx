@@ -7,21 +7,21 @@ import type { FilletWeldInput } from "./types";
 const COPY = {
   tr: {
     title: "Köşe kaynak boyutlandırma",
-    description: "Toplam yük, kaynak boyu ve izin verilen gerilme ile gereken a boyutunu bulun.",
+    description: "Yük, kaynak boyu ve izin verilen gerilmeden gereken kenar boyunu bulun.",
     loadLabel: "Yük (N)",
     lengthLabel: "Kaynak boyu (mm)",
     allowableLabel: "İzin verilen gerilme (MPa)",
-    filletLabel: "Mevcut a boyutu (mm)",
-    filletPlaceholder: "0 = gereken hesabı",
+    filletLabel: "Mevcut kenar boyu z (mm)",
+    filletPlaceholder: "Yoksa 0",
   },
   en: {
     title: "Fillet Weld Sizing",
-    description: "Calculate required leg size (a) based on applied load, weld length, and allowable stress.",
+    description: "Find the required leg size from the load, the weld length, and the allowable stress.",
     loadLabel: "Load (N)",
     lengthLabel: "Weld length (mm)",
     allowableLabel: "Allowable stress (MPa)",
-    filletLabel: "Existing leg size a (mm)",
-    filletPlaceholder: "0 = calculate required size",
+    filletLabel: "Existing leg size z (mm)",
+    filletPlaceholder: "0 if there is none",
   },
 };
 

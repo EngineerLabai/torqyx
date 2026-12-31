@@ -26,7 +26,6 @@ import { CANONICAL_SITE_URL, IS_INDEXING_ENABLED, buildOgImageUrl } from "@/util
 import { buildPageMetadata } from "@/utils/metadata";
 import { GOOGLE_ANALYTICS_MEASUREMENT_ID } from "@/utils/google-analytics";
 import { Toaster } from "@/components/ui/toaster";
-import { UnitSystemProvider } from "@/contexts/UnitSystemContext";
 import "../styles/globals.css";
 import "katex/dist/katex.min.css";
 
@@ -159,17 +158,15 @@ export default async function RootLayout({
         >
           <LocaleProvider initialLocale={locale}>
           <AuthProvider>
-            <UnitSystemProvider>
-              <GlobalErrorMonitor />
-              <AnalyticsTracker />
-              <GoogleConsentSync />
-              {process.env.NODE_ENV === "production" ? <WebVitalsReporter /> : null}
-              {process.env.NODE_ENV === "production" ? <ConsentGatedSpeedInsights /> : null}
-              {process.env.NODE_ENV === "development" ? <ImagePathWarnings knownAssets={knownImageAssets} /> : null}
-              <UserStateSync />
-              <SiteShell messages={shellMessages}>{children}</SiteShell>
-              <Toaster />
-            </UnitSystemProvider>
+            <GlobalErrorMonitor />
+            <AnalyticsTracker />
+            <GoogleConsentSync />
+            {process.env.NODE_ENV === "production" ? <WebVitalsReporter /> : null}
+            {process.env.NODE_ENV === "production" ? <ConsentGatedSpeedInsights /> : null}
+            {process.env.NODE_ENV === "development" ? <ImagePathWarnings knownAssets={knownImageAssets} /> : null}
+            <UserStateSync />
+            <SiteShell messages={shellMessages}>{children}</SiteShell>
+            <Toaster />
           </AuthProvider>
         </LocaleProvider>
         </ConsentRegionProvider>

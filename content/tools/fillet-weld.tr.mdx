@@ -1,11 +1,11 @@
 ﻿# Açıklama
 
 <Callout type="info" title="Nasıl kullanılır?">
-<StepList title="Hızlı adımlar" steps={["Toplam yükü ve kaynak boyunu girin", "İzin verilen gerilmeyi belirleyin", "Varsa mevcut a değerini ekleyin", "Gereken a ve kontrol sonucunu incele"]} />
+<StepList title="Hızlı adımlar" steps={["Toplam yükü ve kaynak boyunu girin", "İzin verilen gerilmeyi belirleyin", "Varsa mevcut kenar boyunu ekleyin", "Gereken kenar boyuna ve kontrol sonucuna bakın"]} />
 </Callout>
 
 <Formula label="Temel ilişki">
-σ = F / (0,707 * a * L)
+σ = F / (0,707 * z * L)
 </Formula>
 
 İzin verilen gerilme için <a href="/reference#materials">malzeme tablosuna</a> göz atabilirsiniz.
@@ -17,12 +17,12 @@
 **Girdiler**
 - F: 15000 N
 - L: 120 mm
-- σ_izin: 140 MPa
-- a: 3 mm
+- σ_em: 140 MPa
+- z: 3 mm
 
 **Çıktılar**
-- Gereken a: ~1,26 mm
-- Gerilme kontrolü: ~58,9 MPa (Uygun)
+- Gereken z: 1,26 mm
+- Gerilme: 58,9 MPa (yeterli)
 
 **Notlar**
 - 0,707 katsayısı boğaz kalınlığına karşılık gelir.

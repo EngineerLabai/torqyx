@@ -79,8 +79,8 @@ describe("AdSense route policy and content eligibility", () => {
   });
 
   it("evaluates tool eligibility based on deep guide presence and locale readiness", () => {
-    // 9 verified deep content tools in TR and EN
-    expect(DEEP_CONTENT_TOOL_IDS.size).toBe(9);
+    // 10 verified deep content tools in TR and EN
+    expect(DEEP_CONTENT_TOOL_IDS.size).toBe(10);
     for (const toolId of DEEP_CONTENT_TOOL_IDS) {
       expect(isToolAdEligible(toolId, "tr")).toBe(true);
       expect(isToolAdEligible(toolId, "en")).toBe(true);

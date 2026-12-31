@@ -7,6 +7,7 @@ import ToolDocTabs from "@/components/tools/ToolDocTabs";
 import type { ToolDocsResponse } from "@/lib/toolDocs/types";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { withLocalePrefix } from "@/utils/locale-path";
+import { useNumberFormat } from "@/hooks/useNumberFormat";
 
 type WeightOptimizationClientProps = {
   initialDocs?: ToolDocsResponse | null;
@@ -34,6 +35,7 @@ export default function WeightOptimizationPage({ initialDocs }: WeightOptimizati
 }
 
 function WeightCalculator() {
+  const { num, percent } = useNumberFormat();
   const { locale } = useLocale();
   const [inp, setInp] = useState({
     outerDia: "250",
@@ -128,12 +130,12 @@ function WeightCalculator() {
 
       {res ? (
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          <Result label={t(locale, "Katı (hafifletmesiz) ağırlık", "Solid (non-lightened) weight")} value={`${res.massSolid.toFixed(2)} kg`} />
-          <Result label={t(locale, "Hafifletilmiş ağırlık", "Lightened weight")} value={`${res.massLight.toFixed(2)} kg`} />
-          <Result label={t(locale, "Tasarruf", "Savings")} value={`${res.reduction.toFixed(1)} %`} />
-          <Result label={t(locale, "Hacim (katı)", "Volume (solid)")} value={`${res.volumeSolid.toFixed(4)} m3`} />
-          <Result label={t(locale, "Kullanılan yoğunluk", "Applied density")} value={`${res.rho.toFixed(0)} kg/m3`} />
-          <Result label={t(locale, "Hafifletme faktörü", "Lightening factor")} value={`${res.lighten.toFixed(2)}`} />
+          <Result label={t(locale, "Katı (hafifletmesiz) ağırlık", "Solid (non-lightened) weight")} value={`${num(res.massSolid, 2)} kg`} />
+          <Result label={t(locale, "Hafifletilmiş ağırlık", "Lightened weight")} value={`${num(res.massLight, 2)} kg`} />
+          <Result label={t(locale, "Tasarruf", "Savings")} value={percent(res.reduction, 1)} />
+          <Result label={t(locale, "Hacim (katı)", "Volume (solid)")} value={`${num(res.volumeSolid, 4)} m³`} />
+          <Result label={t(locale, "Kullanılan yoğunluk", "Applied density")} value={`${num(res.rho, 0)} kg/m³`} />
+          <Result label={t(locale, "Hafifletme faktörü", "Lightening factor")} value={`${num(res.lighten, 2)}`} />
         </div>
       ) : (
         <p className="mt-3 text-xs text-red-600">

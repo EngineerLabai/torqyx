@@ -1,4 +1,5 @@
 import type { ComponentType } from "react";
+import type { ToolReportFields } from "@/tools/_shared/report";
 import type { LocalizedValue } from "@/utils/locale-values";
 
 export type ToolReference = {
@@ -7,30 +8,9 @@ export type ToolReference = {
   note?: string;
 };
 
-export type CalculationStepVariable = {
-  key: string;
-  label: string;
-  value: string | number;
-  unit?: string;
-};
-
-export type CalculationStepStatus = "pass" | "warning" | "fail" | "info";
-
-export type CalculationStep = {
-  id: string;
-  name: string;
-  formula: string;
-  variables: CalculationStepVariable[];
-  result: string | number;
-  unit: string;
-  standard?: string;
-  status: CalculationStepStatus;
-};
-
+/** Limits of an input. Its name and unit come from `report.inputs`. */
 export type ToolInputMeta = {
   key: string;
-  label: string;
-  unit?: string;
   type?: "number" | "select";
   min?: number;
   max?: number;
@@ -65,12 +45,6 @@ export type ToolCompareVisualizationProps<TInput, TResult> = {
   scenarios: ToolCompareScenario<TInput, TResult>[];
 };
 
-export type ToolCompareMetric<TInput, TResult> = {
-  key: string;
-  label: string;
-  getValue: (result: TResult, input: TInput) => string | number | boolean | null | undefined;
-};
-
 export type ToolDefinition<TInput, TResult> = {
   id: string;
   title: string;
@@ -80,7 +54,10 @@ export type ToolDefinition<TInput, TResult> = {
   InputSection: ComponentType<ToolInputProps<TInput>>;
   ResultSection: ComponentType<ToolResultProps<TResult>>;
   VisualizationSection: ComponentType<ToolVisualizationProps<TInput, TResult>>;
-  compareMetrics?: ToolCompareMetric<TInput, TResult>[];
+  /** Shows the drawing right below the inputs instead of among the advanced panels. */
+  drawingBelowInputs?: boolean;
+  /** Names, units and steps for the report, the CSV file and the comparison table. */
+  report: ToolReportFields<TInput, TResult>;
   CompareVisualizationSection?: ComponentType<ToolCompareVisualizationProps<TInput, TResult>>;
   formula?: LocalizedValue<string>;
   assumptions?: LocalizedValue<string[]>;

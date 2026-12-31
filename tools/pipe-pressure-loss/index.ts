@@ -1,17 +1,18 @@
-import type { ToolCompareMetric, ToolDefinition, ToolInputMeta } from "@/tools/_shared/types";
+import type { ToolDefinition, ToolInputMeta } from "@/tools/_shared/types";
 import type { PipePressureLossInput, PipePressureLossResult } from "./types";
 import { calculatePipePressureLoss, DEFAULT_INPUT } from "./logic";
 import InputSection from "./InputSection";
 import ResultSection from "./ResultSection";
 import VisualizationSection from "./VisualizationSection";
+import { pipePressureLossReport } from "./report";
 
 const INPUT_META: ToolInputMeta[] = [
-  { key: "rho", label: "Yoğunluk", unit: "kg/m3", min: 0.1 },
-  { key: "mu", label: "Viskozite", unit: "Pa·s", min: 0.000001 },
-  { key: "flow", label: "Debi", unit: "m3/s", min: 0.000001 },
-  { key: "diameter", label: "İç çap", unit: "mm", min: 1 },
-  { key: "length", label: "Hat uzunluğu", unit: "m", min: 0.1 },
-  { key: "roughness", label: "Pürüzlülük", unit: "mm", min: 0 },
+  { key: "rho", min: 0.1 },
+  { key: "mu", min: 0.000001 },
+  { key: "flow", min: 0.000001 },
+  { key: "diameter", min: 1 },
+  { key: "length", min: 0.1 },
+  { key: "roughness", min: 0 },
 ];
 
 export const pipePressureLossTool: ToolDefinition<PipePressureLossInput, PipePressureLossResult> = {
@@ -25,8 +26,8 @@ export const pipePressureLossTool: ToolDefinition<PipePressureLossInput, PipePre
   VisualizationSection,
   inputMeta: INPUT_META,
   formula: {
-    tr: "A = pi*D^2/4 | v = Q/A | Re = rho*v*D/mu | laminer: f=64/Re | türbülans: Swamee-Jain | DeltaP = f*(L/D)*(rho*v^2/2)",
-    en: "A = pi*D^2/4 | v = Q/A | Re = rho*v*D/mu | laminar: f=64/Re | turbulent: Swamee-Jain | DeltaP = f*(L/D)*(rho*v^2/2)",
+    tr: "v = 4 * Q / (pi * D^2) | Re = rho * v * D / mu | f = 0,25 / [log_10(epsilon / (3,7 * D) + 5,74 / Re^0,9)]^2 | Delta p = f * (L / D) * rho * v^2 / 2",
+    en: "v = 4 * Q / (pi * D^2) | Re = rho * v * D / mu | f = 0.25 / [log_10(epsilon / (3.7 * D) + 5.74 / Re^0.9)]^2 | Delta p = f * (L / D) * rho * v^2 / 2",
   },
   assumptions: {
     tr: ["Dairesel boru, tek fazlı ve tam gelişmiş akış kabul edilir.", "Re < 2300 için f=64/Re; Re > 4000 için Swamee-Jain kullanılır.", "Yerel kayıplar dahil değildir; pompa gücü %70 verim varsayar."],
@@ -36,16 +37,5 @@ export const pipePressureLossTool: ToolDefinition<PipePressureLossInput, PipePre
     tr: [{ title: "Moody diyagramı / Swamee-Jain" }],
     en: [{ title: "Moody chart / Swamee-Jain" }],
   },
-  compareMetrics: [
-    {
-      key: "re",
-      label: "Re",
-      getValue: (result) => (result.reynolds === null ? null : Number(result.reynolds.toFixed(0))),
-    },
-    {
-      key: "deltaP",
-      label: "DeltaP (kPa)",
-      getValue: (result) => (result.deltaP === null ? null : Number((result.deltaP / 1000).toFixed(1))),
-    },
-  ] satisfies ToolCompareMetric<PipePressureLossInput, PipePressureLossResult>[],
+  report: pipePressureLossReport,
 };
